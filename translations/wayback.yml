@@ -120,8 +120,8 @@ nav-menu:
     pt: Lista
 cookie-notice:
   text:
-    en: 'While replaying archived pages, the original code of those pages may generate cookies. These cookies are associated with the arquivo.pt domain and are only ever used to faithfully replay the pages. To learn more, see our'
-    pt: 'Durante a reprodução de páginas arquivadas, o código original dessas páginas pode gerar cookies. Esses cookies são associados ao domínio arquivo.pt e são usados exclusivamente para reprodução fiel das páginas. Para saber mais consulte a nossa'
+    en: 'You are viewing an archived page. Replaying it may create cookies in your browser. For more information, see our'
+    pt: 'Está a consultar uma página arquivada. A sua reprodução pode gerar cookies no navegador. Para mais informações, consulte a nossa'
   link-text:
     en: 'Cookie Policy'
     pt: 'Política de Cookies'

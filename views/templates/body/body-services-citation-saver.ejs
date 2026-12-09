@@ -6,15 +6,10 @@
     <p style="margin-top: 20px;"><%- t('services-citation-saver.description.1') %></p>
     <p><%- t('services-citation-saver.description.2') %> <a class="learn-more" href="<%- t('services-citation-saver.learn-more.href') %>"><%- t('services-citation-saver.learn-more.text') %></a></p>
 
-    <div class="citation-saver-consent">
-        <div class="citation-saver-consent-item">
-            <input type="checkbox" name="consent-protection" id="consent-protection" required>
-            <label for="consent-protection"><%- t('services-citation-saver.consent.protection.checkbox.before') %><a class="learn-more" href="<%- t('services-citation-saver.consent.protection.link.href') %>" target="_blank" rel="noopener"><%- t('services-citation-saver.consent.protection.link.text') %></a><%- t('services-citation-saver.consent.protection.checkbox.after') %></label>
-        </div>
-        <div class="citation-saver-consent-item">
-            <input type="checkbox" name="consent-processing" id="consent-processing" required>
-            <label for="consent-processing"><%- t('services-citation-saver.consent.processing.checkbox') %></label>
-        </div>
+    <%# A <div>, not <p>s, so the description stays the 3rd <p> of #citation-saver-main %>
+    <div id="citation-saver-notice" class="citation-saver-notice">
+        <p><%- t('services-citation-saver.notice.processing') %></p>
+        <p><%- t('services-citation-saver.notice.privacy.before') %><a class="learn-more" href="<%- t('services-citation-saver.notice.privacy.link.href') %>" target="_blank" rel="noopener"><%- t('services-citation-saver.notice.privacy.link.text') %></a><%- t('services-citation-saver.notice.privacy.after') %></p>
     </div>
 
     <p><%- t('services-citation-saver.description.3') %></p>
@@ -25,7 +20,7 @@
         <div class="input-tab">
             <form action="/services/citationsaver" method="post">
                 <label for="input-url-url"><%- t('services-citation-saver.url') %></label>
-                <input type="text" name="url" id="input-url-url">
+                <input type="text" name="url" id="input-url-url" aria-describedby="citation-saver-notice">
                 <small><%- t('services-citation-saver.field.1') %></small>
 
                 <label for="input-url-email"><%- t('services-citation-saver.field.2') %></label>
@@ -41,7 +36,7 @@
                 
                 <label for="input-file-file"><%- t('services-citation-saver.upload') %></label>
                 <div id="input-file-selector">
-                    <button id="input-file-button" class="button" type="button"><%- t('services-citation-saver.upload-selection.button') %></button>
+                    <button id="input-file-button" class="button" type="button" aria-describedby="citation-saver-notice"><%- t('services-citation-saver.upload-selection.button') %></button>
                     <span id="input-file-text"><%- t('services-citation-saver.upload-selection.default-text') %></span>
                 </div>
                 <div style='height: 0px;width:0px; overflow:hidden;'>            
@@ -63,7 +58,7 @@
         <div class="input-tab">
             <form action="/services/citationsaver" method="post">
                 <label for="input-text-text"><%- t('services-citation-saver.text') %></label>
-                <textarea id="input-text-text" name="text"></textarea>
+                <textarea id="input-text-text" name="text" aria-describedby="citation-saver-notice"></textarea>
 
 
                 <label for="input-text-email"><%- t('services-citation-saver.field.2') %></label>

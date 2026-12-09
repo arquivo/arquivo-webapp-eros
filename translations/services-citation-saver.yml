@@ -31,8 +31,14 @@ learn-more:
   href:
     en: https://sobre.arquivo.pt/en/new-citationsaver-service-preserves-cited-web-content/
     pt: https://sobre.arquivo.pt/pt/novo-servico-citationsaver-preserva-conteudos-web-citados/
-consent:
-  protection:
+notice:
+  processing:
+    en: "The submitted data are processed to identify and preserve the links on Arquivo.pt. If you provide your email address, it may be used to inform you of the outcome of the preservation of the submitted content."
+    pt: 'Os dados submetidos são tratados para permitir a identificação e preservação das ligações no Arquivo.pt. Caso o utilizador forneça o seu endereço de correio eletrónico, este poderá ser utilizado para comunicar o resultado da preservação dos conteúdos submetidos.'
+  privacy:
+    before:
+      en: "More information in the "
+      pt: 'Mais informações nos '
     link:
       text:
         en: "data protection terms"
@@ -40,21 +46,9 @@ consent:
       href:
         en: https://arquivo.pt/citationsaver-privacy
         pt: https://arquivo.pt/citationsaver-privacidade
-    checkbox:
-      before:
-        en: "I have read and understood the "
-        pt: 'Li e compreendi os '
-      after:
-        en: "."
-        pt: '.'
-  processing:
-    checkbox:
-      en: "These data are processed for the purpose of enabling the submission of content to the CitationSaver service, as well as sending information regarding the outcome of the preservation of the submitted content."
-      pt: 'Estes dados são tratados com a finalidade de permitir a submissão de conteúdos no serviço CitationSaver, bem como para o envio de informação relativa ao resultado da preservação dos conteúdos submetidos.'
-  errors:
-    required:
-      en: "Please read and accept the data protection terms to continue."
-      pt: 'Por favor leia e aceite os termos de proteção de dados para continuar.'
+    after:
+      en: "."
+      pt: '.'
 url:
     en: "Insert the URL to the document:"
     pt: 'Insira o URL do documento:'
