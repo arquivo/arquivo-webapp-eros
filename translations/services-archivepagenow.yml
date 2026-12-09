@@ -44,8 +44,17 @@ recorder:
     button:
       en: Copy link and close
       pt: Copiar link e fechar
-consent:
-  protection:
+notice:
+  web-access:
+    en: "<strong>Live Web Access:</strong> When you use this feature, Arquivo.pt accesses the Internet to collect the page you indicate and its resources, for the purpose of digital preservation. The collected content may be made publicly available on Arquivo.pt."
+    pt: '<strong>Acesso à Web atual:</strong> Ao utilizar esta funcionalidade, o Arquivo.pt acede à Internet para recolher a página indicada e os respetivos recursos, com vista à sua preservação digital. Os conteúdos recolhidos poderão ser disponibilizados publicamente no Arquivo.pt.'
+  public-pages:
+    en: "Only indicate public pages, and avoid submitting private or confidential content."
+    pt: 'Indique apenas páginas públicas, evitando a submissão de conteúdos privados ou confidenciais.'
+  privacy:
+    before:
+      en: "More information in the "
+      pt: 'Mais informações nos '
     link:
       text:
         en: "data protection terms"
@@ -53,17 +62,9 @@ consent:
       href:
         en: https://arquivo.pt/archivepagenow-privacy
         pt: https://arquivo.pt/archivepagenow-privacidade
-    checkbox:
-      before:
-        en: "I have read and understood the "
-        pt: 'Li e compreendi os '
-      after:
-        en: "."
-        pt: '.'
-  processing:
-    checkbox:
-      en: "These data are processed for the purpose of enabling the submission of content to the ArchivePageNow service. No personal information should be entered while capturing content."
-      pt: 'Estes dados são tratados com a finalidade de permitir a submissão de conteúdos no serviço ArchivePageNow, não deverá ser introduzida informação pessoal durante a captura dos conteúdos.'
+    after:
+      en: "."
+      pt: '.'
 description:
   first-line:
     en: "The ArchivePageNow service allows a page to be archived at the exact moment the user makes the request."

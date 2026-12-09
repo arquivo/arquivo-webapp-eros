@@ -127,7 +127,7 @@
 <p id="chosen-url" class="chosen-url-cl"><a id="chosen-url-a" class="chosen-url-cl" target="_blank" href="<%= requestedPage.url %>"><%= requestedPage.url %></a> <br> <span id="chosen-url-date"><%= date %></span></p>
 <!-- ends shows url link of page selected and timestamp -->
 
-<!-- starts cookie consent notice -->
+<!-- starts cookie notice -->
 <div id="cookie-notice" class="cookie-notice-cl noprint">
   <span id="cookie-notice-text"><%= t('wayback.cookie-notice.text') %> <a id="cookie-notice-link" href="<%= t('wayback.cookie-notice.link-url') %>" target="_blank" rel="noopener"><%= t('wayback.cookie-notice.link-text') %></a>.</span>
   <button type="button" id="cookie-notice-close" class="cookie-notice-close-cl"><%= t('wayback.cookie-notice.close') %></button>
@@ -151,6 +151,6 @@
     });
   })();
 </script>
-<!-- ends cookie consent notice -->
+<!-- ends cookie notice -->
 
 </header>

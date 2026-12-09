@@ -70,43 +70,25 @@ section#archivepagenow-description p {
     margin-bottom: 8px;
 }
 
-/* GDPR consent checkboxes (mirrors CitationSaver) */
+/* Information notice above the URL field (mirrors CitationSaver) */
 
-.archivepagenow-consent {
+.archivepagenow-notice {
     max-width: 900px;
     font-family: 'Roboto', sans-serif;
 }
 
-.archivepagenow-consent-item {
-    display: flex;
-    align-items: flex-start;
+.archivepagenow-notice p {
     margin-bottom: 16px;
-}
-
-.archivepagenow-consent-item input[type="checkbox"] {
-    margin: 3px 8px 0 0;
-    flex: 0 0 auto;
-    width: 16px;
-    height: 16px;
-}
-
-.archivepagenow-consent-item label {
-    visibility: initial;
-    height: auto;
-    width: auto;
-    flex: 1;
     font-size: 16px;
     line-height: 24px;
 }
 
-.archivepagenow-consent-item a.learn-more {
-    color: #1c75c0;
+.archivepagenow-notice p strong {
+    font-weight: bold;
 }
 
-body#archivepagenow form#search-form input#submit-search-input:disabled,
-body#archivepagenow form#search-form button#submit-search:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+.archivepagenow-notice a.learn-more {
+    color: #1c75c0;
 }
 
 body#archivepagenow li#menu-copy-link {

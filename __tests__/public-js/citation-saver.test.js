@@ -8,8 +8,6 @@ const { fakeServer, flush } = require('./helpers/fake-server.cjs');
 // The forms and the result modal from views/templates/body/body-services-citation-saver.ejs.
 const PAGE = `
 <section id="citation-saver-main">
-  <input type="checkbox" name="consent-protection" id="consent-protection" required>
-  <input type="checkbox" name="consent-processing" id="consent-processing" required>
   <div class="citation-saver-input-selection">
     <div class="input-tab">
       <form id="url-form" action="/services/citationsaver" method="post">
@@ -47,14 +45,6 @@ const $q = (selector) => document.querySelector(selector);
 const isShown = (selector) => $q(selector).style.display !== 'none';
 const json = (data) => ({ body: JSON.stringify(data) });
 
-function giveConsent() {
-    ['consent-protection', 'consent-processing'].forEach((id) => {
-        const box = document.getElementById(id);
-        box.checked = true;
-        box.dispatchEvent(new Event('change', { bubbles: true }));
-    });
-}
-
 function submit(formId) {
     const event = new Event('submit', { bubbles: true, cancelable: true });
     document.getElementById(formId).dispatchEvent(event);
@@ -86,21 +76,24 @@ describe('citation-saver.js', () => {
         document.body.innerHTML = '';
     });
 
-    it('keeps the fields disabled until both consents are given', () => {
-        expect($q('#input-url-url').disabled).toBe(true);
-        giveConsent();
-        expect($q('#input-url-url').disabled).toBe(false);
+    it('leaves every field and button enabled', () => {
+        const fields = document.querySelectorAll('.input-tab input, .input-tab textarea, .input-tab button');
+
+        expect(fields.length).toBeGreaterThan(0);
+        fields.forEach((field) => expect(field.disabled).toBe(false));
     });
 
-    it('sends nothing without consent', async () => {
-        submit('url-form');
+    it.each(['url-form', 'file-form', 'text-form'])('sends the %s straight away', async (formId) => {
+        server.respond('/services/citationsaver', json({ status: true, message: 'Uploaded' }));
+
+        submit(formId);
         await flush();
-        expect(server.requests).toEqual([]);
+
+        expect(server.requests).toHaveLength(1);
     });
 
     it('POSTs the form as multipart FormData to the form action and shows the progress bar', async () => {
         server.respond('/services/citationsaver', json({ status: true, message: 'Link uploaded' }));
-        giveConsent();
         $q('#input-url-url').value = 'https://example.com/';
         $q('#input-url-email').value = 'me@example.com';
 
@@ -125,7 +118,6 @@ describe('citation-saver.js', () => {
 
     it('sends the text as a text/plain file part, so the server streams it to disk (#177)', async () => {
         server.respond('/services/citationsaver', json({ status: true, message: 'Text uploaded' }));
-        giveConsent();
         $q('#input-text-text').value = 'Citações: https://arquivo.pt';
         $q('#input-text-email').value = 'me@example.com';
 
@@ -148,7 +140,6 @@ describe('citation-saver.js', () => {
 
     it('leaves an empty text out, so the server replies that nothing was submitted (#177)', async () => {
         server.respond('/services/citationsaver', json({ status: false, message: 'No document was submitted.' }));
-        giveConsent();
         $q('#input-text-email').value = 'me@example.com';
 
         submit('text-form');
@@ -162,7 +153,6 @@ describe('citation-saver.js', () => {
 
     it('still sends a text of only spaces, which the server stored before #177', async () => {
         server.respond('/services/citationsaver', json({ status: true, message: 'Text uploaded' }));
-        giveConsent();
         $q('#input-text-text').value = '  ';
 
         submit('text-form');
@@ -175,7 +165,6 @@ describe('citation-saver.js', () => {
 
     it('shows the thank-you text when the server accepts the submission', async () => {
         server.respond('/services/citationsaver', json({ status: true, message: 'File uploaded' }));
-        giveConsent();
 
         submit('file-form');
         await flush();
@@ -188,7 +177,6 @@ describe('citation-saver.js', () => {
 
     it('shows the server message when the server refuses the submission', async () => {
         server.respond('/services/citationsaver', json({ status: false, message: 'Invalid <URL>' }));
-        giveConsent();
 
         submit('url-form');
         await flush();
@@ -203,7 +191,6 @@ describe('citation-saver.js', () => {
 
     it('shows a non-string server message as JSON', async () => {
         server.respond('/services/citationsaver', json({ status: false, message: { code: 7 } }));
-        giveConsent();
 
         submit('url-form');
         await flush();
@@ -218,7 +205,6 @@ describe('citation-saver.js', () => {
         ['a reply that is not JSON', { body: '<html>not json</html>' }, '{"status":200,"statusText":"parsererror"}'],
     ])('shows an error on %s', async (_case, response, message) => {
         server.respond('/services/citationsaver', response);
-        giveConsent();
 
         submit('url-form');
         await flush();
@@ -235,7 +221,6 @@ describe('citation-saver.js', () => {
         ['429', 429, 'Too Many Requests', 'Too many submissions.'],
     ])('shows the server message of a %s JSON reply', async (_case, status, statusText, message) => {
         server.respond('/services/citationsaver', { status, statusText, ...json({ status: false, message }) });
-        giveConsent();
 
         submit('file-form');
         await flush();
@@ -249,7 +234,6 @@ describe('citation-saver.js', () => {
 
     it('shows the generic error for an HTTP error whose JSON has no message', async () => {
         server.respond('/services/citationsaver', { status: 502, statusText: 'Bad Gateway', ...json({ error: 'upstream' }) });
-        giveConsent();
 
         submit('url-form');
         await flush();

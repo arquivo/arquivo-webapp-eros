@@ -12,6 +12,7 @@ jest.mock('../../src/apis/suggestion-api');
 const request = require('supertest');
 const fetch = require('node-fetch');
 const app = require('../../app');
+const { translationsLoaded } = require('./helpers/citationsaver-app.cjs');
 
 // Each page is told apart by its <body> id
 const FORM_PAGE = '<body id="archivepagenow"';
@@ -20,6 +21,8 @@ const SAVE_PAGE = '<body id="archivepagenow-landing"';
 const RECORDER_SRC = 'src="https://preprod.arquivo.pt/services/save/http://example.com"';
 
 describe('ArchivePageNow routes', () => {
+    beforeAll(() => translationsLoaded(app));
+
     beforeEach(() => {
         jest.clearAllMocks();
         // The backend logging request never leaves the test
@@ -36,12 +39,29 @@ describe('ArchivePageNow routes', () => {
             expect(res.text).not.toMatch(/method="POST"/i);
         });
 
-        it('does not send the consent checkboxes with the form', async () => {
+        it.each([
+            ['pt', 'Acesso à Web atual:', 'Ao utilizar esta funcionalidade, o Arquivo.pt acede à Internet',
+                'Indique apenas páginas públicas, evitando a submissão de conteúdos privados ou confidenciais.',
+                'Mais informações nos <a class="learn-more" href="https://arquivo.pt/archivepagenow-privacidade" target="_blank" rel="noopener">termos da proteção de dados</a>.'],
+            ['en', 'Live Web Access:', 'When you use this feature, Arquivo.pt accesses the Internet',
+                'Only indicate public pages, and avoid submitting private or confidential content.',
+                'More information in the <a class="learn-more" href="https://arquivo.pt/archivepagenow-privacy" target="_blank" rel="noopener">data protection terms</a>.'],
+        ])('describes the URL field with the information notice in "%s"', async (language, title, webAccess, publicPages, privacy) => {
+            const res = await request(app).get(`/services/archivepagenow?l=${language}`);
+
+            expect(res.text).toContain(`<p><strong>${title}</strong> ${webAccess}`);
+            expect(res.text).toContain(`<p>${publicPages}</p>`);
+            expect(res.text).toContain(`<p>${privacy}</p>`);
+            expect(res.text).toContain('<div id="archivepagenow-notice" class="archivepagenow-notice">');
+            expect(res.text).toMatch(/<input id="submit-search-input"[^>]* aria-describedby="archivepagenow-notice"/);
+        });
+
+        it('lets the URL field and the button be used without any checkbox', async () => {
             const res = await request(app).get('/services/archivepagenow');
 
-            expect(res.text).toContain('<input type="checkbox" id="consent-protection" form="search-form" required>');
-            expect(res.text).toContain('<input type="checkbox" id="consent-processing" form="search-form" required>');
-            expect(res.text).not.toContain('name="consent-');
+            expect(res.text).not.toContain('type="checkbox"');
+            expect(res.text).not.toMatch(/<input id="submit-search-input"[^>]* disabled/);
+            expect(res.text).not.toMatch(/<button id="submit-search"[^>]* disabled/);
         });
 
         it('only pre-fills the form from a url parameter, without archiving', async () => {
@@ -119,7 +139,7 @@ describe('ArchivePageNow routes', () => {
         it('redirects a form submitted with POST to the same submission with GET', async () => {
             const res = await request(app)
                 .post('/services/archivepagenow?l=en')
-                .type('form').send({ url: 'http://example.com/a?b=1&c=2', 'consent-protection': 'on' });
+                .type('form').send({ url: 'http://example.com/a?b=1&c=2' });
 
             expect(res.status).toBe(303);
             expect(res.headers.location)
