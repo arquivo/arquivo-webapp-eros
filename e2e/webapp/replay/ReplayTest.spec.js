@@ -63,11 +63,26 @@ test('shows the cookie notice until it is dismissed', async ({ page, replayUi })
     await expect(replayUi.cookieNotice).toBeHidden();
 });
 
+test('opens the table of versions from the versions list', async ({ page, replayUi }) => {
+    test.skip(page.viewportSize().width < 960, 'The versions list is only shown on wide screens');
+    await replayUi.goto(WAYBACK_EXAMPLE);
+
+    await replayUi.versions.getByRole('link', { name: 'Table', exact: true }).click();
+
+    await expect(page).toHaveURL(/\/url\/search\?/);
+    const params = new URL(page.url()).searchParams;
+    expect(params.get('q')).toBe(SITE);
+    expect(params.get('viewMode')).toBe('table');
+    await expect(page.locator('td.year-month-data').first()).toBeVisible();
+});
+
 test('lists the versions of the page and opens another one', async ({ page, replayUi }) => {
     test.skip(page.viewportSize().width < 960, 'The versions list is only shown on wide screens');
     await replayUi.goto(`/wayback/${CDX_SNAPSHOT_TIMESTAMPS[0]}/${SITE}`);
 
     await expect(replayUi.versions.locator('.date-selected a')).toHaveText('15 June 12h00, 2015');
+    await expect(replayUi.versions.getByRole('link', { name: 'Table', exact: true }))
+        .toHaveAttribute('href', new RegExp(`/url/search\\?l=en&q=${encodeURIComponent(SITE)}&viewMode=table$`));
     const year = replayUi.versions.getByRole('button', { name: '2016' });
     await expect(year).toHaveAttribute('aria-expanded', 'false');
     await year.click();
