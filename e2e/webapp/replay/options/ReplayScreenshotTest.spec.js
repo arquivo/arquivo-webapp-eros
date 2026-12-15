@@ -3,8 +3,8 @@
 const { test, expect } = require('../../../fixtures');
 
 // "Screenshot" in the options menu of the replay UI asks for confirmation, then opens
-// the screenshot service (screenshot.url, the mock server in mocked mode) for the
-// replay without the UI.
+// the screenshot service (screenshot.url, stubbed in mocked mode by the fixtures) for
+// the replay without the UI.
 const WAYBACK_TIMESTAMP = '19961013145650';
 const WAYBACK_SITE = 'http://www.fccn.pt/';
 const WAYBACK_EXAMPLE = `/wayback/${WAYBACK_TIMESTAMP}/${WAYBACK_SITE}`;
