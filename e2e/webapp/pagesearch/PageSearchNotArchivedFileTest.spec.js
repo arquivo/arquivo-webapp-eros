@@ -6,19 +6,13 @@ const { test, expect } = require('../../fixtures');
 //
 // The doc's flow clicks into the 1st/2nd/4th results and checks the wayback
 // view for an absent `#pageIsNotArchived` element (or presence of
-// `#replay_iframe`) to confirm the capture actually replays. Neither
-// selector exists in the current templates: the replayed page's iframe
-// embedding is commented out in views/templates/body/body-replay.ejs
-// (`<iframe id="replay-in-iframe" ...>`) pending a pywb-side change, and
-// `#replay-not-found`'s visibility is only ever toggled by the same
-// (disabled) inline script. This is the same gap already documented by the
-// sibling e2e/webapp/replay/ReplayTest.spec.js, so this is marked
-// test.fixme() for the same reason, rather than asserting against
-// selectors/behavior that don't currently run. Also depends on real
-// archived-vs-gap content either way, hence @live.
+// `#replay_iframe`) to confirm the capture actually replays. The results go
+// through /page/view to wayback.url (framed pywb, src/tracking.js), and
+// `#pageIsNotArchived` is on pywb's not-found page, so the flow checks pywb
+// rather than this app; it also depends on real archived-vs-gap content.
+// Kept as test.fixme(), tagged @live.
 test.fixme('confirms the 1st, 2nd and 4th search results replay an archived capture @live', async ({ page, pageSearchPage }) => {
-    // Original intent (from docs/webapp/pagesearch/PageSearchNotArchivedFileTest.md),
-    // to restore once the replay iframe is re-enabled:
+    // Original intent (from docs/webapp/pagesearch/PageSearchNotArchivedFileTest.md):
     // - Search "fccn", wait for #pages-results.
     // - Click the 1st result -> wait for either #pageIsNotArchived or
     //   #replay_iframe -> assert the page is archived (only #pageIsNotArchived

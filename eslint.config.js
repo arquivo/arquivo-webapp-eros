@@ -45,4 +45,9 @@ module.exports = [
         files: ['public/js/**/*.js'],
         languageOptions: { sourceType: 'script', globals: { ...globals.browser, ...globals.jquery } },
     },
+    {
+        // The replay UI client: a browser script, also required by its Jest tests.
+        files: ['src/replay-ui/client.js'],
+        languageOptions: { sourceType: 'script', globals: { ...globals.browser, module: 'writable' } },
+    },
 ];

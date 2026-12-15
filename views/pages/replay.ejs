@@ -1,40 +1,56 @@
+<%
+  // The reference replay page: what framed pywb (frame_insert_mobile.html in
+  // pywb-arquivo) puts around the archived page. It shows a plain header, then loads
+  // the replay UI (src/replay-ui), which replaces that header with its own. The plain
+  // header stays when the replay UI can't be loaded.
+  const noFrameUrl = config.get('pywb.url') + '/';
+  const date = utils.timestampToText(t).long(requestedPage.timestamp);
+  // A value as a JSON literal for the script below, with < and > as \u escapes, so it
+  // is read back as the same text.
+  const jsValue = (value) => JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
+-%>
 <!doctype html>
-<html lang="<%- getLanguage() %>">
-    
-    <head>
-    <!-- starts global document: <head>...</head> -->
-    <%- include("../templates/head") -%>
-    <!-- ends global document: <head>...</head> -->
-    </head>
-
-    <!-- starts document body content -->
-    <body id="landing-replay" class="landing-replay-cl">
-
-            <%- include("../templates/fragments/gtm-noscript") -%>
-
-            <!-- starts skip to main content -->
-            <%- include("../templates/fragments/skip-to-main-content") -%>
-            <!-- ends skip to main content -->
-
-            <!-- adds headers for search engines -->
-            <%- include("../templates/header/header-search-engine") -%>
-            <!-- ends headers for search engines -->  
-
-            <!-- starts include header replay -->     
-            <%- include("../templates/header/header-replay") -%>
-            <!-- ends include header replay --> 
-
-            <!-- starts main container--> 
-            <main id="main-content">    
-
-                <!-- starts include body replay -->     
-                <%- include("../templates/body/body-replay") -%>
-                <!-- ends include body replay -->      
-
-            </main>
-            <!-- ends main container-->
-
-    </body>
-    <!-- ends document body content -->
-
+<html lang="<%= getLanguage() %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Arquivo.pt</title>
+  <link rel="icon" href="/img/Favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/replay-ui/replay-ui.css">
+  <script src="/replay-ui/replay-ui.js"></script>
+  <style>
+    html:not(.aru), html:not(.aru) body { height: 100%; margin: 0; }
+    html:not(.aru) body { display: flex; flex-direction: column; }
+    html:not(.aru) #replay_iframe { flex: 1; width: 100%; border: 0; }
+    .replay-fallback { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 8px 12px; background: #033f72; color: #fff; font: 14px sans-serif; }
+    .replay-fallback a { color: #fff; }
+  </style>
+</head>
+<body>
+  <div id="replay-ui">
+    <header class="replay-fallback">
+      <a href="/?l=<%= getLanguage() %>"><img src="/img/arquivo-logo-white.svg" alt="Arquivo.pt" width="150"></a>
+      <a href="<%= noFrameUrl + requestedPage.fullUrl %>"><%= requestedPage.url %></a>
+      <span><%= date %></span>
+    </header>
+  </div>
+  <iframe id="replay_iframe" title="<%= requestedPage.url %>" src="<%= noFrameUrl + requestedPage.fullUrl %>"></iframe>
+  <%# Right after the iframe, so that init listens before the replayed page posts its first message. -%>
+  <script>
+    if (window.ArquivoReplayUI) {
+      ArquivoReplayUI.init({
+        container: '#replay-ui',
+        iframe: '#replay_iframe',
+        url: <%- jsValue(requestedPage.url) %>,
+        timestamp: <%- jsValue(requestedPage.timestamp) %>,
+        language: <%- jsValue(getLanguage()) %>,
+        waybackPrefix: '/wayback/',
+        noFrameUrl: <%- jsValue(noFrameUrl) %>,
+        screenshotUrl: <%- jsValue(config.get('screenshot.url')) %>,
+        oldBrowserUrl: <%- jsValue(config.get('oldweb.today.fullUrl')) %>,
+      });
+    }
+  </script>
+</body>
 </html>

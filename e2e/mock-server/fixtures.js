@@ -188,6 +188,9 @@ const CDX_SNAPSHOT_TIMESTAMPS = [
     '20190312160000',
 ];
 
+// The capture the mock replayed pages link to (index.js handlePywbReplay).
+const MOCK_REPLAY_OTHER_TIMESTAMP = CDX_SNAPSHOT_TIMESTAMPS[1];
+
 function buildCdxResults(url) {
     return CDX_SNAPSHOT_TIMESTAMPS.map((timestamp) => ({
         url,
@@ -212,4 +215,6 @@ module.exports = {
     buildMetadataResult,
     buildImageSearchResults,
     buildCdxResults,
+    CDX_SNAPSHOT_TIMESTAMPS,
+    MOCK_REPLAY_OTHER_TIMESTAMP,
 };
