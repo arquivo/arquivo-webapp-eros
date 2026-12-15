@@ -6,11 +6,8 @@
 
 // Every function declared at the top level of this file is a global, called from the
 // templates (onclick attributes) and from the other scripts in public/js.
-/* exported setInlineStyle, setInlineStyleAll, openLeftMenuNav, closeLeftMenuNav,
-   openOptionstMenuNav, closeOptionsMenuNav, openReplayLeftMenuNav, closeReplayLeftMenuNav,
-   openReplayRightMenuNav, closeReplayRightMenuNav, copyURLToClipboard, alertsMessageIn,
-   alertsMessageOut, openAdvancedSearchForm, closeAdvancedSearch, opensFullScreen,
-   closesFullScreen, showTable, showList, removeSearchBoxShadow, showsSearchBoxShadow,
+/* exported setInlineStyle, openAdvancedSearchForm, closeAdvancedSearch,
+   showTable, showList, removeSearchBoxShadow, showsSearchBoxShadow,
    openImageDetailsModalWindow, closeImageDetailsModalWindow, dateFromTimestamp, isMobile,
    onSectionLoad, isValidUrl */
 // `lang` is defined by views/templates/translatelibs.ejs. No page defines `urlParam`,
@@ -26,89 +23,6 @@ function setInlineStyle(id, css) {
   }
 }
 
-// Replace (not merge) the inline style of every element that matches the selector.
-function setInlineStyleAll(selector, css) {
-  document.querySelectorAll(selector).forEach((element) => {
-    element.style.cssText = css;
-  });
-}
-
-// starts: menu opening and closing button for top nav left menu button //////////////////////////////////
-function openLeftMenuNav() {
-  setInlineStyle('left-nav', "left:0px;"); 
-  setInlineStyleAll('.blocker-menus', "display:block;position: fixed; z-index:1;transition:0.5s"); 
-}
-function closeLeftMenuNav() {
-  setInlineStyle('left-nav', "left:-200px");
-  setInlineStyleAll('.blocker-menus', "display:none;position: fixed; z-index:1;transition:0.5s"); 
-}
-// ends: menu opening and closing button for top nav left menu button ////////////////////////////////////
-
-// starts: menu opening and closing button for top nav right menu button  ////////////////////////////////
-
-function openOptionstMenuNav() {
-  setInlineStyle('options-right-nav', "right:0px;"); 
-  setInlineStyleAll('.blocker-menus', "display:block;position: fixed; z-index:1;transition:0.5s"); 
-}
-function closeOptionsMenuNav() {
-  setInlineStyle('options-right-nav', "right:-250px");
-  setInlineStyleAll('.blocker-menus', "display:none;position: fixed; z-index:1;transition:0.5s"); 
-}
-// ends: menu opening and closing button for top nav right menu button ///////////////////////////////////
-
-//////////////////////////////////////////////////
-// REPLAY ////////////////////////////////////////
-//////////////////////////////////////////////////
-
-
-// starts: menu opening and closing button for top nav left replay menu button //////////////////////////////////
-function openReplayLeftMenuNav() {
-  setInlineStyle('replay-left-nav', "left:0px;transition:0.5s"); 
-}
-function closeReplayLeftMenuNav() {
-  setInlineStyle('replay-left-nav', "left:-200px;transition:0.5s");
-}
-// ends: menu opening and closing button for top nav left replay menu button ////////////////////////////////////
-
-// starts: menu opening and closing button for top nav right replay menu button /////////////////////////////////
-function openReplayRightMenuNav() {
-    setInlineStyle('replay-right-nav', "right:0px;"); 
-    setInlineStyleAll('.blocker-menus', "display:block;position: fixed; z-index:2;transition:0.5s ")
-}
-function closeReplayRightMenuNav() {
-    setInlineStyle('replay-right-nav', "right:-250px");     
-    setInlineStyleAll('.blocker-menus', "display:none;position: fixed; z-index:1;transition:0.5s");
-}
-// ends: menu opening and closing button for replay top nav right replay menu button 
-
-// starts: copy URL to clipboard on click 
-function copyURLToClipboard() {
-  var urlCopier = document.createElement('input');
-  var text = window.location.href;
-
-  document.body.appendChild(urlCopier);
-  urlCopier.value = text;
-  urlCopier.select();
-  document.execCommand('copy');
-  document.body.removeChild(urlCopier);
-
-  alertsMessageIn();
-}
-// ends: copy URL to clipboard on click 
-
-// starts: alerts messages  
-
-// alert message in
-function alertsMessageIn() {
-  setInlineStyle('alert-container', "top:0;height:49px;opacity:1;transition:0.3s;z-index:3"); 
-  setTimeout(alertsMessageOut, 2000); 
-}
-// alert message out
-function alertsMessageOut() {
-  setInlineStyle('alert-container', "height:0px;opacity:0;transition:0.5s");     
-}
-// ends: alerts message  /////////////////////////////////////////////////////////////////////////////////
-
 // starts: accordion function ////////////////////////////////////////////////////////////////////////////
 
 // opens accordion
@@ -123,18 +37,6 @@ function closeAdvancedSearch(){
 return false;
 }
 // ends: accordion function /////////////////////////////////////////////////////////////////////////////
-
-// opens replay page on fullscreen
-function opensFullScreen() { 
-  setInlineStyle('replay-in-iframe', "padding: 0;margin:0;width: 100%;position: absolute;z-index: 1;top:0;left:0;height: 100%;0.5s");  
-  setInlineStyle('fullscreen-mode', "display: inline-block; position: absolute; z-index: 2; top: 0; right: 12px; height: 50px; width: 162px; background-color: transparent; box-shadow: none !important; 0.5s");  
-}
-
-// closes replay page on fullscreen
-function closesFullScreen() {
-  setInlineStyle('replay-in-iframe', "padding: 0; margin: 101px 0 0 0; max-width: 100%;  width: inherit; 0.5s");  
-  setInlineStyle('fullscreen-mode', "display: none; transition: 0.5s");  
-}
 
 // shows replay table menu results and hide list menu results
 function showTable() {

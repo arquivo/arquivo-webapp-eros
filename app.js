@@ -39,6 +39,8 @@ app.use(cookies());
 app.use(localeMiddleware({ debug: app.get('env') !== 'production' }));
 
 app.locals.config = config;
+// Icons as inline SVG in the views: <%- icon('menu') %> (src/ui/icons.js)
+app.locals.icon = require('./src/ui/icons').svg;
 
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');

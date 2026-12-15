@@ -25,8 +25,6 @@ body#pages-search-results section#pages-results h3 {
     height: 0;
 }
 
-
-
 body#pages-search-results form.pages-search-results-list button {
     margin: 17px 0 5px 0;
 }
@@ -265,7 +263,6 @@ body#table-list-results section#replay-menu-list h4 {
     height: 0;
 }
 
-
 body#pages-search-results #confirm-narrative-modal,
 body#images-search-results #confirm-narrative-modal {
     width: 100%;
@@ -277,7 +274,6 @@ body#images-search-results section.image-container {
     justify-content: center;
     padding: 0px 0 0px 0;
 }
-
 
 body#images-search-results div#ui-datepicker-div div.jquery-modal div#modal {
     width: 270px;
@@ -306,7 +302,6 @@ body#images-search-results p#estimated-results strong {
     font-weight: 700;
     color: #333;
 }
-
 
 /* Not found and search suggestion page */
 
@@ -407,7 +402,6 @@ section#not-found-message span.bold-text,
 section#search-suggestion-message span.bold-text {
     font-weight: bold;
 }
-
 
 section#not-found-message>ul li a,
 section#search-suggestion-message>ul li a,
@@ -722,65 +716,7 @@ section#loading-section h3 {
     height: 0;
 }
 
-@media (min-width: 1281px) {
-
-    body#pages-search-results button#nav-options-right-button,
-    body#images-search-results button#nav-options-right-button {
-        display: block;
-    }
-}
-
 @media (min-width: 0px) and (max-width: 767px) {
-
-    body#pages-search-results button#nav-options-right-button,
-    body#images-search-results button#nav-options-right-button,
-    body#landing-replay button#nav-options-right-button {
-        display: block;
-        background: none;
-        border: none;
-        outline: none;
-    }
-
-    body#pages-search-results button#nav-options-right-button:hover,
-    body#images-search-results button#nav-options-right-button:hover,
-    body#landing-replay button#nav-options-right-button:hover {
-        color: #ffffff;
-    }
-
-    button#nav-menu-button-left,
-    button#nav-menu-button-left,
-    button#nav-menu-button-left {
-        background: none;
-        padding: 0;
-        border: none;
-        outline: none;
-    }
-
-    button#nav-menu-button-left:hover,
-    button#nav-menu-button-left:hover,
-    button#nav-menu-button-left:hover {
-        color: #ffffff;
-    }
-
-    body#pages-search-results button#nav-options-right-button-mobile,
-    body#images-search-results button#nav-options-right-button-mobile,
-    body#landing-replay button#nav-options-right-button-mobile {
-        display: block;
-        position: absolute;
-        right: 13px;
-        font-size: 1.050em;
-        border-radius: 3px;
-        width: 31px;
-        height: 31px;
-        background-color: transparent;
-        border: none;
-    }
-
-    body#pages-search-results button#nav-options-right-button-mobile:hover,
-    body#images-search-results button#nav-options-right-button-mobile:hover,
-    body#landing-replay button#nav-options-right-button-mobile:hover {
-        color: white
-    }
 
     /* Images: results */
     section#images-results ul li a img {
@@ -793,28 +729,9 @@ section#loading-section h3 {
 
 }
 
-
 @media (max-width: 415px) {
 
     /* Galaxy Fold: ##Screen = B/w 280px to 653px */
-
-    @media (width: 280px) and (height: 653px) {
-
-        body#pages-search-results button#nav-options-right-button {
-            display: none;
-        }
-
-        body#pages-search-results button#nav-options-right-button-mobile {
-            display: block;
-            position: absolute;
-            right: 10px;
-            font-size: 1.050em;
-            border-radius: 3px;
-            width: 31px;
-            height: 31px;
-        }
-
-    }
 
     @media (min-width: 0px) and (max-width: 415px) {
 

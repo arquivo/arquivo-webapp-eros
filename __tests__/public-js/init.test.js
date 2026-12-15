@@ -146,7 +146,7 @@ describeScript('js/init.js', { html: PAGE }, ({ setup, whileParsing }) => {
             expect(modal).not.toBeNull();
             expect(modal.parentNode).toBe(document.body);
             expect(document.body.lastElementChild).toBe(modal);
-            expect(modal.outerHTML).toBe('<div id="modal" onclick="closeReplayRightMenuNav()"></div>');
+            expect(modal.outerHTML).toBe('<div id="modal"></div>');
         });
 
         it('keeps the page\'s own #modal and does not add another', () => {
@@ -155,16 +155,6 @@ describeScript('js/init.js', { html: PAGE }, ({ setup, whileParsing }) => {
             expect(document.querySelectorAll('#modal')).toHaveLength(1);
             expect($id('modal').parentNode.tagName).toBe('SECTION');
             expect($id('modal').getAttribute('onclick')).toBeNull();
-        });
-
-        it('calls closeReplayRightMenuNav when the created #modal is clicked', () => {
-            setup();
-            window.closeReplayRightMenuNav = jest.fn();
-
-            $id('modal').click();
-
-            expect(window.closeReplayRightMenuNav).toHaveBeenCalledTimes(1);
-            delete window.closeReplayRightMenuNav;
         });
     });
 

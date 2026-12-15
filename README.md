@@ -134,9 +134,11 @@ npm run test:coverage
 npm run test:a11y
 ```
 
-## Replay UI
+## Site header and replay UI
 
-The header and menus shown around archived pages, in framed pywb and on `/wayback`, are served by this app as `/replay-ui/replay-ui.js` and `/replay-ui/replay-ui.css`. See [docs/replay-ui.md](docs/replay-ui.md) for how a replay page loads them.
+Every page, and the replay UI around archived pages, has the same header, made from one template, script and stylesheet: see [docs/site-header.md](docs/site-header.md).
+
+The replay UI (in framed pywb and on `/wayback`) is served by this app as `/replay-ui/replay-ui.js` and `/replay-ui/replay-ui.css`. See [docs/replay-ui.md](docs/replay-ui.md) for how a replay page loads them.
 
 ## Health Check
 

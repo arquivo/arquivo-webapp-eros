@@ -66,7 +66,7 @@
 
     //make sure we have a modal div
     if(!document.getElementById('modal')){
-        document.body.insertAdjacentHTML('beforeend', '<div id="modal" onclick="closeReplayRightMenuNav()"></div>');
+        document.body.insertAdjacentHTML('beforeend', '<div id="modal"></div>');
     }
 
     //disable links inside elements with "blockUrl" class

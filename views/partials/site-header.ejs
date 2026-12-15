@@ -1,0 +1,64 @@
+<%
+  // The site header: the top bar and the main menu of every page, and of the replay UI
+  // (src/replay-ui), which renders it in PT and EN when replay-ui.js is built.
+  // src/ui/header.js opens and closes its menus; src/ui/header.css styles it.
+  // Locals:
+  // - optionsMenu: a partial with the content of the options menu, or true for an
+  //   empty one that a script fills in. No options button when it is not set.
+  // - capture: a place in the bar for the URL and date of an archived page.
+  // - fccnLogo: the FCCN logo at the end of the bar.
+  // data-track names the analytics event the replay UI sends for an entry.
+  const language = getLanguage();
+  const otherLanguage = language === 'pt' ? 'EN' : 'PT';
+  const optionsMenu = typeof locals.optionsMenu === 'undefined' ? false : locals.optionsMenu;
+-%>
+<div class="aru-root aru-site">
+  <div class="aru-top">
+    <header class="aru-header">
+      <button type="button" class="aru-bar-button aru-menu-button" aria-expanded="false" aria-controls="aru-main-menu"><%- icon('menu') %><span><%= t('menu.button') %></span></button>
+      <a class="aru-logo" href="/?l=<%= language %>"><img src="/img/arquivo-logo-white.svg" alt="Arquivo.pt"></a>
+<% if (locals.capture) { -%>
+      <p class="aru-capture"><a class="aru-url" target="_blank" rel="noopener"></a><span class="aru-date"></span></p>
+<% } else { -%>
+      <span class="aru-spacer"></span>
+<% } -%>
+<% if (optionsMenu) { -%>
+      <button type="button" class="aru-bar-button aru-options-button" aria-expanded="false" aria-controls="aru-options-menu"><%- icon('options') %><span><%= t('options.button') %></span></button>
+<% } -%>
+<% if (locals.fccnLogo) { -%>
+      <a class="aru-fccn" href="https://fccn.pt"><img src="/img/fccn-logo.svg" alt="FCCN"></a>
+<% } -%>
+    </header>
+  </div>
+  <div class="aru-overlay" hidden></div>
+  <nav id="aru-main-menu" class="aru-menu aru-menu-left" aria-label="<%= t('menu.button') %>" hidden>
+    <button type="button" class="aru-close" aria-label="<%= t('menu.close') %>"><%- icon('close') %></button>
+    <ul>
+      <li id="menu-language"><a href="/switchlang?l=<%= language %>" data-track="ChangeLanguageTo<%= otherLanguage %>Click"><%- icon('language') %><%= t('menu.switch-language.text') %></a></li>
+      <li id="menu-copy-link"><button type="button" class="aru-copy-link" data-copied="<%= t('header.alert-container.url-copied') %>"><%- icon('copy') %><%= t('menu.copy-link.text') %></button></li>
+      <li id="menu-pages"><button type="button" class="aru-submenu" aria-expanded="false" aria-controls="aru-pages-menu"><%- icon('pages') %><%= t('menu.pages.text') %></button>
+        <ul id="aru-pages-menu" hidden>
+          <li id="menu-pages-new-search"><a href="/page/search?l=<%= language %>" data-track="NewSearchClick"><%- icon('search') %><%= t('menu.pages.new-search.text') %></a></li>
+          <li id="menu-pages-advanced-search"><a href="/page/advanced/search?l=<%= language %>" data-track="AdvancedSearchClick"><%- icon('advancedSearch') %><%= t('menu.pages.advanced-search.text') %></a></li>
+        </ul>
+      </li>
+      <li id="menu-images"><button type="button" class="aru-submenu" aria-expanded="false" aria-controls="aru-images-menu"><%- icon('images') %><%= t('menu.images.text') %></button>
+        <ul id="aru-images-menu" hidden>
+          <li id="menu-images-new-search"><a href="/image/search?l=<%= language %>" data-track="NewImageSearchClick"><%- icon('search') %><%= t('menu.images.new-search.text') %></a></li>
+          <li id="menu-images-advanced-search"><a href="/image/advanced/search?l=<%= language %>" data-track="AdvancedImageSearchClick"><%- icon('advancedSearch') %><%= t('menu.images.advanced-search.text') %></a></li>
+        </ul>
+      </li>
+      <li id="menu-archivepagenow"><a href="/services/archivepagenow?l=<%= language %>" data-track="RecordClick"><%- icon('archivePageNow') %><%= t('menu.archivepagenow.text') %></a></li>
+      <li id="menu-about"><a href="<%= t('menu.about.url') %>" data-track="AboutClick"><%- icon('about') %><%= t('menu.about.text') %></a></li>
+    </ul>
+  </nav>
+<% if (optionsMenu) { -%>
+  <nav id="aru-options-menu" class="aru-menu aru-menu-right" aria-label="<%= t('options.button') %>" hidden>
+    <button type="button" class="aru-close" aria-label="<%= t('menu.close') %>"><%- icon('close') %></button>
+<% if (typeof optionsMenu === 'string') { -%>
+    <%- include(optionsMenu) %>
+<% } -%>
+  </nav>
+<% } -%>
+  <p class="aru-toast" role="status"></p>
+</div>

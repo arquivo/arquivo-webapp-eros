@@ -4,14 +4,14 @@
 
 const { describeScript, loadScript } = require('./helpers/load-script.cjs');
 
-// The export links from views/templates/menu/options_right_nav_menu.ejs.
+// The export buttons from views/partials/site-header-export.ejs.
 const MENU = `
-<nav id="options-right-nav"><section><ul>
-  <li><a href="#" id="options-export-xlsx">Export XLSX</a></li>
-  <li><a href="#" id="options-export-csv">Export CSV</a></li>
-  <li><a href="#" id="options-export-ods">Export ODS</a></li>
-  <li><a href="#" id="options-export-txt">Export TXT</a></li>
-</ul></section></nav>`;
+<nav id="aru-options-menu"><ul>
+  <li><button type="button" id="options-export-xlsx">Export XLSX</button></li>
+  <li><button type="button" id="options-export-csv">Export CSV</button></li>
+  <li><button type="button" id="options-export-ods">Export ODS</button></li>
+  <li><button type="button" id="options-export-txt">Export TXT</button></li>
+</ul></nav>`;
 
 const ROWS = [
     ['Title', 'URL', 'Date'],

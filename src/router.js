@@ -12,6 +12,7 @@ const tracking = require('./tracking');
 const replayNav = require('./replay-nav');
 const replayTechnicalDetails = require('./replay-technical-details');
 const replayUi = require('./replay-ui');
+const ui = require('./ui');
 const isValidUrl = require('./utils/is-valid-url');
 const { switchLanguage } = require('./locale');
 const express = require('express');
@@ -109,6 +110,10 @@ router.get('/wayback/:url*', function (req, res) {
 // The replay UI, loaded by framed pywb and /wayback (see src/replay-ui/index.js)
 router.get('/replay-ui/replay-ui.js', replayUi.js);
 router.get('/replay-ui/replay-ui.css', replayUi.css);
+
+// The site header's script and stylesheet (see src/ui/index.js)
+router.get('/ui/header.js', ui.header.js);
+router.get('/ui/header.css', ui.header.css);
 
 router.get('/page/view/:url*', function (req, res) {
     tracking(req, res,'PageView');
