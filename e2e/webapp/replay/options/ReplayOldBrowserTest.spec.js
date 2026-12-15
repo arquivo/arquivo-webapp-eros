@@ -8,8 +8,6 @@ const WAYBACK_TIMESTAMP = '19961013145650';
 const WAYBACK_SITE = 'http://www.fccn.pt/';
 
 test('replay with old browser opens oldweb.today after a confirmation', async ({ page, replayUi }) => {
-    // The fixtures stub external hosts for the page only, not for the tab it opens.
-    await page.context().route('https://oldweb.today/**', (route) => route.fulfill({ status: 200, body: '' }));
     await replayUi.goto(`/wayback/${WAYBACK_TIMESTAMP}/${WAYBACK_SITE}`);
     await replayUi.openOptions();
     await replayUi.option('Replay with old browser').click();

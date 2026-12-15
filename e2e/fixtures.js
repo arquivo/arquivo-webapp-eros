@@ -31,8 +31,9 @@ const test = base.test.extend({
     // is a real app bug (flagged separately), independent of stubbing gtag
     // here, which is standard e2e practice regardless.
     //
-    // In mocked mode, every request that isn't to the local app/mock server
-    // is fulfilled with an empty 200 so runs stay hermetic. Otherwise the
+    // In mocked mode, every request that isn't to the local app/mock server,
+    // from the page or a tab it opens, is fulfilled with an empty 200 so runs
+    // stay hermetic. Otherwise the
     // homepage's arquivo.pt/YouTube embed iframes (views/templates/body/
     // body-home.ejs) can stall the `load` event that page.goto() waits for,
     // timing tests out intermittently on CI, and GTM/GA receive real hits
@@ -42,7 +43,8 @@ const test = base.test.extend({
             window.gtag = window.gtag || function () {};
         });
         if (mode === 'mocked') {
-            await page.route(
+            // On the context, so that it covers the tabs the page opens too.
+            await page.context().route(
                 (url) => !LOCAL_HOSTS.has(url.hostname),
                 (route) => route.fulfill({ status: 200, body: '' }),
             );
