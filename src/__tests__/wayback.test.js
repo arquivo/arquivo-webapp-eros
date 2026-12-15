@@ -3,14 +3,12 @@
 // Mock dependencies — config uses __mocks__/config.js automatically
 jest.mock('config');
 jest.mock('node-fetch');
-jest.mock('../apis/page-search-api');
 const mockLogger = { info: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() };
 jest.mock('../logger', () => () => mockLogger);
 
 const wayback = require('../wayback');
 
 const fetch = require('node-fetch');
-const PageSearchApiRequest = require('../apis/page-search-api');
 
 // Helper to flush microtasks
 const flushPromises = () => new Promise(resolve => setImmediate(resolve));
@@ -21,7 +19,6 @@ const PYWB_URL = 'https://preprod.arquivo.pt/noFrame/replay';
 describe('wayback handler', () => {
     let req, res;
     let mockFetch;
-    let mockApiRequest;
 
     beforeEach(() => {
         jest.clearAllMocks();
@@ -44,14 +41,6 @@ describe('wayback handler', () => {
             headers: new Map()
         });
         fetch.mockImplementation(mockFetch);
-
-        // Mock API request
-        mockApiRequest = {
-            get: jest.fn((params, callback) => {
-                callback({ response_items: [{ title: 'Example' }] });
-            })
-        };
-        PageSearchApiRequest.mockImplementation(() => mockApiRequest);
     });
 
     it('fetches the wayback URL', async () => {
@@ -138,17 +127,6 @@ describe('wayback handler', () => {
         });
     });
 
-    it('requests API metadata for rendering', async () => {
-        wayback(req, res);
-        await flushPromises();
-
-        expect(PageSearchApiRequest).toHaveBeenCalled();
-        expect(mockApiRequest.get).toHaveBeenCalledWith(
-            expect.any(URLSearchParams),
-            expect.any(Function)
-        );
-    });
-
     it('sanitizes URL with leading/trailing slashes', async () => {
         req.url = '/wayback/20230101120000///example.com////';
         mockFetch.mockResolvedValueOnce({
@@ -218,42 +196,6 @@ describe('wayback handler', () => {
         await flushPromises();
 
         expect(res.render).toHaveBeenCalledWith('pages/replay', expect.any(Object));
-    });
-
-    it('attaches language to rendered requestData', async () => {
-        wayback(req, res);
-        await flushPromises();
-
-        expect(res.render).toHaveBeenCalledWith('pages/replay', expect.objectContaining({
-            requestData: expect.any(URLSearchParams)
-        }));
-        const renderArgs = res.render.mock.calls[0][1];
-        expect(renderArgs.requestData.get('l')).toBe('pt');
-    });
-
-    it('handles empty API response items', async () => {
-        mockApiRequest.get.mockImplementationOnce((params, callback) => {
-            callback({ response_items: [] });
-        });
-
-        wayback(req, res);
-        await flushPromises();
-
-        // empty array is truthy → response_items[0] = undefined
-        expect(res.render).toHaveBeenCalledWith('pages/replay', expect.objectContaining({
-            apiData: undefined
-        }));
-    });
-
-    it('handles null API response', async () => {
-        mockApiRequest.get.mockImplementationOnce((params, callback) => {
-            callback({ response_items: null });
-        });
-
-        wayback(req, res);
-        await flushPromises();
-
-        expect(res.render).toHaveBeenCalled();
     });
 
     describe('splitting the timestamp from the archived URL', () => {
@@ -352,7 +294,6 @@ describe('wayback handler', () => {
 
             expect(res.redirect).toHaveBeenCalledTimes(1);
             expect(res.redirect).toHaveBeenCalledWith(`${PYWB_URL}/20230101120000id_/example.com`);
-            expect(PageSearchApiRequest).not.toHaveBeenCalled();
             expect(res.render).not.toHaveBeenCalled();
         });
 

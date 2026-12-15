@@ -134,6 +134,10 @@ npm run test:coverage
 npm run test:a11y
 ```
 
+## Replay UI
+
+The header and menus shown around archived pages, in framed pywb and on `/wayback`, are served by this app as `/replay-ui/replay-ui.js` and `/replay-ui/replay-ui.css`. See [docs/replay-ui.md](docs/replay-ui.md) for how a replay page loads them.
+
 ## Health Check
 
 Both Docker and production deployments include health checks that verify the application responds on port 3000. The healthcheck runs every 30 seconds with a 10-second timeout and 3 retries.

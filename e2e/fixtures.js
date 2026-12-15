@@ -6,8 +6,7 @@ const { PageSearchPage } = require('./pages/PageSearchPage');
 const { ImageSearchPage } = require('./pages/ImageSearchPage');
 const { AdvancedSearchPage } = require('./pages/AdvancedSearchPage');
 const { MenuPage } = require('./pages/MenuPage');
-const { ReplayOptionsMenu } = require('./pages/ReplayOptionsMenu');
-const { TechnicalDetailsModal } = require('./pages/TechnicalDetailsModal');
+const { ReplayUI } = require('./pages/ReplayUI');
 const { UrlSearchPage } = require('./pages/UrlSearchPage');
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1']);
@@ -65,11 +64,8 @@ const test = base.test.extend({
     menuPage: async ({ page }, use) => {
         await use(new MenuPage(page));
     },
-    replayOptionsMenu: async ({ page }, use) => {
-        await use(new ReplayOptionsMenu(page));
-    },
-    technicalDetailsModal: async ({ page }, use) => {
-        await use(new TechnicalDetailsModal(page));
+    replayUi: async ({ page, baseURL }, use) => {
+        await use(new ReplayUI(page, baseURL));
     },
     urlSearchPage: async ({ page }, use) => {
         await use(new UrlSearchPage(page));

@@ -65,13 +65,13 @@ for (const viewport of VIEWPORTS) {
             await expectHintVisible(imageSearchPage.result(0).locator('.url-ascii-host'));
         });
 
-        test('replay technical details show the whole ASCII host of an IDN address', async ({ page, replayOptionsMenu, technicalDetailsModal }) => {
-            await page.goto(`/wayback/20180101100000/http://${IDN_QUERY}.pt/`);
-            await replayOptionsMenu.open();
-            await replayOptionsMenu.technicalDetailsLink.click();
-            await expect(technicalDetailsModal.modal).toBeVisible();
+        test('replay technical details show the whole ASCII host of an IDN address', async ({ replayUi }) => {
+            await replayUi.goto(`/wayback/20180101100000/http://${IDN_QUERY}.pt/`);
+            await replayUi.openOptions();
+            await replayUi.option('Technical details').click();
+            await expect(replayUi.dialog('Page details')).toBeVisible();
 
-            await expectHintVisible(technicalDetailsModal.row('originalURL').locator('.url-ascii-host'));
+            await expectHintVisible(replayUi.technicalDetailsRow('originalURL').locator('.url-ascii-host'));
         });
     });
 }

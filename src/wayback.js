@@ -2,7 +2,6 @@
 
 const config = require('config');
 const fetch = require('node-fetch');
-const PageSearchApiRequest = require('./apis/page-search-api');
 const logger = require('./logger')('Wayback');
 const textAfterFirst = require('./utils/text-after-first');
 const escapeForLog = require('./utils/escape-for-log');
@@ -29,25 +28,13 @@ module.exports = function (req, res) {
                 return;
             }
 
-            //Api request for technical details.
-            const apiRequest = new PageSearchApiRequest();
-            const apiRequestData = new URLSearchParams({
-                metadata: url + '/' + timestamp
-            })
-
-            apiRequest.get(apiRequestData,
-                (apiData) => {
-                    const data = apiData.response_items ? apiData.response_items[0] : {};
-                    res.render('pages/replay', {
-                        requestData: new URLSearchParams({ l: req.getLanguage() }),
-                        apiData: data,
-                        requestedPage: {
-                            fullUrl: fullUrl,
-                            url: url,
-                            timestamp: timestamp
-                        },
-                    });
-                });
+            res.render('pages/replay', {
+                requestedPage: {
+                    fullUrl: fullUrl,
+                    url: url,
+                    timestamp: timestamp
+                },
+            });
         }
     }
     function renderError() {
