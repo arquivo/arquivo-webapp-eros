@@ -13,7 +13,6 @@ body {
   overflow-x: hidden;
 }
 
-
 /* All content wrapper*/
 #wrap-all-content {
   margin: 0 auto;
@@ -135,61 +134,6 @@ h2 {
 
 /* HEADER  */
 
-body#landing-replay p#chosen-url {
-  margin: 0 auto;
-  padding: 0 0 6px 0;
-  font-size: 0.7em;
-  line-height: 1.8em;
-  color: white;
-  /* Make paragraph not selectable */
-  -webkit-touch-callout: none;
-  /* iOS Safari */
-  -webkit-user-select: none;
-  /* Safari */
-  -khtml-user-select: none;
-  /* Konqueror HTML */
-  -moz-user-select: none;
-  /* Old versions of Firefox */
-  -ms-user-select: none;
-  /* Internet Explorer/Edge */
-  user-select: none;
-  /* Non-prefixed version, currentlysupported by Chrome, Opera and Firefox */
-  width: 60%;
-  display: block;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-
-body#landing-replay p#chosen-url span.icon-link {
-  position: relative;
-  top: -1px;
-  padding-right: 5px;
-  font-size: 0.8em;
-}
-
-body#landing-replay p#chosen-url a {
-  text-decoration: none;
-}
-
-body#landing-replay p#chosen-url a:hover {
-  text-decoration: underline;
-  color: white;
-  background-color: transparent;
-}
-
-body#landing-replay nav#replay-right-nav a.link-line-height {
-  display: flex;
-  padding: 12px 20px;
-  line-height: 1.4em;
-  margin-bottom: -2px;
-}
-
-body#landing-replay span.page-date {
-  padding-left: 0px;
-}
-
 /* TABLE *************************************************************** */
 
 table {
@@ -260,53 +204,6 @@ table td a:active {
 
 /* MODAL *************************************************************/
 
-section#technical-details {
-  padding: 20px 0px 35px 20px;
-}
-
-section#technical-details ul {
-  overflow-x: hidden;
-  overflow-y: auto;
-  padding: 5px 0px 10px 10px;
-  height: auto;
-  max-height: 500px;
-}
-
-section#technical-details ul li {
-  padding: 10px 0;
-  color: black;
-  text-align: left;
-  line-height: 1.4em;
-  font-size: 0.85em;
-  width: 100%;
-  display: block;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-  border-bottom: 1px solid #cccccc73;
-}
-
-section#technical-details ul li:last-child {
-  border-bottom: none;
-}
-
-section#technical-details ul li strong {
-  padding-right: 5px;
-  font-weight: bold;
-  color: #4d5865;
-}
-
-div.jquery-modal section#technical-details ul li a {
-  max-width: 600px;
-  text-decoration: none;
-  color: #1c75c0;
-  width: 100%;
-  display: block;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
 .strong-bold {
   font-size: 16px;
   font-weight: bold;
@@ -372,97 +269,6 @@ body#homepage main {
 }
 
 /* nav menus: left nav, options, and replay right nav  **************************************************************** */
-
-nav#left-nav,
-nav#options-right-nav,
-nav#replay-left-nav,
-nav#replay-right-nav {
-  position: absolute;
-  z-index: 2;
-  top: 0px;
-  height: 100vh;
-  padding: 47.5px 0px 46.5px 0;
-  color: white;
-  background-color: rgba(3, 63, 114, 1);
-  outline: none;
-  transition: 0.25s;
-}
-
-nav#left-nav,
-nav#replay-left-nav {
-  left: -209px;
-  width: 200px;
-}
-
-nav#replay-right-nav {
-  padding: 0px 0px 46.5px 0;
-}
-
-body#landing-replay main#main-content {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-  justify-items: right;
-  flex-grow: 1;
-  height: 100vh;
-  width: 100%;
-  max-width: calc(100% - 200px);
-  padding: 0 0 0 200px;
-  margin: 0;
-}
-
-body#landing-replay iframe html {
-  overflow: hidden !important;
-}
-
-body#landing-replay main#main-content iframe {
-  padding: 0;
-  margin: 93px 0 0 0;
-  max-width: 100%;
-  width: inherit;
-}
-
-nav#replay-left-nav {
-  z-index: 1;
-  padding-top: 49px;
-  top: 88px;
-  left: 0px;
-  width: 200px;
-  overflow: hidden;
-  border-top: 1px solid #cccccc47;
-}
-
-nav#replay-right-nav {
-  right: -250px;
-  width: 250px;
-}
-
-nav#left-nav button,
-nav#options-right-nav button,
-nav#replay-left-nav button,
-nav#replay-right-nav button {
-  position: absolute;
-  z-index: 4;
-  top: 9px;
-  right: 9px;
-  background-color: #033f72;
-  border: none;
-  outline: none;
-  color: white;
-  padding: 0px 5px;
-}
-
-nav#replay-left-nav li#replay-table button {
-  background-color: #1c75c0;
-  left: 10px;
-  width: 78px;
-  height: 31px;
-  font-size: 0.75em;
-  border-radius: 3px;
-  border: none;
-  outline: none;
-  color: white;
-}
 
 li.menu-pages-replay-year a {
   text-decoration: none;
@@ -551,58 +357,6 @@ li.date-selected a:hover {
   color: #00324b;
 }
 
-nav#left-nav button:hover,
-nav#options-right-nav button:hover,
-nav#replay-left-nav li#replay-table button:hover,
-nav#replay-right-nav button:hover {
-  /*background-color: white;*/
-  border: none;
-  outline: none;
-  color: white
-    /*#033f72*/
-  ;
-}
-
-nav#left-nav button:active,
-nav#options-right-nav button:active,
-nav#replay-left-nav li#replay-table button:active,
-nav#replay-right-nav button:active {
-  background-color: #033f72;
-  border: none;
-  outline: none;
-  color: white;
-}
-
-nav#left-nav button span,
-nav#options-right-nav button span,
-nav#replay-right-nav button {
-  font-size: 25px;
-  font-weight: lighter;
-}
-
-nav#left-nav section,
-nav#options-right-nav section,
-nav#replay-right-nav section {
-  position: relative;
-  z-index: 3;
-  margin: 0 0 0 0;
-  padding: 0;
-  height: 100%;
-  color: white;
-}
-
-nav#left-nav h3,
-nav#options-right-nav h3,
-nav#replay-left-nav h3,
-nav#replay-right-nav h3,
-nav#left-nav h4,
-nav#options-right-nav h4,
-nav#replay-left-nav h4,
-nav#replay-right-nav h4 {
-  visibility: collapse;
-  height: 0;
-}
-
 h3.accessibility,
 h4.accessibility {
   visibility: collapse;
@@ -615,60 +369,14 @@ h3.accessibility, h4.accessibility {
 }
 
 /* Copy URL alert and others */
-section#alert-container {
-  position: absolute;
-  top: -50px;
-  z-index: 2;
-  width: 100%;
-  max-width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-content: center;
-  justify-items: center;
-  align-items: center;
-  background-color: #011b31;
-  transition: 0.5s;
-}
 
 /* Copy URL alert and others */
-section#alert-container h3 {
-  visibility: collapse;
-  height: 0;
-}
 
 /* Copy URL tooltip */
-section#alert-container p {
-  width: 100%;
-  background-color: #011b31;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-content: baseline;
-  justify-items: center;
-  align-items: baseline;
-  font-size: 0.85em;
-  color: white;
-  transition: 0.5s;
-}
-
-section#alert-container p span {
-  padding-right: 5px;
-}
 
 /* Replay right menu with a different with: 250px */
 
-body#landing-replay nav#options-right-nav {
-  right: -259px;
-  width: 250px;
-}
-
 /* Options menu for both: pages and images search results */
-
-nav#options-right-nav {
-  right: -259px;
-  width: 200px;
-}
 
 /* Enables options to be visible when searching for pages and images */
 
@@ -683,16 +391,12 @@ body#homepage button#nav-options-right-button {
   display: none;
 }
 
-
 /* Accordion menus: left nav, options, replay and replay right nav ********************************** */
 
-
-.active,
-.accordion-left-menu:hover {
+.active {
   background-color: transparent;
 }
 
-.accordion-left-menu:after,
 .accordion-replay-left-menu-year:after,
 .accordion-replay-left-menu-month:after,
 .accordion-replay-left-menu-day:after {
@@ -703,13 +407,6 @@ body#homepage button#nav-options-right-button {
   right: 2px;
   font-weight: normal;
   top: 4px;
-}
-
-#replay-left-nav .accordion-left-menu:after,
-#replay-left-nav .accordion-replay-left-menu-year:after,
-#replay-left-nav .accordion-replay-left-menu-month:after,
-#replay-left-nav .accordion-replay-left-menu-day:after {
-  top: 5px;
 }
 
 .active:after {
@@ -744,137 +441,13 @@ ul li a:active:after {
 ***********************************************************************************
 ******************************************************************************* */
 
-nav#left-nav section ul,
-nav#options-right-nav section ul,
-nav#replay-left-nav section ul,
-nav#replay-right-nav section ul {
-  margin: 0 0 0 0;
-  padding: 0 0 0 0;
-  line-height: 2.6em;
-  text-align: left;
-}
-
-nav#replay-left-nav section ul>li:first-child,
-nav#replay-right-nav section ul>li:first-child {
-  border-top: 1px solid #e3e3e32e;
-}
-
-nav#replay-right-nav section ul>li:first-child {
-  border-top: 0px solid #e3e3e32e;
-  display: block;
-  padding-left: 13px;
-  font-size: 0.75em;
-  line-height: 1em;
-  padding-top: 15px;
-  padding-bottom: 15px;
-  padding-right: 20px;
-  /* Cancel selection of text */
-  -webkit-touch-callout: none;
-  /* iOS Safari */
-  -webkit-user-select: none;
-  /* Safari */
-  -khtml-user-select: none;
-  /* Konqueror HTML */
-  -moz-user-select: none;
-  /* Old versions of Firefox */
-  -ms-user-select: none;
-  /* Internet Explorer/Edge */
-  user-select: none;
-  /* Non-prefixed version, currently supported by Chrome, Opera and Firefox */
-}
-
-nav#replay-right-nav section ul>li:first-child span:first-child {
-  width: 92%;
-  display: block;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-nav#left-nav section ul>li,
-nav#options-right-nav section ul>li,
-nav#replay-left-nav section ul>li,
-nav#replay-right-nav section ul>li {
-  border-top: 1px solid #e3e3e32e;
-  display: block;
-}
-
-nav#left-nav section ul>li#replay-table {
-  margin-top: 14px;
-}
-
-body#landing-replay #replay-list,
-body#landing-replay span.number-of-versions {
-  display: none;
-}
-
-body#landing-replay nav#replay-left-nav li.date-selected a:hover {
-  color: rgba(3, 63, 114, 1);
-}
-
-nav#left-nav section ul>li a,
-nav#options-right-nav section ul>li a,
-nav#replay-left-nav section ul>li a,
-nav#replay-right-nav section ul>li a {
-  display: block;
-  text-decoration: none;
-  color: white;
-  padding: 0px 14px;
-  font-size: 0.75em;
-}
-
-nav#left-nav section ul>li a {
-  display: block;
-  text-decoration: none;
-  color: white;
-  padding: 2px 12px 2px 16px;
-  font-size: 0.75em;
-}
-
-nav#replay-left-nav section ul>li a {
-  justify-content: space-between;
-}
-
-nav#replay-left-nav section a.accordion-replay-left-menu-month {
-  padding-left: 25px;
-}
-
-nav#replay-left-nav section a.accordion-replay-left-menu-day {
-  padding-left: 60px;
-}
-
-nav#replay-left-nav section a.menu-pages-replay-date-hour {
-  padding-left: 80px;
-}
-
 /* Scrollbar styling ********************************/
 
 /* Firefox scroll bar */
 
-nav#replay-left-nav section {
-  margin-top: 14px;
-  scrollbar-color: #1c75c0 #00324b;
-  scrollbar-width: thin;
-  border-radius: 10px;
-}
-
 /* Chrome, Opera, Edge, Safari scroll bar for replay and images modal */
 
 /* Replay left nav scroll bar */
-
-nav#replay-left-nav section::-webkit-scrollbar {
-  width: 10px;
-  scrollbar-width: thin;
-  scrollbar-color: #00324b;
-}
-
-nav#replay-left-nav section::-webkit-scrollbar-track {
-  background: #00324b !important;
-}
-
-nav#replay-left-nav section::-webkit-scrollbar-thumb {
-  background-color: #1c75c0;
-}
 
 /* Image modal scroll bar */
 
@@ -891,43 +464,9 @@ div.modal section::-webkit-scrollbar-thumb {
   background-color: #d6d6d6;
 }
 
-
 /* starts Font Awesome icons ****************************************/
 
-nav#left-nav section ul>li span,
-nav#options-right-nav section ul>li span,
-nav#replay-left-nav section ul>li span,
-nav#replay-right-nav section ul>li span {
-  padding-right: 12px;
-}
-
 /* ends Font Awesome icons */
-
-nav#left-nav section ul>li a:hover,
-nav#options-right-nav section ul>li a:hover,
-nav#replay-left-nav section ul>li a:hover,
-nav#replay-right-nav section ul>li a:hover {
-  color: #033f72;
-  background-color: white;
-}
-
-nav#left-nav section ul>li a:active,
-nav#options-right-nav section ul>li a:active,
-nav#replay-left-nav section ul>li a:active,
-nav#replay-right-nav section ul>li a:active {
-  color: white;
-  background-color: #00101e;
-}
-
-nav#replay-left-nav section ul>li.menu-pages-replay-month a {
-  padding-left: 30px;
-}
-
-nav#replay-left-nav section ul>li.menu-pages-replay-date-hour a {
-  padding-left: 33px;
-  border-bottom: 1px solid #e3e3e32e;
-  font-size: 11px;
-}
 
 /* Aligning right menu titles */
 
@@ -967,8 +506,6 @@ nav#replay-left-nav section ul>li.menu-pages-replay-date-hour a {
 
 /* nav sub-menu ******************************************************************* */
 
-nav#left-nav section ul>li>ul>li a,
-nav#options-right-nav section ul>li>ul>li a,
 nav#reply-left-nav section ul>li>ul>li a,
 nav#reply-right-nav section ul>li>ul>li a {
   padding: 0 0 0 30px;
@@ -986,13 +523,6 @@ section {
   max-width: 100%;
   overflow-x: hidden;
   overflow-y: hidden;
-}
-
-body#landing-replay {
-  margin: 0;
-  padding: 0;
-  width: initial;
-  max-width: none;
 }
 
 section#search-tools {
@@ -1167,7 +697,6 @@ section#search-tools-date-slider #date-container-end li.search-calendar-year {
   display: -webkit-flex;
   justify-content: center;
   justify-items: center;
-
 
 }
 
@@ -1376,20 +905,6 @@ section.modal {
   overflow: initial;
 }
 
-body#landing-replay section.modal {
-  width: 100%;
-  max-width: 300px;
-}
-
-body#landing-replay section#technical-details {
-  width: 100%;
-  max-width: 600px;
-  overflow-wrap: anywhere;
-  word-break: normal;
-  white-space: normal;
-  padding: 20px 0px 35px 20px;
-}
-
 section.modal h3 {
   visibility: collapse;
   height: 0;
@@ -1435,54 +950,8 @@ section.modal ul.replay-options li.web-access-notice p strong {
   font-weight: bold;
 }
 
-section#confirm-narrative-modal,
-div.jquery-modal section#screenshot,
-div.jquery-modal section#print {
+section#confirm-narrative-modal {
   max-width: 280px;
-}
-
-div.jquery-modal section#complete-the-page {
-  max-width: 420px;
-}
-
-section#complete-the-page ul.replay-options li button {
-  width: 165px;
-}
-
-body#landing-replay section#fullscreen-mode {
-  display: none;
-  transition: 0.5s;
-}
-
-div.jquery-modal section#replay-with-old-browser {
-  max-width: 300px;
-}
-
-div.jquery-modal section#replay-with-old-browser li#netscape-icon {
-  background: url(../img/old-browser-icon-black.svg) no-repeat 11px 1px;
-  background-size: 14px;
-  padding-bottom: 0;
-  padding-left: 18px;
-  padding-top: 1.5px;
-  padding-right: 0px;
-}
-
-section#replay-not-found {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-}
-
-section#replay-not-found a {
-  height: auto;
-  width: 100%;
-  color: #000;
-}
-
-section#replay-not-found a img {
-  width: 100%;
-  max-width: 162px;
 }
 
 /* Datepicker and note: !important styles are being used to replace original datepicker UI styles ***********************************/
@@ -1664,7 +1133,6 @@ div.jquery-modal div#modal {
   margin-top: -5px;
 }
 
-
 #modal-datepicker-datepicker select.ui-datepicker-month,
 #modal-datepicker-datepicker select.ui-datepicker-year {
   border: 1px solid #ccc !important;
@@ -1749,7 +1217,6 @@ ul#date-container-end {
   margin-top: 2px;
 }
 
-
 #slider-range-container {
   position: relative;
   margin: 0 auto;
@@ -1776,7 +1243,6 @@ body#homepage #slider-range-container {
   border-top: 1px solid #ffffff8a;
   padding-top: 3px;
 }
-
 
 #slider-range span:nth-child(2) {
   margin-left: -1px;
@@ -1905,8 +1371,6 @@ section.form-container {
   padding: 0 10px;
   width: 100%;
 }
-
-
 
 /* Advanced Search forms: pages and images */
 
@@ -2080,7 +1544,6 @@ section.navigation-tools button {
   z-index: 0;
 }
 
-
 /* Image technical details transparent gradient effect */
 div.top-transparent-image-gradient,
 div.bottom-transparent-image-gradient {
@@ -2199,18 +1662,6 @@ section#body-content h3 {
 }
 
 /* starts Replay left bar preloader */
-
-body#landing-replay .preloader div::after {
-  content: "";
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 30px;
-  width: 5px;
-  height: 18px;
-  border-radius: 10px;
-  background-color: #ffffff;
-}
 
 /* ends Replay left bar preloader */
 
@@ -2468,7 +1919,6 @@ body#landing-replay .preloader div::after {
 
 /*  Define here Safari CSS styles to solve any inconsistency between browsers (example: font type size): any device and any version */
 
-
 /*********************************/
 /********* MEDIA QUERIES *********/
 /*********************************/
@@ -2516,11 +1966,6 @@ body#landing-replay .preloader div::after {
 /* Device = Tablets and Mobiles */
 @media (min-width: 0px) and (max-width: 767px) {
 
-  body#landing-replay main#main-content {
-    padding: 0;
-    margin: 0;
-  }
-
   /* Shows mobile icons in mobile display*/
   .fa-ellipsis-h:before {
     display: block;
@@ -2546,10 +1991,6 @@ body#landing-replay .preloader div::after {
 
   section#search-tools-date-slider {
     margin: 8.5px 0 10px 0;
-  }
-
-  .background-top-curve {
-    height: 10px;
   }
 
   section#search-tools {
@@ -2589,15 +2030,6 @@ body#landing-replay .preloader div::after {
   section#body-content h4 {
     font-size: 0.8em;
     width: fit-content;
-  }
-
-  body#landing-replay main#main-content {
-    padding-left: 0;
-    max-width: 100%;
-  }
-
-  nav#replay-left-nav {
-    display: none;
   }
 
   article {
@@ -2654,15 +2086,6 @@ body#landing-replay .preloader div::after {
   ##Screen = B/w 320px to 480px
 */
 @media (min-width: 0px) and (max-width: 480px) {
-
-  nav#replay-left-nav {
-    display: none;
-  }
-
-  body#landing-replay main#main-content {
-    width: 100%;
-    max-width: 100%;
-  }
 
   section#search-tools {
     margin-top: 63px;
@@ -2738,25 +2161,6 @@ body#landing-replay .preloader div::after {
       padding: 6px 4.65px 6.5px 4.65px !important;
     }
 
-    nav#replay-left-nav {
-      display: none;
-    }
-
-    body#landing-replay main#main-content {
-      width: 100%;
-      max-width: 100%;
-      padding-left: 0;
-    }
-
-    body#landing-replay section#replay-not-found h2 {
-      visibility: visible !important;
-      height: 50px !important;
-    }
-
-    body#homepage button#nav-options-right-button-mobile {
-      display: none;
-    }
-
     section#search-tools {
       margin-top: 63px;
     }
@@ -2780,12 +2184,6 @@ body#landing-replay .preloader div::after {
     button {
       padding: 6px 5.1px 6.5px 5.1px !important;
       font-size: 0.5855em !important;
-    }
-  }
-
-  @media (min-width: 0px) and (max-width: 279px) {
-    button#nav-options-right-button-mobile {
-      display: none;
     }
   }
 
@@ -2835,16 +2233,10 @@ body#landing-replay .preloader div::after {
     visibility: hidden;
   }
 
-  #divPrintMe,
   #sdivPrintMe * {
     visibility: visible;
   }
 
-  #divPrintMe {
-    position: absolute;
-    left: 0;
-    top: 0;
-  }
 }
 
 /***************************************************/

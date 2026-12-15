@@ -11,7 +11,7 @@ const { test, expect } = require('../../fixtures');
  * - translations/menu.yml: menu.switch-language.text
  *   -> pt: 'English', en: 'Português' (shows the *other* language's name)
  *
- * The menu-language link (views/templates/menu/left_nav_menu.ejs) points at
+ * The menu-language link (views/partials/site-header.ejs) points at
  * `/switchlang?l=<currentLocale>`; src/router.js's `/switchlang` handler
  * toggles to the other configured locale and redirects back with `l=<new>`
  * appended, validating the request's Referer host against an allow-list

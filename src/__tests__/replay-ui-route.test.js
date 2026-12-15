@@ -1,7 +1,8 @@
 'use strict';
 
-// GET /replay-ui/replay-ui.js and replay-ui.css (src/replay-ui/index.js): the files
-// framed pywb and /wayback load. What replay-ui.js does is in replay-ui-client.test.js.
+// GET /replay-ui/replay-ui.js and replay-ui.css (src/replay-ui/index.js), the files
+// framed pywb and /wayback load, and /ui/header.js and header.css (src/ui/index.js), the
+// webapp pages' header. What they do is in replay-ui-client.test.js and site-header.test.js.
 
 jest.mock('../../src/apis/page-search-api');
 jest.mock('../../src/apis/image-search-api');
@@ -36,5 +37,19 @@ describe('GET /replay-ui/replay-ui.js', () => {
         expect(response.headers['content-type']).toMatch(/^text\/css/);
         expect(response.headers['cache-control']).toBe('no-cache');
         expect(response.text).toContain('.aru-frame');
+    });
+});
+
+describe('GET /ui/header.js and header.css', () => {
+    it.each([
+        ['/ui/header.js', /^application\/javascript/, 'initHeader'],
+        ['/ui/header.css', /^text\/css/, '.aru-menu'],
+    ])('sends %s, revalidated on each load', async (url, type, content) => {
+        const response = await request(app).get(url);
+
+        expect(response.status).toBe(200);
+        expect(response.headers['content-type']).toMatch(type);
+        expect(response.headers['cache-control']).toBe('no-cache');
+        expect(response.text).toContain(content);
     });
 });

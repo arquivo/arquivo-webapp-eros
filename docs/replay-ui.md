@@ -1,14 +1,14 @@
 # Replay UI
 
-The replay UI is the header, the main and options menus, the versions list, the
-cookie notice and the dialogs (search on site, technical details, screenshot, print,
+The replay UI is the site header with its main and options menus, the versions list,
+the cookie notice and the dialogs (search on site, technical details, screenshot, print,
 complete the page) shown around an archived page. The webapp publishes it as two
 files, and any replay page loads them:
 
 | File | Content |
 |---|---|
-| `/replay-ui/replay-ui.js` | [`src/replay-ui/client.js`](../src/replay-ui/client.js), with the PT and EN strings (from `translations/`) and its icons |
-| `/replay-ui/replay-ui.css` | [`src/replay-ui/replay-ui.css`](../src/replay-ui/replay-ui.css); every rule is scoped to `aru-` classes |
+| `/replay-ui/replay-ui.js` | [`src/replay-ui/client.js`](../src/replay-ui/client.js) and the site header ([site-header.md](site-header.md)), with the PT and EN strings (from `translations/`) and its icons |
+| `/replay-ui/replay-ui.css` | The site header's styles and [`src/replay-ui/replay-ui.css`](../src/replay-ui/replay-ui.css); every rule is scoped to `aru-` classes |
 
 Framed pywb ([pywb-arquivo](https://github.com/arquivo/pywb-arquivo),
 `framed/templates/frame_insert_mobile.html`) is the replay users get. The webapp's
@@ -149,5 +149,6 @@ capture.
 Tests:
 
 - `src/__tests__/replay-ui-client.test.js`: the client in jsdom, and the built `replay-ui.js`
-- `src/__tests__/replay-ui-route.test.js`: the two routes
+- `src/__tests__/replay-ui-route.test.js`: the routes
+- `src/__tests__/site-header.test.js`: the site header
 - `e2e/webapp/replay/`: the reference page in the browsers

@@ -2,8 +2,9 @@
 
 /**
  * Replay UI client. src/replay-ui/index.js publishes it as /replay-ui/replay-ui.js,
- * inside a function that adds the strings and icons and sets
- * window.ArquivoReplayUI = createReplayUI({ strings, icons }).
+ * after src/ui/header.js and inside a function that adds the site header
+ * (views/partials/site-header.ejs) of each language, the strings and the icons, and sets
+ * window.ArquivoReplayUI = createReplayUI({ strings, icons, headers }, initHeader).
  *
  * ArquivoReplayUI.init(options) renders the UI into options.container and follows the
  * archived page shown in options.iframe. Options:
@@ -28,7 +29,7 @@
  */
 // createReplayUI is called by the code index.js wraps around this file.
 /* exported createReplayUI */
-function createReplayUI({ strings, icons }) {
+function createReplayUI({ strings, icons, headers }, initHeader) {
     const scriptOrigin = document.currentScript?.src ? new URL(document.currentScript.src).origin : window.location.origin;
     const SVG = 'http://www.w3.org/2000/svg';
     const COOKIE_NOTICE = 'cookieNoticeDismissed';
@@ -117,24 +118,29 @@ function createReplayUI({ strings, icons }) {
         }
         const trackBar = (action) => () => track('ReplayBarFunctions', action);
 
-        // Header ------------------------------------------------------------------------
-        const menuButton = h('button', { type: 'button', class: 'aru-bar-button aru-menu-button', 'aria-expanded': 'false', 'aria-controls': 'aru-main-menu' },
-            icon('menu'), h('span', null, s.menu));
-        const optionsButton = h('button', { type: 'button', class: 'aru-bar-button aru-options-button', 'aria-expanded': 'false', 'aria-controls': 'aru-options-menu' },
-            icon('options'), h('span', null, s.options));
-        const headerUrl = h('a', { class: 'aru-url', target: '_blank', rel: 'noopener' });
-        const headerDate = h('span', { class: 'aru-date' });
+        // Header: the site header, with its links made absolute so that they lead to the
+        // webapp, the capture shown in its bar, and the cookie notice below it.
+        const template = document.createElement('template');
+        template.innerHTML = headers[language];
+        container.classList.add('aru-root');
+        container.replaceChildren(...template.content.querySelector('.aru-root').children);
+        container.querySelectorAll('a[href^="/"]').forEach((link) => { link.href = new URL(link.getAttribute('href'), webappUrl + '/').href; });
+        container.querySelectorAll('img[src^="/"]').forEach((img) => { img.src = new URL(img.getAttribute('src'), webappUrl + '/').href; });
+        const top = container.querySelector('.aru-top');
+        const headerUrl = container.querySelector('.aru-url');
+        const headerDate = container.querySelector('.aru-date');
         const notice = h('div', { class: 'aru-notice', role: 'region', 'aria-label': s.cookiePolicy },
             h('p', null, s.cookieNotice + ' ', h('a', { href: s.cookiePolicyUrl, target: '_blank', rel: 'noopener' }, s.cookiePolicy), '.'),
             h('button', { type: 'button', onclick: dismissNotice }, s.gotIt));
         notice.hidden = new RegExp('(?:^|; )' + COOKIE_NOTICE + '=').test(document.cookie);
-        const top = h('div', { class: 'aru-top' },
-            h('header', { class: 'aru-header' },
-                menuButton,
-                h('a', { class: 'aru-logo', href: webapp('/') }, h('img', { src: webappUrl + '/img/arquivo-logo-white.svg', alt: 'Arquivo.pt' })),
-                h('p', { class: 'aru-capture' }, headerUrl, headerDate),
-                optionsButton),
-            notice);
+        top.append(notice);
+        const header = initHeader(container, {
+            copyLink: () => new URL(waybackPrefix + capture.timestamp + '/' + capture.url, document.baseURI).href,
+        });
+        container.querySelector('#aru-main-menu').addEventListener('click', (e) => {
+            const entry = e.target.closest('[data-track]');
+            if (entry) track('ReplayBarFunctions', entry.dataset.track);
+        });
 
         function dismissNotice() {
             notice.hidden = true;
@@ -207,47 +213,15 @@ function createReplayUI({ strings, icons }) {
             item.scrollIntoView?.({ block: 'center' });
         }
 
-        // Menus ------------------------------------------------------------------------
-        const overlay = h('div', { class: 'aru-overlay', hidden: true, onclick: () => closeMenu() });
-        let openMenu = null;
-
-        function menu(id, side, label, ...content) {
-            return h('nav', { id, class: 'aru-menu aru-menu-' + side, 'aria-label': label, hidden: true },
-                h('button', { type: 'button', class: 'aru-close', 'aria-label': s.close, onclick: () => closeMenu() }, icon('close')),
-                content);
-        }
+        // Options menu ------------------------------------------------------------------
         const item = (iconName, label, attributes) => h('li', null,
             h(attributes.href ? 'a' : 'button', attributes.href ? attributes : { type: 'button', ...attributes }, icon(iconName), label));
-
-        function submenu(id, iconName, label, entries) {
-            const list = h('ul', { id, hidden: true }, entries);
-            const toggle = h('button', { type: 'button', class: 'aru-submenu', 'aria-expanded': 'false', 'aria-controls': id, onclick: () => {
-                list.hidden = !list.hidden;
-                toggle.setAttribute('aria-expanded', String(!list.hidden));
-            } }, icon(iconName), label);
-            return h('li', null, toggle, list);
-        }
-
-        const mainMenu = menu('aru-main-menu', 'left', s.menu, h('ul', null,
-            item('language', s.switchLanguage, { href: webapp('/switchlang'), onclick: trackBar('ChangeLanguageTo' + (language === 'pt' ? 'EN' : 'PT') + 'Click') }),
-            item('copy', s.copyLink, { onclick: copyLink }),
-            submenu('aru-pages-menu', 'pages', s.pages, [
-                item('search', s.newSearch, { href: webapp('/page/search'), onclick: trackBar('NewSearchClick') }),
-                item('advancedSearch', s.advancedSearch, { href: webapp('/page/advanced/search'), onclick: trackBar('AdvancedSearchClick') }),
-            ]),
-            submenu('aru-images-menu', 'images', s.images, [
-                item('search', s.newImageSearch, { href: webapp('/image/search'), onclick: trackBar('NewImageSearchClick') }),
-                item('advancedSearch', s.advancedImageSearch, { href: webapp('/image/advanced/search'), onclick: trackBar('AdvancedImageSearchClick') }),
-            ]),
-            item('archivePageNow', s.archivePageNow, { href: webapp('/services/archivepagenow'), onclick: trackBar('RecordClick') }),
-            item('about', s.about, { href: s.aboutUrl, onclick: trackBar('AboutClick') })));
-
         const menuUrl = h('span', { class: 'aru-menu-url' });
         const menuDate = h('span', { class: 'aru-menu-date' });
         // These two links get their href from show().
         const listVersions = item('list', s.listVersions, { href: '#', onclick: trackBar('ListVersionsClick') }).firstChild;
         const fullscreen = item('fullscreen', s.fullscreen, { href: '#', onclick: trackBar('ExpandClick') }).firstChild;
-        const optionsMenu = menu('aru-options-menu', 'right', s.options,
+        container.querySelector('#aru-options-menu').append(
             h('p', { class: 'aru-menu-capture' }, menuUrl, menuDate),
             h('ul', null,
                 listVersions.parentElement,
@@ -259,39 +233,6 @@ function createReplayUI({ strings, icons }) {
                 fullscreen.parentElement,
                 options.oldBrowserUrl ? item('fullscreen', s.oldBrowser, { onclick: () => openDialog(oldBrowser, 'Replay with old browser') }) : null));
 
-        function toggleMenu(menuElement, button) {
-            const wasOpen = openMenu === menuElement;
-            closeMenu();
-            if (wasOpen) return;
-            openMenu = menuElement;
-            menuElement.hidden = false;
-            overlay.hidden = false;
-            button.setAttribute('aria-expanded', 'true');
-            menuElement.querySelector('a, button').focus();
-        }
-        function closeMenu({ restoreFocus = true } = {}) {
-            if (!openMenu) return;
-            const button = openMenu === mainMenu ? menuButton : optionsButton;
-            openMenu.hidden = true;
-            overlay.hidden = true;
-            button.setAttribute('aria-expanded', 'false');
-            openMenu = null;
-            if (restoreFocus) button.focus();
-        }
-        menuButton.addEventListener('click', () => toggleMenu(mainMenu, menuButton));
-        optionsButton.addEventListener('click', () => toggleMenu(optionsMenu, optionsButton));
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && openMenu) closeMenu();
-        });
-
-        const toast = h('p', { class: 'aru-toast', role: 'status' });
-        function copyLink() {
-            const link = new URL(waybackPrefix + capture.timestamp + '/' + capture.url, document.baseURI).href;
-            navigator.clipboard?.writeText(link).then(() => {
-                toast.textContent = s.linkCopied;
-                setTimeout(() => { toast.textContent = ''; }, 3000);
-            }, () => {});
-        }
 
         // Dialogs ------------------------------------------------------------------------
         const dialogs = [];
@@ -306,9 +247,9 @@ function createReplayUI({ strings, icons }) {
 
         function openDialog(open, action) {
             track('ReplayBarFunctions', action);
-            closeMenu({ restoreFocus: false });
+            header.closeMenu({ restoreFocus: false });
             const dialogElement = open();
-            dialogElement.addEventListener('close', () => optionsButton.focus(), { once: true });
+            dialogElement.addEventListener('close', () => header.optionsButton.focus(), { once: true });
             dialogElement.showModal();
         }
 
@@ -484,8 +425,7 @@ function createReplayUI({ strings, icons }) {
 
         document.documentElement.classList.add('aru');
         iframe.classList.add('aru-frame');
-        container.classList.add('aru-root');
-        container.replaceChildren(top, versions, overlay, mainMenu, optionsMenu, toast, printImage, ...dialogs);
+        container.append(versions, printImage, ...dialogs);
         show(capture.url, capture.timestamp);
 
         // The iframe and the versions list start below the header, whose height changes

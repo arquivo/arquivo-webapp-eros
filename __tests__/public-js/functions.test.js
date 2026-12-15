@@ -10,18 +10,8 @@ const { describeScript, loadScript } = require('./helpers/load-script.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 
 // The elements functions.js styles, as the views render them. Some start with an inline
-// style, to check that it is replaced and not merged. There are two .blocker-menus
-// overlays, to check that every one is styled, as jQuery did.
+// style, to check that it is replaced and not merged.
 const PAGE = `
-<nav id="left-nav" style="left: -200px; color: red"></nav>
-<nav id="options-right-nav" style="right: -250px; color: red"></nav>
-<nav id="replay-left-nav" style="color: red"></nav>
-<nav id="replay-right-nav" style="color: red"></nav>
-<div id="menus-overlay" class="jquery-modal blocker blocker-menus current" style="color: red"></div>
-<div class="blocker-menus"></div>
-<section id="alert-container" style="color: red"></section>
-<iframe id="replay-in-iframe" style="color: red"></iframe>
-<section id="fullscreen-mode" class="modal" style="color: red"></section>
 <table id="replay-menu-table" style="color: red"></table>
 <div id="replay-menu-list" style="color: red"></div>
 <input id="submit-search-input" type="search" style="color: red">
@@ -32,29 +22,7 @@ const PAGE = `
 
 // The inline style each function sets, copied from the jQuery `.attr('style', …)` calls
 // that functions.js had.
-const BLOCKER_OPEN = 'display:block;position: fixed; z-index:1;transition:0.5s';
-const BLOCKER_CLOSED = 'display:none;position: fixed; z-index:1;transition:0.5s';
-const FULLSCREEN_IFRAME = 'padding: 0;margin:0;width: 100%;position: absolute;z-index: 1;top:0;left:0;height: 100%;0.5s';
-const FULLSCREEN_BAR = 'display: inline-block; position: absolute; z-index: 2; top: 0; right: 12px; height: 50px; width: 162px; background-color: transparent; box-shadow: none !important; 0.5s';
 const STYLE_CASES = [
-    ['openLeftMenuNav', { '#left-nav': 'left:0px;', '.blocker-menus': BLOCKER_OPEN }],
-    ['closeLeftMenuNav', { '#left-nav': 'left:-200px', '.blocker-menus': BLOCKER_CLOSED }],
-    ['openOptionstMenuNav', { '#options-right-nav': 'right:0px;', '.blocker-menus': BLOCKER_OPEN }],
-    ['closeOptionsMenuNav', { '#options-right-nav': 'right:-250px', '.blocker-menus': BLOCKER_CLOSED }],
-    ['openReplayLeftMenuNav', { '#replay-left-nav': 'left:0px;transition:0.5s' }],
-    ['closeReplayLeftMenuNav', { '#replay-left-nav': 'left:-200px;transition:0.5s' }],
-    ['openReplayRightMenuNav', {
-        '#replay-right-nav': 'right:0px;',
-        '.blocker-menus': 'display:block;position: fixed; z-index:2;transition:0.5s ',
-    }],
-    ['closeReplayRightMenuNav', { '#replay-right-nav': 'right:-250px', '.blocker-menus': BLOCKER_CLOSED }],
-    ['alertsMessageIn', { '#alert-container': 'top:0;height:49px;opacity:1;transition:0.3s;z-index:3' }],
-    ['alertsMessageOut', { '#alert-container': 'height:0px;opacity:0;transition:0.5s' }],
-    ['opensFullScreen', { '#replay-in-iframe': FULLSCREEN_IFRAME, '#fullscreen-mode': FULLSCREEN_BAR }],
-    ['closesFullScreen', {
-        '#replay-in-iframe': 'padding: 0; margin: 101px 0 0 0; max-width: 100%;  width: inherit; 0.5s',
-        '#fullscreen-mode': 'display: none; transition: 0.5s',
-    }],
     ['removeSearchBoxShadow', {
         '#submit-search-input': '-webkit-box-shadow: 0px 0px 0px 0px rgba(255 255 0 / 0%);box-shadow: 0px 0px 0px 0px rgba(255 255 0 / 0%);',
     }],
@@ -75,7 +43,7 @@ const STYLE_CASES = [
 // puts on window the ones named here (a <script> tag makes them all globals).
 const GLOBALS = [
     ...STYLE_CASES.map(([name]) => name),
-    'copyURLToClipboard', 'openAdvancedSearchForm', 'closeAdvancedSearch', 'showTable', 'showList',
+    'openAdvancedSearchForm', 'closeAdvancedSearch', 'showTable', 'showList',
     'dateFromTimestamp', 'isMobile', 'onSectionLoad',
 ];
 
@@ -156,13 +124,7 @@ describe('dateFromTimestamp month names', () => {
 });
 
 describeScript('js/functions.js', { html: PAGE, globals: GLOBALS }, ({ setup }) => {
-    beforeEach(() => {
-        // alertsMessageIn hides the alert with a timer.
-        jest.useFakeTimers();
-    });
-
     afterEach(() => {
-        jest.useRealTimers();
         jest.restoreAllMocks();
     });
 
@@ -183,49 +145,13 @@ describeScript('js/functions.js', { html: PAGE, globals: GLOBALS }, ({ setup }) 
     });
 
     it('styles only the first element when an id is repeated, as jQuery did', () => {
-        setup('<nav id="left-nav" style="color: red"></nav><nav id="left-nav" style="color: red"></nav>');
+        setup('<input id="submit-search-input" style="color: red"><input id="submit-search-input" style="color: red">');
 
-        window.openLeftMenuNav();
+        window.removeSearchBoxShadow();
 
-        const [first, second] = document.querySelectorAll('nav');
-        expect(first.style.left).toBe('0px');
+        const [first, second] = document.querySelectorAll('input');
+        expect(first.style.color).toBe('');
         expect(second.getAttribute('style')).toBe('color: red');
-    });
-
-    it('alertsMessageIn hides the alert again after 2 seconds', () => {
-        setup();
-
-        window.alertsMessageIn();
-        jest.advanceTimersByTime(1999);
-        expect(document.getElementById('alert-container').style.opacity).toBe('1');
-
-        jest.advanceTimersByTime(1);
-        expectStyles({ '#alert-container': 'height:0px;opacity:0;transition:0.5s' });
-    });
-
-    it('copyURLToClipboard copies the page URL and shows the alert', () => {
-        setup();
-        const copied = [];
-        document.execCommand = jest.fn((command) => {
-            // The input the function added for the copy.
-            const input = document.body.lastElementChild;
-            copied.push([command, input.value, input.selectionStart, input.selectionEnd]);
-            return true;
-        });
-        const inputsBefore = document.querySelectorAll('input').length;
-
-        try {
-            window.copyURLToClipboard();
-        } finally {
-            delete document.execCommand;
-        }
-
-        const url = window.location.href;
-        expect(copied).toEqual([['copy', url, 0, url.length]]);
-        expect(document.querySelectorAll('input')).toHaveLength(inputsBefore);
-        expect(document.getElementById('alert-container').style.opacity).toBe('1');
-        jest.advanceTimersByTime(2000);
-        expect(document.getElementById('alert-container').style.opacity).toBe('0');
     });
 
     describe('showTable and showList', () => {

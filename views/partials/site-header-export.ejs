@@ -1,0 +1,7 @@
+<%# Options menu of the search results (views/partials/site-header.ejs): public/js/exports.js exports the results. -%>
+<ul>
+  <li><button type="button" id="options-export-xlsx"><%- icon('download') %><%= t('options.export', { format: 'XLSX' }) %></button></li>
+  <li><button type="button" id="options-export-csv"><%- icon('download') %><%= t('options.export', { format: 'CSV' }) %></button></li>
+  <li><button type="button" id="options-export-ods"><%- icon('download') %><%= t('options.export', { format: 'ODS' }) %></button></li>
+  <li><button type="button" id="options-export-txt"><%- icon('download') %><%= t('options.export', { format: 'TXT' }) %></button></li>
+</ul>
