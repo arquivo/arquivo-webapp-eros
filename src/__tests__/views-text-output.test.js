@@ -4,7 +4,7 @@
 'use strict';
 
 // Archive and request values (URLs, timestamps, dates, JSON) are rendered as text:
-// HTML-escaped in markup, and as JSON string literals in the replay script.
+// HTML-escaped in markup, and as JSON literals in the replay page script.
 // Templates are rendered directly with EJS, so no backend is involved; the output
 // is parsed with the jsdom DOMParser.
 
@@ -31,8 +31,6 @@ const TRANSLATIONS = {
 // Characters that must come out as text, plus a comment end.
 const SPECIAL = 'https://example.com/a?b="1"&c=<i>\'x\'</i>-->';
 const SPECIAL_ESCAPED = ejs.escapeXML(SPECIAL);
-// A month name with the same characters, so the dates built from it carry them too.
-const SPECIAL_MONTH = 'Jan & <i>"x"</i>-->';
 
 const NORMAL_URL = 'https://example.com/path/page.html?a=1&b=2';
 const TIMESTAMP = '20230101120000';
@@ -76,88 +74,38 @@ const text = (html, selector) => parse(html).querySelector(selector).textContent
 const date = (month) => `1 ${month} 12h00, 2023`;
 
 describe('views render archive and request values as text', () => {
-    describe('replay right menu', () => {
-        const renderMenu = (url, month = 'Jan') => render('templates/menu/replay_right_nav_menu.ejs', {
-            t: translate(month),
-            requestedPage: { url, timestamp: TIMESTAMP, fullUrl: `${TIMESTAMP}/${url}` },
-        });
-
-        it('should escape the URL and the date in the menu text and links', async () => {
-            const html = await renderMenu(SPECIAL, SPECIAL_MONTH);
-
-            expect(html).not.toContain(SPECIAL);
-            expect(html).not.toContain(SPECIAL_MONTH);
-            expect(html).toContain(`<span id="menuUrl" class="link-line-height">${SPECIAL_ESCAPED}</span>`);
-            expect(html).toContain(`<span id="menuTs" class="page-date">${ejs.escapeXML(date(SPECIAL_MONTH))}</span>`);
-            expect(text(html, '#menuTs')).toBe(date(SPECIAL_MONTH));
-            expect(attr(html, '#menuFullScreen', 'href')).toBe(`${CONFIG['pywb.url']}/${TIMESTAMP}/${SPECIAL}`);
-            expect(structure(html)).toEqual(structure(await renderMenu(NORMAL_URL)));
-        });
-
-        it('should encode the URL in the list versions link', async () => {
-            const href = attr(await renderMenu(SPECIAL), '#menuListVersions', 'href');
-
-            expect(href).toBe(`/page/search?q=${encodeURIComponent(SPECIAL)}`);
-            expect(new URL(href, 'https://arquivo.example.org').searchParams.get('q')).toBe(SPECIAL);
-        });
-
-        it.each([
-            ['&', 'https://example.com/?a=1&b=2'],
-            ['#', 'https://example.com/page#part'],
-            ['+', 'https://example.com/?q=a+b'],
-        ])('should keep the whole URL with %s in the list versions query', async (_, url) => {
-            const href = attr(await renderMenu(url), '#menuListVersions', 'href');
-
-            expect(new URL(href, 'https://arquivo.example.org').searchParams.get('q')).toBe(url);
-        });
-    });
-
-    describe('replay header', () => {
-        const renderHeader = (url, month = 'Jan') => render('templates/header/header-replay.ejs', {
-            t: translate(month),
-            requestedPage: { url, timestamp: TIMESTAMP, fullUrl: `${TIMESTAMP}/${url}` },
-            apiData: {},
-            requestData: new URLSearchParams({ url, timestamp: TIMESTAMP }),
-        });
-
-        it('should escape the URL and the date in the chosen URL link', async () => {
-            const html = await renderHeader(SPECIAL, SPECIAL_MONTH);
-            const link = html.match(/<p id="chosen-url"[^]*?<\/p>/)[0];
-
-            expect(link).toBe(
-                `<p id="chosen-url" class="chosen-url-cl"><a id="chosen-url-a" class="chosen-url-cl" target="_blank" href="${SPECIAL_ESCAPED}">${SPECIAL_ESCAPED}</a> <br> <span id="chosen-url-date">${ejs.escapeXML(date(SPECIAL_MONTH))}</span></p>`
-            );
-            expect(attr(html, '#chosen-url-a', 'href')).toBe(SPECIAL);
-            expect(text(html, '#chosen-url-date')).toBe(date(SPECIAL_MONTH));
-            expect(structure(html)).toEqual(structure(await renderHeader(NORMAL_URL)));
-        });
-    });
-
-    describe('replay body', () => {
-        const renderBody = (url, timestamp = TIMESTAMP) => render('templates/body/body-replay.ejs', {
+    describe('replay page', () => {
+        const renderPage = (url, timestamp = TIMESTAMP) => render('pages/replay.ejs', {
             requestedPage: { url, timestamp, fullUrl: `${timestamp}/${url}` },
         });
 
-        // The script inside the comment, as it would run once the comment is removed.
-        const replayConfig = (html) => {
-            const script = html.match(/<script>([^]*?)<\/script> -->/)[1];
-            let config;
-            vm.runInNewContext(script, { ArquivoReplay: function (c) { config = c; } });
-            return config;
+        // The options the page passes to ArquivoReplayUI.init, when replay-ui.js loaded.
+        const initOptions = (html, { loaded = true } = {}) => {
+            const script = [...parse(html).querySelectorAll('script:not([src])')].pop().textContent;
+            let options;
+            const ArquivoReplayUI = { init: (o) => { options = o; } };
+            vm.runInNewContext(script, loaded ? { window: { ArquivoReplayUI }, ArquivoReplayUI } : { window: {} });
+            return options;
         };
 
-        it('should keep the values inside their comments', async () => {
-            const html = await renderBody(SPECIAL, SPECIAL_TIMESTAMP);
+        it('should escape the values in the plain header and the iframe', async () => {
+            const html = await renderPage(SPECIAL);
 
-            expect(html).not.toContain(SPECIAL);
-            expect(html).not.toContain(SPECIAL_TIMESTAMP);
-            expect(structure(html)).toEqual(structure(await renderBody(NORMAL_URL)));
+            expect(html).toContain(`src="${CONFIG['pywb.url']}/${TIMESTAMP}/${SPECIAL_ESCAPED}"`);
+            expect(attr(html, '.replay-fallback a[href^="https://replay"]', 'href')).toBe(`${CONFIG['pywb.url']}/${TIMESTAMP}/${SPECIAL}`);
+            expect(text(html, '.replay-fallback a[href^="https://replay"]')).toBe(SPECIAL);
+            expect(attr(html, '#replay_iframe', 'title')).toBe(SPECIAL);
+            expect(structure(html)).toEqual(structure(await renderPage(NORMAL_URL)));
         });
 
-        it('should escape the URL in the iframe address', async () => {
-            const html = await renderBody(SPECIAL);
+        it('should show the date in the plain header', async () => {
+            const html = await renderPage(NORMAL_URL);
 
-            expect(html).toContain(`src="${CONFIG['pywb.url']}/${TIMESTAMP}/${SPECIAL_ESCAPED}">`);
+            expect(text(html, '.replay-fallback span')).toBe(date('Jan'));
+        });
+
+        it('should not call init when the replay UI is not loaded', async () => {
+            expect(initOptions(await renderPage(NORMAL_URL), { loaded: false })).toBeUndefined();
         });
 
         it.each([
@@ -165,20 +113,21 @@ describe('views render archive and request values as text', () => {
             ['a normal URL', NORMAL_URL, TIMESTAMP],
             ['a closing tag', 'https://example.com/</script><b>', TIMESTAMP],
         ])('should read back the same values in the script for %s', async (_, url, timestamp) => {
-            const html = await renderBody(url, timestamp);
-            const config = replayConfig(html);
+            const html = await renderPage(url, timestamp);
+            const options = initOptions(html);
 
             expect(html).not.toContain('<b>');
-            expect(config['requestedPage.url']).toBe(url);
-            expect(config['requestedPage.fullUrl']).toBe(`${timestamp}/${url}`);
-            expect(config['requestedPage.timestamp']).toBe(timestamp);
-            expect(config['pywb.url']).toBe(CONFIG['pywb.url']);
-        });
-
-        it('should start with the replay content, without blank lines', async () => {
-            const html = await renderBody(NORMAL_URL);
-
-            expect(html.startsWith('<!-- starts replay content -->')).toBe(true);
+            expect(options).toEqual({
+                container: '#replay-ui',
+                iframe: '#replay_iframe',
+                url,
+                timestamp,
+                language: 'en',
+                waybackPrefix: '/wayback/',
+                noFrameUrl: CONFIG['pywb.url'] + '/',
+                screenshotUrl: CONFIG['screenshot.url'],
+                oldBrowserUrl: CONFIG['oldweb.today.fullUrl'],
+            });
         });
     });
 

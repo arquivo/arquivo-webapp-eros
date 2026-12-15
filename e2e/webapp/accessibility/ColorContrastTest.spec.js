@@ -23,6 +23,8 @@ const PAGES = [
     { name: 'advanced image search', path: '/image/advanced/search' },
     { name: 'archive page now', path: '/services/archivepagenow' },
     { name: 'citation saver', path: '/services/citationsaver' },
+    // The versions list is hidden on narrow screens.
+    { name: 'replay', path: '/wayback/20150615120000/http://www.fccn.pt/', ready: '.aru-versions .date-selected', readyState: 'attached' },
 ];
 
 // One line per failing node: selector, colours and ratio, as reported by axe.
@@ -33,11 +35,11 @@ function describeViolations(violations) {
     }));
 }
 
-for (const { name, path, ready } of PAGES) {
+for (const { name, path, ready, readyState = 'visible' } of PAGES) {
     test(`${name} (${path}) meets WCAG 2.1 AA colour contrast`, async ({ page }) => {
         await page.goto(path);
         if (ready) {
-            await page.locator(ready).first().waitFor();
+            await page.locator(ready).first().waitFor({ state: readyState });
         }
 
         const results = await new AxeBuilder({ page })

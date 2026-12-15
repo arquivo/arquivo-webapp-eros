@@ -2,56 +2,46 @@
 
 const { test, expect } = require('../../../fixtures');
 
-// Ported from docs/webapp/replay/options/ReplayScreenshotTest.md.
-//
-// The legacy doc's `#replayMenuButton`, `#screenshotOption`, `#cancelPopup`,
-// `#uglipop_content_fixed`, `#takeScreenshot`, `#closeSpecPopUp` and
-// `#arquivoLogo` selectors are all stale. Current selectors:
-// replayOptionsMenu.screenshotLink (#menuScreenshot) opens
-// replayOptionsMenu.screenshotModal (#screenshot.modal,
-// views/templates/header/header-replay.ejs). Cancel uses the shared
-// `.modal button.cancel` handler (public/js/replay.js). Confirm
-// (`#screenshot button.confirm`) builds a request URL against
-// `config.get('screenshot.url')` (real preprod, not overridden by the
-// mocked-mode webServer env in playwright.config.js) and calls
-// `window.open(requestURL, "_blank")` — i.e. it opens a new tab pointed at
-// a real external service. Per the porting guidance, this isn't clicked
-// here (it would attempt real external navigation with no network access
-// in this sandbox/CI); instead this spec verifies the modal open/cancel
-// mechanics and that the confirm button is present and actionable.
-//
-// Verified quirk (as of this writing): the whole `<script src="/js/replay.js">`
-// bootstrap in views/templates/body/body-replay.ejs is HTML-commented-out
-// (since commit 6285390, alongside disabling the archived-page iframe), so
-// none of replay.js's own click handlers — including the shared
-// `.modal button.cancel` binding above — are actually attached on the page
-// right now. The modal still opens (jquery-modal's own `rel="modal:open"`
-// auto-bind is independent of replay.js and unaffected), but clicking
-// `button.cancel` is currently a no-op; only Escape / clicking the modal's
-// backdrop (also handled by jquery-modal core, independent of replay.js)
-// reliably closes it. So this test closes via Escape rather than asserting
-// on the (currently broken) cancel-button behavior.
-const WAYBACK_EXAMPLE = '/wayback/19961013145650/http://www.fccn.pt/';
+// "Screenshot" in the options menu of the replay UI asks for confirmation, then opens
+// the screenshot service (screenshot.url, stubbed in mocked mode by the fixtures) for
+// the replay without the UI.
+const WAYBACK_TIMESTAMP = '19961013145650';
+const WAYBACK_SITE = 'http://www.fccn.pt/';
+const WAYBACK_EXAMPLE = `/wayback/${WAYBACK_TIMESTAMP}/${WAYBACK_SITE}`;
 
-test('screenshot option opens a confirmation modal that can be cancelled', async ({ page, replayOptionsMenu }) => {
-    await page.goto(WAYBACK_EXAMPLE);
-    await replayOptionsMenu.open();
+test('screenshot asks for confirmation, and can be cancelled with the button or Escape', async ({ replayUi }) => {
+    await replayUi.goto(WAYBACK_EXAMPLE);
+    const dialog = replayUi.dialog('Take screenshot');
 
-    await replayOptionsMenu.screenshotLink.click();
-    await expect(replayOptionsMenu.screenshotModal).toBeVisible();
+    await replayUi.openOptions();
+    await replayUi.option('Screenshot').click();
+    await expect(dialog).toBeVisible();
+    await expect(replayUi.optionsMenu).toBeHidden();
+    await dialog.getByRole('button', { name: 'Cancel' }).click();
+    await expect(dialog).toBeHidden();
+    await expect(replayUi.optionsButton).toBeFocused();
 
-    await replayOptionsMenu.screenshotModal.locator('button.cancel').click();
-    // Cancel is currently a no-op (see file comment) — Escape reliably
-    // closes the modal regardless, via jquery-modal's own core behavior.
-    await page.keyboard.press('Escape');
-    await expect(replayOptionsMenu.screenshotModal).toBeHidden();
+    await replayUi.openOptions();
+    await replayUi.option('Screenshot').click();
+    await expect(dialog).toBeVisible();
+    await replayUi.page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+});
 
-    // Re-open and confirm the confirm button is present/actionable, without
-    // clicking it (a real click would open a new tab against the real,
-    // un-mocked screenshot service).
-    await replayOptionsMenu.screenshotLink.click();
-    await expect(replayOptionsMenu.screenshotModal).toBeVisible();
-    const confirmButton = replayOptionsMenu.screenshotModal.locator('button.confirm');
-    await expect(confirmButton).toBeVisible();
-    await expect(confirmButton).toBeEnabled();
+test('confirming opens the screenshot of the page in a new tab', async ({ page, replayUi }) => {
+    await replayUi.goto(WAYBACK_EXAMPLE);
+    await replayUi.openOptions();
+    await replayUi.option('Screenshot').click();
+
+    const [popup] = await Promise.all([
+        page.waitForEvent('popup'),
+        replayUi.dialog('Take screenshot').getByRole('button', { name: 'OK' }).click(),
+    ]);
+
+    const url = new URL(popup.url());
+    expect(url.pathname).toBe('/screenshot');
+    expect(url.searchParams.get('url')).toMatch(new RegExp(`/noFrame/replay/${WAYBACK_TIMESTAMP}/${WAYBACK_SITE}$`));
+    expect(url.searchParams.get('download')).toBe('true');
+    await expect(replayUi.dialog('Take screenshot')).toBeHidden();
+    await popup.close();
 });

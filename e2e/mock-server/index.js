@@ -18,6 +18,7 @@ const {
     buildMetadataResult,
     buildImageSearchResults,
     buildCdxResults,
+    MOCK_REPLAY_OTHER_TIMESTAMP,
 } = require('./fixtures');
 
 function sendJson(res, statusCode, data) {
@@ -60,9 +61,21 @@ function handleCdx(query, res) {
     sendNdjson(res, 200, buildCdxResults(query.get('url') ?? ''));
 }
 
-function handlePywbReplay(res) {
+// A replayed page, at /noFrame/replay/<timestamp>[<modifier>]/<url>. Like pywb's
+// wombat, it posts a 'load' message to the page that frames it; the replay UI
+// (src/replay-ui/client.js) follows it. It links to another capture of the same URL.
+
+function handlePywbReplay(pathname, res) {
+    const match = /^\/noFrame\/replay\/(\d+)[a-z_]*\/(.*)$/.exec(pathname) || [];
+    const [, ts = '', url = ''] = match;
+    const title = `Mock replay of ${url}`;
+    const message = JSON.stringify({ wb_type: 'load', url, ts, title }).replace(/</g, '\\u003c');
+    const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
     res.writeHead(200, { 'Content-Type': 'text/html' });
-    res.end('<html><body>Mock replay OK</body></html>');
+    res.end(`<html><head><title>${escape(title)}</title></head><body>Mock replay OK
+<a href="/noFrame/replay/${MOCK_REPLAY_OTHER_TIMESTAMP}/${escape(url)}">Other capture</a>
+<script>if (window.parent !== window) window.parent.postMessage(${message}, '*');</script>
+</body></html>`);
 }
 
 function createMockServer() {
@@ -76,7 +89,7 @@ function createMockServer() {
         } else if (url.pathname === '/wayback/cdx') {
             handleCdx(url.searchParams, res);
         } else if (url.pathname.startsWith('/noFrame/replay')) {
-            handlePywbReplay(res);
+            handlePywbReplay(decodeURIComponent(url.pathname), res);
         } else {
             // Fire-and-forget endpoints (e.g. archivepagenow logging) and
             // anything else unmocked: just acknowledge so the app doesn't
