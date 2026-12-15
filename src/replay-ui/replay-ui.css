@@ -223,6 +223,29 @@ html.aru body {
   text-decoration: none;
 }
 
+/* The link to the table of versions, a button above the years. */
+.aru-root .aru-versions .aru-versions-table {
+  padding: 10px 12px;
+  border-top: 0;
+}
+
+.aru-root .aru-versions .aru-versions-table a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--aru-light-blue);
+  border-radius: 4px;
+  background: var(--aru-light-blue);
+  color: #fff;
+  font-size: 0.8em;
+}
+
+.aru-root .aru-versions .aru-versions-table a:hover {
+  background: #fff;
+  color: var(--aru-light-blue);
+}
+
 .aru-versions ul ul a {
   padding-left: 24px;
 }

@@ -254,7 +254,11 @@ describe('versions list', () => {
         expect(url.pathname).toBe('/partials/replay-nav');
         expect(Object.fromEntries(url.searchParams)).toEqual({ l: 'en', url: URL_SHOWN, timestamp: TIMESTAMP });
         const nav = $('.aru-versions');
-        expect(nav.querySelector('form, h4, [style*="height"]')).toBeNull();
+        expect(nav.querySelector('form, h4, #replay-list, [style*="height"]')).toBeNull();
+        const table = nav.querySelector('.aru-versions-table a');
+        expect(table.textContent).toBe('Table');
+        expect(table.querySelector('svg')).not.toBeNull();
+        expect(table.getAttribute('href')).toBe(`${WEBAPP}/url/search?l=en&q=${encodeURIComponent(URL_SHOWN)}&viewMode=table`);
         expect(nav.querySelector('a[replay-timestamp]').getAttribute('href'))
             .toBe(`https://arquivo.example.org/wayback/${TIMESTAMP}/${URL_SHOWN}`);
         const selected = nav.querySelector('.date-selected a');

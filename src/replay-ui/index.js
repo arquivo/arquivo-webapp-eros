@@ -98,6 +98,7 @@ const ICONS = {
     archivePageNow: 'video',
     about: 'circle-info',
     list: 'list',
+    table: 'table',
     camera: 'camera',
     print: 'print',
     completePage: 'laptop-medical',

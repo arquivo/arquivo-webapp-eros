@@ -170,6 +170,12 @@ function createReplayUI({ strings, icons }) {
                     const section = new DOMParser().parseFromString(html, 'text/html').querySelector('section');
                     if (!section) return;
                     section.removeAttribute('style');
+                    // The partial's Table button, as a link to the webapp's table of versions.
+                    const tableLabel = section.querySelector('#replay-table button')?.textContent.trim();
+                    if (tableLabel) {
+                        section.querySelector('#replay-table').replaceWith(h('li', { class: 'aru-versions-table' },
+                            h('a', { href: webapp('/url/search', { q: url, viewMode: 'table' }) }, icon('table'), tableLabel)));
+                    }
                     section.querySelectorAll('h4, #replay-table, #replay-list').forEach((node) => node.remove());
                     section.querySelectorAll('a[replay-timestamp]').forEach((link) => {
                         link.href = waybackPrefix + link.getAttribute('replay-timestamp') + '/' + link.getAttribute('replay-url');
