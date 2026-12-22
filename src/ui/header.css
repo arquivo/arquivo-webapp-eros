@@ -96,6 +96,16 @@
   line-height: 0;
 }
 
+.aru-root .aru-header-centered {
+  position: relative;
+}
+
+.aru-header-centered .aru-logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 .aru-logo img {
   width: 150px;
 }
