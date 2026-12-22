@@ -61,6 +61,7 @@ describe('site-header.ejs', () => {
         expect($('#aru-options-menu')).toBeNull();
         expect($('.aru-capture')).toBeNull();
         expect($('.aru-spacer')).not.toBeNull();
+        expect($('.aru-header').classList).toContain('aru-header-centered');
     });
 
     it('includes the options menu partial and the capture', async () => {
@@ -72,6 +73,7 @@ describe('site-header.ejs', () => {
         ]);
         expect($('#options-export-csv').tagName).toBe('BUTTON');
         expect($('.aru-capture .aru-url')).not.toBeNull();
+        expect($('.aru-header').classList).not.toContain('aru-header-centered');
     });
 
     it('renders an empty options menu for a script to fill in', async () => {
