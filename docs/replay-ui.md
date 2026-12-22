@@ -84,7 +84,7 @@ loader, and loads the two files from `metadata.arquivoweb_app_url`:
   <!-- Google Tag Manager noscript -->
   <div id="replay-ui">
     <header class="replay-fallback">
-      <a href="{{ metadata.arquivoweb_app_url }}/"><img src="{{ metadata.arquivoweb_app_url }}/img/arquivo-ai2-logo-white.svg" alt="Arquivo.pt" width="150"></a>
+      <a href="{{ metadata.arquivoweb_app_url }}/"><img src="{{ metadata.arquivoweb_app_url }}/img/arquivo-ai2-logo-white.svg" alt="Arquivo.pt" width="200"></a>
       <span>{{ url }}</span> <span>{{ wb_url.timestamp }}</span>
     </header>
   </div>
