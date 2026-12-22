@@ -54,25 +54,23 @@ describe('site-header.ejs', () => {
         expect($('#menu-language a').dataset.track).toBe('ChangeLanguageToENClick');
     });
 
-    it('has no options menu, capture or FCCN logo unless asked', async () => {
+    it('has no options menu or capture unless asked', async () => {
         await page();
 
         expect($('.aru-options-button')).toBeNull();
         expect($('#aru-options-menu')).toBeNull();
         expect($('.aru-capture')).toBeNull();
-        expect($('.aru-fccn')).toBeNull();
         expect($('.aru-spacer')).not.toBeNull();
     });
 
-    it('includes the options menu partial, the FCCN logo and the capture', async () => {
-        await page({ optionsMenu: 'site-header-export', fccnLogo: true, capture: true });
+    it('includes the options menu partial and the capture', async () => {
+        await page({ optionsMenu: 'site-header-export', capture: true });
 
         expect($('.aru-options-button').getAttribute('aria-controls')).toBe('aru-options-menu');
         expect(texts('#aru-options-menu li')).toEqual([
             'Export results (XLSX)', 'Export results (CSV)', 'Export results (ODS)', 'Export results (TXT)',
         ]);
         expect($('#options-export-csv').tagName).toBe('BUTTON');
-        expect($('.aru-fccn img').getAttribute('alt')).toBe('FCCN');
         expect($('.aru-capture .aru-url')).not.toBeNull();
     });
 

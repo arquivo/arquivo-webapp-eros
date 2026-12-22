@@ -6,7 +6,6 @@
   // - optionsMenu: a partial with the content of the options menu, or true for an
   //   empty one that a script fills in. No options button when it is not set.
   // - capture: a place in the bar for the URL and date of an archived page.
-  // - fccnLogo: the FCCN logo at the end of the bar.
   // data-track names the analytics event the replay UI sends for an entry.
   const language = getLanguage();
   const otherLanguage = language === 'pt' ? 'EN' : 'PT';
@@ -16,7 +15,7 @@
   <div class="aru-top">
     <header class="aru-header">
       <button type="button" class="aru-bar-button aru-menu-button" aria-expanded="false" aria-controls="aru-main-menu"><%- icon('menu') %><span><%= t('menu.button') %></span></button>
-      <a class="aru-logo" href="/?l=<%= language %>"><img src="/img/arquivo-logo-white.svg" alt="Arquivo.pt"></a>
+      <a class="aru-logo" href="/?l=<%= language %>"><img src="/img/arquivo-ai2-logo-white.svg" alt="Arquivo.pt"></a>
 <% if (locals.capture) { -%>
       <p class="aru-capture"><a class="aru-url" target="_blank" rel="noopener"></a><span class="aru-date"></span></p>
 <% } else { -%>
@@ -24,9 +23,6 @@
 <% } -%>
 <% if (optionsMenu) { -%>
       <button type="button" class="aru-bar-button aru-options-button" aria-expanded="false" aria-controls="aru-options-menu"><%- icon('options') %><span><%= t('options.button') %></span></button>
-<% } -%>
-<% if (locals.fccnLogo) { -%>
-      <a class="aru-fccn" href="https://fccn.pt"><img src="/img/fccn-logo.svg" alt="FCCN"></a>
 <% } -%>
     </header>
   </div>
