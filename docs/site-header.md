@@ -19,14 +19,13 @@ searches, ArchivePageNow, About); and the page's options menu. The replay UI
 the header with:
 
 ```ejs
-<%- include('../../partials/site-header', { optionsMenu: 'site-header-export', fccnLogo: true }) -%>
+<%- include('../../partials/site-header', { optionsMenu: 'site-header-export' }) -%>
 ```
 
 | Local | |
 |---|---|
 | `optionsMenu` | A partial, next to `site-header.ejs`, with the content of the options menu (`site-header-export`: the search results export), or `true` for an empty one that a script fills in. No options button when it is not set. |
 | `capture` | A place in the bar for the URL and date of an archived page (the replay UI) |
-| `fccnLogo` | The FCCN logo at the end of the bar (homepage) |
 
 ## In the replay UI
 

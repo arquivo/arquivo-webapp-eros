@@ -237,19 +237,19 @@ institutional:
     accessibility:
       en: Institutional
       pt: Institucional
-  fct-logo:
+  ai2-logo:
     href:
-      en: https://www.fccn.pt/en/
-      pt: https://www.fccn.pt/
+      en: https://ai2portugal.pt
+      pt: https://ai2portugal.pt
     title:
-      en: Visit the website of FCCN - Fundação para a computação Científica Nacional
-      pt: Visite o website da FCCN - Fundação para a computação Científica Nacional
+      en: Visit the website of AI² - Agência para a Investigação e Inovação
+      pt: Visite o website da AI² - Agência para a Investigação e Inovação
     src:
-      en: /img/2024_logo-fccn-fct-A-preto.svg
-      pt: /img/2024_logo-fccn-fct-A-preto.svg
+      en: /img/ai2-logo.svg
+      pt: /img/ai2-logo.svg
     alt:
-      en: FCCN - Fundação para a computação Científica Nacional
-      pt: FCCN - Fundação para a computação Científica Nacional
+      en: AI² - Agência para a Investigação e Inovação
+      pt: AI² - Agência para a Investigação e Inovação
   gov-logo:
     href:
       en: https://www.portugal.gov.pt/en/gc23

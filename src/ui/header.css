@@ -91,18 +91,13 @@
   color: var(--aru-light-blue);
 }
 
-.aru-logo,
-.aru-fccn {
+.aru-logo {
   flex: none;
   line-height: 0;
 }
 
 .aru-logo img {
   width: 150px;
-}
-
-.aru-fccn img {
-  width: 31px;
 }
 
 .aru-spacer,
