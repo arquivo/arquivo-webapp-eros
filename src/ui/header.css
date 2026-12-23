@@ -239,6 +239,22 @@
   padding-left: 40px;
 }
 
+/* An arrow at the end of a submenu button, as on the years and months of the replay
+   menu: down when the submenu is closed, up when it is open. The margin centres the
+   visible half of the triangle on the line. */
+.aru-submenu::after {
+  content: "";
+  margin: 5px 0 0 auto;
+  border: 5px solid transparent;
+  border-top-color: currentColor;
+}
+
+.aru-submenu[aria-expanded="true"]::after {
+  margin: 0 0 5px auto;
+  border-top-color: transparent;
+  border-bottom-color: currentColor;
+}
+
 .aru-root .aru-menu li a:hover,
 .aru-root .aru-menu li button:hover,
 .aru-root .aru-menu li a:active,
