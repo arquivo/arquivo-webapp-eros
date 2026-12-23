@@ -76,6 +76,46 @@ describe('site-header.ejs', () => {
         expect($('.aru-header').classList).not.toContain('aru-header-centered');
     });
 
+    it('leaves the URL and date of the capture empty for a script to fill in', async () => {
+        await page({ capture: true });
+
+        expect($('.aru-url').hasAttribute('href')).toBe(false);
+        expect($('.aru-url').textContent).toBe('');
+        expect($('.aru-date').textContent).toBe('');
+    });
+
+    it('shows the URL and date of the capture given to it', async () => {
+        await page({ capture: { url: 'https://fccn.pt/?a=1&b="2"', date: '1 January 00h00, 2020' } });
+
+        expect($('.aru-url').getAttribute('href')).toBe('https://fccn.pt/?a=1&b="2"');
+        expect($('.aru-url').getAttribute('title')).toBe('https://fccn.pt/?a=1&b="2"');
+        expect($('.aru-url').textContent).toBe('https://fccn.pt/?a=1&b="2"');
+        expect($('.aru-date').textContent).toBe('1 January 00h00, 2020');
+    });
+
+    it('shows a capture without a date when none is given', async () => {
+        await page({ capture: { url: 'https://fccn.pt/' } });
+
+        expect($('.aru-url').textContent).toBe('https://fccn.pt/');
+        expect($('.aru-date')).toBeNull();
+    });
+
+    it('has no link in a capture without a URL', async () => {
+        await page({ capture: { url: '', date: '' } });
+
+        expect($('.aru-url').hasAttribute('href')).toBe(false);
+    });
+
+    it.each([
+        ['site-header-archivepagenow', ['Archiving...', 'Conclude']],
+        ['site-header-complete-page', ['Completing...']],
+    ])('puts the %s partial at the end of the bar', async (barEnd, items) => {
+        await page({ capture: { url: 'https://fccn.pt/' }, barEnd });
+
+        const end = [...document.querySelectorAll('.aru-capture ~ *')];
+        expect(end.map((el) => el.textContent.trim())).toEqual(items);
+    });
+
     it('renders an empty options menu for a script to fill in', async () => {
         await page({ optionsMenu: true });
 

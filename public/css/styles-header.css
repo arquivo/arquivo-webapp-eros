@@ -10,26 +10,6 @@ header {
   text-align: center;
 }
 
-/* default status for menu overlay */
-
-header a#logo-arquivo-link:hover {
-  background-color: transparent;
-}
-
-header button#nav-options-right-button {
-  display: block;
-  position: absolute;
-  right: 10px;
-  width: 66px;
-  height: 31px;
-  font-size: 0.75em;
-  border-radius: 5px;
-}
-
-header img#logo-arquivo {
-  width: 200px;
-}
-
 /* Header container wrap */
 section.header-content-container {
   margin: 65px auto 0 auto;
