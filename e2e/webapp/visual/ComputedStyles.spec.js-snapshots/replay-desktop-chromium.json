@@ -238,7 +238,6 @@
   "border-left-color": "rgba(0, 0, 0, 0)",
   "border-left-style": "solid",
   "border-left-width": "5px",
-  "margin-top": "1px",
   "display": "block"
  },
  "html.aru > body > div#replay-ui.aru-root > nav.aru-versions:nth-of-type(3) > section > ul.replay-accordion.show > li:nth-of-type(2) > ul.replay-accordion.show": {
@@ -272,7 +271,6 @@
   "border-left-color": "rgba(0, 0, 0, 0)",
   "border-left-style": "solid",
   "border-left-width": "5px",
-  "margin-top": "1px",
   "display": "block"
  },
  "html.aru > body > div#replay-ui.aru-root > nav.aru-versions:nth-of-type(3) > section > ul.replay-accordion.show > li:nth-of-type(2) > ul.replay-accordion.show > li > ul.replay-accordion.show": {
@@ -322,7 +320,6 @@
   "border-left-color": "rgba(0, 0, 0, 0)",
   "border-left-style": "solid",
   "border-left-width": "5px",
-  "margin-top": "6px",
   "display": "block"
  },
  "html.aru > body > div#replay-ui.aru-root > nav.aru-versions:nth-of-type(3) > section > ul.replay-accordion.show > li:nth-of-type(4)": {
@@ -351,7 +348,6 @@
   "border-left-color": "rgba(0, 0, 0, 0)",
   "border-left-style": "solid",
   "border-left-width": "5px",
-  "margin-top": "6px",
   "display": "block"
  },
  "html.aru > body > div#replay-ui.aru-root > nav.aru-versions:nth-of-type(3) > section > ul.replay-accordion.show > li:nth-of-type(5)": {
@@ -380,7 +376,6 @@
   "border-left-color": "rgba(0, 0, 0, 0)",
   "border-left-style": "solid",
   "border-left-width": "5px",
-  "margin-top": "6px",
   "display": "block"
  },
  "html.aru > body > div#replay-ui.aru-root > nav.aru-versions:nth-of-type(3) > section > ul.replay-accordion.show > li:nth-of-type(6)": {
@@ -409,7 +404,6 @@
   "border-left-color": "rgba(0, 0, 0, 0)",
   "border-left-style": "solid",
   "border-left-width": "5px",
-  "margin-top": "6px",
   "display": "block"
  },
  "html.aru > body > iframe#replay_iframe.aru-frame": {

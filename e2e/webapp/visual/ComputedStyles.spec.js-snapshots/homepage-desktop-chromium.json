@@ -94,8 +94,8 @@
  },
  "html > body#homepage.homepage-cl > section.header-content-container": {
   "margin-top": "65px",
-  "margin-right": "150px",
-  "margin-left": "150px",
+  "margin-right": "auto",
+  "margin-left": "auto",
   "padding-right": "10px",
   "padding-left": "10px"
  },
@@ -113,6 +113,8 @@
   "visibility": "collapse"
  },
  "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > form#search-form": {
+  "margin-right": "auto",
+  "margin-left": "auto",
   "display": "flex"
  },
  "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > form#search-form > span.search-input-button": {
@@ -123,7 +125,7 @@
   "display": "flex"
  },
  "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > form#search-form > span.search-input-button > input#submit-search-input:nth-of-type(1)": {
-  "background-image": "url(\"http://localhost:3000/img/magnifier.svg\")",
+  "background-image": "url(\"/img/magnifier.svg\")",
   "border-top-color": "rgb(184, 184, 184)",
   "border-top-style": "solid",
   "border-top-width": "1px",
@@ -194,7 +196,9 @@
   "visibility": "collapse"
  },
  "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container": {
+  "margin-right": "auto",
   "margin-bottom": "20px",
+  "margin-left": "auto",
   "padding-top": "38px",
   "padding-bottom": "28px"
  },
@@ -205,7 +209,7 @@
  },
  "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container > ul#date-container-start:nth-of-type(1)": {
   "color": "rgb(255, 255, 255)",
-  "background-image": "url(\"http://localhost:3000/img/calendar.svg\")",
+  "background-image": "url(\"/img/calendar.svg\")",
   "font-size": "13.5px",
   "line-height": "13.5px",
   "margin-top": "0px",
@@ -259,8 +263,8 @@
   "font-family": "Arial, sans-serif",
   "font-size": "11px",
   "line-height": "normal",
-  "margin-right": "8.70312px",
-  "margin-left": "8.6875px",
+  "margin-right": "auto",
+  "margin-left": "auto",
   "padding-top": "3px",
   "padding-right": "0px",
   "padding-bottom": "0px",
@@ -275,7 +279,9 @@
   "border-bottom-right-radius": "3px",
   "border-bottom-left-radius": "3px",
   "font-family": "Arial, Helvetica, sans-serif",
+  "margin-top": "auto",
   "margin-right": "76px",
+  "margin-bottom": "auto",
   "margin-left": "76px"
  },
  "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container > div#slider-range.ui-slider.ui-corner-all.ui-slider-horizontal.ui-widget.ui-widget-content > div.ui-slider-range.ui-corner-all.ui-widget-header": {
@@ -338,7 +344,7 @@
  },
  "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container > ul#date-container-end:nth-of-type(2)": {
   "color": "rgb(255, 255, 255)",
-  "background-image": "url(\"http://localhost:3000/img/calendar.svg\")",
+  "background-image": "url(\"/img/calendar.svg\")",
   "font-size": "13.5px",
   "line-height": "13.5px",
   "margin-top": "0px",
@@ -392,8 +398,8 @@
   "font-family": "Arial, sans-serif",
   "font-size": "11px",
   "line-height": "normal",
-  "margin-right": "8.70312px",
-  "margin-left": "8.6875px",
+  "margin-right": "auto",
+  "margin-left": "auto",
   "padding-top": "3px",
   "padding-right": "0px",
   "padding-bottom": "0px",
@@ -402,7 +408,9 @@
  },
  "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > section#search-tools-buttons:nth-of-type(1)": {
   "margin-top": "23px",
+  "margin-right": "auto",
   "margin-bottom": "5px",
+  "margin-left": "auto",
   "display": "flex"
  },
  "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > section#search-tools-buttons:nth-of-type(1) > h4": {
@@ -531,12 +539,14 @@
   "display": "block"
  },
  "html > body#homepage.homepage-cl > main#main-content": {
-  "margin-right": "150px",
+  "margin-right": "auto",
   "margin-bottom": "50px",
-  "margin-left": "150px",
+  "margin-left": "auto",
   "display": "flex"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl": {
+  "margin-right": "auto",
+  "margin-left": "auto",
   "padding-right": "10px",
   "padding-left": "10px",
   "display": "flex"
@@ -698,7 +708,7 @@
   "opacity": "0.65",
   "margin-top": "0px",
   "margin-bottom": "0px",
-  "padding-left": "127.781px"
+  "padding-left": "30%"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-suggest:nth-of-type(4) > figure > a > img.card": {
   "border-top-left-radius": "5px",
@@ -760,7 +770,7 @@
   "opacity": "0.65",
   "margin-top": "0px",
   "margin-bottom": "0px",
-  "padding-left": "127.781px"
+  "padding-left": "30%"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-archivepagenow:nth-of-type(5) > figure > a > img.card": {
   "border-top-left-radius": "5px",
@@ -822,7 +832,7 @@
   "opacity": "0.65",
   "margin-top": "0px",
   "margin-bottom": "0px",
-  "padding-left": "127.781px"
+  "padding-left": "30%"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-news:nth-of-type(6) > figure > a > img.card": {
   "border-top-left-radius": "5px",
@@ -884,7 +894,7 @@
   "opacity": "0.65",
   "margin-top": "0px",
   "margin-bottom": "0px",
-  "padding-left": "127.781px"
+  "padding-left": "30%"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-training:nth-of-type(7) > figure > a > img.card": {
   "border-top-left-radius": "5px",
@@ -946,7 +956,7 @@
   "opacity": "0.65",
   "margin-top": "0px",
   "margin-bottom": "0px",
-  "padding-left": "127.781px"
+  "padding-left": "30%"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-example-preserved-pages:nth-of-type(8) > figure > a > img.card": {
   "border-top-left-radius": "5px",
@@ -1008,7 +1018,7 @@
   "opacity": "0.65",
   "margin-top": "0px",
   "margin-bottom": "0px",
-  "padding-left": "127.781px"
+  "padding-left": "30%"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-themed-exhibitions:nth-of-type(9) > figure > a > img.card": {
   "border-top-left-radius": "5px",
@@ -1070,7 +1080,7 @@
   "opacity": "0.65",
   "margin-top": "0px",
   "margin-bottom": "0px",
-  "padding-left": "127.781px"
+  "padding-left": "30%"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-arquivo404:nth-of-type(10) > figure > a > img.card": {
   "border-top-left-radius": "5px",
@@ -1132,7 +1142,7 @@
   "opacity": "0.65",
   "margin-top": "0px",
   "margin-bottom": "0px",
-  "padding-left": "127.781px"
+  "padding-left": "30%"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-memorial:nth-of-type(11) > figure > a > img.card": {
   "border-top-left-radius": "5px",
@@ -1194,7 +1204,7 @@
   "opacity": "0.65",
   "margin-top": "0px",
   "margin-bottom": "0px",
-  "padding-left": "127.781px"
+  "padding-left": "30%"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-publications:nth-of-type(12) > figure > a > img.card": {
   "border-top-left-radius": "5px",
@@ -1209,8 +1219,8 @@
   "padding-top": "50px"
  },
  "html > body#homepage.homepage-cl > footer > section#important-info:nth-of-type(1)": {
-  "margin-right": "132px",
-  "margin-left": "132px",
+  "margin-right": "auto",
+  "margin-left": "auto",
   "padding-right": "28px",
   "padding-left": "28px",
   "display": "flex"
@@ -1423,6 +1433,8 @@
  "html > body#homepage.homepage-cl > footer > section#institutional:nth-of-type(2)": {
   "background-color": "rgb(240, 240, 240)",
   "margin-top": "50px",
+  "margin-right": "auto",
+  "margin-left": "auto",
   "padding-top": "40px",
   "padding-bottom": "40px"
  },
@@ -1438,9 +1450,9 @@
  },
  "html > body#homepage.homepage-cl > footer > section#institutional:nth-of-type(2) > a > img": {
   "margin-top": "10px",
-  "margin-right": "64px",
+  "margin-right": "5%",
   "margin-bottom": "10px",
-  "margin-left": "64px"
+  "margin-left": "5%"
  },
  "html > body#homepage.homepage-cl > div#modal:nth-of-type(3)": {}
 }

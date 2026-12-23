@@ -23,6 +23,7 @@ both start the app there.
 | `npm run ci`                    | `test:coverage`, `test:a11y`                                       |
 | `npm run ci:all`                | `ci`, `test:smoke`, `test:e2e`                                     |
 | `npm run test:a11y:contrast`    | Colour-contrast checks only, on `chromium`                         |
+| `npm run test:visual`           | Style snapshots only, on `chromium`                                |
 | `npm run test:smoke`            | Starts the app and checks that `/` responds, then stops it         |
 | `npm run test:e2e`              | E2E suite on all 5 browser projects                                |
 | `npm run test:e2e:desktop`      | E2E on `chromium`, `firefox`, `webkit`                             |
@@ -60,23 +61,18 @@ contrast (SC 1.4.3). `test:a11y:contrast` covers that with `@axe-core/playwright
 (`e2e/webapp/accessibility/ColorContrastTest.spec.js`), auditing each page after its results are rendered.
 It needs the Playwright setup described below.
 
-## Computed-Style Snapshot
+## Style Snapshots
 
 ```bash
-# Part of the E2E suite (the playwright job in .github/workflows/ci.yml); on its own:
-npx playwright test e2e/webapp/visual --project=chromium
+# Computed styles and stylesheet rules of the snapshot pages, on chromium (part of the E2E suite,
+# so the playwright job in .github/workflows/e2e.yml runs them)
+npm run test:visual
 
-# Also save full-page screenshots of every audited page, desktop and mobile, in test-results/screenshots/
-SCREENSHOTS=1 npx playwright test e2e/webapp/visual --project=chromium
+# Also save full-page screenshots of every snapshot page, desktop and mobile, in test-results/screenshots/
+SCREENSHOTS=1 npm run test:visual
 ```
 
-`e2e/webapp/visual/ComputedStyles.spec.js` reads the computed colours, fonts, borders, radii, shadows
-and spacing of every element of the pages the colour-contrast spec audits (`e2e/audited-pages.js`), at a
-desktop and a mobile viewport, and compares them with the JSON snapshots in
-`e2e/webapp/visual/ComputedStyles.spec.js-snapshots/`. It checks that a stylesheet change meant to
-change nothing on screen, such as moving hard-coded values to the theme tokens, changes no value. It runs
-on `chromium` only. Update the snapshots (`--update-snapshots`) only in a change that means to change how a
-page looks, and say in it which values changed and why: see [docs/themes.md](docs/themes.md#the-computed-style-snapshot).
+What they check, and when updating the snapshots is right: [docs/themes.md](docs/themes.md#the-style-snapshots).
 
 ## End-to-End Tests (Playwright)
 

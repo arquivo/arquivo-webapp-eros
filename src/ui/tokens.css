@@ -33,7 +33,7 @@
   /* Text */
   --aru-color-text-emphasis: #333;
   --aru-color-text-hint: #555;
-  --aru-color-placeholder: #999;
+  --aru-color-datepicker-prompt: #999;
   --aru-color-link-hover: #00294c;
   --aru-color-link-pressed: hsl(207deg 75% 72%);
 
@@ -119,9 +119,9 @@
   --aru-color-versions-hover-text: #224d75;
   --aru-color-versions-selected-bg: #00324b;
   --aru-color-versions-pressed-bg: #00294c;
-  --aru-color-table-text: #00294c;
-  --aru-color-version-bg: #e3ecf3;
-  --aru-color-version-outline: #cccccc8a;
+  --aru-color-versions-table-text: #00294c;
+  --aru-color-versions-table-link-bg: #e3ecf3;
+  --aru-color-versions-table-link-outline: #cccccc8a;
 
   /* Homepage cards, ArchivePageNow and the tool pages */
   --aru-font-family-card: Roboto, sans-serif;

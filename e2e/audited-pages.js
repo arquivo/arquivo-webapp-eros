@@ -1,13 +1,14 @@
 'use strict';
 
-// The pages audited by the colour-contrast spec (e2e/webapp/accessibility) and the
-// computed-style snapshot (e2e/webapp/visual). Result pages are audited after their
-// results are fetched and rendered client side: `ready` is an element that is there
-// once they are, in the given `readyState` (visible by default).
+// The pages audited by the colour-contrast spec (e2e/webapp/accessibility). Result
+// pages are audited after their results are fetched and rendered client side:
+// `ready` is an element that is there once they are, in the given `readyState`
+// (visible by default).
 const AUDITED_PAGES = [
     { name: 'homepage', path: '/' },
-    { name: 'page search landing', path: '/pages' },
-    { name: 'image search landing', path: '/images' },
+    // /pages and /images render the homepage.
+    { name: 'page search landing', path: '/pages', sameAsHomepage: true },
+    { name: 'image search landing', path: '/images', sameAsHomepage: true },
     { name: 'page search results', path: '/page/search?q=fccn', ready: '.page-search-result' },
     { name: 'image search results', path: '/image/search?q=fccn', ready: '.image-card' },
     { name: 'URL search results', path: '/url/search?q=fccn.pt', ready: '.menu-pages-replay-year' },
@@ -18,7 +19,16 @@ const AUDITED_PAGES = [
     { name: 'replay', path: '/wayback/20150615120000/http://www.fccn.pt/', ready: '.aru-versions .date-selected', readyState: 'attached' },
 ];
 
-// Opens an audited page and waits until it is ready.
+// The pages of the style snapshots (e2e/webapp/visual): the audited pages, once each,
+// and the pages with stylesheets of their own.
+const SNAPSHOT_PAGES = [
+    ...AUDITED_PAGES.filter((page) => !page.sameAsHomepage),
+    { name: 'not found', path: '/no-such-page' },
+    { name: 'archive page now recording', path: '/services/archivepagenow/save?url=http://www.fccn.pt/' },
+    { name: 'complete page', path: '/services/complete-page?url=http://www.fccn.pt/&timestamp=20150615120000' },
+];
+
+// Opens a page and waits until it is ready.
 async function openAuditedPage(page, { path, ready, readyState = 'visible' }) {
     await page.goto(path);
     if (ready) {
@@ -26,4 +36,4 @@ async function openAuditedPage(page, { path, ready, readyState = 'visible' }) {
     }
 }
 
-module.exports = { AUDITED_PAGES, openAuditedPage };
+module.exports = { AUDITED_PAGES, SNAPSHOT_PAGES, openAuditedPage };

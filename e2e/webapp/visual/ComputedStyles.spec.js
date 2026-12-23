@@ -3,18 +3,12 @@
 const path = require('node:path');
 const { devices } = require('@playwright/test');
 const { test, expect } = require('../../fixtures');
-const { AUDITED_PAGES, openAuditedPage } = require('../../audited-pages');
+const { SNAPSHOT_PAGES, openAuditedPage } = require('../../audited-pages');
 
-// The computed styles of every element of the audited pages (e2e/audited-pages.js),
-// at a desktop and a mobile viewport, compared with the snapshots committed next to
-// this file. It checks that a change to the stylesheets that is meant to change
-// nothing on screen (such as moving hard-coded values to the theme tokens of
-// src/ui/tokens.css) leaves every colour, font, border, radius, shadow and spacing as
-// it was. Layout geometry is left out, because it depends on how the machine renders
-// text. docs/themes.md describes when the snapshots may be updated.
-//
-// With SCREENSHOTS=1, it also saves a full-page screenshot of each page under
-// test-results/screenshots/, without comparing it with anything.
+// The computed styles of every rendered element of the snapshot pages, at a desktop
+// and a mobile viewport, compared with the JSON snapshots next to this file. What it
+// sees and when the snapshots may be updated: docs/themes.md. With SCREENSHOTS=1 it
+// also saves a full-page screenshot of each page in test-results/screenshots/.
 
 // Properties a theme token can affect, directly or through inheritance.
 const PROPERTIES = [
@@ -55,12 +49,13 @@ const CURRENT_COLOR = [
 
 /**
  * Runs in the page. Returns { "<element path>": { property: value } } for every
- * rendered element and ::before/::after, in document order. Each element lists the
- * properties whose computed value differs from where it comes from: the parent's value
- * for an inherited property, the element's own colour for a property that follows it,
- * and otherwise the browser's default for that kind of element. Any change of a
- * computed value therefore changes the result. Elements with display: none are left
- * out with their content, and so is the content of iframes (archived pages, embeds).
+ * rendered element and ::before/::after, in document order, with the values that differ
+ * from where they come from: the parent's value for an inherited property, the
+ * element's own colour for a property that follows it, and otherwise the browser's
+ * default for that kind of element. Margins and paddings are computed values from the
+ * Typed OM (`auto`, not the pixels it resolves to), and are left out for
+ * ::before/::after, which have no Typed OM. Elements with display: none are left out
+ * with their content, and so is the content of iframes.
  */
 async function collectStyles({ properties, inherited, currentColor }) {
     // Animations and transitions end where they would stop; endless ones go back to
@@ -74,7 +69,16 @@ async function collectStyles({ properties, inherited, currentColor }) {
     }
 
     const SKIP = new Set(['head', 'script', 'style', 'link', 'meta', 'title', 'noscript', 'template']);
-    const read = (style) => Object.fromEntries(properties.map((property) => [property, style.getPropertyValue(property)]));
+    const BOX = /^(margin|padding)-/;
+    // An element's values, or a pseudo-element's when there is no element.
+    const read = (style, element) => {
+        const typed = element?.computedStyleMap();
+        return Object.fromEntries(properties
+            .filter((property) => typed || !BOX.test(property))
+            .map((property) => [property, typed && BOX.test(property)
+                ? typed.get(property).toString()
+                : style.getPropertyValue(property).replaceAll(location.origin, '')]));
+    };
 
     const name = (element) => {
         let text = element.localName;
@@ -100,7 +104,7 @@ async function collectStyles({ properties, inherited, currentColor }) {
         if (style.display === 'none') {
             return;
         }
-        const item = { key: parent ? `${parent.key} > ${name(element)}` : name(element), element, parent, values: read(style) };
+        const item = { key: parent ? `${parent.key} > ${name(element)}` : name(element), element, parent, values: read(style, element) };
         found.push(item);
         for (const pseudo of ['::before', '::after']) {
             const pseudoStyle = getComputedStyle(element, pseudo);
@@ -135,7 +139,7 @@ async function collectStyles({ properties, inherited, currentColor }) {
                 probe = element ? blank.createElementNS(element.namespaceURI, element.localName) : blank.createElement('span');
                 blank.body.append(probe);
             }
-            defaults.set(kind, read(frame.contentWindow.getComputedStyle(probe)));
+            defaults.set(kind, read(frame.contentWindow.getComputedStyle(probe), element && probe));
         }
         return defaults.get(kind);
     };
@@ -165,7 +169,7 @@ for (const [viewportName, options] of Object.entries(VIEWPORTS)) {
     test.describe(viewportName, () => {
         test.use(options);
 
-        for (const audited of AUDITED_PAGES) {
+        for (const audited of SNAPSHOT_PAGES) {
             test(`${audited.name} (${audited.path}) keeps its computed styles`, async ({ page }, testInfo) => {
                 const file = `${slug(audited.name)}-${viewportName}`;
                 await page.clock.install({ time: NOW });

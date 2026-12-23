@@ -103,16 +103,22 @@
   "margin-bottom": "0px"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > section.header-content-container": {
-  "margin-top": "-5px",
+  "margin-top": "65px",
+  "margin-right": "auto",
+  "margin-left": "auto",
   "padding-right": "10px",
   "padding-left": "10px"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content": {
+  "margin-right": "auto",
   "margin-bottom": "80px",
+  "margin-left": "auto",
   "display": "flex"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container": {
   "margin-top": "40px",
+  "margin-right": "auto",
+  "margin-left": "auto",
   "padding-right": "10px",
   "padding-left": "10px"
  },
@@ -122,7 +128,6 @@
   "visibility": "collapse"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form": {
-  "padding-top": "50px",
   "display": "flex"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset": {
@@ -289,7 +294,7 @@
   "font-weight": "700"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > section#search-tools-date-slider:nth-of-type(1)": {
-  "margin-top": "8.5px",
+  "margin-top": "10px",
   "margin-bottom": "10px",
   "display": "flex"
  },
@@ -299,9 +304,10 @@
   "visibility": "collapse"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > section#search-tools-date-slider:nth-of-type(1) > section#slider-range-container": {
+  "margin-right": "auto",
   "margin-bottom": "20px",
+  "margin-left": "auto",
   "padding-top": "38px",
-  "padding-right": "5px",
   "padding-bottom": "28px"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > section#search-tools-date-slider:nth-of-type(1) > section#slider-range-container > h4": {
@@ -311,7 +317,7 @@
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > section#search-tools-date-slider:nth-of-type(1) > section#slider-range-container > ul#date-container-start:nth-of-type(1)": {
   "color": "rgb(255, 255, 255)",
-  "background-image": "url(\"http://localhost:3000/img/calendar.svg\")",
+  "background-image": "url(\"/img/calendar.svg\")",
   "font-size": "13.5px",
   "line-height": "13.5px",
   "margin-top": "0px",
@@ -369,8 +375,8 @@
   "font-family": "Arial, sans-serif",
   "font-size": "11px",
   "line-height": "normal",
-  "margin-right": "8.70312px",
-  "margin-left": "8.6875px",
+  "margin-right": "auto",
+  "margin-left": "auto",
   "padding-top": "3px",
   "padding-right": "0px",
   "padding-bottom": "0px",
@@ -385,7 +391,9 @@
   "border-bottom-right-radius": "3px",
   "border-bottom-left-radius": "3px",
   "font-family": "Arial, Helvetica, sans-serif",
+  "margin-top": "auto",
   "margin-right": "76px",
+  "margin-bottom": "auto",
   "margin-left": "76px"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > section#search-tools-date-slider:nth-of-type(1) > section#slider-range-container > div#slider-range.ui-slider.ui-corner-all.ui-slider-horizontal.ui-widget.ui-widget-content > div.ui-slider-range.ui-corner-all.ui-widget-header": {
@@ -419,7 +427,7 @@
   "border-bottom-left-radius": "10px",
   "box-shadow": "rgba(0, 0, 0, 0) 0px 4px 5px -2px",
   "margin-top": "2px",
-  "margin-left": "-6px",
+  "margin-left": "-1px",
   "display": "block"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > section#search-tools-date-slider:nth-of-type(1) > section#slider-range-container > div#slider-range.ui-slider.ui-corner-all.ui-slider-horizontal.ui-widget.ui-widget-content > span.ui-slider-handle.ui-corner-all.ui-state-default:nth-of-type(2)": {
@@ -448,7 +456,7 @@
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > section#search-tools-date-slider:nth-of-type(1) > section#slider-range-container > ul#date-container-end:nth-of-type(2)": {
   "color": "rgb(255, 255, 255)",
-  "background-image": "url(\"http://localhost:3000/img/calendar.svg\")",
+  "background-image": "url(\"/img/calendar.svg\")",
   "font-size": "13.5px",
   "line-height": "13.5px",
   "margin-top": "0px",
@@ -506,8 +514,8 @@
   "font-family": "Arial, sans-serif",
   "font-size": "11px",
   "line-height": "normal",
-  "margin-right": "8.70312px",
-  "margin-left": "8.6875px",
+  "margin-right": "auto",
+  "margin-left": "auto",
   "padding-top": "3px",
   "padding-right": "0px",
   "padding-bottom": "0px",
@@ -526,7 +534,9 @@
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > table#table-format": {
   "background-color": "rgb(255, 255, 255)",
   "margin-top": "10px",
-  "margin-bottom": "25px"
+  "margin-right": "auto",
+  "margin-bottom": "25px",
+  "margin-left": "auto"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > table#table-format > tbody": {
   "color": "rgb(0, 41, 76)",
@@ -1076,6 +1086,8 @@
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > select#number-of-results-pages:nth-of-type(3) > option:nth-of-type(7)": {},
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > select#number-of-results-pages:nth-of-type(3) > option:nth-of-type(8)": {},
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > section.navigation-tools:nth-of-type(2)": {
+  "margin-right": "auto",
+  "margin-left": "auto",
   "display": "flex"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > section.navigation-tools:nth-of-type(2) > h3": {
@@ -1114,10 +1126,11 @@
  "html > body#pages-advanced-search.pages-advanced-search-cl > footer": {
   "color": "rgb(68, 68, 68)",
   "background-color": "rgb(3, 63, 114)",
-  "padding-top": "28px"
+  "padding-top": "50px"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > footer > section#important-info:nth-of-type(1)": {
-  "margin-right": "-56px",
+  "margin-right": "auto",
+  "margin-left": "auto",
   "padding-right": "28px",
   "padding-left": "28px",
   "display": "flex"
@@ -1128,13 +1141,12 @@
   "margin-bottom": "-1px",
   "margin-left": "-1px"
  },
- "html > body#pages-advanced-search.pages-advanced-search-cl > footer > section#important-info:nth-of-type(1) > section#useful-links:nth-of-type(1)": {
-  "padding-top": "12px",
-  "padding-right": "8px"
- },
+ "html > body#pages-advanced-search.pages-advanced-search-cl > footer > section#important-info:nth-of-type(1) > section#useful-links:nth-of-type(1)": {},
  "html > body#pages-advanced-search.pages-advanced-search-cl > footer > section#important-info:nth-of-type(1) > section#useful-links:nth-of-type(1) > h4": {
   "color": "rgba(255, 255, 255, 0.92)",
-  "font-weight": "500",
+  "font-size": "15.2px",
+  "font-weight": "700",
+  "line-height": "15.2px",
   "margin-top": "0px",
   "margin-bottom": "0px",
   "padding-bottom": "14px"
@@ -1180,13 +1192,12 @@
   "color": "rgba(255, 255, 255, 0.77)",
   "font-size": "12px"
  },
- "html > body#pages-advanced-search.pages-advanced-search-cl > footer > section#important-info:nth-of-type(1) > section#news:nth-of-type(2)": {
-  "padding-top": "12px",
-  "padding-right": "8px"
- },
+ "html > body#pages-advanced-search.pages-advanced-search-cl > footer > section#important-info:nth-of-type(1) > section#news:nth-of-type(2)": {},
  "html > body#pages-advanced-search.pages-advanced-search-cl > footer > section#important-info:nth-of-type(1) > section#news:nth-of-type(2) > h4": {
   "color": "rgba(255, 255, 255, 0.92)",
-  "font-weight": "500",
+  "font-size": "15.2px",
+  "font-weight": "700",
+  "line-height": "15.2px",
   "margin-top": "0px",
   "margin-bottom": "0px",
   "padding-bottom": "14px"
@@ -1232,13 +1243,12 @@
   "color": "rgba(255, 255, 255, 0.77)",
   "font-size": "12px"
  },
- "html > body#pages-advanced-search.pages-advanced-search-cl > footer > section#important-info:nth-of-type(1) > section#collaborations:nth-of-type(3)": {
-  "padding-top": "12px",
-  "padding-right": "8px"
- },
+ "html > body#pages-advanced-search.pages-advanced-search-cl > footer > section#important-info:nth-of-type(1) > section#collaborations:nth-of-type(3)": {},
  "html > body#pages-advanced-search.pages-advanced-search-cl > footer > section#important-info:nth-of-type(1) > section#collaborations:nth-of-type(3) > h4": {
   "color": "rgba(255, 255, 255, 0.92)",
-  "font-weight": "500",
+  "font-size": "15.2px",
+  "font-weight": "700",
+  "line-height": "15.2px",
   "margin-top": "0px",
   "margin-bottom": "0px",
   "padding-bottom": "14px"
@@ -1279,13 +1289,12 @@
   "color": "rgba(255, 255, 255, 0.77)",
   "font-size": "12px"
  },
- "html > body#pages-advanced-search.pages-advanced-search-cl > footer > section#important-info:nth-of-type(1) > section#help:nth-of-type(4)": {
-  "padding-top": "12px",
-  "padding-right": "8px"
- },
+ "html > body#pages-advanced-search.pages-advanced-search-cl > footer > section#important-info:nth-of-type(1) > section#help:nth-of-type(4)": {},
  "html > body#pages-advanced-search.pages-advanced-search-cl > footer > section#important-info:nth-of-type(1) > section#help:nth-of-type(4) > h4": {
   "color": "rgba(255, 255, 255, 0.92)",
-  "font-weight": "500",
+  "font-size": "15.2px",
+  "font-weight": "700",
+  "line-height": "15.2px",
   "margin-top": "0px",
   "margin-bottom": "0px",
   "padding-bottom": "14px"
@@ -1334,6 +1343,8 @@
  "html > body#pages-advanced-search.pages-advanced-search-cl > footer > section#institutional:nth-of-type(2)": {
   "background-color": "rgb(240, 240, 240)",
   "margin-top": "50px",
+  "margin-right": "auto",
+  "margin-left": "auto",
   "padding-top": "40px",
   "padding-bottom": "40px"
  },
@@ -1349,9 +1360,9 @@
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > footer > section#institutional:nth-of-type(2) > a > img": {
   "margin-top": "10px",
-  "margin-right": "20.5938px",
+  "margin-right": "5%",
   "margin-bottom": "10px",
-  "margin-left": "20.5938px"
+  "margin-left": "5%"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > div#modal:nth-of-type(3)": {}
 }

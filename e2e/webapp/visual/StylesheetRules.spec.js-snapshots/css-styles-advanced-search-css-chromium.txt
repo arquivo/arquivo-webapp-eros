@@ -1,0 +1,64 @@
+table#table-format {
+    margin-bottom: 25px;
+    margin-top: 10px;
+}
+table#table-format, table#table-format tr, table#table-format tr td {
+    background-color: rgb(255, 255, 255);
+    border: 0px;
+    vertical-align: middle;
+}
+table#table-format tr td:nth-child(2n+1) {
+    width: 21px;
+}
+table#table-format tr {
+    line-height: 25px;
+}
+table#table-format tbody {
+    cursor: auto;
+}
+table#table-format tr td input {
+    position: relative;
+    top: -2px;
+}
+body#pages-advanced-search #slider-range-container, body#images-advanced-search #slider-range-container {
+    margin: 0px auto 20px;
+}
+body#pages-advanced-search label, body#images-advanced-search label {
+    visibility: visible;
+    height: auto;
+    width: auto;
+}
+section.form-container small a {
+    color: rgb(28, 117, 192);
+    text-decoration: underline;
+}
+section.form-container small a:hover, section.form-container small a:focus {
+    color: rgb(0, 41, 76);
+}
+body#pages-advanced-search main#main-content, body#images-advanced-search main#main-content {
+    margin-bottom: 80px;
+}
+form.advanced-search-form section.navigation-tools {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    border-width: medium;
+    border-style: none;
+    border-color: currentcolor;
+    border-image: none;
+}
+@media (max-width: 415px) {
+    form#advanced-search-form-pages {
+        padding-top: 50px;
+    }
+    @media (width: 280px) and (height: 653px) {
+        form#advanced-search-form-pages {
+            padding-top: 90px;
+        }
+    }
+    @media (min-width: 0px) and (max-width: 279px) {
+        form#advanced-search-form-pages, form#advanced-search-form-images {
+            padding-top: 90px;
+        }
+    }
+}

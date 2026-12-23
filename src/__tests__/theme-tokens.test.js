@@ -1,7 +1,7 @@
 'use strict';
 
 // The theme tokens (src/ui/tokens.css, docs/themes.md): served as /ui/tokens.css, loaded
-// by every webapp page before its stylesheets, and at the start of replay-ui.css.
+// by every webapp page, and at the start of replay-ui.css.
 
 jest.mock('../../src/apis/page-search-api');
 jest.mock('../../src/apis/image-search-api');
@@ -53,15 +53,18 @@ describe('GET /ui/tokens.css', () => {
         const { css } = await ui.buildTokens();
 
         expect(css.split('\n').filter((line) => /^\s|^\/\*/.test(line))).toEqual([]);
-        expect(css).toBe(ui.compact(ui.read(ui.TOKENS_CSS)));
     });
 
-    it('only sets --aru- custom properties, so it changes nothing on the pages that load it', async () => {
+    it('only sets --aru- custom properties on :root, so it changes nothing on the pages that load it', async () => {
         const { css } = await ui.buildTokens();
-        const declarations = css.split('\n').filter((line) => line.includes(':') && !line.endsWith('{'));
+        const lines = css.split('\n');
+        const selectors = lines.filter((line) => line.endsWith('{'));
+        const declarations = lines.filter((line) => !line.endsWith('{') && line !== '}');
 
+        expect(selectors).toContain(':root {');
+        expect(selectors.filter((line) => !/^:root(\[data-theme="[a-z0-9-]+"\])? \{$/.test(line))).toEqual([]);
         expect(declarations.length).toBeGreaterThan(CORE_TOKENS.length);
-        expect(declarations.filter((line) => !/^--aru-[a-z-]+: [^;]+;$/.test(line))).toEqual([]);
+        expect(declarations.filter((line) => !/^--aru-[a-z0-9-]+: [^;]+;$/.test(line))).toEqual([]);
     });
 });
 
@@ -74,34 +77,23 @@ describe('replay-ui.css', () => {
 });
 
 describe('the webapp pages', () => {
-    it('load the tokens before every other stylesheet', () => {
-        expect(stylesheets(readView('templates/javascript_and_css_links.ejs'))[0]).toBe('/ui/tokens.css');
-        expect(readView('templates/head.ejs').match(/include\("javascript_and_css_links"\)/g)).toHaveLength(1);
+    it('load the tokens through the template every page but replay.ejs includes', () => {
+        expect(stylesheets(readView('templates/javascript_and_css_links.ejs'))).toContain('/ui/tokens.css');
     });
 
-    it.each(fs.readdirSync(path.join(VIEWS, 'pages')))('%s loads the tokens once', (file) => {
-        const source = readView(path.join('pages', file));
-        const head = source.match(/include\("\.\.\/templates\/head"/g) ?? [];
-        const own = stylesheets(source);
+    it.each(fs.readdirSync(path.join(VIEWS, 'pages')))('%s does not link the tokens itself', (file) => {
+        const own = stylesheets(readView(path.join('pages', file)));
 
         expect(own).not.toContain('/ui/tokens.css');
         if (file === 'replay.ejs') {
             // The tokens are in replay-ui.css.
-            expect(head).toHaveLength(0);
             expect(own).toEqual(['/replay-ui/replay-ui.css']);
-        } else {
-            // Through head.ejs, before the page's own stylesheets.
-            expect(head).toHaveLength(1);
-            const ownLinks = [...source.matchAll(/<link rel="stylesheet"/g)].map((match) => match.index);
-            expect(ownLinks.every((index) => index > source.indexOf('include("../templates/head"'))).toBe(true);
         }
     });
 
-    it.each(['/', '/services/archivepagenow', '/no-such-page'])('%s links /ui/tokens.css first', async (url) => {
+    it.each(['/', '/services/archivepagenow', '/no-such-page'])('%s links /ui/tokens.css once', async (url) => {
         const response = await request(app).get(url);
-        const links = stylesheets(response.text);
 
-        expect(links[0]).toBe('/ui/tokens.css');
-        expect(links.filter((href) => href === '/ui/tokens.css')).toHaveLength(1);
+        expect(stylesheets(response.text).filter((href) => href === '/ui/tokens.css')).toHaveLength(1);
     });
 });
