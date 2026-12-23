@@ -38,8 +38,6 @@ if (app.get('env') !== 'production') {
     app.use(require('./src/utils/dev-cors'));
 }
 
-// Multipart bodies are only parsed on the Citation Saver POST (src/router.js, #177).
-
 app.use(localeMiddleware({ debug: app.get('env') !== 'production' }));
 
 app.locals.config = config;

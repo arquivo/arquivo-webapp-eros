@@ -3,7 +3,7 @@
 //
 //     const server = fakeServer();
 //     server.respond('/partials/modal-datepicker', { body: '<section>...</section>' });
-//     server.respond('/services/citationsaver', { status: 500, statusText: 'Internal Server Error' });
+//     server.respond('/services/archivepagenow', { status: 500, statusText: 'Internal Server Error' });
 //     server.respond('/x', { networkError: true });
 //     ... // run the script
 //     await flush();

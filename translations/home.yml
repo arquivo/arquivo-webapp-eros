@@ -260,25 +260,4 @@ publications:
     en: 'https://arquivo.pt/publications'
 
 
-citationsaver:
-  header:
-    pt: CitationSaver
-    en: CitationSaver
-  title: 
-    pt: Citation
-    en: Citation
-  subtitle: 
-    pt: Saver
-    en: Saver
-  text1: 
-    pt: Preserve citações para documentação online  
-    en: Preserve citations to online documentation
-  imgAlt: 
-    pt: O CitationSaver preserva o conteúdo das ligações citadas (ex. páginas web citadas num livro) para que possam ser recuperadas mais tarde a partir do Arquivo.pt. 
-    en: itationSaver preserves the content of cited links (e.g. web pages cited in a book) so that they can be later recovered from Arquivo.pt.
-  url:
-    pt: 'https://arquivo.pt/citationsaver'
-    en: 'https://arquivo.pt/citationsaver?l=en'
-
-
 # Arquivo404 https://arquivo.pt/arquivo404

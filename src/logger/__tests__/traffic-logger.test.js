@@ -38,7 +38,7 @@ describe('traffic logger', () => {
     app.use(middleware);
     const router = express.Router();
     router.get('/search', (req, res) => res.send('ok'));
-    router.post('/services/citationsaver', (req, res) => res.status(400).send('no'));
+    router.post('/services/archivepagenow', (req, res) => res.status(400).send('no'));
     router.get('/wayback/[*]/:url*', (req, res) => res.send('search'));
     router.get('/wayback/:url*', (req, res) => setTimeout(() => res.send('replay'), 5));
     router.get('/page/view/:url*', (req, res) => res.redirect('/'));
@@ -80,13 +80,13 @@ describe('traffic logger', () => {
 
   it('should not log a posted body', async () => {
     await request(app())
-      .post('/services/citationsaver')
+      .post('/services/archivepagenow')
       .type('form')
       .send({ url: 'http://example.com/private', email: 'jane.doe@example.pt' });
     await logged();
 
     expect(lines).toHaveLength(1);
-    expect(lines[0].line).toMatch(/\tPOST \/services\/citationsaver 400 \d+ms$/);
+    expect(lines[0].line).toMatch(/\tPOST \/services\/archivepagenow 400 \d+ms$/);
     expect(lines[0].line).not.toMatch(/jane|private/);
   });
 

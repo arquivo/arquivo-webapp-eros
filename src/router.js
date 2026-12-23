@@ -6,7 +6,6 @@ const searchPages = require('./search-pages.js');
 const searchImages = require('./search-images.js');
 const searchUrl = require('./search-url.js');
 const archivePageNow = require('./services-archivepagenow');
-const citationSaver = require('./services-citationsaver');
 const wayback = require('./wayback');
 const tracking = require('./tracking');
 const replayNav = require('./replay-nav');
@@ -126,12 +125,11 @@ router.get('/image/view/:url*', function (req, res) {
 // Switches to the other language and redirects back (see src/locale.js)
 router.get('/switchlang', switchLanguage);
 
-router.get('/services/citationsaver', function (req, res) {
-    res.render('pages/services-citation-saver');
-});
-
-router.post('/services/citationsaver', citationSaver.rateLimiter, citationSaver.parseUpload, function (req, res, next) {
-    citationSaver(req, res).catch(next);
+// CitationSaver was discontinued: its page and form submissions go to the short link of the
+// page that explains it, in the language of the request. 303, so a POST is followed with GET.
+router.all('/services/citationsaver', function (req, res) {
+    const target = 'https://arquivo.pt/citationsaver' + (req.getLanguage() === 'en' ? '?l=en' : '');
+    res.redirect(303, target);
 });
 
 /** Render a partial template as-is, without the page layout */

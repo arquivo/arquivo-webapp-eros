@@ -156,13 +156,6 @@ collaborate:
     url:
       pt: https://arquivo.pt/archivepagenow
       en: https://arquivo.pt/archivepagenow?l=en
-  citationsaver:
-    text:
-      pt: Preserve citações
-      en: Preserve citations
-    url:
-      pt: https://arquivo.pt/citationsaver
-      en: https://arquivo.pt/citationsaver?l=en
   open-data:
     text:
       pt: 'Dados abertos'

@@ -9,7 +9,7 @@ const globals = require('globals');
 module.exports = [
     {
         // Generated output and third-party code.
-        ignores: ['public/vendor/', 'coverage/', 'playwright-report/', 'test-results/', 'logs/', 'uploads/'],
+        ignores: ['public/vendor/', 'coverage/', 'playwright-report/', 'test-results/', 'logs/'],
     },
     {
         rules: {
