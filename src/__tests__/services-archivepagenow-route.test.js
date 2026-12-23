@@ -12,7 +12,6 @@ jest.mock('../../src/apis/suggestion-api');
 const request = require('supertest');
 const fetch = require('node-fetch');
 const app = require('../../app');
-const { translationsLoaded } = require('./helpers/citationsaver-app.cjs');
 
 // Each page is told apart by its <body> id
 const FORM_PAGE = '<body id="archivepagenow"';
@@ -20,8 +19,19 @@ const SAVE_PAGE = '<body id="archivepagenow-landing"';
 // services.archivepagenow.url in __mocks__/config.js
 const RECORDER_SRC = 'src="https://preprod.arquivo.pt/services/save/http://example.com"';
 
+// The translations load asynchronously once the app is created. Until then the pages
+// carry untranslated text, so wait for them before the first test.
+async function translationsLoaded() {
+    for (let i = 0; i < 100; i++) {
+        const res = await request(app).get('/services/archivepagenow').timeout(5000);
+        if (res.text.includes('Arquive páginas no Arquivo.pt')) return;
+        await new Promise(resolve => setTimeout(resolve, 20));
+    }
+    throw new Error('The translations did not load');
+}
+
 describe('ArchivePageNow routes', () => {
-    beforeAll(() => translationsLoaded(app));
+    beforeAll(translationsLoaded);
 
     beforeEach(() => {
         jest.clearAllMocks();

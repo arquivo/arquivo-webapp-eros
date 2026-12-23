@@ -143,7 +143,6 @@ describe('Accessibility – WCAG 2.1 AA', () => {
         it('/image/advanced/search – advanced image search', () => testA11y('/image/advanced/search'));
         it('/services/archivepagenow – archive page now form', () => testA11y('/services/archivepagenow'));
         it('/services/archivepagenow/save – form with an invalid URL error', () => testA11y('/services/archivepagenow/save?url=not%20a%20url'));
-        it('/services/citationsaver – citation saver form',    () => testA11y('/services/citationsaver'));
     });
 
     describe('Partials (mocked API responses)', () => {

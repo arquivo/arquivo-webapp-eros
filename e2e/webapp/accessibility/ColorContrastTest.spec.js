@@ -22,7 +22,6 @@ const PAGES = [
     { name: 'advanced page search', path: '/page/advanced/search' },
     { name: 'advanced image search', path: '/image/advanced/search' },
     { name: 'archive page now', path: '/services/archivepagenow' },
-    { name: 'citation saver', path: '/services/citationsaver' },
     // The versions list is hidden on narrow screens.
     { name: 'replay', path: '/wayback/20150615120000/http://www.fccn.pt/', ready: '.aru-versions .date-selected', readyState: 'attached' },
 ];

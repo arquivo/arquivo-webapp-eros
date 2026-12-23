@@ -31,12 +31,6 @@ const mockConfig = {
   'google.tagmanager.id': 'GTM-5SZHXPRP',
   'google.tagmanager.auth': '',
   'google.tagmanager.preview': '',
-  'citation.saver.google.sheet.id': '',
-  'citation.saver.max.upload.size': 100000000,
-  'citation.saver.upload.folder.path': 'uploads/CitationSaver',
-  'citation.saver.upload.temp.folder.path': '',
-  'citation.saver.rate.limit.max': '',
-  'citation.saver.rate.limit.window.ms': 900000,
   'logger.type': 'console',
   'logger.dir': 'logs/',
   'logger.level': 'info'

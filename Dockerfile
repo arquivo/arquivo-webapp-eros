@@ -37,9 +37,9 @@ RUN find /home/node/app -type f -not -path "*/node_modules/*" -exec chmod 444 {}
 
 # Create writable directories for application runtime needs
 # chmod 755: Owner can write, others can read/execute (rwxr-xr-x)
-RUN mkdir -p logs uploads && \
-    chown -R node:node /home/node/app/logs /home/node/app/uploads && \
-    chmod 755 /home/node/app/logs /home/node/app/uploads
+RUN mkdir -p logs && \
+    chown -R node:node /home/node/app/logs && \
+    chmod 755 /home/node/app/logs
 
 # Stage 3: Development image (extends dependencies)
 FROM dependencies AS development

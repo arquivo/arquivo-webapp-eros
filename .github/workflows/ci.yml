@@ -119,7 +119,7 @@ jobs:
         run: echo "SESSION_SECRET=$(openssl rand -hex 32)" >> $GITHUB_ENV
 
       - name: Create runtime mount directories
-        run: mkdir -p logs uploads && chmod 777 logs uploads
+        run: mkdir -p logs && chmod 777 logs
 
       - name: Boot production stack
         run: docker compose -f docker-compose.prod.yml up -d --build

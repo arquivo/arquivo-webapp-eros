@@ -11,11 +11,6 @@ jest.mock('../../src/apis/image-search-api');
 jest.mock('../../src/apis/cdx-api');
 jest.mock('../../src/apis/suggestion-api');
 jest.mock('../replay-nav', () => jest.fn());
-// The handler is a mock; the route's middlewares just pass the request on.
-jest.mock('../services-citationsaver', () => Object.assign(jest.fn(), {
-    rateLimiter: (req, res, next) => next(),
-    parseUpload: (req, res, next) => next(),
-}));
 
 const mockLogger = { info: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() };
 jest.mock('../logger', () => jest.fn(() => mockLogger));
@@ -23,7 +18,6 @@ jest.mock('../logger', () => jest.fn(() => mockLogger));
 const request = require('supertest');
 const loggerFactory = require('../logger');
 const replayNav = require('../replay-nav');
-const citationSaver = require('../services-citationsaver');
 const app = require('../../app');
 
 // Labels of the loggers created while loading the app, before any mock is cleared
@@ -93,7 +87,7 @@ describe('error middleware', () => {
     });
 
     it('keeps the 4xx status of a client error, with a generic message', async () => {
-        const res = await request(app).post('/services/citationsaver')
+        const res = await request(app).post('/services/archivepagenow')
             .set('Content-Type', 'application/json')
             .send('{"not json')
             .timeout(REQUEST_TIMEOUT_MS);
@@ -101,13 +95,12 @@ describe('error middleware', () => {
         expect(res.status).toBe(400);
         expect(res.text).toBe('Bad Request');
         expectNoStack(res.text);
-        expect(citationSaver).not.toHaveBeenCalled();
     });
 
     it('logs a client error at warn with only its status and name', async () => {
         // V8 quotes the start of the source in JSON.parse errors, so err.message
         // would carry raw request body text into the log.
-        await request(app).post('/services/citationsaver')
+        await request(app).post('/services/archivepagenow')
             .set('Content-Type', 'application/json')
             .send('{"bodymarker": nope}')
             .timeout(REQUEST_TIMEOUT_MS);
