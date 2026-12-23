@@ -22,9 +22,6 @@ form:
       en: The page is inaccessible. Make sure the address is correct.
       pt: A página está inacessível. Verifique se o endereço está correto.
 recorder:
-  label:
-    en: Browse to archive pages
-    pt: Navegue para ir arquivando as páginas
   saving:
     en: Archiving...
     pt: Arquivando...

@@ -2,34 +2,8 @@
 <%  searchType = 'pages';  %>
 <% } %>
 
-<!-- starts alerts -->
-<%- include("../fragments/alert-container.ejs") -%>
-<!-- ends alerts -->
-
-<header>
- 
-  <!-- Include menu button -->
-  <%- include("../menu/menu-button") -%>
-  <!-- end include menu button -->
-
-  <!-- adds logo -->
-  <%- include("logo") -%>
-  <!-- ends logo -->
-
-  <!-- Include left nav -->
-  <%- include("../menu/left_nav_menu") -%>
-  <!-- ends left nav -->
-
-  <%- include("logo-fccn") -%>
-
-  <!-- starts left, right and replay menus overlay modal -->
-  <%- include("../fragments/menus-overlay.ejs") -%>
-  <!-- ends left, right and replay menus overlay modal -->
-
-  <!-- starts white background top corner rounded shape -->
-  <div class="background-top-curve"></div>
-  <!-- ends white background top corner rounded shape -->
-</header>
+<!-- starts header -->
+<%- include('../../partials/site-header') -%>
 <!-- ends header -->
 
 <!-- starts content container -->

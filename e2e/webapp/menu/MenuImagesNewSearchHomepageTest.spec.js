@@ -7,14 +7,14 @@ const { test, expect } = require('../../fixtures');
  *
  * See MenuImagesAdvancedSearchHomepageTest.spec.js for notes on the
  * #menu-images accordion toggle needing to be opened before its nested
- * links (views/templates/menu/left_nav_menu.ejs) become clickable.
+ * links (views/partials/site-header.ejs) become clickable.
  */
 test('opens the image search page from the homepage menu', async ({ page, searchBar, menuPage }) => {
     await searchBar.goto('pt');
     await menuPage.open();
 
     // "Open images sub menu"
-    await page.locator('#menu-images a.accordion-left-menu').click();
+    await page.locator('#menu-images > button').click();
 
     // "Click new search button"
     await page.locator('#menu-images-new-search a').click();

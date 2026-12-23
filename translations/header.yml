@@ -1,9 +1,5 @@
 #translations for all headers
 alert-container:
-  accessibility:
-    title:
-      en: Notification message
-      pt: Mensagem de notificação
   url-copied:
     en: Link copied
     pt: Link copiado

@@ -6,9 +6,6 @@ popups:
     cancel:
       en: Cancel
       pt: Cancelar
-    close:
-      en: Close
-      pt: Fechar
   technical-details:
     accessibility:
       en: 'Page details'

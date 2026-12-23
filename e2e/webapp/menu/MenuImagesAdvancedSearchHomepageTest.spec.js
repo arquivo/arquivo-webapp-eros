@@ -5,18 +5,17 @@ const { test, expect } = require('../../fixtures');
 /**
  * Ported from docs/webapp/menu/MenuImagesAdvancedSearchHomepageTest.md.
  *
- * views/templates/menu/left_nav_menu.ejs: #menu-images is an accordion
- * toggle (`a.accordion-left-menu`) that expands a `ul.panel` (max-height:0
- * by default, see public/css/styles.css) containing #menu-images-advanced-search,
- * whose href is `/image/advanced/search?l=<lang>` — so the toggle must be
- * clicked first to make the nested link visible/clickable.
+ * views/partials/site-header.ejs: the button of #menu-images expands a hidden
+ * list containing #menu-images-advanced-search, whose href is
+ * `/image/advanced/search?l=<lang>`, so the button must be clicked first to
+ * make the nested link visible/clickable.
  */
 test('opens the images advanced search page from the homepage menu', async ({ page, searchBar, menuPage }) => {
     await searchBar.goto('pt');
     await menuPage.open();
 
     // "Open images sub menu"
-    await page.locator('#menu-images a.accordion-left-menu').click();
+    await page.locator('#menu-images > button').click();
 
     // "Click advanced"
     await page.locator('#menu-images-advanced-search a').click();

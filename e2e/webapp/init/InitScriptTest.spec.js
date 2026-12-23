@@ -141,7 +141,8 @@ test.describe('fixture page', () => {
         await page.goto(FIXTURE_PATH);
 
         expect(await page.evaluate(() => window.seenModal)).toEqual([['$(fn)', true], ['DOMContentLoaded', true]]);
-        await expect(page.locator('body > #modal:last-child')).toHaveAttribute('onclick', 'closeReplayRightMenuNav()');
+        await expect(page.locator('body > #modal:last-child')).toBeAttached();
+        await expect(page.locator('body > #modal:last-child')).not.toHaveAttribute('onclick');
 
         await page.locator('#blocked').click();
         expect(new URL(page.url()).hash).toBe('');

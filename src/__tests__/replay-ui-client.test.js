@@ -8,6 +8,7 @@
 // from it.
 
 const createReplayUI = require('../replay-ui/client');
+const initHeader = require('../ui/header');
 const { loadData, build } = require('../replay-ui');
 
 const PYWB = 'https://pywb.example.org';
@@ -69,7 +70,7 @@ beforeEach(() => {
     }));
     window.open = jest.fn();
     window.print = jest.fn();
-    ui = createReplayUI(data);
+    ui = createReplayUI(data, initHeader);
 });
 
 const flush = () => new Promise((resolve) => setTimeout(resolve));
@@ -96,7 +97,7 @@ describe('rendering', () => {
         expect($('.aru-date').textContent).toBe('13 October 14h56, 1996');
         expect($('.aru-menu-url').textContent).toBe(URL_SHOWN);
         expect($('.aru-logo').href).toBe(`${WEBAPP}/?l=en`);
-        expect($('.aru-logo img').src).toBe(`${WEBAPP}/img/arquivo-logo-white.svg`);
+        expect($('.aru-logo img').src).toBe(`${WEBAPP}/img/arquivo-ai2-logo-white.svg`);
         expect(document.querySelectorAll('dialog')).toHaveLength(5);
     });
 

@@ -109,10 +109,6 @@ footer section#institutional img {
     margin: 10px 5%;
 }
 
-footer section#institutional img {
-    filter: grayscale(100%);
-}
-
 footer section#institutional p {
     max-width: 960px;
     margin: 0 auto;

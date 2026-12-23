@@ -1,14 +1,14 @@
 'use strict';
 
 /**
- * Left navigation menu of the webapp pages (views/templates/menu/menu-button.ejs
- * and left_nav_menu.ejs). The replay page has its own: see ReplayUI.js.
+ * Main menu of the site header (views/partials/site-header.ejs), on the webapp
+ * pages. The replay page renders the same header: see ReplayUI.js.
  */
 class MenuPage {
     constructor(page) {
         this.page = page;
-        this.openButton = page.locator('#nav-menu-button-left');
-        this.leftNav = page.locator('#left-nav');
+        this.openButton = page.locator('.aru-menu-button');
+        this.leftNav = page.locator('#aru-main-menu');
     }
 
     async open() {

@@ -17,39 +17,27 @@
  * Framed pywb and /wayback (views/pages/replay.ejs, the reference page) both do so;
  * the init options are listed in client.js, and docs/replay-ui.md describes it all.
  *
- * replay-ui.js is client.js with the PT and EN strings (from translations/) and the
- * icons (from Font Awesome Free) it uses; comments and indentation are left out of both
- * files. Both files are built on the first request
- * and kept in memory. They are sent with an ETag and Cache-Control: no-cache, so
- * pages pick up a new deploy of the webapp on their next load.
+ * replay-ui.js is src/ui/header.js and client.js, with the site header
+ * (views/partials/site-header.ejs) rendered in PT and EN, and the strings (from
+ * translations/) and icons the client uses. replay-ui.css is src/ui/header.css and
+ * replay-ui.css. See src/ui/index.js for how they are built and served.
  */
-const fs = require('node:fs');
 const path = require('node:path');
+const ejs = require('ejs');
 const createI18n = require('i18n-node-yaml');
+const ui = require('../ui');
+const icons = require('../ui/icons');
 
 const CLIENT_FILE = path.join(__dirname, 'client.js');
 const CSS_FILE = path.join(__dirname, 'replay-ui.css');
 const TRANSLATIONS_DIR = path.join(__dirname, '..', '..', 'translations');
-const ICONS_DIR = path.join(path.dirname(require.resolve('@fortawesome/fontawesome-free/package.json')), 'svgs', 'solid');
+const VIEWS_DIR = path.join(__dirname, '..', '..', 'views');
+const HEADER_VIEW = path.join(VIEWS_DIR, 'partials', 'site-header.ejs');
 
 const LANGUAGES = { pt: 'pt_PT', en: 'en_GB' };
 
 // The client's string names and their translation keys.
 const STRINGS = {
-    menu: 'menu.button',
-    switchLanguage: 'menu.switch-language.text',
-    copyLink: 'menu.copy-link.text',
-    linkCopied: 'header.alert-container.url-copied',
-    pages: 'menu.pages.text',
-    newSearch: 'menu.pages.new-search.text',
-    advancedSearch: 'menu.pages.advanced-search.text',
-    images: 'menu.images.text',
-    newImageSearch: 'menu.images.new-search.text',
-    advancedImageSearch: 'menu.images.advanced-search.text',
-    archivePageNow: 'menu.archivepagenow.text',
-    about: 'menu.about.text',
-    aboutUrl: 'menu.about.url',
-    options: 'options.button',
     versions: 'wayback.nav-menu.versions',
     listVersions: 'wayback.options-menu.list-versions',
     searchOnSite: 'wayback.options-menu.search-on-site',
@@ -59,9 +47,11 @@ const STRINGS = {
     completePage: 'wayback.options-menu.complete-page',
     fullscreen: 'wayback.options-menu.fullscreen',
     oldBrowser: 'wayback.options-menu.replay-with-old-browser',
+    pages: 'menu.pages.text',
+    images: 'menu.images.text',
     ok: 'wayback.popups.buttons.ok',
     cancel: 'wayback.popups.buttons.cancel',
-    close: 'wayback.popups.buttons.close',
+    close: 'menu.close',
     gotIt: 'wayback.cookie-notice.close',
     technicalDetailsTitle: 'wayback.popups.technical-details.accessibility',
     screenshotTitle: 'wayback.popups.screenshot.accessibility',
@@ -84,107 +74,35 @@ const STRINGS = {
 const DATE_FIELDS = ['day', 'month', 'year', 'hours', 'minutes'];
 const MONTHS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'];
 
-// The client's icon names and their Font Awesome Free (solid) files.
-const ICONS = {
-    menu: 'bars',
-    options: 'ellipsis',
-    close: 'xmark',
-    language: 'earth-americas',
-    copy: 'copy',
-    pages: 'pager',
-    images: 'images',
-    search: 'magnifying-glass',
-    advancedSearch: 'magnifying-glass-plus',
-    archivePageNow: 'video',
-    about: 'circle-info',
-    list: 'list',
-    table: 'table',
-    camera: 'camera',
-    print: 'print',
-    completePage: 'laptop-medical',
-    fullscreen: 'maximize',
-};
-
-const ICONS_LICENSE = 'Icons: Font Awesome Free by @fontawesome - https://fontawesome.com '
-    + 'License - https://fontawesome.com/license/free (Icons: CC BY 4.0)';
-
-async function loadStrings() {
+// What createReplayUI (client.js) gets: the strings, icons and header of each language.
+async function loadData() {
     const i18n = createI18n({ translationFolder: TRANSLATIONS_DIR, locales: Object.values(LANGUAGES) });
     await i18n.ready;
     const strings = {};
+    const headers = {};
     for (const [language, locale] of Object.entries(LANGUAGES)) {
         const { t } = i18n.api(locale);
         strings[language] = Object.fromEntries(Object.entries(STRINGS).map(([name, key]) => [name, t(key)]));
         strings[language].months = MONTHS.map((month) => t('common.months.' + month));
         strings[language].date = t('common.date.long', Object.fromEntries(DATE_FIELDS.map((field) => [field, `{${field}}`])));
+        headers[language] = await ejs.renderFile(HEADER_VIEW,
+            { t, getLanguage: () => language, icon: icons.svg, optionsMenu: true, capture: true },
+            { views: [VIEWS_DIR] });
     }
-    return strings;
-}
-
-// Only the viewBox and path of each icon: the license is stated once, at the top of the file.
-function loadIcons() {
-    return Object.fromEntries(Object.entries(ICONS).map(([name, file]) => {
-        const svg = fs.readFileSync(path.join(ICONS_DIR, file + '.svg'), 'utf8');
-        const viewBox = /viewBox="([^"]+)"/.exec(svg)[1];
-        const d = /<path d="([^"]+)"/.exec(svg)[1];
-        return [name, { viewBox, d }];
-    }));
-}
-
-// Drops comment lines, blocks and indentation. Only whole-line comments are dropped,
-// so a // or /* inside a string is kept; client.js has no multi-line strings.
-function compact(source) {
-    let inBlock = false;
-    return source.split('\n').map((line) => line.trim()).filter((line) => {
-        if (inBlock) {
-            inBlock = !line.endsWith('*/');
-            return false;
-        }
-        if (line.startsWith('/*')) {
-            inBlock = !line.endsWith('*/');
-            return false;
-        }
-        return line && !line.startsWith('//');
-    }).join('\n');
-}
-
-// JSON as a script literal: < is escaped so the text never closes a <script> element.
-const scriptLiteral = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
-
-// What createReplayUI (client.js) gets.
-async function loadData() {
-    return { strings: await loadStrings(), icons: loadIcons() };
+    return { strings, icons: icons.data(), headers };
 }
 
 async function build() {
     const data = await loadData();
-    const client = compact(fs.readFileSync(CLIENT_FILE, 'utf8'));
-    const js = `/*! Arquivo.pt replay UI. ${ICONS_LICENSE} */\n`
-        + `(function () {\n${client}\nwindow.ArquivoReplayUI = createReplayUI(${scriptLiteral(data)});\n})();\n`;
-    const css = compact(fs.readFileSync(CSS_FILE, 'utf8'));
+    const js = ui.banner('replay UI')
+        + `(function () {\n${ui.compact(ui.read(ui.HEADER_JS))}\n${ui.compact(ui.read(CLIENT_FILE))}\n`
+        + `window.ArquivoReplayUI = createReplayUI(${ui.scriptLiteral(data)}, initHeader);\n})();\n`;
+    const css = ui.compact(ui.read(ui.HEADER_CSS) + '\n' + ui.read(CSS_FILE));
     return { js, css };
-}
-
-let built;
-const files = () => {
-    built ??= build().catch((err) => {
-        built = undefined;
-        throw err;
-    });
-    return built;
-};
-
-function send(type, pick) {
-    return (req, res, next) => {
-        files().then((result) => {
-            res.type(type).set('Cache-Control', 'no-cache').send(pick(result));
-        }, next);
-    };
 }
 
 module.exports = {
     loadData,
     build,
-    js: send('js', (result) => result.js),
-    css: send('css', (result) => result.css),
+    ...ui.serve(build),
 };

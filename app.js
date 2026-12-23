@@ -34,11 +34,17 @@ app.use((req, res, next) => {
 
 app.use(cookies());
 
+if (app.get('env') !== 'production') {
+    app.use(require('./src/utils/dev-cors'));
+}
+
 // Multipart bodies are only parsed on the Citation Saver POST (src/router.js, #177).
 
 app.use(localeMiddleware({ debug: app.get('env') !== 'production' }));
 
 app.locals.config = config;
+// Icons as inline SVG in the views: <%- icon('menu') %> (src/ui/icons.js)
+app.locals.icon = require('./src/ui/icons').svg;
 
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
