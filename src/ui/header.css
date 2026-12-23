@@ -75,6 +75,7 @@
 .aru-root .aru-bar-button,
 .aru-root .aru-bar-button:active {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 6px;
   height: 32px;
@@ -91,8 +92,10 @@
   color: var(--aru-light-blue);
 }
 
+/* The logo gets narrower when the bar has no room for it. */
 .aru-logo {
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
   line-height: 0;
 }
 
@@ -108,6 +111,7 @@
 
 .aru-logo img {
   width: 200px;
+  max-width: 100%;
 }
 
 .aru-spacer,
@@ -116,7 +120,39 @@
   min-width: 0;
 }
 
+.aru-capture {
+  margin: 0;
+  font-size: 0.8em;
+  text-align: center;
+}
+
+.aru-url {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.aru-url:hover {
+  text-decoration: underline;
+}
+
+.aru-date {
+  display: block;
+  font-size: 0.9em;
+  opacity: 0.85;
+}
+
 @media (max-width: 600px) {
+  .aru-root .aru-capture {
+    display: none;
+  }
+
+  .aru-root .aru-header {
+    justify-content: space-between;
+  }
+
   /* The labels stay as the buttons' names. */
   .aru-bar-button span {
     position: absolute;

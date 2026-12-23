@@ -33,6 +33,7 @@ const FILES = {
     completePage: 'laptop-medical',
     fullscreen: 'maximize',
     download: 'file-arrow-down',
+    stop: 'stop',
 };
 
 let loaded;

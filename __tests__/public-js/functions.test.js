@@ -244,7 +244,7 @@ describeScript('js/functions.js', { html: PAGE, globals: GLOBALS }, ({ setup }) 
         });
 
         it('shows the replayed date in the complete-page header (dynamic-header-url.js)', () => {
-            setup('<a id="headerUrl" href="https://start.pt/">start.pt</a><span id="headerTimestamp"></span>'
+            setup('<a class="aru-url" href="https://start.pt/">start.pt</a><span class="aru-date"></span>'
                 + '<iframe id="replay_iframe" src="https://backend.example.org/noFrame/patching/record/20000101000000/https://start.pt/"></iframe>');
             window.lang = 'pt';
             jest.spyOn(console, 'log').mockImplementation(() => {});
@@ -257,7 +257,7 @@ describeScript('js/functions.js', { html: PAGE, globals: GLOBALS }, ({ setup }) 
                 source: document.getElementById('replay_iframe').contentWindow,
             }));
 
-            expect(document.getElementById('headerTimestamp').textContent).toBe('2 Janeiro 03h04, 2020');
+            expect(document.querySelector('.aru-date').textContent).toBe('2 Janeiro 03h04, 2020');
         });
     });
 

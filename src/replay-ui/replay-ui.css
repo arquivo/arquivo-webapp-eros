@@ -21,30 +21,6 @@ html.aru body {
   border: 0;
 }
 
-.aru-capture {
-  margin: 0;
-  font-size: 0.8em;
-  text-align: center;
-}
-
-.aru-url {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-decoration: none;
-}
-
-.aru-url:hover {
-  text-decoration: underline;
-}
-
-.aru-date {
-  display: block;
-  font-size: 0.9em;
-  opacity: 0.85;
-}
-
 .aru-notice {
   display: flex;
   align-items: center;
@@ -95,16 +71,6 @@ html.aru body {
     overflow-y: auto;
     background: var(--aru-blue);
     border-top: 1px solid var(--aru-line);
-  }
-}
-
-@media (max-width: 600px) {
-  .aru-root .aru-capture {
-    display: none;
-  }
-
-  .aru-root .aru-header {
-    justify-content: space-between;
   }
 }
 

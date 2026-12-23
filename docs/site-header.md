@@ -25,7 +25,17 @@ the header with:
 | Local | |
 |---|---|
 | `optionsMenu` | A partial, next to `site-header.ejs`, with the content of the options menu (`site-header-export`: the search results export), or `true` for an empty one that a script fills in. No options button when it is not set. |
-| `capture` | A place in the bar for the URL and date of an archived page (the replay UI). The logo is then at the start of the bar; without it, the logo is in the middle. |
+| `capture` | A place in the bar for the URL and date of an archived page: `true` for an empty one that a script fills in (the replay UI), or `{ url, date }`, without the date when `date` is not set. The logo is then at the start of the bar; without it, the logo is in the middle. |
+| `barEnd` | A partial, next to `site-header.ejs`, with the page's own items at the end of the bar |
+
+## On the tool pages
+
+ArchivePageNow's recording page and the complete page tool show the page being archived
+or completed in an iframe below the header. They pass its URL as `capture` (and the date,
+on the complete page), and their status as `barEnd`: `site-header-archivepagenow` (the
+recording status and the Conclude button) and `site-header-complete-page`.
+`public/css/styles-tool-page.css` puts the iframe below the bar and styles the status,
+and `public/js/dynamic-header-url.js` updates the URL and date as the iframe navigates.
 
 ## In the replay UI
 

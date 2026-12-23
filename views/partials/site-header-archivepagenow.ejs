@@ -1,0 +1,3 @@
+<%# End of the bar of ArchivePageNow's recording page (views/partials/site-header.ejs): the recording status, and the button that concludes the recording and shows its link. -%>
+<p class="aru-status"><span class="aru-pulse"></span><span class="aru-status-text"><%= t('services-archivepagenow.recorder.saving') %></span></p>
+      <button type="button" id="archivepagenow-conclude" class="aru-bar-button" onclick="$('#modal').modal({ escapeClose: false, clickClose: false, showClose: false });"><%- icon('stop') %><span><%= t('services-archivepagenow.recorder.stop') %></span></button>

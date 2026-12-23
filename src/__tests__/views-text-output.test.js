@@ -13,6 +13,7 @@ const vm = require('node:vm');
 const ejs = require('ejs');
 const timestampToText = require('../utils/timestamp-to-text');
 const isValidUrl = require('../utils/is-valid-url');
+const icons = require('../ui/icons');
 
 const VIEWS = path.join(__dirname, '../../views');
 
@@ -45,6 +46,7 @@ const BASE_LOCALS = {
     utils: { timestampToText, isValidUrl },
     config: { get: (key) => CONFIG[key] },
     getLanguage: () => 'en',
+    icon: icons.svg,
 };
 
 const render = (template, locals) =>
@@ -197,6 +199,7 @@ describe('views render archive and request values as text', () => {
             expect(html).toContain(`href="https://arquivo.example.org/wayback/${TIMESTAMP}/${SPECIAL_ESCAPED}"`);
             expect(attr(html, '#replay_iframe', 'src')).toBe(`https://save.example.org/services/save/${SPECIAL}`);
             expect(attr(html, '#recording-url', 'href')).toBe(`https://arquivo.example.org/wayback/${TIMESTAMP}/${SPECIAL}`);
+            expect(attr(html, '.aru-url', 'href')).toBe(SPECIAL);
             expect(html).not.toContain(SPECIAL);
             expect(structure(html)).toEqual(structure(await renderSave(NORMAL_URL)));
         });
