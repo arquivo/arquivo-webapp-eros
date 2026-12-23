@@ -1,7 +1,7 @@
-/* Replay UI (src/replay-ui/client.js), added to src/ui/header.css in replay-ui.css.
-   Every rule is scoped to the aru- classes the client adds, so the file can be loaded
-   on any replay page. --aru-top is the height of the header and cookie notice, set by
-   the client. */
+/* Replay UI (src/replay-ui/client.js), added after src/ui/tokens.css and
+   src/ui/header.css in replay-ui.css. Every rule is scoped to the aru- classes the
+   client adds, so the file can be loaded on any replay page. --aru-top is the height
+   of the header and cookie notice, set by the client. */
 
 html.aru,
 html.aru body {

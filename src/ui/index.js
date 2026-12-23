@@ -1,13 +1,14 @@
 'use strict';
 
 /**
- * The site header's script and stylesheet, for the webapp pages:
+ * The theme tokens and the site header's script and stylesheet, for the webapp pages:
  *
+ *   /ui/tokens.css  src/ui/tokens.css, the theme tokens (docs/themes.md)
  *   /ui/header.css  src/ui/header.css
  *   /ui/header.js   src/ui/header.js, run on each .aru-site element (the header
  *                   rendered by views/partials/site-header.ejs)
  *
- * The replay UI (src/replay-ui) bundles the same two files into replay-ui.js and
+ * The replay UI (src/replay-ui) bundles the same files into replay-ui.js and
  * replay-ui.css. Files are built on the first request and kept in memory, without
  * comments or indentation. They are sent with an ETag and Cache-Control: no-cache, so
  * pages pick up a new deploy of the webapp on their next load.
@@ -18,6 +19,7 @@ const icons = require('./icons');
 
 const HEADER_JS = path.join(__dirname, 'header.js');
 const HEADER_CSS = path.join(__dirname, 'header.css');
+const TOKENS_CSS = path.join(__dirname, 'tokens.css');
 
 const read = (file) => fs.readFileSync(file, 'utf8');
 
@@ -74,14 +76,21 @@ async function buildHeader() {
     return { js, css: compact(read(HEADER_CSS)) };
 }
 
+async function buildTokens() {
+    return { css: compact(read(TOKENS_CSS)) };
+}
+
 module.exports = {
     HEADER_JS,
     HEADER_CSS,
+    TOKENS_CSS,
     read,
     compact,
     scriptLiteral,
     banner,
     serve,
     buildHeader,
+    buildTokens,
     header: serve(buildHeader),
+    tokens: serve(buildTokens),
 };

@@ -1,0 +1,143 @@
+/* The theme tokens: every colour, font family and corner radius of the interface, as
+   --aru-* custom properties. :root has the Default theme's values; another theme sets
+   its own values on :root[data-theme="<name>"], which wins over :root wherever the
+   rules are. Spacing, sizes and layout are not tokens: no theme changes them.
+   docs/themes.md lists the tokens and what each is for. */
+
+:root {
+  /* Core: the tokens a personalised theme may edit. */
+  --aru-color-background: #fff;
+  --aru-color-surface: #f5f5f5;
+  --aru-color-text: #000;
+  --aru-color-text-muted: #595959;
+  --aru-color-link: #1c75c0;
+  --aru-color-link-visited: #83077d;
+  --aru-color-accent: #1c75c0;
+  --aru-color-on-accent: #fff;
+  --aru-color-border: #ccc;
+  --aru-color-focus: #1c75c0;
+  --aru-color-header-bg: #033f72;
+  --aru-color-header-text: #fff;
+  --aru-font-family-base: Arial, sans-serif, Helvetica;
+  --aru-radius: 4px;
+
+  /* Surfaces */
+  --aru-color-surface-muted: #f0f0f0;
+  --aru-color-surface-hover: #e9e9e9d1;
+  --aru-color-surface-translucent: #f5f5f57a;
+  --aru-color-surface-message: #f6f6f6;
+  --aru-color-highlight: #c9e9ff;
+  --aru-color-input-hover-bg: rgb(239, 249, 252);
+  --aru-color-track: darkgray;
+
+  /* Text */
+  --aru-color-text-emphasis: #333;
+  --aru-color-text-hint: #555;
+  --aru-color-placeholder: #999;
+  --aru-color-link-hover: #00294c;
+  --aru-color-link-pressed: hsl(207deg 75% 72%);
+
+  /* Accent states: pressed buttons, the slider handle, selected days */
+  --aru-color-accent-strong: #033f72;
+  --aru-color-accent-pressed: #00101e;
+  --aru-color-on-accent-pressed: #f9fcff;
+
+  /* Borders */
+  --aru-color-border-input: rgb(184, 184, 184);
+  --aru-color-border-card: #e7e7e7;
+  --aru-color-border-table: #b3b3b34d;
+  --aru-color-divider: #cccccc69;
+
+  /* Messages and states */
+  --aru-color-danger: #f00;
+  --aru-color-notice-text: #d05289;
+  --aru-color-notice-bg: #fbf2f2;
+  --aru-color-success-bg: #f2fbf6;
+  --aru-color-message-text: #70757a;
+
+  /* Overlays and shadows */
+  --aru-color-overlay: rgba(0, 0, 0, 0.65);
+  --aru-color-overlay-strong: rgba(0, 0, 0, 0.75);
+  --aru-color-shadow: rgba(0, 0, 0, 0.3);
+  --aru-color-shadow-hover: rgba(0, 0, 0, 0.25);
+  --aru-color-shadow-card: rgb(0 0 0 / 20%);
+  --aru-color-shadow-image: rgb(0 0 0 / 60%);
+  --aru-color-shadow-modal: #000;
+
+  /* Site header, menus and replay UI */
+  --aru-color-header-focus: var(--aru-color-header-text);
+  --aru-color-header-line: rgba(227, 227, 227, 0.18);
+  --aru-color-header-notice-line: #3b668b;
+  --aru-color-menu-hover-bg: var(--aru-color-header-text);
+  --aru-color-menu-hover-text: var(--aru-color-header-bg);
+  --aru-color-toast-bg: #011b31;
+  --aru-color-dialog-text: #222;
+  --aru-color-dialog-input-border: #888;
+  --aru-font-family-ui: Roboto, Arial, Helvetica, sans-serif;
+
+  /* Footer */
+  --aru-color-footer-bg: var(--aru-color-header-bg);
+  --aru-color-footer-text: #444;
+  --aru-color-footer-heading: #ffffffeb;
+  --aru-color-footer-link: #ffffffc4;
+  --aru-color-footer-link-hover: var(--aru-color-header-text);
+
+  /* Search fields and the date slider */
+  --aru-font-family-field: Arial, sans-serif;
+  --aru-color-date-year-line: #ffffff91;
+  --aru-color-date-day-line: #ffffff6b;
+  --aru-color-slider-date-line: #ffffff8a;
+  --aru-color-slider-handle-ring: #eef9ffed;
+  --aru-color-slider-handle-glow: rgb(255 255 255 / 30%);
+  --aru-color-form-hint: #777676;
+
+  /* Date pickers (jQuery UI and AnyPicker) */
+  --aru-color-calendar-text: #454545;
+  --aru-color-calendar-today-text: #3f3f3f;
+  --aru-color-picker-title: #070707;
+  --aru-color-picker-border: #d7d7d7;
+  --aru-color-scrollbar-thumb: #d6d6d6;
+
+  /* Search results */
+  --aru-color-result-title: #1a0dab;
+  --aru-color-result-url: #009688;
+  --aru-color-result-text: #4d5156;
+  --aru-color-result-count: #535353;
+  --aru-color-image-link: #007d7d;
+  --aru-color-image-button-bg: #009687d0;
+  --aru-color-image-button-bg-card-hover: #009687c5;
+  --aru-color-image-button-bg-hover: #026157c0;
+  --aru-color-image-details-label: gray;
+  --aru-color-image-details-value: #646464;
+  --aru-color-image-details-caption: #777;
+  --aru-color-image-details-scrollbar: #bdbdbd;
+
+  /* URL search: the versions list and table */
+  --aru-color-versions-line: #ffffff2b;
+  --aru-color-versions-divider: #cccccc47;
+  --aru-color-versions-count-border: #ffffff7d;
+  --aru-color-versions-hover-text: #224d75;
+  --aru-color-versions-selected-bg: #00324b;
+  --aru-color-versions-pressed-bg: #00294c;
+  --aru-color-table-text: #00294c;
+  --aru-color-version-bg: #e3ecf3;
+  --aru-color-version-outline: #cccccc8a;
+
+  /* Homepage cards, ArchivePageNow and the tool pages */
+  --aru-font-family-card: Roboto, sans-serif;
+  --aru-font-family-status: Arial, Helvetica, sans-serif;
+  --aru-color-tool-title: #002849;
+  --aru-color-example-text: #767676;
+  --aru-color-status-bg: #04252f;
+  --aru-color-status-text: bisque;
+  --aru-color-pulse: rgba(255, 255, 255, 0.5);
+
+  /* Corner radii */
+  --aru-radius-picker: 2px;
+  --aru-radius-small: 3px;
+  --aru-radius-large: 5px;
+  --aru-radius-dialog: 6px;
+  --aru-radius-round: 10px;
+  --aru-radius-handle: 20px;
+  --aru-radius-pill: 50px;
+}

@@ -60,6 +60,24 @@ contrast (SC 1.4.3). `test:a11y:contrast` covers that with `@axe-core/playwright
 (`e2e/webapp/accessibility/ColorContrastTest.spec.js`), auditing each page after its results are rendered.
 It needs the Playwright setup described below.
 
+## Computed-Style Snapshot
+
+```bash
+# Part of the E2E suite (the playwright job in .github/workflows/ci.yml); on its own:
+npx playwright test e2e/webapp/visual --project=chromium
+
+# Also save full-page screenshots of every audited page, desktop and mobile, in test-results/screenshots/
+SCREENSHOTS=1 npx playwright test e2e/webapp/visual --project=chromium
+```
+
+`e2e/webapp/visual/ComputedStyles.spec.js` reads the computed colours, fonts, borders, radii, shadows
+and spacing of every element of the pages the colour-contrast spec audits (`e2e/audited-pages.js`), at a
+desktop and a mobile viewport, and compares them with the JSON snapshots in
+`e2e/webapp/visual/ComputedStyles.spec.js-snapshots/`. It checks that a stylesheet change meant to
+change nothing on screen, such as moving hard-coded values to the theme tokens, changes no value. It runs
+on `chromium` only. Update the snapshots (`--update-snapshots`) only in a change that means to change how a
+page looks, and say in it which values changed and why: see [docs/themes.md](docs/themes.md#the-computed-style-snapshot).
+
 ## End-to-End Tests (Playwright)
 
 Functional tests live under `e2e/webapp/`, mirroring the pages/flows they cover (search, image search,
