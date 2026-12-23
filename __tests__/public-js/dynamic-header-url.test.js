@@ -11,18 +11,17 @@ const REPLAY_ORIGIN = 'https://backend.example.org';
 const REPLAY_IFRAME = `
 <iframe name="replay_iframe" id="replay_iframe" src="${REPLAY_ORIGIN}/noFrame/patching/record/20000101000000/https://start.pt/"></iframe>`;
 
-// The toolbar and iframe from views/pages/services-complete-page.ejs.
+// The URL and date of the site header (views/partials/site-header.ejs) and the iframe,
+// as views/pages/services-complete-page.ejs renders them.
 const COMPLETE_PAGE_HEADER = `
-<div id="headerUrlContainer">
-  <a id="headerUrl" class="headerUrl" target="_blank" href="https://start.pt/" title="https://start.pt/">https://start.pt/</a>
-  <span id="headerTimestamp" class="headerTimestamp">1 janeiro 00h00, 2000</span>
-</div>${REPLAY_IFRAME}`;
+<p class="aru-capture"><a class="aru-url" target="_blank" rel="noopener" href="https://start.pt/" title="https://start.pt/">https://start.pt/</a><span class="aru-date">1 janeiro 00h00, 2000</span></p>${REPLAY_IFRAME}`;
 
-// The toolbar and iframe from views/pages/services-archivepagenow-save.ejs (no timestamp).
+// The same from views/pages/services-archivepagenow-save.ejs (no date).
 const ARCHIVEPAGENOW_HEADER = `
-<a id="headerUrl" class="headerUrl" target="_blank" href="https://start.pt/" title="https://start.pt/">https://start.pt/</a>${REPLAY_IFRAME}`;
+<p class="aru-capture"><a class="aru-url" target="_blank" rel="noopener" href="https://start.pt/" title="https://start.pt/">https://start.pt/</a></p>${REPLAY_IFRAME}`;
 
 const $id = (id) => document.getElementById(id);
+const $ = (selector) => document.querySelector(selector);
 
 const replayWindow = () => $id('replay_iframe') && $id('replay_iframe').contentWindow;
 
@@ -48,13 +47,13 @@ describeScript('js/dynamic-header-url.js', { html: COMPLETE_PAGE_HEADER }, ({ se
 
         postFromReplay({ wb_type: wbType, url: 'https://www.example.com/path/', ts: '20200102030405' });
 
-        const headerUrl = $id('headerUrl');
+        const headerUrl = $('.aru-url');
         expect(headerUrl.textContent).toBe('example.com/path');
         expect(headerUrl.getAttribute('href')).toBe('https://www.example.com/path/');
         expect(headerUrl.getAttribute('title')).toBe('https://www.example.com/path/');
         expect(window.dateFromTimestamp).toHaveBeenCalledTimes(1);
         expect(window.dateFromTimestamp).toHaveBeenCalledWith('20200102030405', 'long');
-        expect($id('headerTimestamp').textContent).toBe('date(20200102030405,long)');
+        expect($('.aru-date').textContent).toBe('date(20200102030405,long)');
     });
 
     it.each([
@@ -66,9 +65,9 @@ describeScript('js/dynamic-header-url.js', { html: COMPLETE_PAGE_HEADER }, ({ se
 
         postFromReplay({ wb_type: 'load', url });
 
-        expect($id('headerUrl').textContent).toBe(shown);
-        expect($id('headerUrl').children).toHaveLength(0);
-        expect($id('headerUrl').getAttribute('href')).toBe(url);
+        expect($('.aru-url').textContent).toBe(shown);
+        expect($('.aru-url').children).toHaveLength(0);
+        expect($('.aru-url').getAttribute('href')).toBe(url);
     });
 
     it('does not log the messages', () => {
@@ -77,7 +76,7 @@ describeScript('js/dynamic-header-url.js', { html: COMPLETE_PAGE_HEADER }, ({ se
         postFromReplay({ wb_type: 'load', url: 'https://example.com/' });
 
         expect(console.log).not.toHaveBeenCalled();
-        expect($id('headerUrl').textContent).toBe('example.com');
+        expect($('.aru-url').textContent).toBe('example.com');
     });
 
     it.each([
@@ -117,17 +116,17 @@ describeScript('js/dynamic-header-url.js', { html: COMPLETE_PAGE_HEADER }, ({ se
     ])('ignores messages on the replay origin posted by %s', (_case, source) => {
         setup();
         const sourceWindow = source();
-        const before = $id('headerUrlContainer').innerHTML;
+        const before = $('.aru-capture').innerHTML;
 
         postFromReplay({ wb_type: 'load', url: 'https://example.com/', ts: '20200102030405' }, REPLAY_ORIGIN, sourceWindow);
 
-        expect($id('headerUrlContainer').innerHTML).toBe(before);
+        expect($('.aru-capture').innerHTML).toBe(before);
         expect(window.dateFromTimestamp).not.toHaveBeenCalled();
     });
 
     it.each([
-        ['an about:blank iframe', '<a id="headerUrl" href="https://start.pt/">x</a><iframe id="replay_iframe" src="about:blank"></iframe>', 'null'],
-        ['no replay iframe', '<a id="headerUrl" href="https://start.pt/">x</a>', 'http://localhost'],
+        ['an about:blank iframe', '<a class="aru-url" href="https://start.pt/">x</a><iframe id="replay_iframe" src="about:blank"></iframe>', 'null'],
+        ['no replay iframe', '<a class="aru-url" href="https://start.pt/">x</a>', 'http://localhost'],
     ])('ignores every message on a page with %s', (_case, html, origin) => {
         setup(html);
         const before = document.body.innerHTML;
@@ -153,7 +152,7 @@ describeScript('js/dynamic-header-url.js', { html: COMPLETE_PAGE_HEADER }, ({ se
         postFromReplay({ wb_type: 'load', url, ts: '20200102030405' });
 
         expect(document.body.innerHTML).toBe(before);
-        expect($id('headerUrl').getAttribute('href')).toBe('https://start.pt/');
+        expect($('.aru-url').getAttribute('href')).toBe('https://start.pt/');
         expect(window.dateFromTimestamp).not.toHaveBeenCalled();
     });
 
@@ -162,9 +161,9 @@ describeScript('js/dynamic-header-url.js', { html: COMPLETE_PAGE_HEADER }, ({ se
 
         postFromReplay({ wb_type: 'replace-url', url: 'https://example.com/' });
 
-        expect($id('headerUrl').textContent).toBe('example.com');
+        expect($('.aru-url').textContent).toBe('example.com');
         expect(window.dateFromTimestamp).not.toHaveBeenCalled();
-        expect($id('headerTimestamp').textContent).toBe('1 janeiro 00h00, 2000');
+        expect($('.aru-date').textContent).toBe('1 janeiro 00h00, 2000');
     });
 
     it('updates only the URL on pages without a date (archivepagenow)', () => {
@@ -172,16 +171,16 @@ describeScript('js/dynamic-header-url.js', { html: COMPLETE_PAGE_HEADER }, ({ se
 
         postFromReplay({ wb_type: 'load', url: 'https://example.com/', ts: '20200102030405' });
 
-        expect($id('headerUrl').textContent).toBe('example.com');
+        expect($('.aru-url').textContent).toBe('example.com');
         expect(window.dateFromTimestamp).not.toHaveBeenCalled();
     });
 
     it('still updates the date on a page without the URL link', () => {
-        setup('<span id="headerTimestamp"></span>' + REPLAY_IFRAME);
+        setup('<span class="aru-date"></span>' + REPLAY_IFRAME);
 
         postFromReplay({ wb_type: 'load', url: 'https://example.com/', ts: '20200102030405' });
 
-        expect($id('headerTimestamp').textContent).toBe('date(20200102030405,long)');
+        expect($('.aru-date').textContent).toBe('date(20200102030405,long)');
     });
 
     it.each([
@@ -209,7 +208,7 @@ describeScript('js/dynamic-header-url.js', { html: COMPLETE_PAGE_HEADER }, ({ se
 
         window.dispatchEvent(event);
 
-        expect($id('headerUrl').textContent).toBe('example.com/legacy');
+        expect($('.aru-url').textContent).toBe('example.com/legacy');
     });
 
     it('listens from the moment it loads, before the page has been parsed', () => {
@@ -218,6 +217,6 @@ describeScript('js/dynamic-header-url.js', { html: COMPLETE_PAGE_HEADER }, ({ se
 
         postFromReplay({ wb_type: 'load', url: 'https://example.com/' });
 
-        expect($id('headerUrl').textContent).toBe('example.com');
+        expect($('.aru-url').textContent).toBe('example.com');
     });
 });

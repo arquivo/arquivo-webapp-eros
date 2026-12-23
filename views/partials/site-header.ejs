@@ -5,22 +5,29 @@
   // Locals:
   // - optionsMenu: a partial with the content of the options menu, or true for an
   //   empty one that a script fills in. No options button when it is not set.
-  // - capture: a place in the bar for the URL and date of an archived page. The logo
-  //   is then at the start of the bar; without it, the logo is in the middle.
+  // - capture: a place in the bar for the URL and date of an archived page: true for an
+  //   empty one that a script fills in, or { url, date }, without a date when date is
+  //   not set. The logo is then at the start of the bar; without it, the logo is in the
+  //   middle.
+  // - barEnd: a partial with the page's own items at the end of the bar.
   // data-track names the analytics event the replay UI sends for an entry.
   const language = getLanguage();
   const otherLanguage = language === 'pt' ? 'EN' : 'PT';
   const optionsMenu = typeof locals.optionsMenu === 'undefined' ? false : locals.optionsMenu;
+  const capture = locals.capture === true ? { url: '', date: '' } : locals.capture;
 -%>
 <div class="aru-root aru-site">
   <div class="aru-top">
-    <header class="aru-header<%= locals.capture ? '' : ' aru-header-centered' %>">
+    <header class="aru-header<%= capture ? '' : ' aru-header-centered' %>">
       <button type="button" class="aru-bar-button aru-menu-button" aria-expanded="false" aria-controls="aru-main-menu"><%- icon('menu') %><span><%= t('menu.button') %></span></button>
       <a class="aru-logo" href="/?l=<%= language %>"><img src="/img/arquivo-ai2-logo-white.svg" alt="Arquivo.pt"></a>
-<% if (locals.capture) { -%>
-      <p class="aru-capture"><a class="aru-url" target="_blank" rel="noopener"></a><span class="aru-date"></span></p>
+<% if (capture) { -%>
+      <p class="aru-capture"><a class="aru-url" target="_blank" rel="noopener"<% if (capture.url) { %> href="<%= capture.url %>" title="<%= capture.url %>"<% } %>><%= capture.url %></a><% if (capture.date !== undefined) { %><span class="aru-date"><%= capture.date %></span><% } %></p>
 <% } else { -%>
       <span class="aru-spacer"></span>
+<% } -%>
+<% if (locals.barEnd) { -%>
+      <%- include(locals.barEnd) %>
 <% } -%>
 <% if (optionsMenu) { -%>
       <button type="button" class="aru-bar-button aru-options-button" aria-expanded="false" aria-controls="aru-options-menu"><%- icon('options') %><span><%= t('options.button') %></span></button>

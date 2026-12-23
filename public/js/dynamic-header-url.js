@@ -12,6 +12,7 @@
     // posted by that iframe's own window, on that origin, may update the header: not
     // frames nested in the replayed page nor windows it opens. The iframe is looked up
     // on each message because this script runs in <head>, before the body is parsed.
+    // The URL and date go in the site header (views/partials/site-header.ejs).
     const replayOrigin = (iframe) => {
         try {
             const src = new URL(iframe.src);
@@ -40,14 +41,14 @@
         if (e[key] && e[key].wb_type && isHttpUrl(e[key].url)) {
             if ( ['load', 'replace-url', 'unload'].includes(e[key].wb_type) ) {
                 const presentationUrl = e[key].url.replace(/^(http(s)?\:\/\/)?(www\.)?/,'').replace(/\/$/,'');
-                const headerUrl = document.getElementById('headerUrl');
+                const headerUrl = document.querySelector('.aru-url');
                 if (headerUrl) {
                     headerUrl.textContent = presentationUrl;
                     headerUrl.setAttribute('href', e[key].url);
                     headerUrl.setAttribute('title', e[key].url);
                 }
 
-                const headerTimestamp = document.getElementById('headerTimestamp');
+                const headerTimestamp = document.querySelector('.aru-date');
                 if (e[key].ts && headerTimestamp) {
                     headerTimestamp.textContent = dateFromTimestamp(e[key].ts, 'long');
                 }
