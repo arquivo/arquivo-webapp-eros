@@ -126,7 +126,7 @@ body#archivepagenow-landing {
 }
 
 body#archivepagenow-landing header {
-    height: 58px;
+    height: 72px;
 }
 
 /* Save page Now input */
@@ -343,11 +343,11 @@ section#archivepagenow-modal form button#copyUrl span {
 
 body#archivepagenow-landing #replay_iframe {
     overflow: hidden;
-    height: calc(100vh - 70px);
+    height: calc(100vh - 80px);
     width: 100%;
     max-width: 100%;
     max-height: 100%;
-    padding-top: 70px;
+    padding-top: 80px;
     position: absolute;
     top: 0;
     left: 0;
@@ -478,12 +478,12 @@ span.subtitle {
 @media (max-width:959px) {
 
     body#archivepagenow-landing #replay_iframe {
-        height: calc(100vh - 153px);
-        padding-top: 153px;
+        height: calc(100vh - 158px);
+        padding-top: 158px;
     }
 
     body#archivepagenow-landing header {
-        height: 146px;
+        height: 150px;
         display: flex;
         flex-direction: column;
     }
