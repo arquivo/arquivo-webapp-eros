@@ -3,8 +3,9 @@
 // What opens over the audited pages (e2e/audited-pages.js): the date pickers, the main
 // menu, the image details, and the replay UI's main menu and dialogs, which the
 // accessibility specs (e2e/webapp/accessibility) check in every theme. Only what is
-// `within` is checked: its colours, and its own Tab stops. `open({ page, replayUi })` opens it, and
-// `desktopOnly` marks what mobile projects open as a touch widget instead.
+// `within` is checked: its colours, and its own Tab stops. `open({ page, replayUi })`
+// opens it, and `desktopOnly` marks what mobile projects open as a touch widget
+// instead.
 
 const { AUDITED_PAGES, SNAPSHOT_PAGES, openAuditedPage } = require('./audited-pages');
 

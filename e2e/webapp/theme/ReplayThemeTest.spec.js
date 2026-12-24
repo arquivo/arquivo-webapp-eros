@@ -2,6 +2,7 @@
 
 const { test, expect } = require('../../fixtures');
 const { THEME_IDS } = require('../../../src/ui/theme');
+const { themeState, collectErrors, storeChoice } = require('../../theme');
 
 // The replay UI follows the chosen theme (docs/replay-ui.md, "The theme"): the reference
 // replay page applies the stored choice before its first paint, replay-ui.js applies it
@@ -10,36 +11,11 @@ const { THEME_IDS } = require('../../../src/ui/theme');
 // every theme. Every theme of THEME_IDS is checked. The Jest tests in
 // src/__tests__/replay-ui-client.test.js and replay-theme.test.js cover each case.
 
-const THEME_KEY = 'arquivo.theme';
 const SITE = 'http://www.fccn.pt/';
 const WAYBACK = `/wayback/20150615120000/${SITE}`;
 // The theme a choice shows. The tests run with the system setting light, so "system"
 // shows Default.
 const shownTheme = (id) => (id === 'system' ? 'default' : id);
-
-// The attributes of <html> and the stored choice.
-const themeState = (page) => page.evaluate((key) => ({
-    theme: document.documentElement.getAttribute('data-theme'),
-    preference: document.documentElement.getAttribute('data-theme-pref'),
-    stored: localStorage.getItem(key),
-}), THEME_KEY);
-
-// Errors the page throws or logs. Failed requests are left out: storeChoice opens the
-// not-found page, which is sent with a 404 status and asks for a script that doesn't exist.
-function collectErrors(page) {
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    page.on('console', (message) => {
-        if (message.type() === 'error' && !message.text().startsWith('Failed to load resource')) errors.push(message.text());
-    });
-    return errors;
-}
-
-// Stores a choice on the site's origin, as a visitor's earlier choice.
-async function storeChoice(page, value) {
-    await page.goto('/no-such-page');
-    await page.evaluate(([key, stored]) => localStorage.setItem(key, stored), [THEME_KEY, value]);
-}
 
 /**
  * Runs in the archived page. What a theme could change in it: the attributes of its
@@ -118,6 +94,16 @@ test.describe('the replay page in each theme', () => {
             expect(await themeState(page)).toMatchObject({ theme: shownTheme(id), preference: id });
             expect(archived.themed).toBe(0);
             expect(archived).toEqual(unthemed);
+        });
+
+        test(`applies ${id} on /wayback with its early script alone, without replay-ui.js`, async ({ page }) => {
+            await storeChoice(page, id);
+            await page.route('**/replay-ui/replay-ui.js', (route) => route.abort());
+
+            await page.goto(WAYBACK);
+
+            await expect(page.locator('.replay-fallback')).toBeVisible();
+            expect(await themeState(page)).toEqual({ theme: shownTheme(id), preference: id, stored: id });
         });
 
         test(`sets data-theme on /wayback before the stylesheets and the first paint, for ${id}`, async ({ page }) => {

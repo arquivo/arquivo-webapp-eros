@@ -86,6 +86,9 @@ the early theme script (`views/templates/theme-script.ejs`, with the
 that script shows Default until `init` runs, and the theme from then on: framed pywb does
 so until `frame_insert_mobile.html` has the early script
 ([arquivo/pwa-technologies#1706](https://github.com/arquivo/pwa-technologies/issues/1706)).
+That script is the webapp's: `replayThemeScript()` in `src/ui/index.js`, built from
+`src/ui/theme.js`. pywb-arquivo takes it from there and refreshes its copy whenever
+`THEME_IDS` changes, or a theme added to the webapp shows Default until `init` runs.
 
 ## Framed pywb
 

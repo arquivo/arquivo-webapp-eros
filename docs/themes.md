@@ -127,8 +127,10 @@ app starts, since it changes with `theme.js`; a nonce needs only
 `nonce="<%= cspNonce %>"` on the one `<script>` of the partial. Any error in the script
 leaves the page in Default. The reference replay page (`views/pages/replay.ejs`) does not
 include `head.ejs`: it includes the partial with a script of its own,
-`app.locals.replayThemeScript`, which a hash has to allow too (see **Replay pages**
-below).
+`app.locals.replayThemeScript` (see **Replay pages** below). That page also has an
+inline `init` script, which carries values of the request, and an inline `<style>`, so a
+Content-Security-Policy allows it by nonce: its early script then takes the nonce too, or
+the hash of `app.locals.replayThemeScript`.
 
 **The theme manager.** `/ui/header.js` and `replay-ui.js` bundle `src/ui/theme.js` too.
 `createThemeManager(window)` returns:
@@ -611,9 +613,9 @@ only the homepage cards' text, on their pictures, is left out. It also measures 
 placeholders of the empty fields, which axe doesn't check, except WebKit's own grey in
 Default (2.35:1 on white), which Default keeps. What opens over the pages
 (`e2e/opened.js`: the date pickers, the main menu, the image details, and the replay
-UI's main menu and dialogs) is audited open, within itself; the date picker's disabled days are exempt. The
-spec doesn't see hover, pressed, visited or focus states, or the no-results message, so
-the ratios of those pairs are computed for each theme.
+UI's main menu and dialogs) is audited open, within itself; the date picker's disabled
+days are exempt. The spec doesn't see hover, pressed, visited or focus states, or the
+no-results message, so the ratios of those pairs are computed for each theme.
 
 Several Default values meet AA with almost no margin (`--aru-color-border` at 3.01:1 on
 the surface; `--aru-color-danger`, `--aru-color-notice-text`, `--aru-color-result-url`,

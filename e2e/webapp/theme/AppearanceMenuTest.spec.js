@@ -2,6 +2,7 @@
 
 const { test, expect } = require('../../fixtures');
 const { THEME_IDS } = require('../../../src/ui/theme');
+const { THEME_KEY, themeState } = require('../../theme');
 
 // The Aparência entry of the site header's main menu (views/partials/site-header.ejs,
 // src/ui/header.js; docs/site-header.md): a radio group of the themes, checked for the
@@ -9,16 +10,8 @@ const { THEME_IDS } = require('../../../src/ui/theme');
 // and keeps it for the next pages. The Jest tests in src/__tests__/site-header.test.js
 // cover each case; these check them on real pages, with the mouse and the keyboard.
 
-const THEME_KEY = 'arquivo.theme';
 // Pages with the site header, of each kind: home, a form, a service and search results.
 const PAGES = ['/', '/page/advanced/search', '/services/archivepagenow', '/page/search?q=fccn'];
-
-// The attributes of <html> and the stored choice.
-const themeState = (page) => page.evaluate((key) => ({
-    theme: document.documentElement.getAttribute('data-theme'),
-    preference: document.documentElement.getAttribute('data-theme-pref'),
-    stored: localStorage.getItem(key),
-}), THEME_KEY);
 
 // Marks the open document, so that a test can tell it was not reloaded.
 const markDocument = (page) => page.evaluate(() => { window.notReloaded = true; });

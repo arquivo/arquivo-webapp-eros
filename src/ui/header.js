@@ -61,12 +61,12 @@ function initHeader(root, { copyLink = () => window.location.href, themes } = {}
         if (e.key === 'Escape' && openMenu) closeMenu();
     });
 
-    // While a menu is open the overlay covers the page, and the focus stays in the menu:
-    // focus that lands outside it (Tab from its last entry, Shift+Tab from its first)
-    // goes on to its first entry when it landed after the menu, to its last before it.
-    // Moving it back from wherever it lands, rather than handling Tab, also covers the
-    // browsers that skip links with Tab. The focus guard after the menus is where Tab from
-    // the last entry lands when nothing else follows them on the page.
+    // While a menu is open the overlay covers the page, and the focus stays in the
+    // menu: focus that lands outside it (Tab from its last entry, Shift+Tab from its
+    // first) goes on to its first entry when it landed after the menu, to its last
+    // before it. Moving it back from wherever it lands, rather than handling Tab, also
+    // covers the browsers that skip links with Tab. The focus guard after the menus is
+    // where Tab from the last entry lands when nothing else follows them on the page.
     document.addEventListener('focusin', (e) => {
         if (!openMenu || openMenu.contains(e.target)) return;
         const entries = [...openMenu.querySelectorAll('a[href], button, input')]

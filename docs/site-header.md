@@ -76,13 +76,13 @@ menu moves the focus to its first entry, its close button. While it is open, the
 dims the page behind it and the focus stays in the menu: focus that lands outside it,
 with Tab from its last entry or Shift+Tab from its first, goes on to its first or its
 last entry. `initHeader` moves it back from wherever it lands (a `focusin` listener)
-rather than handling Tab, so this also works in browsers that skip links with Tab.
-Where nothing focusable follows the menus, as in the replay UI on narrow screens (its
-iframe comes next, and focus that goes into an iframe fires no `focusin` on the page),
-Tab from the last entry lands on a focus guard after them (`.aru-focus-guard`, shown
-while a menu is open), and goes on from there to the first entry. Escape, the close button and the overlay close the menu and give the focus back to its
-button. The other dialogs of the pages work the same way
-([accessibility.md](accessibility.md)).
+rather than handling Tab, so this also works in browsers that skip links with Tab. Where
+nothing focusable follows the menus, as in the replay UI on narrow screens (its iframe
+comes next, and focus that goes into an iframe fires no `focusin` on the page), Tab from
+the last entry lands on a focus guard after them (`.aru-focus-guard`, shown while a menu
+is open), and goes on from there to the first entry. Escape, the close button and the
+overlay close the menu and give the focus back to its button. The other dialogs of the
+pages work the same way ([accessibility.md](accessibility.md)).
 
 ## On the tool pages
 

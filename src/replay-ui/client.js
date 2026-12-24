@@ -88,9 +88,14 @@ function createReplayUI({ strings, icons, headers }, initHeader, createThemeMana
 
     function init(options) {
         // The stored choice, applied again on a page that applied it before its first
-        // paint (views/pages/replay.ejs); a page that didn't shows Default until now.
+        // paint (views/pages/replay.ejs); a page that didn't shows Default until init
+        // runs. On a failure the page shows Default, and the UI is rendered.
         const themes = createThemeManager(window);
-        themes.start();
+        try {
+            themes.start();
+        } catch {
+            // The page shows Default.
+        }
         const container = element(options.container);
         const iframe = element(options.iframe);
         const language = options.language in strings ? options.language : cookieLanguage();

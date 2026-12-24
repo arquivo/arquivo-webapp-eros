@@ -1,6 +1,7 @@
 'use strict';
 
 const { test, expect } = require('../../fixtures');
+const { THEME_KEY } = require('../../../src/ui/theme');
 
 // Archived pages are never themed (docs/themes.md, "Archived pages"): under the dark
 // theme, the iframe that shows one keeps the color-scheme and the light canvas it has in
@@ -26,7 +27,6 @@ const PAGES = [
 
 const WHITE = 'rgb(255, 255, 255)';
 
-const THEME_KEY = 'arquivo.theme';
 // The top of the iframe, where the shadow of the site header falls on an archived page
 // that paints no background in Default.
 const SHADOW = 16;

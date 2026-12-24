@@ -582,14 +582,33 @@ describe('theme', () => {
     });
 
     it('takes no theme from the init options', () => {
-        ui = withDark();
+        window.localStorage.setItem(THEME_KEY, 'retro-1995');
 
         init({
-            language: 'en', theme: 'dark', dataTheme: 'dark', themes: { get: () => 'dark', start: () => {} }, ids: IDS,
-            createThemeManager: () => { throw new Error('used'); },
+            language: 'en', theme: 'dark', dataTheme: 'dark', themes: { get: () => 'dark', start: () => {} },
+            ids: [...THEME_IDS, 'retro-1995'], createThemeManager: () => { throw new Error('used'); },
         });
 
-        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: null });
+        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: 'retro-1995' });
+    });
+
+    it('renders the UI in Default when the theme cannot be applied', () => {
+        window.localStorage.setItem(THEME_KEY, 'system');
+        const matchMedia = window.matchMedia;
+        window.matchMedia = () => ({
+            get matches() { throw new Error('broken'); },
+            addEventListener: () => {},
+        });
+        try {
+            init({ language: 'en' });
+        } finally {
+            window.matchMedia = matchMedia;
+        }
+
+        expect($('.aru-options-button').textContent).toBe('Options');
+        expect(iframe.classList.contains('aru-frame')).toBe(true);
+        // No theme on <html>: the stylesheets show Default.
+        expect(root().hasAttribute('data-theme')).toBe(false);
     });
 
     it('takes no theme from a list of theme IDs added to Object.prototype', () => {
