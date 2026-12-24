@@ -1,7 +1,8 @@
 'use strict';
 
 const { test, expect } = require('../../fixtures');
-const { AUDITED_PAGES, SNAPSHOT_PAGES, openAuditedPage } = require('../../audited-pages');
+const { AUDITED_PAGES, openAuditedPage } = require('../../audited-pages');
+const { OPENED, audited } = require('../../opened');
 const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../contrast');
 const { THEME_IDS } = require('../../../src/ui/theme');
 
@@ -13,112 +14,11 @@ const { THEME_IDS } = require('../../../src/ui/theme');
 // its walk goes round it without leaving it (SC 2.1.2, 2.4.3). The archived page in the
 // replay iframe is not part of it.
 
-const audited = (name) => [...AUDITED_PAGES, ...SNAPSHOT_PAGES].find((candidate) => candidate.name === name);
-
 // /pages and /images are the homepage.
 const PAGES = [
     ...AUDITED_PAGES.filter((page) => !page.sameAsHomepage),
     audited('not found'),
     { name: 'URL search table', path: '/url/search?q=fccn.pt&viewMode=table', ready: 'table td a' },
-];
-
-// What opens over the pages: only its own Tab stops are checked. Those that keep the
-// focus (trapped) are checked to: their walk never leaves them and ends back at a stop.
-const OPENED = [
-    {
-        name: 'the date picker',
-        within: '.jquery-modal',
-        trapped: true,
-        // Mobile projects open the AnyPicker wheels instead, a touch widget.
-        desktopOnly: true,
-        open: async ({ page }) => {
-            await openAuditedPage(page, audited('homepage'));
-            await page.locator('#start-year').focus();
-            await page.keyboard.press('Enter');
-        },
-    },
-    {
-        name: 'the date picker in a narrow window',
-        within: '.jquery-modal',
-        trapped: true,
-        desktopOnly: true,
-        open: async ({ page }) => {
-            // A desktop window at 400% zoom, without a touch screen.
-            await page.setViewportSize({ width: 320, height: 180 });
-            await openAuditedPage(page, audited('homepage'));
-            await page.locator('#end-day-month').focus();
-            await page.keyboard.press('Enter');
-        },
-    },
-    {
-        name: 'the date picker on a month with today',
-        within: '.jquery-modal',
-        trapped: true,
-        desktopOnly: true,
-        open: async ({ page }) => {
-            // Today in the start date's month (August 1991), so the picker shows today's
-            // day, highlighted, beside the selected one.
-            await page.clock.setFixedTime(new Date('1991-08-20T12:00:00Z'));
-            await openAuditedPage(page, audited('homepage'));
-            await page.locator('#start-year').click();
-        },
-    },
-    {
-        name: 'the main menu',
-        within: '#aru-main-menu',
-        trapped: true,
-        open: async ({ page }) => {
-            await openAuditedPage(page, audited('homepage'));
-            await page.locator('.aru-menu-button').focus();
-            await page.keyboard.press('Enter');
-        },
-    },
-    {
-        name: 'the main menu with its Aparência entry expanded',
-        within: '#aru-main-menu',
-        trapped: true,
-        open: async ({ page }) => {
-            await openAuditedPage(page, audited('homepage'));
-            await page.locator('.aru-menu-button').focus();
-            await page.keyboard.press('Enter');
-            await page.locator('#menu-appearance > button').focus();
-            await page.keyboard.press('Enter');
-            await page.locator('#aru-appearance-menu').waitFor();
-        },
-    },
-    {
-        name: 'the image details',
-        within: '.jquery-modal',
-        trapped: true,
-        open: async ({ page }) => {
-            await openAuditedPage(page, audited('image search results'));
-            await page.locator('.image-card a.results-image').first().focus();
-            await page.keyboard.press('Enter');
-        },
-    },
-    {
-        name: 'the image technical details',
-        // What they cover is inert: Tab goes round them, their close button and the
-        // arrows beside the modal.
-        within: '#modal-window-image-technical-details, #close-modal-tecnhical, .image-navigation-button',
-        trapped: true,
-        open: async ({ page }) => {
-            await openAuditedPage(page, audited('image search results'));
-            await page.locator('.image-card a.results-image').nth(1).focus();
-            await page.keyboard.press('Enter');
-            await page.locator('#image-details-button').focus();
-            await page.keyboard.press('Enter');
-        },
-    },
-    {
-        name: 'the search on site dialog of the replay page',
-        within: 'dialog[open]',
-        open: async ({ replayUi }) => {
-            await replayUi.goto(audited('replay').path);
-            await replayUi.openOptions();
-            await replayUi.option('Search on site').click();
-        },
-    },
 ];
 
 // More than any of these pages has.

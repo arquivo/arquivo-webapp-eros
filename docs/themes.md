@@ -594,9 +594,11 @@ there itself, and fails on a node it can't measure; the date slider's text is me
 on the date box's colour (`e2e/contrast.js` reads it from the box's `::before`), and
 only the homepage cards' text, on their pictures, is left out. It also measures the
 placeholders of the empty fields, which axe doesn't check, except WebKit's own grey in
-Default (2.35:1 on white), which Default keeps. The spec doesn't see hover, pressed,
-visited or focus states, open menus, modals, dialogs and date pickers, or the
-no-results message, so the ratios of those pairs are computed for each theme.
+Default (2.35:1 on white), which Default keeps. What opens over the pages
+(`e2e/opened.js`: the date pickers, the main menu, the image details and a replay UI
+dialog) is audited open, within itself; the date picker's disabled days are exempt. The
+spec doesn't see hover, pressed, visited or focus states, or the no-results message, so
+the ratios of those pairs are computed for each theme.
 
 Several Default values meet AA with almost no margin (`--aru-color-border` at 3.01:1 on
 the surface; `--aru-color-danger`, `--aru-color-notice-text`, `--aru-color-result-url`,

@@ -3,6 +3,7 @@
 const { test, expect } = require('../../fixtures');
 const { default: AxeBuilder } = require('@axe-core/playwright');
 const { AUDITED_PAGES, openAuditedPage } = require('../../audited-pages');
+const { OPENED } = require('../../opened');
 const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../contrast');
 const { THEME_IDS } = require('../../../src/ui/theme');
 
@@ -23,6 +24,9 @@ const { THEME_IDS } = require('../../../src/ui/theme');
 // page result's card). This spec decides those nodes itself, from the colours drawn at
 // the middle of the node (e2e/contrast.js), and fails on any it can't decide.
 //
+// What opens over the pages (e2e/opened.js: the date pickers, the menu, the image
+// details, a replay UI dialog) is audited too, open, within itself.
+//
 // Every page is audited in every theme, chosen as a visitor would before it loads.
 // "system" shows one of the others, so it is left out. The replay page shows Default
 // in every theme.
@@ -33,6 +37,10 @@ const UNDECIDABLE = [
     {
         selector: '.card-text, .card-text *',
         reason: 'the homepage cards\' text is drawn on their pictures, light images chosen for it (docs/themes.md: `--aru-color-card-text`)',
+    },
+    {
+        selector: '.ui-state-disabled, .ui-state-disabled *',
+        reason: 'the date picker\'s days out of range are disabled, drawn faded, and exempt (SC 1.4.3: inactive components)',
     },
 ];
 
@@ -176,6 +184,23 @@ for (const theme of THEMES) {
                 const placeholderCheck = await describePlaceholders(page);
                 test.info().annotations.push({ type: 'placeholders', description: `${placeholderCheck.count} measured` });
                 expect(placeholderCheck.lines).toEqual([]);
+            });
+        }
+
+        for (const { name, within, open, desktopOnly } of OPENED) {
+            test(`${name}, open, meets WCAG 2.1 AA colour contrast`, async ({ page, replayUi, isMobile }) => {
+                test.skip(desktopOnly && isMobile, 'opens a touch widget on mobile');
+                await open({ page, replayUi });
+                await page.locator(within).first().waitFor();
+
+                const results = await new AxeBuilder({ page })
+                    .include(within)
+                    .withRules(['color-contrast'])
+                    .analyze();
+
+                expect(describeViolations(results.violations)).toEqual([]);
+                const { lines } = await describeIncomplete(page, results.incomplete);
+                expect(lines).toEqual([]);
             });
         }
     });
