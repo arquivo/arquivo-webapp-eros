@@ -366,10 +366,17 @@ change that:
 - deletes rules or `!important`s that never apply. This updates the rules snapshot
   only: its diff shows only removed lines or removed `!important`s, and the
   computed-style snapshot stays unchanged;
-- sets a property to the token of its role where the element inherited an equal value,
-  or gives a token's `var()` a fallback value. This updates the rules snapshot only:
-  its diff shows only the added declaration or the `var()` written with its fallback,
-  and the computed-style snapshot stays unchanged.
+- sets a property to the token of its role where the element inherited an equal
+  value. This updates the rules snapshot only: its diff shows only the added
+  declaration, the computed-style snapshot stays unchanged, and the change names the
+  rule the element inherited the value from;
+- gives a token's `var()` its Default value as a fallback. This updates the rules
+  snapshot only: its diff replaces the resolved value with the `var()` and that same
+  value, and the computed-style snapshot stays unchanged.
+
+The computed-style snapshot can't vouch for elements hidden when the page loads or for
+states (`:hover`, `::backdrop`), which is where these last cases mostly apply, so the
+review checks those values by reading the change.
 
 The change says which values changed and why. A change that moves the stylesheets to
 tokens keeps the snapshots as they are.
