@@ -18,8 +18,8 @@ if(typeof meta != 'undefined'){
 <!-- starts social media meta data -->
 <meta property="og:title" content="<%= t('head.'+token+'title',extras) %>"/>
 <meta property="og:description" content="<%= t('head.'+token+'description',extras) %>"/>
-<%# An absolute URL, which social networks need: the site is served on the backend.url host -%>
-<meta property="og:image" content="<%= config.get('backend.url') %>/img/arquivo-ai2-logo.png"/>
+<%# An absolute URL, which social networks need: siteOrigin is backend.url's origin only -%>
+<meta property="og:image" content="<%= siteOrigin %>/img/arquivo-ai2-logo.png"/>
 <meta property="og:image:alt" content="Arquivo.pt">
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1985" />

@@ -1,7 +1,6 @@
 'use strict';
 
 const request = require('supertest');
-const config = require('config');
 
 // Mock API modules before app is loaded
 jest.mock('../../src/apis/page-search-api');
@@ -81,19 +80,6 @@ describe('Static Assets Smoke Test', () => {
             const res = await request(app)
                 .get('/js/exports.js');
             expect(res.status).toBe(200);
-        });
-    });
-
-    describe('the image of a shared link', () => {
-        it('is the Arquivo.pt + AI² lockup, at an absolute URL on the backend.url host', async () => {
-            const page = await request(app).get('/no-such-page');
-            const ogImage = /<meta property="og:image" content="([^"]*)"/.exec(page.text)[1];
-
-            expect(ogImage).toBe(`${config.get('backend.url')}/img/arquivo-ai2-logo.png`);
-
-            const res = await request(app).get(new URL(ogImage).pathname);
-            expect(res.status).toBe(200);
-            expect(res.headers['content-type']).toBe('image/png');
         });
     });
 

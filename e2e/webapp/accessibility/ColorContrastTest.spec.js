@@ -2,7 +2,7 @@
 
 const { test, expect } = require('../../fixtures');
 const { default: AxeBuilder } = require('@axe-core/playwright');
-const { AUDITED_PAGES, openAuditedPage } = require('../../audited-pages');
+const { AUDITED_PAGES, SNAPSHOT_PAGES, openAuditedPage } = require('../../audited-pages');
 const { OPENED } = require('../../opened');
 const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../contrast');
 const { THEME_IDS } = require('../../../src/ui/theme');
@@ -14,7 +14,7 @@ const { THEME_IDS } = require('../../../src/ui/theme');
 //
 // Result pages are audited after their results are fetched and rendered client
 // side, so the colours of the actual result cards are checked, not just the
-// page shell. The pages are listed in e2e/audited-pages.js.
+// page shell. The pages are listed in e2e/audited-pages.js; the 404 page is audited too.
 //
 // axe doesn't check placeholders, the only visible label of the search fields: the spec
 // measures them as it measures what axe leaves undecided.
@@ -30,6 +30,8 @@ const { THEME_IDS } = require('../../../src/ui/theme');
 // Every page is audited in every theme, chosen as a visitor would before it loads.
 // "system" shows one of the others, so it is left out.
 const THEMES = THEME_IDS.filter((id) => id !== 'system');
+
+const PAGES = [...AUDITED_PAGES, SNAPSHOT_PAGES.find((snapshotPage) => snapshotPage.name === 'not found')];
 
 // Nodes no colour can be computed for, and why.
 const UNDECIDABLE = [
@@ -159,7 +161,7 @@ for (const theme of THEMES) {
     test.describe(`the ${theme} theme`, () => {
         test.use({ theme });
 
-        for (const audited of AUDITED_PAGES) {
+        for (const audited of PAGES) {
             test(`${audited.name} (${audited.path}) meets WCAG 2.1 AA colour contrast`, async ({ page, browserName }) => {
                 await openAuditedPage(page, audited);
 

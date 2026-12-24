@@ -604,8 +604,8 @@ sits on, in every state. These are the main pairs:
   `--aru-color-status-alert`, `--aru-color-pulse`) and the ring of the recording
   indicator (`--aru-color-header-text`).
 
-`e2e/webapp/accessibility/ColorContrastTest.spec.js` runs axe on the audited pages as
-they load. Where axe can't tell what is behind a text (its `incomplete` results: text
+`e2e/webapp/accessibility/ColorContrastTest.spec.js` runs axe on the audited pages and
+the 404 page as they load. Where axe can't tell what is behind a text (its `incomplete` results: text
 over a background image or under another element), the spec measures the colours drawn
 there itself, and fails on a node it can't measure; the date slider's text is measured
 on the date box's colour (`e2e/contrast.js` reads it from the box's `::before`), and
