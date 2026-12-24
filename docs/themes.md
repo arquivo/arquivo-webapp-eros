@@ -9,6 +9,8 @@ the replay iframe, are never themed.
 | File | |
 |---|---|
 | [`src/ui/tokens.css`](../src/ui/tokens.css) | The tokens, with the Default theme's values |
+| [`src/ui/theme.js`](../src/ui/theme.js) | The theme IDs, and the script that reads, applies and changes the choice |
+| [`views/templates/theme-script.ejs`](../views/templates/theme-script.ejs) | The early theme script in each page's `<head>` |
 | [`e2e/webapp/visual/ComputedStyles.spec.js`](../e2e/webapp/visual/ComputedStyles.spec.js) | The computed-style snapshot |
 | [`e2e/webapp/visual/StylesheetRules.spec.js`](../e2e/webapp/visual/StylesheetRules.spec.js) | The stylesheet-rules snapshot |
 | [`e2e/audited-pages.js`](../e2e/audited-pages.js) | The pages of the colour-contrast spec and of the snapshots |
@@ -39,7 +41,8 @@ the iframe and does not see the tokens.
 }
 ```
 
-The theme is chosen with the `data-theme` attribute of `<html>`. Without the attribute,
+The theme is chosen with the `data-theme` attribute of `<html>` (see
+[Choosing a theme](#choosing-a-theme)). Without the attribute,
 or with `data-theme="default"`, the page uses the Default values. A selector with the
 attribute is more specific than `:root` alone, so a theme's values win wherever its
 rules are. A token the theme does not set keeps its Default value. A token whose
@@ -67,6 +70,71 @@ footer {
   background-color: var(--aru-color-footer-bg);
 }
 ```
+
+## Choosing a theme
+
+The user's choice is kept in the browser, in `localStorage` under the key
+`arquivo.theme`, with no account and no cookie. Nothing is stored until the user
+chooses a theme, so a new visitor sees Default.
+
+**The theme IDs.** `THEME_IDS` in [`src/ui/theme.js`](../src/ui/theme.js) is the one
+list of theme IDs: the early script and the theme manager check every choice against
+it, in the webapp pages and in the replay UI. A theme ID is added to it together with
+the theme's values in `tokens.css` (and `system` together with `dark`), so only a theme
+that exists can be chosen.
+
+**Stored values are untrusted.** Any script on the site's origin, an extension or the
+user can write to `localStorage`, so the value is checked on every read, not only when
+it is written. `isThemeId(value)` accepts a string that is exactly one of the IDs
+(`Array.prototype.includes`, never a property lookup, so names like `__proto__` or
+`toString` don't pass). A stored value that is not an ID is removed and the page shows
+Default. When storage is blocked or missing, or reading it throws, the page shows
+Default; the theme manager then applies a choice to the open page only.
+
+**The attributes.** The choice is applied to `<html>` with `setAttribute`, never written
+into markup, CSS or a selector:
+
+| Attribute | |
+|---|---|
+| `data-theme` | The theme the page shows, the one the stylesheets select |
+| `data-theme-pref` | The user's choice |
+
+They differ for the `system` choice only, once it is an ID: `data-theme` is then `dark`
+or `default`, following the operating system's setting
+(`matchMedia('(prefers-color-scheme: dark)')`), and changes when that setting does.
+
+**Before the first paint.** [`views/templates/theme-script.ejs`](../views/templates/theme-script.ejs),
+included by `views/templates/head.ejs` before any stylesheet or other script, inlines
+`src/ui/theme.js` and runs `startTheme(window)`, so the page is painted in the chosen
+theme from the start. The script's text is built when the app starts
+(`themeScript()` in `src/ui/index.js`, the `themeScript` app local) and has nothing from
+the request in it: it is the same on every page, so a Content-Security-Policy can allow
+it by hash, or by a nonce added in that one partial. Any error in it leaves the page
+in Default. The reference replay page (`views/pages/replay.ejs`) does not include
+`head.ejs` and has no early script.
+
+**The theme manager.** `/ui/header.js` and `replay-ui.js` bundle `src/ui/theme.js` too.
+`createThemeManager(window)` returns:
+
+| | |
+|---|---|
+| `get()` | The stored choice, checked; Default when there is none |
+| `set(id)` | Stores the choice and applies it at once; `false`, with nothing changed, when `id` is not a theme ID |
+| `reset()` | Removes the stored choice and applies Default |
+| `available()` | The theme IDs |
+| `onChange(listener)` | Calls `listener({ preference, theme })` after each change, from any copy of the script on the page (an `aru-themechange` event on `<html>`); returns a function that stops it |
+| `start()` | Applies the stored choice, as a page loads |
+
+None of them throws when storage fails. Copies of the script on the same page agree,
+since each reads the current choice from `data-theme-pref`.
+
+**Resetting with `?theme=default`.** A page address with the query pair
+`theme=default` (exactly that text) resets the choice: the early script removes the
+stored value before reading it, and shows Default. It is handled in the browser only;
+the server ignores the parameter. Any other `theme=` value is ignored. The pair is then
+removed from the address with `history.replaceState`, keeping the rest of it, so a
+reload, a bookmark or a link built from the address (such as the language switch)
+doesn't reset a choice made afterwards.
 
 ## The tokens
 

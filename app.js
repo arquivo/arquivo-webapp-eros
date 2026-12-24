@@ -43,6 +43,8 @@ app.use(localeMiddleware({ debug: app.get('env') !== 'production' }));
 app.locals.config = config;
 // Icons as inline SVG in the views: <%- icon('menu') %> (src/ui/icons.js)
 app.locals.icon = require('./src/ui/icons').svg;
+// The early theme script that views/templates/theme-script.ejs inlines (src/ui/index.js)
+app.locals.themeScript = require('./src/ui').themeScript();
 
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');

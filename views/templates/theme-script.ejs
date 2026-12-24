@@ -1,0 +1,8 @@
+<%#
+  The early theme script (src/ui/theme.js, docs/themes.md): it applies the chosen theme
+  before the stylesheets load, so pages are painted in it from the start. Its text is
+  the themeScript app local, built from src/ui/theme.js when the app starts; nothing
+  from the request goes into it, so it is the same on every page and a
+  Content-Security-Policy can allow it by hash or nonce, here.
+-%>
+<script><%- themeScript %></script>
