@@ -318,7 +318,7 @@ by screenshots.
 | | Sees | Doesn't see |
 |---|---|---|
 | Computed-style snapshot | The computed colours, backgrounds, borders, radii, outlines, shadows, fonts, line height, letter spacing, opacity, fill, stroke, filter, margins, paddings, display and visibility of every rendered element and `::before`/`::after` of the snapshot pages, at a desktop (1280×720) and a mobile (Pixel 7) viewport, as they load | Widths, heights and positions (they depend on how the machine renders text); margins and paddings of `::before`/`::after`; elements with `display: none`; states; other viewports; the content of iframes |
-| Stylesheet-rules snapshot | Every rule of the webapp's own stylesheets that the snapshot pages load: states (`:hover`, `:focus`, `:active`, `:visited`), what is hidden when a page loads (menus, modals, date pickers, dialogs), scrollbars, every `@media` range | Rules of `public/vendor/` and inline `<style>`; what a rule does to a page |
+| Stylesheet-rules snapshot | Every rule of the webapp's own stylesheets that the snapshot pages load: states (`:hover`, `:focus`, `:active`, `:visited`), what is hidden when a page loads (menus, modals, date pickers, dialogs), scrollbars, every `@media` range | Rules of `public/vendor/` and inline `<style>`; what a rule does to a page. A `var()` with a fallback value, and a custom property with more than one Default value, are compared as written |
 
 The computed-style snapshot names each element by its path (tag, id, classes, position
 among siblings of the same tag) and lists the values that differ from where they come
@@ -328,7 +328,8 @@ element. Margins and paddings are computed values (`auto`, not the pixels it res
 to). The pages see a fixed date, so the parts that depend on today stay the same.
 
 The rules snapshot writes each stylesheet's rules with every `var()` of a custom
-property replaced by the value the stylesheets define for it, and every colour written
+property replaced by the value the stylesheets define for it in the Default theme
+(a theme's `:root[data-theme="…"]` block is not used), and every colour written
 as the browser computes it, so a rule with `#1c75c0`, `white` or
 `var(--aru-color-accent)` gives the same text when the values are equal. A stylesheet
 that only defines custom properties, such as `tokens.css`, has no snapshot; its values
@@ -350,6 +351,13 @@ SCREENSHOTS=1 npm run test:visual
 ```
 
 Updating the snapshots (`npm run test:visual -- --update-snapshots`) is only right in a
-change that means to change how the Default theme looks, or that changes what the specs
-record; the change says which values changed and why. A change that moves the
-stylesheets to tokens keeps the snapshots as they are.
+change that:
+
+- means to change how the Default theme looks;
+- changes what the specs record;
+- deletes rules or `!important`s that never apply. This updates the rules snapshot
+  only: its diff shows only removed lines or removed `!important`s, and the
+  computed-style snapshot stays unchanged.
+
+The change says which values changed and why. A change that moves the stylesheets to
+tokens keeps the snapshots as they are.
