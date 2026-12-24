@@ -91,6 +91,26 @@ body#table-list-results section#list-results-container {
     margin-bottom: 100px;
 }
 
+body#table-list-results section#list-results-container :focus-visible,
+body#table-list-results section.table-results-buttons :focus-visible {
+    outline-color: var(--aru-color-header-focus);
+}
+
+body#table-list-results section#list-results-container button:hover:focus-visible,
+body#table-list-results section.table-results-buttons button:hover:focus-visible {
+    outline-color: var(--aru-color-focus);
+}
+
+/* The versions list's links fill its width: their outline is drawn inside them, in the
+   colour of their text while they are hovered. */
+body#table-list-results section#list-results-container li a:focus-visible {
+    outline-offset: -4px;
+}
+
+body#table-list-results section#list-results-container li a:hover:focus-visible {
+    outline-color: var(--aru-color-menu-hover-text);
+}
+
 body#table-list-results #replay-list-results-nav {
     width: 100%;
 }
@@ -235,6 +255,12 @@ body#table-list-results #tablePresentation {
     /* Firefox */
 }
 
+/* The table scrolls, and some browsers stop on it with Tab: its outline is drawn
+   inside it, over the table, as the buttons bar above and the page around it differ. */
+body#table-list-results #tablePresentation:focus-visible {
+    outline-offset: -2px;
+}
+
 body#table-list-results #tablePresentation::-webkit-scrollbar {
     display: none;
     /* Safari and Chrome */
@@ -256,6 +282,7 @@ body#images-search-results section.image-container {
     display: flex;
     justify-content: center;
     padding: 0px 0 0px 0;
+    overflow: visible; /* the image fits it: only the link's focus outline goes past it */
 }
 
 body#images-search-results div#ui-datepicker-div div.jquery-modal div#modal {
@@ -638,7 +665,7 @@ section.navigation-tools {
     flex-wrap: wrap;
     justify-content: space-between;
     padding: 20px 0px 0px 0;
-    border-top: 1px solid var(--aru-color-border);
+    border-top: 1px solid var(--aru-color-line);
     align-content: center;
     align-items: center;
     font-size: small;

@@ -207,12 +207,12 @@ personalised theme edits them and how the other tokens follow.)
 | `--aru-color-surface` | `#f5f5f5` | (light) | Cards, modals, tables, date pickers, image cards, scrollbar tracks |
 | `--aru-color-text` | `#000` | light | Text; the border of the date picker input when focused |
 | `--aru-color-text-muted` | `#595959` | light | Secondary text, such as the ASCII form of a host |
-| `--aru-color-link` | `#1c75c0` | light | Links |
+| `--aru-color-link` | `#1c73bd` | light | Links; the Cancel and Set buttons of the AnyPicker date picker |
 | `--aru-color-link-visited` | `#83077d` | light | Visited result titles |
 | `--aru-color-accent` | `#1c75c0` | (accent) | Buttons, selected and active controls, the date slider's handles and its year and day on hover, the tooltip of the search impact graph |
-| `--aru-color-on-accent` | `#fff` | accent; `calendar.svg` | Text and icons on the accent colour; the year and day of the date slider |
-| `--aru-color-border` | `#ccc` | light | Borders of inputs and selects, dividers |
-| `--aru-color-focus` | `#1c75c0` | `--aru-color-background` | The focus ring in the replay UI dialogs. The header uses `--aru-color-header-focus`, and the webapp pages the browser's default ring ([#262](https://github.com/arquivo/arquivo-webapp-eros/issues/262)) |
+| `--aru-color-on-accent` | `#fff` | accent; `calendar.svg` | Text and icons on the accent colour; the year and day of the date slider; the focus outline inside a button, a date picker day and a date slider box |
+| `--aru-color-border` | `#8e8e8e` | light | Borders of inputs and selects |
+| `--aru-color-focus` | `#1c75c0` | light | The focus outline of every control on the light backgrounds, and of a button or date picker day while hovered. On the dark backgrounds and the overlay the outline is `--aru-color-header-focus`; inside an accent button, a date picker day and a date slider box it is `--aru-color-on-accent` |
 | `--aru-color-header-bg` | `#033f72` | (dark) | The site header, its menus, the replay UI and URL search versions lists |
 | `--aru-color-header-text` | `#fff` | dark | Text and icons on the header background; links on dark backgrounds; the ring of the recording indicator, on `--aru-color-status-bg` |
 | `--aru-font-family-base` | `Arial, sans-serif, Helvetica` | any | Text of the webapp pages |
@@ -236,7 +236,7 @@ personalised theme edits them and how the other tokens follow.)
 | `--aru-color-text-emphasis` | `#333` | light | The number in the estimated results |
 | `--aru-color-text-hint` | `#555` | light | Hints in the modals and the replay UI dialogs |
 | `--aru-color-link-hover` | `#00294c` | light | Links in the advanced search hints, on hover and focus |
-| `--aru-color-link-pressed` | `hsl(207deg 75% 72%)` | light | The recording URL of ArchivePageNow, pressed |
+| `--aru-color-link-pressed` | `#1a6eb5` | `--aru-color-surface` | The recording URL of ArchivePageNow, pressed, in its modal |
 
 ### Accent states
 
@@ -250,8 +250,9 @@ personalised theme edits them and how the other tokens follow.)
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-border-input` | `rgb(184, 184, 184)` | light | The search field and its button |
+| `--aru-color-border-input` | `#949494` | light | The search field and its button |
 | `--aru-color-border-card` | `#e7e7e7` | light | Page search result cards |
+| `--aru-color-line` | `#ccc` | light | Dividers: above the navigation of the search results, below the ArchivePageNow recording title |
 
 ### Tables
 
@@ -266,8 +267,8 @@ personalised theme edits them and how the other tokens follow.)
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-danger` | `#f00` | light | Errors (ArchivePageNow) |
-| `--aru-color-notice-text` | `#d05289` | `--aru-color-notice-bg` | The no-results message |
+| `--aru-color-danger` | `#ee0000` | light | Errors (ArchivePageNow) |
+| `--aru-color-notice-text` | `#c73676` | `--aru-color-notice-bg` | The no-results message |
 | `--aru-color-notice-bg` | `#fbf2f2` | (light) | The no-results message |
 | `--aru-color-success-bg` | `#f2fbf6` | (light) | The search suggestion message |
 | `--aru-color-message-text` | `#70757a` | light | Text around the no-results and suggestion messages, inherited only by their visually hidden headings, so it has no pair to check |
@@ -290,11 +291,11 @@ personalised theme edits them and how the other tokens follow.)
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-header-focus` | `var(--aru-color-header-text)` | dark | Every focus indicator on the header background |
+| `--aru-color-header-focus` | `var(--aru-color-header-text)` | dark | The focus outline on the dark backgrounds: the header and its menus, the versions lists, the footer except its institutional strip, and the arrows of the image details on the overlay |
 | `--aru-color-header-line` | `rgba(227, 227, 227, 0.18)` | dark | Dividers in the menus and the replay versions list |
 | `--aru-color-header-notice-line` | `#3b668b` | dark | The line above the replay cookie notice |
 | `--aru-color-menu-hover-bg` | `var(--aru-color-header-text)` | (on dark) | A menu entry or version on hover, the selected version |
-| `--aru-color-menu-hover-text` | `var(--aru-color-header-bg)` | `--aru-color-menu-hover-bg` | Its text |
+| `--aru-color-menu-hover-text` | `var(--aru-color-header-bg)` | `--aru-color-menu-hover-bg` | Its text, and its focus outline |
 | `--aru-color-toast-bg` | `#011b31` | (dark) | The message shown after copying a link |
 | `--aru-color-dialog-text` | `#222` | light | Text of the replay UI dialogs |
 | `--aru-color-dialog-input-border` | `#888` | light | The search field of the replay UI dialogs |
@@ -325,8 +326,8 @@ personalised theme edits them and how the other tokens follow.)
 | Token | Default | On | For |
 |---|---|---|---|
 | `--aru-color-datepicker-today-bg` | `#c9e9ff` | (light) | Today in the jQuery UI date picker |
-| `--aru-color-datepicker-today-text` | `#3f3f3f` | `--aru-color-datepicker-today-bg` | Its text |
-| `--aru-color-datepicker-prompt` | `#999` | light | The prompt under the date picker input (not `::placeholder`) |
+| `--aru-color-datepicker-today-text` | `#3f3f3f` | `--aru-color-datepicker-today-bg` | Its text, and its focus outline |
+| `--aru-color-datepicker-prompt` | `#707070` | light | The prompt under the date picker input (not `::placeholder`) |
 | `--aru-color-datepicker-border` | `#d7d7d7` | light | The border of the AnyPicker date picker |
 
 ### Search results
@@ -334,13 +335,13 @@ personalised theme edits them and how the other tokens follow.)
 | Token | Default | On | For |
 |---|---|---|---|
 | `--aru-color-result-title` | `#1a0dab` | light | Page result titles |
-| `--aru-color-result-url` | `#009688` | light | Page result URLs |
+| `--aru-color-result-url` | `#008579` | light | Page result URLs |
 | `--aru-color-result-text` | `#4d5156` | light | Page result snippets and dates |
 | `--aru-color-result-count` | `#535353` | light | The estimated results |
-| `--aru-color-image-link` | `#007d7d` | light | Links of the image results |
-| `--aru-color-image-details-label` | `gray` | light | Labels of the image technical details |
+| `--aru-color-image-link` | `#007878` | light | Links of the image results |
+| `--aru-color-image-details-label` | `#707070` | light | Labels of the image technical details |
 | `--aru-color-image-details-value` | `#646464` | light | Values of the image technical details |
-| `--aru-color-image-details-caption` | `#777` | light | Secondary text of the image details |
+| `--aru-color-image-details-caption` | `#707070` | light | Secondary text of the image details |
 | `--aru-color-image-details-line` | `#cccccc69` | `--aru-color-surface` | Dividers in the image details |
 | `--aru-color-image-details-scrollbar` | `#bdbdbd` | `--aru-color-surface` | The scrollbar of the image details |
 | `--aru-color-modal-scrollbar` | `#d6d6d6` | `--aru-color-surface` | The scrollbar of the modals |
@@ -367,7 +368,7 @@ personalised theme edits them and how the other tokens follow.)
 | `--aru-color-status-text` | `bisque` | `--aru-color-status-bg` | Its text |
 | `--aru-color-pulse` | `rgba(255, 255, 255, 0.5)` | `--aru-color-status-bg` | The start of the recording indicator's pulse |
 | `--aru-color-card-text` | `#000` | card images | Homepage card text, on the card images |
-| `--aru-color-status-alert` | `#f00` | `--aru-color-status-bg` | The recording indicator and the alternating status text, on the status |
+| `--aru-color-status-alert` | `#ff3a3a` | `--aru-color-status-bg` | The recording indicator and the alternating status text, on the status |
 
 ### Corner radii
 
@@ -453,9 +454,15 @@ sits on, in every state. These are the main pairs:
 - the copy-link message (`--aru-color-header-text` on `--aru-color-toast-bg`);
 - the replay dialogs' titles (`--aru-color-accent-strong` on `--aru-color-background`);
 - the footer's links and headings on the footer;
-- the focus indicators: `--aru-color-focus` against the background of the replay UI
-  dialogs (`--aru-color-background`), `--aru-color-header-focus` against the header;
-- input borders against the background;
+- the focus outlines, 3:1 against what is drawn around them: `--aru-color-focus` on the
+  light backgrounds and on a hovered button or date picker day,
+  `--aru-color-header-focus` on the dark backgrounds and the overlay,
+  `--aru-color-on-accent` inside an accent button, a date picker day
+  (`--aru-color-accent`, `--aru-color-accent-strong`) and a date slider box
+  (`calendar.svg`), `--aru-color-datepicker-today-text` inside today's day
+  (`--aru-color-datepicker-today-bg`), `--aru-color-menu-hover-text` on a hovered menu
+  entry or version;
+- input borders against the background and the surface;
 - the date picker prompt, danger and notice text on their backgrounds;
 - the hints of the advanced search forms (`--aru-color-form-hint`) on the background;
 - the date picker's selected day and today (`--aru-color-on-accent-pressed` on
@@ -480,9 +487,44 @@ sits on, in every state. These are the main pairs:
   indicator (`--aru-color-header-text`).
 
 `e2e/webapp/accessibility/ColorContrastTest.spec.js` runs axe on the audited pages as
-they load. It doesn't see hover, pressed, visited or focus states, open menus, modals,
-dialogs and date pickers, or the no-results message, so the ratios of those pairs are
-computed for each theme.
+they load. Where axe can't tell what is behind a text (its `incomplete` results: text
+over a background image or under another element), the spec measures the colours drawn
+there itself, and fails on a node it can't measure; the date slider's text is measured
+on `calendar.svg`'s `#1C73BA`, and only the homepage cards' text, on their pictures, is
+left out. The spec doesn't see hover,
+pressed, visited or focus states, open menus, modals, dialogs and date pickers, or the
+no-results message, so the ratios of those pairs are computed for each theme.
+
+Several values meet AA with almost no margin (`--aru-color-border` at 3.01:1 on the
+surface; `--aru-color-danger`, `--aru-color-notice-text`, `--aru-color-result-url`,
+`--aru-color-image-link` and `--aru-color-status-alert` at 4.5 to 4.55:1). A theme that
+changes a background, or a personalised theme, recomputes them and keeps a margin.
+
+`e2e/webapp/accessibility/FocusVisibleTest.spec.js` presses Tab through the audited
+pages, the 404 page and the URL search table, and through the date picker (also on a
+month with today), the main menu, the image details and a replay UI dialog. At every
+Tab stop, as it is and with the pointer over it, the outline must have 3:1 against
+what is drawn along at least three quarters of it (it may cross a thin line, such as
+the date slider's range), and no part of it may be cut off by an ancestor that clips its
+overflow. Each page's walk must reach its last control, so nothing traps the focus.
+
+### Where an outline would be cut
+
+Every `section` clips its overflow (`overflow: hidden` in `styles.css`), and so do the
+lists and menus that scroll. An outline drawn outside a control at the edge of one of
+them loses a side. Two ways keep it whole:
+
+- **Inside the control** (a negative `outline-offset`), for a control that has a
+  background of its own to draw it on: fields and selects (over their border), accent
+  buttons and date picker days (in `--aru-color-on-accent`), the entries of the menus
+  and versions lists and the cells of the URL search table, which fill their width, and
+  the scrolling table and image description.
+- **`overflow: visible` on the section**, for links and pictures, which an outline
+  inside would cover: a section whose content fits it, so only the outline goes past
+  it. A block section also takes `display: flow-root`, so that it still contains its
+  children's margins and floats as `overflow: hidden` did; a flex container or item
+  does already. Used on the footer's columns, the homepage cards, the ArchivePageNow
+  description and search tools, and the image details.
 
 ## The style snapshots
 

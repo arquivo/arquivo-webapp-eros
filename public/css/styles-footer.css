@@ -41,6 +41,14 @@ footer a:active {
     color: var(--aru-color-footer-link-hover);
 }
 
+footer :focus-visible {
+    outline-color: var(--aru-color-header-focus);
+}
+
+footer section#institutional :focus-visible {
+    outline-color: var(--aru-color-focus);
+}
+
 footer section {
     padding: 0;
     margin: 0 18px;
@@ -65,6 +73,7 @@ footer section section {
     padding: 0;
     margin: 0;
     width: 25%;
+    overflow: visible; /* the links fit it: only their focus outline goes past it */
 }
 
 footer section section h4 {

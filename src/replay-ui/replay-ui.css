@@ -143,6 +143,19 @@ html.aru body {
   color: var(--aru-color-menu-hover-text);
 }
 
+/* The years, months and versions fill the list's width, which would cut an outline
+   drawn around them: it is drawn inside, in the colour of their text. */
+.aru-versions .accordion-header:focus-visible,
+.aru-versions .menu-pages-replay-date-hour > a:focus-visible {
+  outline-offset: -4px;
+}
+
+.aru-versions .accordion-header:hover:focus-visible,
+.aru-versions .menu-pages-replay-date-hour > a:hover:focus-visible,
+.aru-versions .date-selected > a:focus-visible {
+  outline-color: var(--aru-color-menu-hover-text);
+}
+
 .aru-menu-capture {
   margin: 0;
   padding: 0 16px 14px;

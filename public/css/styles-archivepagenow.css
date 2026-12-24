@@ -60,6 +60,10 @@ body#archivepagenow p#save-page-url-message-error {
 section#archivepagenow-description {
     margin: 0 0 16px 0;
     line-height: 27px;
+    /* Its text fits it: only the focus outline of a link at its edge goes past it.
+       flow-root keeps it containing its paragraphs' margins, as overflow: hidden did. */
+    display: flow-root;
+    overflow: visible;
 }
 
 section#archivepagenow-description a {
@@ -75,6 +79,12 @@ section#archivepagenow-description p {
 .archivepagenow-notice {
     max-width: 900px;
     font-family: var(--aru-font-family-card);
+}
+
+/* The notice's text fits the search tools: only the focus outline of a link that wraps
+   to the start of a line goes past them. */
+body#archivepagenow section#search-tools {
+    overflow: visible;
 }
 
 .archivepagenow-notice p {
@@ -157,7 +167,7 @@ section#archivepagenow-modal h3 {
 section#archivepagenow-modal h4 {
     font-size: 13.5px;
     padding-bottom: 18px;
-    border-bottom: 1px solid var(--aru-color-border);
+    border-bottom: 1px solid var(--aru-color-line);
     margin-bottom: 18px;
 }
 
