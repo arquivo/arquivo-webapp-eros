@@ -7,7 +7,7 @@ html {
 }
 
 body {
-  font-family: Arial, sans-serif, Helvetica;
+  font-family: var(--aru-font-family-base);
   -webkit-font-smoothing: subpixel-antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
@@ -50,11 +50,11 @@ a#skip-navigation-links:visited {
 /* ANCHOR LINKS ********************************************************** */
 
 a {
-  color: white;
+  color: var(--aru-color-header-text);
 }
 
 a:hover {
-  color: #1c75c0;
+  color: var(--aru-color-link);
   background-color: transparent;
 }
 
@@ -74,27 +74,27 @@ button {
   position: relative;
   z-index: 0;
   padding: 6px 8.65px 6.5px 8.65px;
-  color: white;
-  background-color: #1c75c0;
+  color: var(--aru-color-on-accent);
+  background-color: var(--aru-color-accent);
   font-family: inherit;
   font-size: 0.7em;
-  border-radius: 4px;
-  border: 1px solid #1c75c0;
+  border-radius: var(--aru-radius);
+  border: 1px solid var(--aru-color-accent);
   outline: none;
 }
 
 button:hover {
-  color: #1c75c0;
-  background-color: white;
-  border: 1px solid #1c75c0;
+  color: var(--aru-color-accent);
+  background-color: var(--aru-color-background);
+  border: 1px solid var(--aru-color-accent);
   outline: none;
   cursor: pointer;
 }
 
 button:active {
-  color: #f9fcff;
-  background-color: #00101e;
-  border: 1px solid #00101e;
+  color: var(--aru-color-on-accent-pressed);
+  background-color: var(--aru-color-accent-pressed);
+  border: 1px solid var(--aru-color-accent-pressed);
   outline: none;
   cursor: pointer;
 }
@@ -147,7 +147,7 @@ table caption {
 }
 
 thead {
-  background-color: white;
+  background-color: var(--aru-color-background);
 }
 
 thead,
@@ -155,7 +155,7 @@ tbody {
   width: 100%;
   padding: 0px;
   overflow: hidden;
-  color: #00294c;
+  color: var(--aru-color-versions-table-text);
   font-weight: 500;
   cursor: pointer;
 }
@@ -165,9 +165,9 @@ tr,
 td {
   padding: 10px;
   width: auto;
-  color: #00294c;
-  border-left: 0.5px solid #b3b3b34d;
-  background-color: #f5f5f5;
+  color: var(--aru-color-versions-table-text);
+  border-left: 0.5px solid var(--aru-color-border-table);
+  background-color: var(--aru-color-surface);
 }
 
 /* Sticky table head */
@@ -175,31 +175,31 @@ th.year-table-head {
   position: sticky;
   top: 0;
   font-size: 0.9em;
-  background-color: white;
+  background-color: var(--aru-color-background);
   cursor: default;
 }
 
 td {
   padding: 0px;
   width: auto;
-  color: #00294c;
+  color: var(--aru-color-versions-table-text);
 }
 
 table td a {
   display: block;
   padding: 10px 4px;
-  color: #00294c;
-  background-color: #e3ecf3;
+  color: var(--aru-color-versions-table-text);
+  background-color: var(--aru-color-versions-table-link-bg);
   transition: 0.2s;
   text-align: center;
   font-size: inherit;
   text-decoration: none;
-  outline: 1px solid #cccccc8a;
+  outline: 1px solid var(--aru-color-versions-table-link-outline);
 }
 
 table td a:active {
-  color: white;
-  background-color: #00294c;
+  color: var(--aru-color-header-text);
+  background-color: var(--aru-color-versions-pressed-bg);
 }
 
 /* MODAL *************************************************************/
@@ -227,13 +227,13 @@ button#modal-datepicker-confirm-button {
   bottom: 22px;
   right: 25.5px;
   padding: 7px 37px;
-  border-radius: 4px;
+  border-radius: var(--aru-radius);
 }
 
 p#modal-datepicker-input-p {
   padding: 5px 0 10px 1px;
   font-style: italic;
-  color: #999;
+  color: var(--aru-color-datepicker-prompt);
   font-size: 0.7em;
   letter-spacing: 1px;
 }
@@ -243,11 +243,11 @@ p#modal-datepicker-input-p {
   position: absolute;
   top: 5px;
   right: 5px;
-  background-color: #f5f5f57a;
+  background-color: var(--aru-color-surface-translucent);
   border: none;
-  color: #1c75c0;
+  color: var(--aru-color-accent);
   font-size: 1rem;
-  border-radius: 5px;
+  border-radius: var(--aru-radius-large);
 }
 
 /* Main ************************************************************* */
@@ -275,24 +275,24 @@ li.menu-pages-replay-year a {
   padding: 16px 40px;
   display: block;
   font-size: 0.91em;
-  border-top: 1px solid #ffffff2b;
+  border-top: 1px solid var(--aru-color-versions-line);
 }
 
 li.menu-pages-replay-year a:hover {
-  color: #224d75;
-  background-color: white;
+  color: var(--aru-color-versions-hover-text);
+  background-color: var(--aru-color-menu-hover-bg);
   text-decoration: none;
 }
 
 li.menu-pages-replay-year a:active {
-  color: white;
-  background-color: #033f72;
+  color: var(--aru-color-header-text);
+  background-color: var(--aru-color-accent-strong);
 }
 
 span.number-of-versions {
   padding: 5px;
-  border: 1px solid #ffffff7d;
-  border-radius: 3px;
+  border: 1px solid var(--aru-color-versions-count-border);
+  border-radius: var(--aru-radius-small);
   text-align: right;
   float: right;
   font-weight: normal;
@@ -303,9 +303,9 @@ span.number-of-versions {
 
 span.number-of-versions:hover {
   padding: 4px 5px;
-  border: 1px solid white;
-  color: #033f72;
-  background-color: white;
+  border: 1px solid var(--aru-color-menu-hover-bg);
+  color: var(--aru-color-menu-hover-text);
+  background-color: var(--aru-color-menu-hover-bg);
   display: block;
 }
 
@@ -315,7 +315,7 @@ span.number-of-versions a {
 
 a:hover span.number-of-versions {
   padding: 4px 5px;
-  border: 1px solid #00294c;
+  border: 1px solid var(--aru-color-versions-pressed-bg);
 }
 
 .menu-pages-replay-month span.number-of-versions {
@@ -329,12 +329,12 @@ li.menu-pages-replay-month a {
 }
 
 li.menu-pages-replay-month a:active {
-  background-color: #00294c;
-  color: #fff;
+  background-color: var(--aru-color-versions-pressed-bg);
+  color: var(--aru-color-header-text);
 }
 
 li.menu-pages-replay-month a:hover {
-  color: #224d75;
+  color: var(--aru-color-versions-hover-text);
 }
 
 li.menu-pages-replay-date-hour a {
@@ -344,17 +344,16 @@ li.menu-pages-replay-date-hour a {
 }
 
 li.menu-pages-replay-date-hour a:hover {
-  color: #033f72;
+  color: var(--aru-color-menu-hover-text);
 }
 
 /* Date selected on the replay menu */
 li.date-selected a {
-  background-color: #00324b;
-  /* To use in future versions color: #fbff85 */
+  background-color: var(--aru-color-versions-selected-bg);
 }
 
 li.date-selected a:hover {
-  color: #00324b;
+  color: var(--aru-color-versions-selected-bg);
 }
 
 h3.accessibility,
@@ -420,12 +419,12 @@ body#homepage button#nav-options-right-button {
 }
 
 ul li a:hover:after {
-  color: rgba(3, 63, 114, 1);
+  color: var(--aru-color-menu-hover-text);
   opacity: 1;
 }
 
 ul li a:active:after {
-  color: rgb(255, 255, 255);
+  color: var(--aru-color-header-text);
   opacity: 1;
 }
 
@@ -453,15 +452,14 @@ ul li a:active:after {
 
 div.modal section::-webkit-scrollbar {
   width: 10px;
-  scrollbar-color: #00324b;
 }
 
 div.modal section::-webkit-scrollbar-track {
-  background: #f5f5f5 !important;
+  background: var(--aru-color-surface);
 }
 
 div.modal section::-webkit-scrollbar-thumb {
-  background-color: #d6d6d6;
+  background-color: var(--aru-color-scrollbar-thumb);
 }
 
 /* starts Font Awesome icons ****************************************/
@@ -487,30 +485,9 @@ div.modal section::-webkit-scrollbar-thumb {
   padding-left: 1px;
 }
 
-#menuReplayWithOldBrowser {
-  padding-left: 44px !important;
-  padding-right: 25px;
-  background: url(../img/old-browser-icon.svg) no-repeat 14.3px 13.5px;
-  background-size: 13px;
-}
-
-#menuReplayWithOldBrowser:hover {
-  background: url(../img/old-browser-icon-blue.svg) no-repeat 13.8px 13.6px;
-  background-size: 13px;
-}
-
 .fa-laptop-medical::before {
   left: -1.4px;
   position: relative;
-}
-
-/* nav sub-menu ******************************************************************* */
-
-nav#reply-left-nav section ul>li>ul>li a,
-nav#reply-right-nav section ul>li>ul>li a {
-  padding: 0 0 0 30px;
-  font-size: 0.75em;
-  border-top: 1px solid #e3e3e32e;
 }
 
 /* ends nav MENU: replay left and right ************************************************** */
@@ -547,10 +524,10 @@ section#search-tools-date-slider h4 {
 }
 
 section#search-tools #submit-search {
-  border-top-right-radius: 5px;
-  border-bottom-right-radius: 5px;
-  border-top-left-radius: 5px;
-  border-bottom-left-radius: 5px;
+  border-top-right-radius: var(--aru-radius-large);
+  border-bottom-right-radius: var(--aru-radius-large);
+  border-top-left-radius: var(--aru-radius-large);
+  border-bottom-left-radius: var(--aru-radius-large);
   width: 100%;
   max-width: 113px;
   height: 45px;
@@ -560,7 +537,7 @@ section#search-tools #submit-search {
 }
 
 .button-title {
-  font-family: Arial, sans-serif, Helvetica;
+  font-family: var(--aru-font-family-base);
   font-weight: normal;
   margin: 0;
   padding: 0%;
@@ -569,10 +546,10 @@ section#search-tools #submit-search {
 /* Datepicker portuguese mobile version */
 
 section#search-tools #submit-search-mobile {
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
-  border-top-left-radius: 3px;
-  border-bottom-left-radius: 3px;
+  border-top-right-radius: var(--aru-radius);
+  border-bottom-right-radius: var(--aru-radius);
+  border-top-left-radius: var(--aru-radius-small);
+  border-bottom-left-radius: var(--aru-radius-small);
   width: 100%;
   max-width: 53.8px;
   height: 45px;
@@ -594,12 +571,12 @@ section#search-tools-date-slider #date-container-start:hover li input[type="text
 section#search-tools-date-slider #date-container-end:hover li input[type="text"],
 section#search-tools-date-slider #date-container-start:hover li input[type="text"],
 section#search-tools-date-slider #date-container-end:hover li input[type="text"] {
-  color: #1c75c0;
+  color: var(--aru-color-accent);
 }
 
 section#search-tools-date-slider #date-container-start:active input[type="text"],
 section#search-tools-date-slider #date-container-end:active input[type="text"] {
-  color: white;
+  color: var(--aru-color-on-accent);
 }
 
 /*  starts Range Slider ********************************************************************** */
@@ -608,9 +585,9 @@ section#search-tools-date-slider #date-container-end:active input[type="text"] {
 
 section#search-tools form input[type="text"],
 section#search-tools-date-slider input[type="text"] {
-  border: 1px solid #ccc;
+  border: 1px solid var(--aru-color-border);
   border-right: none;
-  font-family: Arial, sans-serif;
+  font-family: var(--aru-font-family-field);
 }
 
 section#search-tools-date-slider input[type="text"].calendar-year-input,
@@ -619,7 +596,7 @@ section#search-tools-date-slider input[type="text"].calendar-day-month-input {
   height: 40px;
   font-size: 16px;
   text-align: center;
-  color: white;
+  color: var(--aru-color-on-accent);
   background-color: transparent;
   cursor: pointer;
   border: none;
@@ -638,10 +615,10 @@ input[type="text"].calendar-day-month-input {
   padding: 3px 0 0 0;
   font-size: 11px;
   text-align: center;
-  color: white;
+  color: var(--aru-color-on-accent);
   background-color: transparent;
   border: none;
-  border-top: 1px solid #ffffff6b;
+  border-top: 1px solid var(--aru-color-date-day-line);
   outline: none;
   right: 0;
   margin: 0 auto;
@@ -649,7 +626,7 @@ input[type="text"].calendar-day-month-input {
 }
 
 section#search-tools-date-slider:hover input[type="text"].calendar-day-month {
-  border-top: 1px solid #033f72;
+  border-top: 1px solid var(--aru-color-accent-strong);
 }
 
 /* Left and right calendar icon */
@@ -666,7 +643,7 @@ section#search-tools-date-slider #date-container-end {
   text-align: center;
   font-size: 13.5px;
   font-weight: normal;
-  color: white;
+  color: var(--aru-color-on-accent);
   background: transparent url(../img/calendar.svg) no-repeat center;
   background-size: 100%;
   border: 0;
@@ -709,12 +686,12 @@ section#search-tools-date-slider #date-container-end li.search-calendar-year inp
   text-align: center;
   font-size: 1.4em;
   background-color: transparent;
-  color: white;
+  color: var(--aru-color-on-accent);
   background-image: none;
   cursor: pointer;
   outline: none;
   border: none;
-  border-bottom: 1px solid #ffffff91;
+  border-bottom: 1px solid var(--aru-color-date-year-line);
 }
 
 section#search-tools-date-slider input[type="text"] {
@@ -727,13 +704,13 @@ section#search-tools-date-slider #date-container-start:hover li.search-calendar-
 section#search-tools-date-slider #date-container-end:hover li.search-calendar-day-month input[type="text"] {
   text-align: center;
   cursor: pointer;
-  color: #1c75c0;
-  border-top: 1px solid #1c75c0;
+  color: var(--aru-color-accent);
+  border-top: 1px solid var(--aru-color-accent);
 }
 
 section#search-tools-date-slider #date-container-start:hover li.search-calendar-year input[type="button"],
 section#search-tools-date-slider #date-container-end:hover li.search-calendar-year input[type="button"] {
-  color: #1c75c0;
+  color: var(--aru-color-accent);
 }
 
 section#search-tools-date-slider #date-container-start:active li.search-calendar-day-month,
@@ -742,7 +719,7 @@ section#search-tools-date-slider #date-container-start:active li.search-calendar
 section#search-tools-date-slider #date-container-end:active li.search-calendar-month,
 section#search-tools-date-slider #date-container-start:active li.search-calendar-year input[type="button"],
 section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="button"] {
-  color: white;
+  color: var(--aru-color-on-accent);
 }
 
 section#search-tools-date-slider #date-container-start li,
@@ -774,7 +751,7 @@ section#search-tools-date-slider #date-container-start:active,
 section#search-tools-date-slider #date-container-end:active {
   background: transparent url(../img/calendar.svg) no-repeat 0px 0.5px;
   background-size: 100%;
-  color: white;
+  color: var(--aru-color-on-accent);
 
 }
 
@@ -782,8 +759,7 @@ section#search-tools-date-slider #date-container-start:active li.search-calendar
 section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="text"],
 section#search-tools-date-slider #date-container-start:active li.search-calendar-day-month input[type="text"],
 section#search-tools-date-slider #date-container-end:active li.search-calendar-day-month input[type="text"] {
-  color: white;
-  border-top: 1px solid 1px solid #747c8c;
+  color: var(--aru-color-on-accent);
 }
 
 section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="text"] {
@@ -798,14 +774,14 @@ section#search-tools-date-slider #date-container-end:active li.search-calendar-d
 }
 
 .ui-widget-header {
-  background: #1c75c0 !important;
+  background: var(--aru-color-accent) !important;
   border: none !important;
 }
 
 .ui-datepicker .ui-datepicker-header {
   position: relative;
   padding: .2em 0;
-  background-color: #f5f5f5 !important;
+  background-color: var(--aru-color-surface) !important;
 }
 
 /* Datepicker: !mportant styles applied to override jquery UI default CSS */
@@ -815,14 +791,14 @@ section#search-tools-date-slider #date-container-end:active li.search-calendar-d
   border: none !important;
   height: auto;
   padding: 15px;
-  border-radius: 2px;
-  background-color: rgba(255, 255, 255, 1);
+  border-radius: var(--aru-radius-picker);
+  background-color: var(--aru-color-background);
 }
 
 /* Selected date */
 
 .ui-state-active {
-  background-color: #1c75c0 !important;
+  background-color: var(--aru-color-accent) !important;
 }
 
 #ui-datepicker-div thead {
@@ -832,9 +808,7 @@ section#search-tools-date-slider #date-container-end:active li.search-calendar-d
 .ui-state-highlight,
 .ui-widget-content .ui-state-highlight,
 .ui-widget-header .ui-state-highlight {
-  /*border: 1px solid #ffffff !important;*/
-  /*background: #c9e9fa !important;*/
-  color: #3f3f3f !important;
+  color: var(--aru-color-calendar-today-text) !important;
 }
 
 .ui-datepicker .ui-datepicker-title select,
@@ -842,7 +816,7 @@ section#search-tools-date-slider #date-container-end:active li.search-calendar-d
 .ui-datepicker select.ui-datepicker-year {
   width: 45%;
   font-size: 0.8em !important;
-  border: 1px solid #ccc !important;
+  border: 1px solid var(--aru-color-border) !important;
 
 }
 
@@ -852,15 +826,15 @@ section#search-tools-date-slider #date-container-end:active li.search-calendar-d
 
 td a.ui-state-default {
   border: none !important;
-  border-radius: 4px !important;
+  border-radius: var(--aru-radius) !important;
 }
 
 .ui-state-highlight {
-  background-color: #c9e9ff !important;
+  background-color: var(--aru-color-highlight) !important;
 }
 
 .ui-datepicker table {
-  background-color: #f5f5f5 !important;
+  background-color: var(--aru-color-surface) !important;
   border-collapse: inherit !important;
   padding: 5px 0px 0 0px !important;
   margin: 0 0 23px 0 !important;
@@ -887,20 +861,13 @@ section.modal {
   z-index: 2;
   box-sizing: border-box;
   width: auto;
-  -webkit-border-radius: 8px;
-  -moz-border-radius: 8px;
-  -o-border-radius: 8px;
-  -ms-border-radius: 8px;
-  border-radius: 5px !important;
-  -webkit-box-shadow: 0 0 10px #000 !important;
-  -moz-box-shadow: 0 0 10px #000 !important;
-  -o-box-shadow: 0 0 10px #000 !important;
-  -ms-box-shadow: 0 0 10px rgb(10, 8, 8) !important;
-  box-shadow: 0 0 10px #000 !important;
+  border-radius: var(--aru-radius-large) !important;
+  -webkit-box-shadow: 0 0 10px var(--aru-color-shadow-modal) !important;
+  box-shadow: 0 0 10px var(--aru-color-shadow-modal) !important;
   text-align: center;
   height: auto;
   max-height: auto !important;
-  background: #f5f5f5;
+  background: var(--aru-color-surface);
   padding: 15px 0 15px 10px !important;
   overflow: initial;
 }
@@ -943,7 +910,7 @@ section.modal ul.replay-options li.web-access-notice p {
   padding: 0 6% 6px 6%;
   font-size: 10px;
   text-align: justify;
-  color: #555;
+  color: var(--aru-color-text-hint);
 }
 
 section.modal ul.replay-options li.web-access-notice p strong {
@@ -966,7 +933,7 @@ section#confirm-narrative-modal {
 
 #modal-datepicker-datepicker .ui-datepicker {
   width: 100% !important;
-  background-color: #f5f5f5 !important;
+  background-color: var(--aru-color-surface) !important;
 }
 
 .ui-datepicker-inline,
@@ -976,7 +943,7 @@ section#confirm-narrative-modal {
 
 #ui-datepicker-calendar td a {
   font-weight: normal !important;
-  color: #454545 !important;
+  color: var(--aru-color-calendar-text) !important;
   text-align: center !important;
   padding: 10px !important;
 }
@@ -984,7 +951,7 @@ section#confirm-narrative-modal {
 .ui-datepicker th {
   font-size: 0.9em !important;
   font-weight: 100 !important;
-  color: black !important;
+  color: var(--aru-color-text) !important;
   border-bottom: none !important;
 }
 
@@ -992,9 +959,9 @@ input[type="text"]#modal-datepicker-input {
   padding: 6px 0px;
   font-size: 0.9em;
   font-family: unset;
-  border-radius: 4px;
+  border-radius: var(--aru-radius);
   text-align: center;
-  border: 1px solid #ccc;
+  border: 1px solid var(--aru-color-border);
   outline: 1px solid transparent;
   transition: 0.5s;
   width: 99%;
@@ -1002,29 +969,29 @@ input[type="text"]#modal-datepicker-input {
 
 input[type="text"]#modal-datepicker-input:hover {
   padding: 6px 0px;
-  background-color: rgb(239, 249, 252);
+  background-color: var(--aru-color-input-hover-bg);
   transition: 0.5s;
   width: 99%;
 }
 
 input[type="text"]#modal-datepicker-input:focus {
-  background-color: rgb(239, 249, 252);
+  background-color: var(--aru-color-input-hover-bg);
   transition: 0.5s;
-  border-radius: 3px;
-  border-color: black;
+  border-radius: var(--aru-radius-small);
+  border-color: var(--aru-color-text);
 }
 
 #modal-datepicker-datepicker .ui-state-default {
-  background: #1c75c0;
+  background: var(--aru-color-accent);
   font-weight: normal;
   font-size: 11px;
-  color: white;
+  color: var(--aru-color-on-accent);
   outline: none;
-  border: 1px solid #1c75c0 !important;
+  border: 1px solid var(--aru-color-accent) !important;
   margin-top: 0px;
   padding: 7px 6px;
   text-align: center;
-  border-radius: 4px;
+  border-radius: var(--aru-radius);
 }
 
 /* Remove close modal button on home page and on both images and pages landing pages */
@@ -1048,7 +1015,7 @@ a.close-modal {
 }
 
 :lang(pt) ap-theme-ios .ap-header__title {
-  color: #070707;
+  color: var(--aru-color-picker-title);
   margin-left: -15px;
   text-align: center;
   font-size: 13px !important;
@@ -1063,7 +1030,7 @@ a.close-modal {
 .ap-theme-ios.ap-layout-popup,
 .ap-theme-ios.ap-layout-fixed,
 .ap-theme-ios.ap-layout-popover {
-  background: rgba(0, 0, 0, 0.75) !important;
+  background: var(--aru-color-overlay-strong) !important;
 }
 
 .ap-theme-ios .ap-content-middle {
@@ -1082,18 +1049,18 @@ a.close-modal {
 .ap-theme-ios.ap-layout-popover .ap-cont {
   max-width: 320px !important;
   width: 90%;
-  border-radius: 5px !important;
-  border: 1px solid #D7D7D7 !important;
+  border-radius: var(--aru-radius-large) !important;
+  border: 1px solid var(--aru-color-picker-border) !important;
   padding: 20px 10px 10px 10px;
 }
 
 .ap-theme-ios .ap-button:not(:last-child) {
   padding: 0 0px 0 12px !important;
-  color: #1c75c0;
+  color: var(--aru-color-accent);
 }
 
 .ap-theme-ios .ap-header__title {
-  color: #000 !important;
+  color: var(--aru-color-text) !important;
   font-size: 16px !important;
   margin-left: -14px !important;
   text-align: center;
@@ -1102,14 +1069,14 @@ a.close-modal {
 .ap-theme-ios .ap-button:last-child {
   float: right;
   padding: 0 21px 0 0px !important;
-  color: #1c75c0;
+  color: var(--aru-color-accent);
 }
 
 div.jquery-modal div#modal {
   padding: 25px;
-  border-radius: 5px;
-  box-shadow: 0 0 100px #000;
-  background-color: #f5f5f5;
+  border-radius: var(--aru-radius-large);
+  box-shadow: 0 0 100px var(--aru-color-shadow-modal);
+  background-color: var(--aru-color-surface);
   height: auto;
   max-height: 90vh;
   width: auto;
@@ -1135,23 +1102,23 @@ div.jquery-modal div#modal {
 
 #modal-datepicker-datepicker select.ui-datepicker-month,
 #modal-datepicker-datepicker select.ui-datepicker-year {
-  border: 1px solid #ccc !important;
-  border-radius: 4px;
+  border: 1px solid var(--aru-color-border) !important;
+  border-radius: var(--aru-radius);
   transition: 0.1s;
   padding: 5px;
 }
 
 #modal-datepicker-datepicker .ui-state-default:hover {
-  color: #1c75c0 !important;
-  background: white !important;
+  color: var(--aru-color-accent) !important;
+  background: var(--aru-color-background) !important;
   outline: none !important;
-  border: 1px solid #1c75c0 !important;
+  border: 1px solid var(--aru-color-accent) !important;
   transition: 0.1s;
 }
 
 #modal-datepicker-datepicker .ui-state-active {
-  color: #f9fcff !important;
-  background-color: #033f72 !important;
+  color: var(--aru-color-on-accent-pressed) !important;
+  background-color: var(--aru-color-accent-strong) !important;
   outline: none !important;
 }
 

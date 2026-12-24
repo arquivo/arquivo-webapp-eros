@@ -316,7 +316,7 @@ div.modal section::-webkit-scrollbar {
     width: 10px;
 }
 div.modal section::-webkit-scrollbar-track {
-    background: rgb(245, 245, 245) !important;
+    background: rgb(245, 245, 245);
 }
 div.modal section::-webkit-scrollbar-thumb {
     background-color: rgb(214, 214, 214);
@@ -334,22 +334,9 @@ div.modal section::-webkit-scrollbar-thumb {
     padding-right: 15.5px !important;
     padding-left: 1px;
 }
-#menuReplayWithOldBrowser {
-    padding-right: 25px;
-    background: url("../img/old-browser-icon.svg") 14.3px 13.5px / 13px no-repeat;
-    padding-left: 44px !important;
-}
-#menuReplayWithOldBrowser:hover {
-    background: url("../img/old-browser-icon-blue.svg") 13.8px 13.6px / 13px no-repeat;
-}
 .fa-laptop-medical::before {
     left: -1.4px;
     position: relative;
-}
-nav#reply-left-nav section ul > li > ul > li a, nav#reply-right-nav section ul > li > ul > li a {
-    padding: 0px 0px 0px 30px;
-    font-size: 0.75em;
-    border-top: 1px solid rgba(227, 227, 227, 0.18);
 }
 section {
     margin: 0px auto;
