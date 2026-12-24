@@ -20,7 +20,7 @@ const ui = require('../ui');
 const replayUi = require('../replay-ui');
 
 // A value that looks like a theme ID but isn't one, as a theme of another version would.
-const OTHER_ID = 'retro-1995';
+const OTHER_ID = 'retro-2000';
 
 const root = () => document.documentElement;
 
@@ -101,7 +101,7 @@ beforeEach(() => {
 
 describe('isThemeId', () => {
     it('accepts the theme IDs, which are a fixed list', () => {
-        expect(THEME_IDS).toEqual(['default', 'dark', 'system']);
+        expect(THEME_IDS).toEqual(['default', 'dark', 'retro-1995', 'system']);
         expect(Object.isFrozen(THEME_IDS)).toBe(true);
         THEME_IDS.forEach((id) => expect(isThemeId(id)).toBe(true));
     });

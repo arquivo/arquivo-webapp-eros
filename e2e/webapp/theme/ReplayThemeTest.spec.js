@@ -156,11 +156,11 @@ test.describe('the theme of the replay page', () => {
     }
 
     test('shows Default for a stored value that could be a theme ID of another version, and keeps it', async ({ page, replayUi }) => {
-        await storeChoice(page, 'retro-1995');
+        await storeChoice(page, 'retro-2000');
 
         await replayUi.goto(WAYBACK);
 
-        expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: 'retro-1995' });
+        expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: 'retro-2000' });
     });
 
     test('shows Default, without errors, when storage is blocked', async ({ page, replayUi }) => {

@@ -213,6 +213,30 @@ for (const theme of THEME_IDS.filter((id) => id !== 'system')) {
             });
         }
 
+        // Held down with Space, a button is pressed (:active, in Chromium and WebKit) and
+        // keeps the focus; its outline is drawn on its pressed colour, as it is and with
+        // the pointer over it.
+        for (const button of ['#submit-search', '#search-tools-narrative-button']) {
+            test(`${button}, pressed with the keyboard, shows a focus indicator with 3:1 contrast`, async ({ page }) => {
+                await openAuditedPage(page, audited('page search results'));
+                await page.locator(button).focus();
+                await page.keyboard.press('Shift+Tab');
+                await page.keyboard.press('Tab');
+                await page.keyboard.down('Space');
+
+                const pressed = await page.evaluate(focusedControl, { again: true });
+                const pressedProblem = await indicatorProblem(page, pressed);
+                await page.mouse.move((pressed.box.left + pressed.box.right) / 2, (pressed.box.top + pressed.box.bottom) / 2);
+                // Firefox matches :hover on the next frame.
+                await expect.poll(() => page.locator(button).evaluate((element) => element.matches(':hover'))).toBe(true);
+                const hovered = await page.evaluate(focusedControl, { again: true });
+
+                expect(pressed.name).toContain(button);
+                expect([pressedProblem, await indicatorProblem(page, hovered)]).toEqual([null, null]);
+                await page.keyboard.up('Space');
+            });
+        }
+
         for (const { name, within, trapped, open, desktopOnly } of OPENED) {
             test(`every Tab stop of ${name} shows a focus indicator with 3:1 contrast`, async ({ page, replayUi, isMobile }) => {
                 test.skip(desktopOnly && isMobile, 'opens a touch widget on mobile');

@@ -11,7 +11,7 @@ div.modal-image-details-container section.modal-window-image-technical-details {
     top: 0px;
     max-width: calc(100vw - 150px);
     /* Its content fits it: only the focus outline of the image link at its top goes past
-       it. flow-root keeps it containing its children's margins, as overflow: hidden did. */
+       it. flow-root contains its children's margins without clipping. */
     display: flow-root;
     overflow: visible;
 }
@@ -193,15 +193,16 @@ a#image-website-url-button {
     position: relative;
     z-index: 0;
     padding: 6px 8.65px 6.5px 8.65px;
-    color: var(--aru-color-on-accent);
-    background-color: var(--aru-color-accent);
+    color: var(--aru-color-button-text);
+    background-color: var(--aru-color-button-bg);
     font-size: 0.7em;
     font-weight: normal;
     line-height: normal;
     text-align: center;
     text-decoration: none;
     border-radius: var(--aru-radius);
-    border: 1px solid var(--aru-color-accent);
+    border: 1px solid var(--aru-color-button-bg);
+    box-shadow: var(--aru-shadow-raised);
 }
 
 a#image-website-url-button:hover {
@@ -210,18 +211,24 @@ a#image-website-url-button:hover {
 }
 
 a#image-website-url-button:active {
-    color: var(--aru-color-on-accent-pressed);
-    background-color: var(--aru-color-accent-pressed);
-    border-color: var(--aru-color-accent-pressed);
+    color: var(--aru-color-button-pressed-text);
+    background-color: var(--aru-color-button-pressed-bg);
+    border-color: var(--aru-color-button-pressed-bg);
+    box-shadow: var(--aru-shadow-sunken);
 }
 
 a#image-website-url-button:focus-visible {
-    outline-color: var(--aru-color-on-accent);
+    outline-color: var(--aru-color-button-text);
     outline-offset: -4px;
 }
 
 a#image-website-url-button:hover:focus-visible {
     outline-color: var(--aru-color-focus);
+}
+
+/* Pressed with the keyboard under the pointer, as a button (styles.css). */
+:root[data-theme]:not([data-theme="default"]) a#image-website-url-button:hover:active:focus-visible {
+    outline-color: var(--aru-color-button-pressed-text);
 }
 
 /* The font sizes styles.css gives buttons on narrow screens. */
@@ -343,6 +350,7 @@ button.image-navigation-button {
     height: calc(100%);
     background: transparent;
     border: none;
+    box-shadow: none;
 }
 
 /* The description scrolls, and some browsers stop on it with Tab, and the technical

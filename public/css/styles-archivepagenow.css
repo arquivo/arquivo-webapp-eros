@@ -61,7 +61,7 @@ section#archivepagenow-description {
     margin: 0 0 16px 0;
     line-height: 27px;
     /* Its text fits it: only the focus outline of a link at its edge goes past it.
-       flow-root keeps it containing its paragraphs' margins, as overflow: hidden did. */
+       flow-root contains its paragraphs' margins without clipping. */
     display: flow-root;
     overflow: visible;
 }
@@ -152,6 +152,13 @@ body#archivepagenow form#search-form {
 }
 
 /* Modal: ArchivePageNow Notification pop-up*/
+
+/* Its content fits it: only the focus outline of the recording link at its edge goes
+   past it. flow-root contains its children's margins without clipping. */
+section#archivepagenow-modal {
+    display: flow-root;
+    overflow: visible;
+}
 
 section#archivepagenow-modal img {
     position: relative;

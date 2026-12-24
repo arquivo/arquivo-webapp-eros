@@ -107,6 +107,10 @@ body#archivepagenow form#search-form {
     margin: 8px auto 0px;
     height: auto;
 }
+section#archivepagenow-modal {
+    display: flow-root;
+    overflow: visible;
+}
 section#archivepagenow-modal img {
     position: relative;
     top: 0px;
