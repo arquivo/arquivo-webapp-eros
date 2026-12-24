@@ -328,13 +328,14 @@ element. Margins and paddings are computed values (`auto`, not the pixels it res
 to). The pages see a fixed date, so the parts that depend on today stay the same.
 
 The rules snapshot writes each stylesheet's rules with every `var()` of a custom
-property replaced by the value the stylesheets define for it in the Default theme
-(a theme's `:root[data-theme="…"]` block is not used), and every colour written
-as the browser computes it, so a rule with `#1c75c0`, `white` or
-`var(--aru-color-accent)` gives the same text when the values are equal. A stylesheet
-that only defines custom properties, such as `tokens.css`, has no snapshot; its values
-show where they are used. `stylesheets-chromium.txt` lists the stylesheets and the pages
-that load them.
+property replaced by the value the stylesheets define for it in the Default theme, and
+every colour written as the browser computes it. The definitions of a rule whose
+selector is exactly `:root[data-theme="<name>"]`, for a name other than `default`, are
+a theme's and are not used; every other definition counts as a Default value. A rule
+with `#1c75c0`, `white` or `var(--aru-color-accent)` gives the same text when the values
+are equal. A stylesheet that only defines custom properties, such as `tokens.css`, has
+no snapshot; its values show where they are used. `stylesheets-chromium.txt` lists the
+stylesheets and the pages that load them.
 
 The snapshot pages are in `e2e/audited-pages.js`: the audited pages (`/pages` and
 `/images` once, as the homepage), the 404 page, ArchivePageNow's recording page and the
