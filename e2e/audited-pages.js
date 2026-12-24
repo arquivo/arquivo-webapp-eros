@@ -1,8 +1,8 @@
 'use strict';
 
-// The pages audited by the colour-contrast spec (e2e/webapp/accessibility). Result
-// pages are audited after their results are fetched and rendered client side:
-// `ready` is an element that is there once they are, in the given `readyState`
+// The pages audited by the accessibility specs (e2e/webapp/accessibility) in every
+// theme. Result pages are audited after their results are fetched and rendered client
+// side: `ready` is an element that is there once they are, in the given `readyState`
 // (visible by default).
 const AUDITED_PAGES = [
     { name: 'homepage', path: '/' },
@@ -15,6 +15,10 @@ const AUDITED_PAGES = [
     { name: 'advanced page search', path: '/page/advanced/search' },
     { name: 'advanced image search', path: '/image/advanced/search' },
     { name: 'archive page now', path: '/services/archivepagenow' },
+    // The tool pages, with the status in the site header and the archived page in an
+    // iframe.
+    { name: 'archive page now recording', path: '/services/archivepagenow/save?url=http://www.fccn.pt/', ready: '.aru-status' },
+    { name: 'complete page', path: '/services/complete-page?url=http://www.fccn.pt/&timestamp=20150615120000', ready: '.aru-status' },
     // The versions list is hidden on narrow screens.
     { name: 'replay', path: '/wayback/20150615120000/http://www.fccn.pt/', ready: '.aru-versions .date-selected', readyState: 'attached' },
 ];
@@ -23,13 +27,11 @@ const AUDITED_PAGES = [
 const NOT_FOUND_PAGE = { name: 'not found', path: '/no-such-page' };
 
 // The pages of the style snapshots (e2e/webapp/visual): the audited pages, once each,
-// and the pages with stylesheets of their own.
-const SNAPSHOT_PAGES = [
-    ...AUDITED_PAGES.filter((page) => !page.sameAsHomepage),
-    NOT_FOUND_PAGE,
-    { name: 'archive page now recording', path: '/services/archivepagenow/save?url=http://www.fccn.pt/' },
-    { name: 'complete page', path: '/services/complete-page?url=http://www.fccn.pt/&timestamp=20150615120000' },
-];
+// and the not-found page.
+const SNAPSHOT_PAGES = [...AUDITED_PAGES.filter((page) => !page.sameAsHomepage), NOT_FOUND_PAGE];
+
+// An audited page, or the not-found page, by its name.
+const audited = (name) => [...AUDITED_PAGES, NOT_FOUND_PAGE].find((candidate) => candidate.name === name);
 
 // Opens a page and waits until it is ready.
 async function openAuditedPage(page, { path, ready, readyState = 'visible' }) {
@@ -39,4 +41,12 @@ async function openAuditedPage(page, { path, ready, readyState = 'visible' }) {
     }
 }
 
-module.exports = { AUDITED_PAGES, NOT_FOUND_PAGE, SNAPSHOT_PAGES, openAuditedPage };
+// Runs in the page: the focused element, named by its tag, id and classes, as the
+// accessibility specs report it.
+function focusedName() {
+    const element = document.activeElement;
+    return [element.tagName.toLowerCase(), element.id && `#${element.id}`,
+        ...[...element.classList].map((name) => `.${name}`)].join('');
+}
+
+module.exports = { AUDITED_PAGES, NOT_FOUND_PAGE, SNAPSHOT_PAGES, audited, openAuditedPage, focusedName };

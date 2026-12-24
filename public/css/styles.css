@@ -1210,7 +1210,7 @@ div.jquery-modal div#modal {
 }
 
 /* The colours the vendor stylesheets of the date pickers set, as tokens whose Default
-   is the vendor's value (#255 lists them). */
+   is the vendor's value (docs/themes.md, the "Vendor colours" row). */
 .ap-cont,
 .ap-component-section,
 .ap-loading,

@@ -41,11 +41,11 @@ const ID_FORMAT = /^[a-z][a-z0-9-]{0,31}$/;
 // Whether value is one of the theme IDs. Only an exact string match counts. The loop
 // reads the list by index, not with includes() or an iterator, so it doesn't depend on
 // any Array.prototype method another script could replace.
-function isThemeId(value, ids = THEME_IDS) {
+function isThemeId(value) {
     if (typeof value !== 'string') return false;
     let i = 0;
-    while (i < ids.length) {
-        if (ids[i] === value) return true;
+    while (i < THEME_IDS.length) {
+        if (THEME_IDS[i] === value) return true;
         i++;
     }
     return false;
@@ -57,12 +57,8 @@ function isThemeId(value, ids = THEME_IDS) {
  * THEME_EVENT; onChange(listener) calls listener({ preference, theme }) on each
  * change and returns a function that stops it. None of them throws when storage is
  * blocked or missing: the choice then applies to the page only.
- *
- * options.ids is the list of theme IDs, THEME_IDS unless a test gives another. It is
- * read only as an own property, so a value added to Object.prototype can't change it.
  */
-function createThemeManager(win, options) {
-    const ids = options && Object.hasOwn(options, 'ids') ? options.ids : THEME_IDS;
+function createThemeManager(win) {
     const root = win.document.documentElement;
     let darkQuery;
     let following = false;
@@ -71,7 +67,7 @@ function createThemeManager(win, options) {
         try {
             const value = win.localStorage.getItem(THEME_KEY);
             if (value === null) return DEFAULT_THEME;
-            if (isThemeId(value, ids)) return value;
+            if (isThemeId(value)) return value;
             if (!ID_FORMAT.test(value)) win.localStorage.removeItem(THEME_KEY);
         } catch {
             // Storage blocked or missing: the page shows Default.
@@ -93,7 +89,7 @@ function createThemeManager(win, options) {
 
     function resolve(preference) {
         if (preference !== SYSTEM_THEME) return preference;
-        return isThemeId(DARK_THEME, ids) && systemDark()?.matches === true ? DARK_THEME : DEFAULT_THEME;
+        return systemDark()?.matches === true ? DARK_THEME : DEFAULT_THEME;
     }
 
     // Shows the theme of preference, a theme ID. Returns whether the page changed.
@@ -135,7 +131,7 @@ function createThemeManager(win, options) {
     }
 
     function set(id) {
-        if (!isThemeId(id, ids)) return false;
+        if (!isThemeId(id)) return false;
         store((storage) => storage.setItem(THEME_KEY, id));
         if (apply(id)) notify();
         return true;
@@ -156,7 +152,7 @@ function createThemeManager(win, options) {
         get,
         set,
         reset,
-        available: () => ids.slice(),
+        available: () => THEME_IDS.slice(),
         onChange,
         // Applies the stored choice, as the page loads.
         start: () => apply(get()),
@@ -188,9 +184,9 @@ function takeResetRequest(win) {
  * address resets the choice, and otherwise the stored choice is applied. Never throws:
  * on any error the page shows Default.
  */
-function startTheme(win, options) {
+function startTheme(win) {
     try {
-        const themes = createThemeManager(win, options);
+        const themes = createThemeManager(win);
         if (takeResetRequest(win)) themes.reset();
         else themes.start();
     } catch {
@@ -204,9 +200,9 @@ function startTheme(win, options) {
  * the archived page's: it is left in the address and resets nothing. Never throws: on
  * any error the page shows Default.
  */
-function startReplayTheme(win, options) {
+function startReplayTheme(win) {
     try {
-        createThemeManager(win, options).start();
+        createThemeManager(win).start();
     } catch {
         // The page shows Default.
     }

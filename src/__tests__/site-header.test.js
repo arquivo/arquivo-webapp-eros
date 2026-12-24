@@ -274,12 +274,10 @@ describe('header.js', () => {
     });
 
     describe('the Aparência entry', () => {
-        const IDS = Object.freeze(['default', 'dark', 'system']);
-        const themes = () => createThemeManager(window, { ids: IDS });
-        const appearancePage = async (locals) => page({ themeIds: IDS, ...locals });
+        const themes = () => createThemeManager(window);
 
         it('expands like the Pages and Images entries', async () => {
-            initHeader(await appearancePage(), { themes: themes() });
+            initHeader(await page(), { themes: themes() });
             const button = $('#menu-appearance > button');
 
             button.click();
@@ -292,7 +290,7 @@ describe('header.js', () => {
         it('checks the choice the page shows', async () => {
             localStorage.setItem(THEME_KEY, 'system');
             document.documentElement.dataset.themePref = 'dark';
-            initHeader(await appearancePage(), { themes: themes() });
+            initHeader(await page(), { themes: themes() });
 
             expect(checked()).toEqual(['dark']);
         });
@@ -303,20 +301,20 @@ describe('header.js', () => {
         ])('checks the stored choice when there is %s', async (_case, shown) => {
             localStorage.setItem(THEME_KEY, 'system');
             if (shown !== undefined) document.documentElement.dataset.themePref = shown;
-            initHeader(await appearancePage(), { themes: themes() });
+            initHeader(await page(), { themes: themes() });
 
             expect(checked()).toEqual(['system']);
             expect(document.querySelector('img[src="x"]')).toBeNull();
         });
 
         it('checks Default when nothing is stored', async () => {
-            initHeader(await appearancePage(), { themes: themes() });
+            initHeader(await page(), { themes: themes() });
 
             expect(checked()).toEqual(['default']);
         });
 
         it('applies and stores a theme as soon as it is chosen, and goes back to Default', async () => {
-            initHeader(await appearancePage(), { themes: themes() });
+            initHeader(await page(), { themes: themes() });
             const root = document.documentElement;
 
             radio('dark').click();
@@ -331,7 +329,7 @@ describe('header.js', () => {
         });
 
         it('follows a choice made by another copy of the theme manager', async () => {
-            initHeader(await appearancePage(), { themes: themes() });
+            initHeader(await page(), { themes: themes() });
 
             themes().set('system');
             expect(checked()).toEqual(['system']);
@@ -340,7 +338,7 @@ describe('header.js', () => {
         });
 
         it('reads the choice from the page, not from the event', async () => {
-            initHeader(await appearancePage(), { themes: themes() });
+            initHeader(await page(), { themes: themes() });
             radio('dark').click();
 
             document.documentElement.dispatchEvent(new CustomEvent(THEME_EVENT, { detail: { preference: 'system', theme: 'system' } }));
@@ -348,10 +346,10 @@ describe('header.js', () => {
         });
 
         it('changes nothing for a radio that is not one of the theme manager\'s themes', async () => {
-            initHeader(await appearancePage({ themeIds: [...IDS, 'retro-2000'] }), { themes: themes() });
+            initHeader(await page({ themeIds: [...THEME_IDS, 'not-a-theme'] }), { themes: themes() });
             radio('dark').click();
 
-            radio('retro-2000').click();
+            radio('not-a-theme').click();
             expect(document.documentElement.dataset).toMatchObject({ theme: 'dark', themePref: 'dark' });
             expect(localStorage.getItem(THEME_KEY)).toBe('dark');
             expect(checked()).toEqual(['dark']);
@@ -362,7 +360,7 @@ describe('header.js', () => {
             jest.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked);
             jest.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked);
             try {
-                initHeader(await appearancePage(), { themes: themes() });
+                initHeader(await page(), { themes: themes() });
                 expect(checked()).toEqual(['default']);
 
                 radio('dark').click();
@@ -374,7 +372,7 @@ describe('header.js', () => {
         });
 
         it('is hidden without a theme manager', async () => {
-            initHeader(await appearancePage());
+            initHeader(await page());
 
             expect($('#menu-appearance').hidden).toBe(true);
             expect(checked()).toEqual([]);

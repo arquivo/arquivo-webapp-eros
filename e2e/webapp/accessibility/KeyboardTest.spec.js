@@ -1,30 +1,23 @@
 'use strict';
 
 const { test, expect } = require('../../fixtures');
-const { AUDITED_PAGES, openAuditedPage } = require('../../audited-pages');
+const { audited, openAuditedPage, focusedName } = require('../../audited-pages');
 
 // Keyboard access to the date pickers, the dialogs and the menus, and the names and
 // states their controls give assistive technologies: WCAG 2.1 Level A (SC 2.1.1, 2.1.2,
 // 2.4.1, 2.4.3, 4.1.2) and SC 2.4.11 of WCAG 2.2. docs/accessibility.md describes the
 // keyboard model.
 
-const audited = (name) => AUDITED_PAGES.find((page) => page.name === name);
+// Runs in the page: whether the focused element is inside `within`.
+const focusedWithin = (within) => Boolean(within && document.activeElement.closest(within));
 
-// Runs in the page: the focused element, named by its tag, id and classes, and whether it
-// is inside `within`.
-function focusedElement(within) {
-    const element = document.activeElement;
-    const name = [element.tagName.toLowerCase(), element.id && `#${element.id}`,
-        ...[...element.classList].map((name) => `.${name}`)].join('');
-    return { name, inside: Boolean(within && element.closest(within)) };
-}
-
-// Presses Tab (or Shift+Tab) `presses` times and returns where the focus went.
+// Presses Tab (or Shift+Tab) `presses` times and returns where the focus went: each
+// element's name, and whether it is inside `within`.
 async function tabRound(page, within, presses, key = 'Tab') {
     const stops = [];
     for (let press = 0; press < presses; press++) {
         await page.keyboard.press(key);
-        stops.push(await page.evaluate(focusedElement, within));
+        stops.push({ name: await page.evaluate(focusedName), inside: await page.evaluate(focusedWithin, within) });
     }
     return stops;
 }

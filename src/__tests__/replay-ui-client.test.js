@@ -532,20 +532,11 @@ describe('theme', () => {
         preference: root().getAttribute('data-theme-pref'),
         stored: window.localStorage.getItem(THEME_KEY),
     });
-    // The replay UI as a version of the site with a second theme would have it: a theme
-    // manager that knows it, and a radio for it under Aparência.
-    const IDS = ['default', 'dark'];
-    const addRadios = (header) => header.replace(/<label class="aru-theme"><input type="radio" name="aru-theme" value="default">[^<]*<\/label>/,
-        (radio) => [radio, ...IDS.filter((id) => !header.includes(`value="${id}"`)).map((id) => radio.replace('"default">', `"${id}">`))].join(''));
-    const withDark = () => createReplayUI(
-        { ...data, headers: Object.fromEntries(Object.entries(data.headers).map(([language, header]) => [language, addRadios(header)])) },
-        initHeader,
-        (win) => createThemeManager(win, { ids: IDS }),
-    );
+    // A value that looks like a theme ID but isn't one, as a theme of another version would.
+    const OTHER_ID = 'not-a-theme';
 
     it('applies the stored choice to the page in init', () => {
         window.localStorage.setItem(THEME_KEY, 'dark');
-        ui = withDark();
         expect(root().hasAttribute('data-theme')).toBe(false);
 
         init({ language: 'en' });
@@ -563,7 +554,6 @@ describe('theme', () => {
         'shows Default for the stored value %j, which can never be a theme ID, and removes it',
         (value) => {
             window.localStorage.setItem(THEME_KEY, value);
-            ui = withDark();
 
             init({ language: 'en' });
 
@@ -573,23 +563,22 @@ describe('theme', () => {
     );
 
     it('shows Default for a stored value that could be a theme ID of another version, and keeps it', () => {
-        window.localStorage.setItem(THEME_KEY, 'retro-2000');
-        ui = withDark();
+        window.localStorage.setItem(THEME_KEY, OTHER_ID);
 
         init({ language: 'en' });
 
-        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: 'retro-2000' });
+        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: OTHER_ID });
     });
 
     it('takes no theme from the init options', () => {
-        window.localStorage.setItem(THEME_KEY, 'retro-2000');
+        window.localStorage.setItem(THEME_KEY, OTHER_ID);
 
         init({
             language: 'en', theme: 'dark', dataTheme: 'dark', themes: { get: () => 'dark', start: () => {} },
-            ids: [...THEME_IDS, 'retro-2000'], createThemeManager: () => { throw new Error('used'); },
+            ids: [...THEME_IDS, OTHER_ID], createThemeManager: () => { throw new Error('used'); },
         });
 
-        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: 'retro-2000' });
+        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: OTHER_ID });
     });
 
     it('renders the UI in Default when the theme cannot be applied', () => {
@@ -612,20 +601,19 @@ describe('theme', () => {
     });
 
     it('takes no theme from a list of theme IDs added to Object.prototype', () => {
-        window.localStorage.setItem(THEME_KEY, 'retro-2000');
-        Object.prototype.ids = [...THEME_IDS, 'retro-2000'];
+        window.localStorage.setItem(THEME_KEY, OTHER_ID);
+        Object.prototype.ids = [...THEME_IDS, OTHER_ID];
         try {
             init({ language: 'en' });
         } finally {
             delete Object.prototype.ids;
         }
 
-        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: 'retro-2000' });
+        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: OTHER_ID });
     });
 
     it('takes no theme from the messages of the replayed page, or of any other window', () => {
         window.localStorage.setItem(THEME_KEY, 'default');
-        ui = withDark();
         init({ language: 'en' });
 
         for (const message of [
@@ -645,7 +633,6 @@ describe('theme', () => {
 
     it('leaves the document of the replay iframe as it is', () => {
         window.localStorage.setItem(THEME_KEY, 'dark');
-        ui = withDark();
         // On the page's origin, as in framed pywb, so that its document can be read.
         iframe.removeAttribute('src');
         const archived = iframe.contentDocument.documentElement;
@@ -672,7 +659,6 @@ describe('theme', () => {
     });
 
     it('applies and stores the theme chosen under Aparência at once', () => {
-        ui = withDark();
         init({ language: 'en' });
         $('.aru-menu-button').click();
         $('#menu-appearance > button').click();

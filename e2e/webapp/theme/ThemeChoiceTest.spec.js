@@ -1,7 +1,7 @@
 'use strict';
 
 const { test, expect } = require('../../fixtures');
-const { THEME_KEY, themeState, collectErrors, storeChoice } = require('../../theme');
+const { THEME_KEY, themeState, collectErrors, storeChoice, watchTheme, themeSeen, blockStorage } = require('../../theme');
 
 // The early theme script (views/templates/theme-script.ejs, src/ui/theme.js; docs/themes.md
 // "Choosing a theme"): it applies the stored choice to <html> before the page is painted,
@@ -14,14 +14,7 @@ const PAGES = ['/', '/page/advanced/search', '/services/archivepagenow', '/no-su
 test.describe('the early theme script', () => {
     for (const path of PAGES) {
         test(`sets data-theme on ${path} before the stylesheets and the first paint`, async ({ page }) => {
-            // Read at the first animation frame, which comes before the first paint, and
-            // when the page is parsed.
-            await page.addInitScript(() => {
-                window.themeSeen = {};
-                const read = () => document.documentElement.getAttribute('data-theme');
-                requestAnimationFrame(() => { window.themeSeen.firstFrame = read(); });
-                document.addEventListener('DOMContentLoaded', () => { window.themeSeen.parsed = read(); });
-            });
+            await watchTheme(page);
             const errors = collectErrors(page);
             await page.goto(path);
 
@@ -40,8 +33,7 @@ test.describe('the early theme script', () => {
             expect(order.all).toBeGreaterThan(5);
             expect(order.before).toBe(order.all);
 
-            await expect.poll(() => page.evaluate(() => window.themeSeen.firstFrame)).toBe('default');
-            expect(await page.evaluate(() => window.themeSeen.parsed)).toBe('default');
+            await expect.poll(() => themeSeen(page)).toEqual({ firstFrame: 'default', parsed: 'default' });
             expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: null });
             expect(errors).toEqual([]);
         });
@@ -70,12 +62,12 @@ test.describe('the early theme script', () => {
     }
 
     test('shows Default for a stored value that could be a theme ID of another version, and keeps it', async ({ page }) => {
-        await storeChoice(page, 'retro-2000');
+        await storeChoice(page, 'not-a-theme');
         const errors = collectErrors(page);
 
         for (const path of PAGES) {
             await page.goto(path);
-            expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: 'retro-2000' });
+            expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: 'not-a-theme' });
         }
         expect(errors).toEqual([]);
     });
@@ -84,15 +76,12 @@ test.describe('the early theme script', () => {
         test(`shows ${theme} for the choice "${choice}" with a ${system} system setting, from the first frame`, async ({ page }) => {
             await page.emulateMedia({ colorScheme: system });
             await storeChoice(page, choice);
-            await page.addInitScript(() => {
-                window.themeSeen = {};
-                requestAnimationFrame(() => { window.themeSeen.firstFrame = document.documentElement.getAttribute('data-theme'); });
-            });
+            await watchTheme(page);
             const errors = collectErrors(page);
 
             for (const path of PAGES) {
                 await page.goto(path);
-                await expect.poll(() => page.evaluate(() => window.themeSeen.firstFrame)).toBe(theme);
+                await expect.poll(() => themeSeen(page)).toEqual({ firstFrame: theme, parsed: theme });
                 expect(await themeState(page)).toEqual({ theme, preference: choice, stored: choice });
             }
             expect(errors).toEqual([]);
@@ -108,11 +97,7 @@ test.describe('the early theme script', () => {
     });
 
     test('shows Default, without errors, when storage is blocked', async ({ page }) => {
-        await page.addInitScript(() => {
-            Object.defineProperty(window, 'localStorage', {
-                get() { throw new DOMException('The operation is insecure.', 'SecurityError'); },
-            });
-        });
+        await blockStorage(page);
         const errors = collectErrors(page);
 
         for (const path of [...PAGES, '/?theme=default']) {

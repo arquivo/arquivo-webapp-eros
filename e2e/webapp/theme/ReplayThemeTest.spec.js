@@ -1,21 +1,17 @@
 'use strict';
 
 const { test, expect } = require('../../fixtures');
-const { THEME_IDS } = require('../../../src/ui/theme');
-const { themeState, collectErrors, storeChoice } = require('../../theme');
+const { THEMES, themeState, collectErrors, storeChoice, watchTheme, themeSeen, blockStorage } = require('../../theme');
 
 // The replay UI follows the chosen theme (docs/replay-ui.md, "The theme"): the reference
 // replay page applies the stored choice before its first paint, replay-ui.js applies it
 // in init, and its Aparência entry changes it. The archived page in the replay iframe
 // is never themed: its document gets no theme attribute and its styles are the same in
-// every theme. Every theme of THEME_IDS is checked. The Jest tests in
+// every theme, and Sistema shows the theme of the system setting. The Jest tests in
 // src/__tests__/replay-ui-client.test.js and replay-theme.test.js cover each case.
 
 const SITE = 'http://www.fccn.pt/';
 const WAYBACK = `/wayback/20150615120000/${SITE}`;
-// The theme a choice shows. The tests run with the system setting light, so "system"
-// shows Default.
-const shownTheme = (id) => (id === 'system' ? 'default' : id);
 
 /**
  * Runs in the archived page. What a theme could change in it: the attributes of its
@@ -60,7 +56,7 @@ async function archivedOnSameOrigin(page) {
 }
 
 test.describe('the replay page in each theme', () => {
-    for (const id of THEME_IDS) {
+    for (const id of THEMES) {
         test(`shows the ${id} theme around an archived page it leaves as it is`, async ({ page, replayUi }) => {
             const errors = collectErrors(page);
             await replayUi.goto(WAYBACK);
@@ -71,7 +67,7 @@ test.describe('the replay page in each theme', () => {
             await replayUi.goto(WAYBACK);
             const archived = await readArchived(replayUi);
 
-            expect(await themeState(page)).toEqual({ theme: shownTheme(id), preference: id, stored: id });
+            expect(await themeState(page)).toEqual({ theme: id, preference: id, stored: id });
             expect(archived.themed).toBe(0);
             expect(archived.dark).toBe(false);
             expect(archived).toEqual(unthemed);
@@ -91,7 +87,7 @@ test.describe('the replay page in each theme', () => {
             const archived = await readArchived(replayUi);
 
             expect(await replayUi.iframe.evaluate((iframe) => iframe.contentDocument !== null)).toBe(true);
-            expect(await themeState(page)).toMatchObject({ theme: shownTheme(id), preference: id });
+            expect(await themeState(page)).toMatchObject({ theme: id, preference: id });
             expect(archived.themed).toBe(0);
             expect(archived).toEqual(unthemed);
         });
@@ -103,20 +99,12 @@ test.describe('the replay page in each theme', () => {
             await page.goto(WAYBACK);
 
             await expect(page.locator('.replay-fallback')).toBeVisible();
-            expect(await themeState(page)).toEqual({ theme: shownTheme(id), preference: id, stored: id });
+            expect(await themeState(page)).toEqual({ theme: id, preference: id, stored: id });
         });
 
         test(`sets data-theme on /wayback before the stylesheets and the first paint, for ${id}`, async ({ page }) => {
             await storeChoice(page, id);
-            // Read in the top document at the first animation frame, which comes before
-            // the first paint, and when the page is parsed.
-            await page.addInitScript(() => {
-                if (window.top !== window) return;
-                window.themeSeen = {};
-                const read = () => document.documentElement.getAttribute('data-theme');
-                requestAnimationFrame(() => { window.themeSeen.firstFrame = read(); });
-                document.addEventListener('DOMContentLoaded', () => { window.themeSeen.parsed = read(); });
-            });
+            await watchTheme(page);
             const errors = collectErrors(page);
             await page.goto(WAYBACK);
 
@@ -133,9 +121,25 @@ test.describe('the replay page in each theme', () => {
             expect(order.all).toBeGreaterThan(2);
             expect(order.before).toBe(order.all);
 
-            await expect.poll(() => page.evaluate(() => window.themeSeen.firstFrame)).toBe(shownTheme(id));
-            expect(await page.evaluate(() => window.themeSeen.parsed)).toBe(shownTheme(id));
-            expect(await themeState(page)).toEqual({ theme: shownTheme(id), preference: id, stored: id });
+            await expect.poll(() => themeSeen(page)).toEqual({ firstFrame: id, parsed: id });
+            expect(await themeState(page)).toEqual({ theme: id, preference: id, stored: id });
+            expect(errors).toEqual([]);
+        });
+    }
+
+    for (const [system, theme] of [['dark', 'dark'], ['light', 'default']]) {
+        test(`shows ${theme} on /wayback for Sistema with a ${system} system setting, from the first frame`, async ({ page, replayUi }) => {
+            await page.emulateMedia({ colorScheme: system });
+            await storeChoice(page, 'system');
+            await watchTheme(page);
+            const errors = collectErrors(page);
+
+            await replayUi.goto(WAYBACK);
+            const archived = await readArchived(replayUi);
+
+            await expect.poll(() => themeSeen(page)).toEqual({ firstFrame: theme, parsed: theme });
+            expect(await themeState(page)).toEqual({ theme, preference: 'system', stored: 'system' });
+            expect(archived.themed).toBe(0);
             expect(errors).toEqual([]);
         });
     }
@@ -156,19 +160,15 @@ test.describe('the theme of the replay page', () => {
     }
 
     test('shows Default for a stored value that could be a theme ID of another version, and keeps it', async ({ page, replayUi }) => {
-        await storeChoice(page, 'retro-2000');
+        await storeChoice(page, 'not-a-theme');
 
         await replayUi.goto(WAYBACK);
 
-        expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: 'retro-2000' });
+        expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: 'not-a-theme' });
     });
 
     test('shows Default, without errors, when storage is blocked', async ({ page, replayUi }) => {
-        await page.addInitScript(() => {
-            Object.defineProperty(window, 'localStorage', {
-                get() { throw new DOMException('The operation is insecure.', 'SecurityError'); },
-            });
-        });
+        await blockStorage(page);
         const errors = collectErrors(page);
 
         await replayUi.goto(WAYBACK);
@@ -179,18 +179,17 @@ test.describe('the theme of the replay page', () => {
     });
 
     test('leaves theme=default in the address of an archived page, and the stored choice as it is', async ({ page, replayUi }) => {
-        const id = THEME_IDS.at(-1);
-        await storeChoice(page, id);
+        await storeChoice(page, 'dark');
 
         await replayUi.goto(`${WAYBACK}?theme=default`);
 
         expect(new URL(page.url()).search).toBe('?theme=default');
         await expect(replayUi.iframe).toHaveAttribute('src', /\/www\.fccn\.pt\/\?theme=default$/);
-        expect(await themeState(page)).toEqual({ theme: shownTheme(id), preference: id, stored: id });
+        expect(await themeState(page)).toEqual({ theme: 'dark', preference: 'dark', stored: 'dark' });
     });
 
     test('applies a theme chosen under Aparência at once, and keeps it on the next pages', async ({ page, replayUi, menuPage }) => {
-        const others = THEME_IDS.filter((id) => id !== 'default');
+        const others = THEMES.filter((id) => id !== 'default');
         test.skip(others.length === 0, 'Default is the only theme: there is no other to choose');
         await replayUi.goto(WAYBACK);
         await page.evaluate(() => { window.notReloaded = true; });
@@ -199,7 +198,7 @@ test.describe('the theme of the replay page', () => {
         for (const id of [...others, 'default']) {
             await page.locator(`#menu-appearance input[value="${id}"]`).check();
 
-            expect(await themeState(page)).toEqual({ theme: shownTheme(id), preference: id, stored: id });
+            expect(await themeState(page)).toEqual({ theme: id, preference: id, stored: id });
         }
         await expect(menuPage.leftNav).toBeVisible();
         expect(await page.evaluate(() => window.notReloaded)).toBe(true);
@@ -208,7 +207,7 @@ test.describe('the theme of the replay page', () => {
         await page.locator(`#menu-appearance input[value="${chosen}"]`).check();
         for (const path of [WAYBACK, '/']) {
             await page.goto(path);
-            expect(await themeState(page)).toEqual({ theme: shownTheme(chosen), preference: chosen, stored: chosen });
+            expect(await themeState(page)).toEqual({ theme: chosen, preference: chosen, stored: chosen });
         }
     });
 });
