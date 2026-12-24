@@ -93,14 +93,14 @@ the other tokens follow them).
 | `--aru-color-text-muted` | `#595959` | light | Secondary text, such as the ASCII form of a host |
 | `--aru-color-link` | `#1c75c0` | light | Links |
 | `--aru-color-link-visited` | `#83077d` | light | Visited result titles |
-| `--aru-color-accent` | `#1c75c0` | light | Buttons, selected and active controls, the date slider |
+| `--aru-color-accent` | `#1c75c0` | light | Buttons, selected and active controls, the date slider, the tooltip of the search impact graph |
 | `--aru-color-on-accent` | `#fff` | accent | Text and icons on the accent colour |
 | `--aru-color-border` | `#ccc` | light | Borders of inputs and selects, dividers |
 | `--aru-color-focus` | `#1c75c0` | light | Every focus indicator outside the header (`--aru-color-header-focus` on the header) |
 | `--aru-color-header-bg` | `#033f72` | (dark) | The site header, its menus, the replay UI and URL search versions lists |
 | `--aru-color-header-text` | `#fff` | dark | Text and icons on the header background; links on dark backgrounds |
 | `--aru-font-family-base` | `Arial, sans-serif, Helvetica` | any | Text of the webapp pages |
-| `--aru-radius` | `4px` | any | Corners of buttons, inputs and header buttons, and of the message shown after copying a link |
+| `--aru-radius` | `4px` | any | Corners of buttons, inputs, header buttons and the days of the date picker, and of the message shown after copying a link |
 
 ### Surfaces
 
@@ -193,7 +193,6 @@ the other tokens follow them).
 |---|---|---|---|
 | `--aru-font-family-field` | `Arial, sans-serif` | any | The search fields and the date slider's inputs |
 | `--aru-color-date-day-line` | `#ffffff6b` | accent | The line above the day and month of the date slider |
-| `--aru-color-slider-date-line` | `#ffffff8a` | accent | The line above the day and month of the slider range |
 | `--aru-color-slider-handle-ring` | `#eef9ffed` | accent | The ring of the slider handle while dragged |
 | `--aru-color-slider-handle-glow` | `rgb(255 255 255 / 30%)` | any | The shadow of the slider handle while dragged |
 | `--aru-color-form-hint` | `#777676` | light | Hints of the advanced search forms |
@@ -202,7 +201,6 @@ the other tokens follow them).
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-calendar-text` | `#454545` | light | Days of the date picker |
 | `--aru-color-calendar-today-text` | `#3f3f3f` | light | Today in the date picker |
 | `--aru-color-picker-border` | `#d7d7d7` | light | The border of the AnyPicker date picker |
 | `--aru-color-scrollbar-thumb` | `#d6d6d6` | light | The scrollbar of the modals |
@@ -213,7 +211,7 @@ the other tokens follow them).
 |---|---|---|---|
 | `--aru-color-result-title` | `#1a0dab` | light | Page result titles and dates |
 | `--aru-color-result-url` | `#009688` | light | Page result URLs |
-| `--aru-color-result-text` | `#4d5156` | light | Page result snippets, the text of the result pages' navigation |
+| `--aru-color-result-text` | `#4d5156` | light | Page result snippets |
 | `--aru-color-result-count` | `#535353` | light | The estimated results |
 | `--aru-color-image-link` | `#007d7d` | light | Links of the image results |
 | `--aru-color-image-button-bg` | `#009687d0` | any | The buttons on an image result |
@@ -253,11 +251,10 @@ the other tokens follow them).
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-radius-picker` | `2px` | any | The jQuery UI date picker |
-| `--aru-radius-small` | `3px` | any | Messages, tags, homepage card corners, image results, the left corners of the mobile search button, the date picker input when focused |
-| `--aru-radius-large` | `5px` | any | Cards, modals and their close button, the search field |
+| `--aru-radius-small` | `3px` | any | Messages, tags, homepage card corners, image results and the image in their details, the tooltip of the search impact graph, the left corners of the mobile search button, the date picker input when focused |
+| `--aru-radius-large` | `5px` | any | Cards, modals and their close button, the search field, the fields of the advanced searches, the preloader |
 | `--aru-radius-dialog` | `6px` | any | The replay UI dialogs |
-| `--aru-radius-round` | `10px` | any | Date picker days, the preloader's dots |
+| `--aru-radius-round` | `10px` | any | The slider handle, the preloader's dots |
 | `--aru-radius-handle` | `20px` | any | The slider handle while dragged |
 | `--aru-radius-pill` | `50px` | any | The status in the bar of the tool pages |
 

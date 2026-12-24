@@ -85,13 +85,11 @@
   /* Search fields and the date slider */
   --aru-font-family-field: Arial, sans-serif;
   --aru-color-date-day-line: #ffffff6b;
-  --aru-color-slider-date-line: #ffffff8a;
   --aru-color-slider-handle-ring: #eef9ffed;
   --aru-color-slider-handle-glow: rgb(255 255 255 / 30%);
   --aru-color-form-hint: #777676;
 
   /* Date pickers (jQuery UI and AnyPicker) */
-  --aru-color-calendar-text: #454545;
   --aru-color-calendar-today-text: #3f3f3f;
   --aru-color-picker-border: #d7d7d7;
   --aru-color-scrollbar-thumb: #d6d6d6;
@@ -130,7 +128,6 @@
   --aru-color-pulse: rgba(255, 255, 255, 0.5);
 
   /* Corner radii */
-  --aru-radius-picker: 2px;
   --aru-radius-small: 3px;
   --aru-radius-large: 5px;
   --aru-radius-dialog: 6px;
