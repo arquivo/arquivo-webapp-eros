@@ -8,13 +8,16 @@ html {
     background-color: rgb(255, 255, 255);
     color: rgb(0, 0, 0);
 }
-:root[data-theme="dark"] select {
+:root[data-theme]:not([data-theme="default"]) select {
     background-color: rgb(255, 255, 255);
     color: rgb(0, 0, 0);
 }
-:root[data-theme="dark"] ::placeholder {
+:root[data-theme]:not([data-theme="default"]) ::placeholder {
     color: rgb(89, 89, 89);
     opacity: 1;
+}
+:root[data-theme]:not([data-theme="default"]) input[type="checkbox"] {
+    accent-color: rgb(28, 117, 192);
 }
 :root[data-theme]:not([data-theme="default"]) iframe {
     color-scheme: normal;
@@ -49,6 +52,9 @@ button:focus-visible {
 }
 button:hover:focus-visible {
     outline-color: rgb(28, 117, 192);
+}
+:where(:root[data-theme]:not([data-theme="default"])) button:where(:not(.image-navigation-button)):hover:active:focus-visible {
+    outline-color: rgb(249, 252, 255);
 }
 a#skip-navigation-links {
     position: absolute;
@@ -99,6 +105,7 @@ button {
     font-size: 0.7em;
     border-radius: 4px;
     border: 1px solid rgb(28, 117, 192);
+    box-shadow: none;
 }
 button:hover {
     color: rgb(28, 117, 192);
@@ -110,6 +117,7 @@ button:active {
     color: rgb(249, 252, 255);
     background-color: rgb(0, 16, 30);
     border: 1px solid rgb(0, 16, 30);
+    box-shadow: none;
     cursor: pointer;
 }
 button#submit-search {
@@ -470,6 +478,9 @@ section#search-tools-date-slider input[type="button"].calendar-day-month-input, 
     margin: 0px auto;
     border-radius: 0px;
 }
+:root[data-theme="retro-1995"] section#search-tools-date-slider input[type="button"].calendar-day-month-input {
+    font-size: 10px;
+}
 section#search-tools-date-slider #date-container-start, section#search-tools-date-slider #date-container-end {
     position: absolute;
     margin: 0px;
@@ -699,6 +710,7 @@ input[type="text"]#modal-datepicker-input {
     border-radius: 4px;
     text-align: center;
     border: 1px solid rgb(142, 142, 142);
+    box-shadow: none;
     transition: 0.5s;
     width: 99%;
 }
@@ -817,6 +829,7 @@ div.jquery-modal div#modal {
 }
 #modal-datepicker-datepicker select.ui-datepicker-month, #modal-datepicker-datepicker select.ui-datepicker-year {
     border-radius: 4px;
+    box-shadow: none;
     transition: 0.1s;
     padding: 5px;
     border: 1px solid rgb(142, 142, 142) !important;
@@ -831,7 +844,7 @@ div.jquery-modal div#modal {
     color: rgb(249, 252, 255) !important;
     background-color: rgb(3, 63, 114) !important;
 }
-:root[data-theme="dark"] #modal-datepicker-datepicker .ui-state-active {
+:root[data-theme]:not([data-theme="default"]) #modal-datepicker-datepicker .ui-state-active {
     box-shadow: rgb(249, 252, 255) 0px 0px 0px 2px inset;
 }
 .ui-datepicker .ui-datepicker-title {
@@ -1042,6 +1055,7 @@ section.form-container input[type="text"], section.form-container select {
     transition: 0.5s;
     border-radius: 5px;
     border: 1px solid rgb(142, 142, 142);
+    box-shadow: none;
     font-size: 14px;
 }
 section.form-container select {
@@ -1116,6 +1130,9 @@ form#search-form input#submit-search-input {
 }
 form#search-form input#submit-search-input:hover {
     box-shadow: rgba(0, 0, 0, 0.25) 0px 4px 5px -2px !important;
+}
+:root[data-theme="retro-1995"] form#search-form input#submit-search-input {
+    box-shadow: none !important;
 }
 section#home-content, section#body-content {
     width: 100%;

@@ -1,7 +1,8 @@
 'use strict';
 
 // What opens over the audited pages (e2e/audited-pages.js): the date pickers, the main
-// menu, the image details, and the replay UI's main menu and dialogs, which the
+// menu, the image details, the confirmations of the Narrativa button and of
+// ArchivePageNow's recording, and the replay UI's main menu and dialogs, which the
 // accessibility specs (e2e/webapp/accessibility) check in every theme. Only what is
 // `within` is checked: its colours, and its own Tab stops. `open({ page, replayUi })`
 // opens it, and `desktopOnly` marks what mobile projects open as a touch widget
@@ -96,6 +97,26 @@ const OPENED = [
             await page.locator('.image-card a.results-image').nth(1).focus();
             await page.keyboard.press('Enter');
             await page.locator('#image-details-button').focus();
+            await page.keyboard.press('Enter');
+        },
+    },
+    {
+        name: 'the confirmation of the Narrativa button',
+        within: '#confirm-narrative-modal',
+        trapped: true,
+        open: async ({ page }) => {
+            await openAuditedPage(page, audited('page search results'));
+            await page.locator('#search-tools-narrative-button').focus();
+            await page.keyboard.press('Enter');
+        },
+    },
+    {
+        name: 'the link of a concluded ArchivePageNow recording',
+        within: '#archivepagenow-modal',
+        trapped: true,
+        open: async ({ page }) => {
+            await openAuditedPage(page, audited('archive page now recording'));
+            await page.locator('#archivepagenow-conclude').focus();
             await page.keyboard.press('Enter');
         },
     },

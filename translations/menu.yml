@@ -27,6 +27,9 @@ appearance:
     dark:
       pt: 'Escuro'
       en: 'Dark'
+    retro-1995:
+      pt: 'Retro 1995'
+      en: 'Retro 1995'
     system:
       pt: 'Sistema'
       en: 'System'

@@ -13,28 +13,35 @@ html {
   background-color: var(--aru-color-background);
 }
 
-/* Text fields take the theme's background and text, the browser's own white and black
-   in Default. Without them they follow color-scheme, which in a dark theme gives the
-   browser's grey fields. Any rule of the stylesheets wins over this one. */
+/* Text fields take the theme's field background and text, the browser's own white and
+   black in Default. Without them they follow color-scheme, which in a dark theme gives
+   the browser's grey fields. Any rule of the stylesheets wins over this one. */
 :where(input:not([type]), input[type="text"], input[type="search"], input[type="url"], textarea) {
-  background-color: var(--aru-color-background);
+  background-color: var(--aru-color-field-bg);
   color: var(--aru-color-text);
 }
 
 /* Selects keep the browser's own background in Default (a light grey in Chromium once
-   a border is set, which no single value gives in every browser). Under the dark
+   a border is set, which no single value gives in every browser). Under another
    theme's color-scheme it would be a neutral grey: the theme gives them its colours.
    No other rule sets a select's colours. */
-:root[data-theme="dark"] select {
-  background-color: var(--aru-color-background);
+:root[data-theme]:not([data-theme="default"]) select {
+  background-color: var(--aru-color-field-bg);
   color: var(--aru-color-text);
 }
 
-/* The placeholders: Chromium's grey (#757575) reads on Default's white fields (4.61:1),
-   not on the dark theme's (3.81:1). Firefox's and WebKit's greys already read there. */
-:root[data-theme="dark"] ::placeholder {
+/* The placeholders, in the other themes: Chromium's grey (#757575) reads on Default's
+   white fields (4.61:1), not on the dark theme's (3.81:1), and WebKit's (#a9a9a9) on
+   no white field (2.35:1). Default keeps each browser's own. */
+:root[data-theme]:not([data-theme="default"]) ::placeholder {
   color: var(--aru-color-text-muted);
   opacity: 1;
+}
+
+/* Checkboxes take the theme's accent, the browser's own blue in Default. The radios of
+   the Aparência entry, on the header's colour, keep the browser's (src/ui/header.css). */
+:root[data-theme]:not([data-theme="default"]) input[type="checkbox"] {
+  accent-color: var(--aru-color-accent);
 }
 
 /* Pages of other sites in iframes (the homepage's videos, archived pages) are never
@@ -85,12 +92,23 @@ select:focus-visible {
 }
 
 button:focus-visible {
-  outline-color: var(--aru-color-on-accent);
+  outline-color: var(--aru-color-button-text);
   outline-offset: -4px;
 }
 
 button:hover:focus-visible {
   outline-color: var(--aru-color-focus);
+}
+
+/* A button pressed with the keyboard while the pointer is over it: --aru-color-focus
+   may not read on a theme's pressed colour. Default keeps it (3.98:1). The theme
+   condition is in :where(), so the rule weighs as much as the own rules of the buttons
+   whose outline is drawn on something else (the header and its menus, the modals' close
+   buttons), which come after it; the image arrows, drawn on the overlay, are left out.
+   Those buttons keep their outline through source order: src/ui/header.css must stay
+   loaded after this stylesheet, and the close buttons' rule must stay below this one. */
+:where(:root[data-theme]:not([data-theme="default"])) button:where(:not(.image-navigation-button)):hover:active:focus-visible {
+  outline-color: var(--aru-color-button-pressed-text);
 }
 
 /* The link to the main content, the first Tab stop of the page: out of sight until it
@@ -148,25 +166,27 @@ button {
   position: relative;
   z-index: 0;
   padding: 6px 8.65px 6.5px 8.65px;
-  color: var(--aru-color-on-accent);
-  background-color: var(--aru-color-accent);
+  color: var(--aru-color-button-text);
+  background-color: var(--aru-color-button-bg);
   font-family: inherit;
   font-size: 0.7em;
   border-radius: var(--aru-radius);
-  border: 1px solid var(--aru-color-accent);
+  border: 1px solid var(--aru-color-button-bg);
+  box-shadow: var(--aru-shadow-raised);
 }
 
 button:hover {
   color: var(--aru-color-accent);
   background-color: var(--aru-color-background);
-  border: 1px solid var(--aru-color-accent);
+  border: 1px solid var(--aru-color-button-bg);
   cursor: pointer;
 }
 
 button:active {
-  color: var(--aru-color-on-accent-pressed);
-  background-color: var(--aru-color-accent-pressed);
-  border: 1px solid var(--aru-color-accent-pressed);
+  color: var(--aru-color-button-pressed-text);
+  background-color: var(--aru-color-button-pressed-bg);
+  border: 1px solid var(--aru-color-button-pressed-bg);
+  box-shadow: var(--aru-shadow-sunken);
   cursor: pointer;
 }
 
@@ -688,6 +708,12 @@ input[type="button"].calendar-day-month-input {
   border-radius: 0;
 }
 
+/* Retro 1995's Courier New is wider than Default's field font: at 10px a two-digit day
+   and its month still fit the box on one line (e2e/webapp/theme/DateBoxTest.spec.js). */
+:root[data-theme="retro-1995"] section#search-tools-date-slider input[type="button"].calendar-day-month-input {
+  font-size: 10px;
+}
+
 /* Left and right calendar icon */
 section#search-tools-date-slider #date-container-start,
 section#search-tools-date-slider #date-container-end {
@@ -994,6 +1020,7 @@ input[type="text"]#modal-datepicker-input {
   border-radius: var(--aru-radius);
   text-align: center;
   border: 1px solid var(--aru-color-border);
+  box-shadow: var(--aru-shadow-sunken);
   transition: 0.5s;
   width: 99%;
 }
@@ -1122,6 +1149,16 @@ div.jquery-modal div#modal {
   width: auto;
 }
 
+/* The bevel of the windows, in the themes that draw one, over the modals' own shadows
+   (docs/themes.md, "What is a token"). */
+:root[data-theme="retro-1995"] section.modal {
+  box-shadow: var(--aru-shadow-raised), 0 0 10px var(--aru-color-shadow-modal) !important;
+}
+
+:root[data-theme="retro-1995"] div.jquery-modal div#modal {
+  box-shadow: var(--aru-shadow-raised), 0 0 100px var(--aru-color-shadow-modal);
+}
+
 #modal-datepicker-datepicker .ui-datepicker .ui-datepicker-prev span {
   display: none;
   position: absolute;
@@ -1144,6 +1181,7 @@ div.jquery-modal div#modal {
 #modal-datepicker-datepicker select.ui-datepicker-year {
   border: 1px solid var(--aru-color-border) !important;
   border-radius: var(--aru-radius);
+  box-shadow: var(--aru-shadow-sunken);
   transition: 0.1s;
   padding: 5px;
 }
@@ -1160,9 +1198,10 @@ div.jquery-modal div#modal {
   background-color: var(--aru-color-accent-strong) !important;
 }
 
-/* The selected day is a lighter blue than the other days in the dark theme, close to
-   them: a ring in the colour of its text marks it too. */
-:root[data-theme="dark"] #modal-datepicker-datepicker .ui-state-active {
+/* In the other themes the selected day is close to the other days (a lighter blue in
+   the dark theme, purple beside navy in Retro 1995): a ring in the colour of its text
+   marks it too. */
+:root[data-theme]:not([data-theme="default"]) #modal-datepicker-datepicker .ui-state-active {
   box-shadow: inset 0 0 0 2px var(--aru-color-on-accent-pressed);
 }
 
@@ -1432,6 +1471,7 @@ section.form-container select {
   transition: 0.5s;
   border-radius: var(--aru-radius-large);
   border: 1px solid var(--aru-color-border);
+  box-shadow: var(--aru-shadow-sunken);
   font-size: 14px;
 }
 
@@ -1495,7 +1535,7 @@ form#search-form input#submit-search-input {
   height: 45px;
   display: flex;
   flex-direction: row;
-  background: var(--aru-color-background) url(../img/magnifier.svg) no-repeat 16px 14px;
+  background: var(--aru-color-field-bg) url(../img/magnifier.svg) no-repeat 16px 14px;
   padding-top: 0px;
   padding-left: 42px;
   padding-right: 13px;
@@ -1519,6 +1559,17 @@ form#search-form input#submit-search-input {
 
 form#search-form input#submit-search-input:hover {
   box-shadow: 0px 4px 5px -2px var(--aru-color-shadow-raised-hover) !important;
+}
+
+/* The bevel of the search field, in the themes that draw one, with its own shadows
+   (docs/themes.md, "What is a token"). The rest state is !important because
+   public/js/functions.js sets an inline shadow once the pointer leaves the field. */
+:root[data-theme="retro-1995"] form#search-form input#submit-search-input {
+  box-shadow: var(--aru-shadow-sunken) !important;
+}
+
+:root[data-theme="retro-1995"] form#search-form input#submit-search-input:hover {
+  box-shadow: var(--aru-shadow-sunken), 0px 4px 5px -2px var(--aru-color-shadow-raised-hover) !important;
 }
 /* Slider */
 

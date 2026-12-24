@@ -348,10 +348,10 @@ describe('header.js', () => {
         });
 
         it('changes nothing for a radio that is not one of the theme manager\'s themes', async () => {
-            initHeader(await appearancePage({ themeIds: [...IDS, 'retro-1995'] }), { themes: themes() });
+            initHeader(await appearancePage({ themeIds: [...IDS, 'retro-2000'] }), { themes: themes() });
             radio('dark').click();
 
-            radio('retro-1995').click();
+            radio('retro-2000').click();
             expect(document.documentElement.dataset).toMatchObject({ theme: 'dark', themePref: 'dark' });
             expect(localStorage.getItem(THEME_KEY)).toBe('dark');
             expect(checked()).toEqual(['dark']);

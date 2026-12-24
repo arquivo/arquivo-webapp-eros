@@ -6,7 +6,8 @@
   as themeScript instead. Nothing from the request goes into it, so it is the same on
   every page of a kind and a Content-Security-Policy can allow it: by the hash of
   app.locals.themeScript (or app.locals.replayThemeScript) computed when the app starts
-  (it changes with theme.js), or by a nonce on this <script>. The replay page has other
-  inline script and style, with values of the request, so it needs a nonce anyway.
+  (it changes with theme.js), or by a nonce on this <script>. The replay page has an
+  inline script with values of the request (and an inline style), so it needs a nonce
+  anyway.
 -%>
 <script><%- themeScript %></script>

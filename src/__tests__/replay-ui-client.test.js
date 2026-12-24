@@ -573,23 +573,23 @@ describe('theme', () => {
     );
 
     it('shows Default for a stored value that could be a theme ID of another version, and keeps it', () => {
-        window.localStorage.setItem(THEME_KEY, 'retro-1995');
+        window.localStorage.setItem(THEME_KEY, 'retro-2000');
         ui = withDark();
 
         init({ language: 'en' });
 
-        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: 'retro-1995' });
+        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: 'retro-2000' });
     });
 
     it('takes no theme from the init options', () => {
-        window.localStorage.setItem(THEME_KEY, 'retro-1995');
+        window.localStorage.setItem(THEME_KEY, 'retro-2000');
 
         init({
             language: 'en', theme: 'dark', dataTheme: 'dark', themes: { get: () => 'dark', start: () => {} },
-            ids: [...THEME_IDS, 'retro-1995'], createThemeManager: () => { throw new Error('used'); },
+            ids: [...THEME_IDS, 'retro-2000'], createThemeManager: () => { throw new Error('used'); },
         });
 
-        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: 'retro-1995' });
+        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: 'retro-2000' });
     });
 
     it('renders the UI in Default when the theme cannot be applied', () => {
@@ -612,15 +612,15 @@ describe('theme', () => {
     });
 
     it('takes no theme from a list of theme IDs added to Object.prototype', () => {
-        window.localStorage.setItem(THEME_KEY, 'retro-1995');
-        Object.prototype.ids = [...THEME_IDS, 'retro-1995'];
+        window.localStorage.setItem(THEME_KEY, 'retro-2000');
+        Object.prototype.ids = [...THEME_IDS, 'retro-2000'];
         try {
             init({ language: 'en' });
         } finally {
             delete Object.prototype.ids;
         }
 
-        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: 'retro-1995' });
+        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: 'retro-2000' });
     });
 
     it('takes no theme from the messages of the replayed page, or of any other window', () => {

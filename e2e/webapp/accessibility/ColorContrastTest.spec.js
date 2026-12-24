@@ -25,7 +25,8 @@ const { THEME_IDS } = require('../../../src/ui/theme');
 // the middle of the node (e2e/contrast.js), and fails on any it can't decide.
 //
 // What opens over the pages (e2e/opened.js: the date pickers, the menu, the image
-// details, the replay UI's main menu and dialogs) is audited too, open, within itself.
+// details, the Narrativa and ArchivePageNow confirmations, the replay UI's main menu and
+// dialogs) is audited too, open, within itself.
 //
 // Every page is audited in every theme, chosen as a visitor would before it loads.
 // "system" shows one of the others, so it is left out.
@@ -38,7 +39,7 @@ const UNDECIDABLE = [
         reason: 'the homepage cards\' text is drawn on their pictures, light images chosen for it (docs/themes.md: `--aru-color-card-text`)',
     },
     {
-        selector: '.ui-state-disabled, .ui-state-disabled *',
+        selector: '.ui-datepicker-unselectable, .ui-datepicker-unselectable *',
         reason: 'the date picker\'s days out of range are disabled, drawn faded, and exempt (SC 1.4.3: inactive components)',
     },
 ];

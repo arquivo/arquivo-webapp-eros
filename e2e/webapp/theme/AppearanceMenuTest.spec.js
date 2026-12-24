@@ -32,9 +32,11 @@ test.describe('the Aparência entry', () => {
             await expect(menuPage.appearanceButton).toHaveAttribute('aria-expanded', 'true');
             await expect(menuPage.themes).toBeVisible();
             await expect(menuPage.themes).toHaveAccessibleName('Aparência');
-            await expect(menuPage.themes.getByRole('radio')).toHaveCount(THEME_IDS.length);
-            for (const name of ['Predefinido', 'Escuro', 'Sistema']) {
-                await expect(menuPage.theme(name)).toBeVisible();
+            const radios = menuPage.themes.getByRole('radio');
+            await expect(radios).toHaveCount(THEME_IDS.length);
+            for (const [index, name] of ['Predefinido', 'Escuro', 'Retro 1995', 'Sistema'].entries()) {
+                await expect(radios.nth(index)).toHaveAccessibleName(name);
+                await expect(radios.nth(index)).toBeVisible();
             }
             await expect(menuPage.theme('Predefinido')).toBeChecked();
         }
@@ -85,6 +87,7 @@ test.describe('choosing a theme in the Aparência entry', () => {
 
         for (const [name, state] of [
             ['Escuro', { theme: 'dark', preference: 'dark', stored: 'dark' }],
+            ['Retro 1995', { theme: 'retro-1995', preference: 'retro-1995', stored: 'retro-1995' }],
             ['Sistema', { theme: 'dark', preference: 'system', stored: 'system' }],
             ['Predefinido', { theme: 'default', preference: 'default', stored: 'default' }],
         ]) {
@@ -116,7 +119,9 @@ test.describe('choosing a theme in the Aparência entry', () => {
         await expect(menuPage.theme('Predefinido')).toBeFocused();
         for (const [key, name, state] of [
             ['ArrowDown', 'Escuro', { theme: 'dark', preference: 'dark', stored: 'dark' }],
+            ['ArrowDown', 'Retro 1995', { theme: 'retro-1995', preference: 'retro-1995', stored: 'retro-1995' }],
             ['ArrowDown', 'Sistema', { theme: 'default', preference: 'system', stored: 'system' }],
+            ['ArrowUp', 'Retro 1995', { theme: 'retro-1995', preference: 'retro-1995', stored: 'retro-1995' }],
             ['ArrowUp', 'Escuro', { theme: 'dark', preference: 'dark', stored: 'dark' }],
             ['ArrowUp', 'Predefinido', { theme: 'default', preference: 'default', stored: 'default' }],
         ]) {

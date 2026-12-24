@@ -68,12 +68,12 @@ describe('startReplayTheme', () => {
     );
 
     it('shows Default for a stored value that could be a theme ID of another version, and keeps it', () => {
-        window.localStorage.setItem(THEME_KEY, 'retro-1995');
+        window.localStorage.setItem(THEME_KEY, 'retro-2000');
 
         startReplayTheme(window, { ids: IDS });
 
         expect(root().getAttribute('data-theme')).toBe('default');
-        expect(window.localStorage.getItem(THEME_KEY)).toBe('retro-1995');
+        expect(window.localStorage.getItem(THEME_KEY)).toBe('retro-2000');
     });
 
     it('shows Default, without throwing, when storage is blocked', () => {
