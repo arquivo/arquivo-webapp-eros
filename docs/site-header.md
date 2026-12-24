@@ -76,10 +76,13 @@ menu moves the focus to its first entry, its close button. While it is open, the
 dims the page behind it and the focus stays in the menu: focus that lands outside it,
 with Tab from its last entry or Shift+Tab from its first, goes on to its first or its
 last entry. `initHeader` moves it back from wherever it lands (a `focusin` listener)
-rather than handling Tab, so this also works in browsers that skip links with Tab.
-Escape, the close button and the overlay close the menu and give the focus back to its
-button. The other dialogs of the pages work the same way
-([accessibility.md](accessibility.md)).
+rather than handling Tab, so this also works in browsers that skip links with Tab. Where
+nothing focusable follows the menus, as in the replay UI on narrow screens (its iframe
+comes next, and focus that goes into an iframe fires no `focusin` on the page), Tab from
+the last entry lands on a focus guard after them (`.aru-focus-guard`, shown while a menu
+is open), and goes on from there to the first entry. Escape, the close button and the
+overlay close the menu and give the focus back to its button. The other dialogs of the
+pages work the same way ([accessibility.md](accessibility.md)).
 
 ## On the tool pages
 
@@ -97,8 +100,8 @@ and `public/js/dynamic-header-url.js` updates the URL and date as the iframe nav
 after the theme tokens ([themes.md](themes.md)).
 The replay UI makes the header's links absolute so that they lead to the webapp, fills
 in the options menu, and sends the `data-track` names of the main menu entries as
-analytics events. It gives `initHeader` no theme manager, so the Aparência entry is
-hidden there.
+analytics events. It gives `initHeader` its theme manager, so the Aparência entry
+works there as on the webapp pages ([replay-ui.md](replay-ui.md#the-theme)).
 
 A change to the header, its menu entries or its styles is made in the files above and
 reaches both the webapp pages and the replay UI.

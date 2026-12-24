@@ -24,6 +24,7 @@ function initHeader(root, { copyLink = () => window.location.href, themes } = {}
     const optionsMenu = root.querySelector('#aru-options-menu');
     const overlay = root.querySelector('.aru-overlay');
     const toast = root.querySelector('.aru-toast');
+    const focusGuard = root.querySelector('.aru-focus-guard');
     let openMenu = null;
 
     function closeMenu({ restoreFocus = true } = {}) {
@@ -31,6 +32,7 @@ function initHeader(root, { copyLink = () => window.location.href, themes } = {}
         const button = openMenu === mainMenu ? menuButton : optionsButton;
         openMenu.hidden = true;
         overlay.hidden = true;
+        if (focusGuard) focusGuard.hidden = true;
         button.setAttribute('aria-expanded', 'false');
         openMenu = null;
         if (restoreFocus) button.focus();
@@ -46,6 +48,7 @@ function initHeader(root, { copyLink = () => window.location.href, themes } = {}
         openMenu = menu;
         menu.hidden = false;
         overlay.hidden = false;
+        if (focusGuard) focusGuard.hidden = false;
         button.setAttribute('aria-expanded', 'true');
         menu.querySelector('a, button').focus();
     }
@@ -58,11 +61,12 @@ function initHeader(root, { copyLink = () => window.location.href, themes } = {}
         if (e.key === 'Escape' && openMenu) closeMenu();
     });
 
-    // While a menu is open the overlay covers the page, and the focus stays in the menu:
-    // focus that lands outside it (Tab from its last entry, Shift+Tab from its first)
-    // goes on to its first entry when it landed after the menu, to its last before it.
-    // Moving it back from wherever it lands, rather than handling Tab, also covers the
-    // browsers that skip links with Tab.
+    // While a menu is open the overlay covers the page, and the focus stays in the
+    // menu: focus that lands outside it (Tab from its last entry, Shift+Tab from its
+    // first) goes on to its first entry when it landed after the menu, to its last
+    // before it. Moving it back from wherever it lands, rather than handling Tab, also
+    // covers the browsers that skip links with Tab. The focus guard after the menus is
+    // where Tab from the last entry lands when nothing else follows them on the page.
     document.addEventListener('focusin', (e) => {
         if (!openMenu || openMenu.contains(e.target)) return;
         const entries = [...openMenu.querySelectorAll('a[href], button, input')]

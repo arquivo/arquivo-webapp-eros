@@ -16,6 +16,8 @@
  *
  * themeScript() is the early theme script that every webapp page inlines in <head>
  * (views/templates/theme-script.ejs): src/ui/theme.js, run with startTheme(window).
+ * replayThemeScript() is the one of the reference replay page (views/pages/replay.ejs),
+ * run with startReplayTheme(window).
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -81,11 +83,11 @@ async function buildHeader() {
     return { js, css: compact(read(HEADER_CSS)) };
 }
 
-// The same text on every page and for every request, so that a Content-Security-Policy
-// can allow it by its hash.
-function themeScript() {
-    return `(function () {\n${compact(read(THEME_JS))}\nstartTheme(window);\n})();`;
-}
+// src/ui/theme.js run with start(window): the same text on every page and for every
+// request, so that a Content-Security-Policy can allow it by its hash.
+const earlyThemeScript = (start) => `(function () {\n${compact(read(THEME_JS))}\n${start}(window);\n})();`;
+const themeScript = () => earlyThemeScript('startTheme');
+const replayThemeScript = () => earlyThemeScript('startReplayTheme');
 
 async function buildTokens() {
     return { css: compact(read(TOKENS_CSS)) };
@@ -104,6 +106,7 @@ module.exports = {
     buildHeader,
     buildTokens,
     themeScript,
+    replayThemeScript,
     header: serve(buildHeader),
     tokens: serve(buildTokens),
 };

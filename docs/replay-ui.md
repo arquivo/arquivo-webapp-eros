@@ -60,6 +60,36 @@ page, used for development and the tests in `e2e/webapp/replay/`.
 The webapp and the replay pages are deployed separately: new options get a default,
 and existing options keep their meaning.
 
+## The theme
+
+The replay UI follows the appearance theme the user chose
+([themes.md](themes.md#choosing-a-theme)), and the archived page keeps its own look. The
+choice is kept in the `localStorage` of the replay page's origin, so the replay UI shares
+it with the webapp where both are on the same origin, as they are on `arquivo.pt`:
+
+- `init` applies the stored choice to the replay page's `<html>`, with the theme manager
+  `replay-ui.js` bundles (`src/ui/theme.js`), so the UI takes the theme's values of the
+  tokens in `replay-ui.css`. A stored value that is not a theme ID shows Default.
+- The Aparência entry of the main menu changes the theme at once and stores the choice,
+  which the webapp pages and the next replay pages show.
+- Only the stored choice counts. No `init` option sets the theme, nor do the messages of
+  the replayed page. The address of a replay page is the archived page's, so a
+  `theme=default` in it resets nothing and is left in it
+  ([themes.md](themes.md#choosing-a-theme), **Replay pages**).
+- The archived page in the iframe is never themed: nothing sets an attribute on its
+  document or adds a style to it, also when it is on the replay page's origin, as in
+  framed pywb.
+
+`/wayback` applies the choice before its first paint: `views/pages/replay.ejs` inlines
+the early theme script (`views/templates/theme-script.ejs`, with the
+`replayThemeScript` app local) in `<head>`, before the stylesheets. A replay page without
+that script shows Default until `init` runs, and the theme from then on: framed pywb does
+so until `frame_insert_mobile.html` has the early script
+([arquivo/pwa-technologies#1706](https://github.com/arquivo/pwa-technologies/issues/1706)).
+That script is the webapp's: `replayThemeScript()` in `src/ui/index.js`, built from
+`src/ui/theme.js`. pywb-arquivo takes it from there and refreshes its copy whenever
+`THEME_IDS` changes, or a theme added to the webapp shows Default until `init` runs.
+
 ## Framed pywb
 
 In `frame_insert_mobile.html`, the page keeps what pywb needs to frame the archived
@@ -150,5 +180,8 @@ Tests:
 
 - `src/__tests__/replay-ui-client.test.js`: the client in jsdom, and the built `replay-ui.js`
 - `src/__tests__/replay-ui-route.test.js`: the routes
+- `src/__tests__/replay-theme.test.js`: the theme of a replay page as it loads
 - `src/__tests__/site-header.test.js`: the site header
 - `e2e/webapp/replay/`: the reference page in the browsers
+- `e2e/webapp/theme/ReplayThemeTest.spec.js`: the reference page in each theme, and the
+  archived page in it

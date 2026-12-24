@@ -230,6 +230,26 @@ describe('header.js', () => {
         expect(document.activeElement).toBe($('#after'));
     });
 
+    it('keeps the focus in the open menu when nothing focusable follows it on the page', async () => {
+        const root = await page({ optionsMenu: 'site-header-export' });
+        initHeader(root);
+        const guard = $('.aru-focus-guard');
+        expect(guard.hidden).toBe(true);
+        expect(guard.tabIndex).toBe(0);
+        expect(root.lastElementChild.previousElementSibling).toBe(guard);
+
+        for (const button of ['.aru-menu-button', '.aru-options-button']) {
+            $(button).click();
+            expect(guard.hidden).toBe(false);
+            // Tab from the menu's last entry.
+            guard.focus();
+            expect(document.activeElement).toBe($('.aru-menu:not([hidden]) .aru-close'));
+
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+            expect(guard.hidden).toBe(true);
+        }
+    });
+
     it('works without an options menu', async () => {
         const root = await page();
         const header = initHeader(root);
