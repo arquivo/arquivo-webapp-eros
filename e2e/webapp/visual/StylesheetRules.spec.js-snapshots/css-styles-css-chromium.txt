@@ -221,8 +221,6 @@ span.number-of-versions {
     margin-top: -4px;
 }
 span.number-of-versions:hover {
-    padding: 4px 5px;
-    border: 1px solid rgb(255, 255, 255);
     color: rgb(3, 63, 114);
     background-color: rgb(255, 255, 255);
     display: block;
@@ -255,12 +253,6 @@ li.menu-pages-replay-date-hour a {
 }
 li.menu-pages-replay-date-hour a:hover {
     color: rgb(3, 63, 114);
-}
-li.date-selected a {
-    background-color: rgb(0, 50, 75);
-}
-li.date-selected a:hover {
-    color: rgb(0, 50, 75);
 }
 h3.accessibility, h4.accessibility {
     visibility: collapse;
@@ -436,9 +428,6 @@ section#search-tools-date-slider input[type="text"].calendar-day-month-input, in
     margin: 0px auto;
     border-radius: 0px;
 }
-section#search-tools-date-slider:hover input[type="text"].calendar-day-month {
-    border-top: 1px solid rgb(3, 63, 114);
-}
 section#search-tools-date-slider #date-container-start, section#search-tools-date-slider #date-container-end {
     position: absolute;
     margin: 0px;
@@ -474,21 +463,6 @@ section#search-tools-date-slider #date-container-start li.search-calendar-year, 
     justify-content: center;
     justify-items: center;
 }
-section#search-tools-date-slider #date-container-start li.search-calendar-year input[type="button"], section#search-tools-date-slider #date-container-end li.search-calendar-year input[type="button"] {
-    padding: 6.9px 0px 0.3px;
-    margin: 0.5px 0px 2.5px;
-    text-align: center;
-    font-size: 1.4em;
-    background-color: rgba(0, 0, 0, 0);
-    color: rgb(255, 255, 255);
-    background-image: none;
-    cursor: pointer;
-    outline: none;
-    border-width: medium medium 1px;
-    border-style: none none solid;
-    border-color: currentcolor currentcolor rgba(255, 255, 255, 0.57);
-    border-image: none;
-}
 section#search-tools-date-slider input[type="text"] {
     padding: 0px 0px 14px;
     margin: 0px;
@@ -500,10 +474,7 @@ section#search-tools-date-slider #date-container-start:hover li.search-calendar-
     color: rgb(28, 117, 192);
     border-top: 1px solid rgb(28, 117, 192);
 }
-section#search-tools-date-slider #date-container-start:hover li.search-calendar-year input[type="button"], section#search-tools-date-slider #date-container-end:hover li.search-calendar-year input[type="button"] {
-    color: rgb(28, 117, 192);
-}
-section#search-tools-date-slider #date-container-start:active li.search-calendar-day-month, section#search-tools-date-slider #date-container-end:active li.search-calendar-day-month, section#search-tools-date-slider #date-container-start:active li.search-calendar-month, section#search-tools-date-slider #date-container-end:active li.search-calendar-month, section#search-tools-date-slider #date-container-start:active li.search-calendar-year input[type="button"], section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="button"] {
+section#search-tools-date-slider #date-container-start:active li.search-calendar-day-month, section#search-tools-date-slider #date-container-end:active li.search-calendar-day-month {
     color: rgb(255, 255, 255);
 }
 section#search-tools-date-slider #date-container-start li, section#search-tools-date-slider #date-container-end li {
@@ -511,14 +482,6 @@ section#search-tools-date-slider #date-container-start li, section#search-tools-
     text-align: center;
     cursor: pointer;
     display: block;
-}
-section#search-tools-date-slider #date-container-start li.search-calendar-month, section#search-tools-date-slider #date-container-end li.search-calendar-month {
-    position: relative;
-    left: -0.3px;
-    width: 12px;
-    margin-right: 2px;
-    text-align: left;
-    padding: 0px;
 }
 section#search-tools-date-slider #date-container-start:hover, section#search-tools-date-slider #date-container-end:hover {
     background: url("../img/calendar.svg") 0px -124px / 100% no-repeat rgba(0, 0, 0, 0);
@@ -673,12 +636,6 @@ section#confirm-narrative-modal {
 .ui-datepicker-inline, .ui-datepicker {
     display: contents;
 }
-#ui-datepicker-calendar td a {
-    font-weight: normal !important;
-    color: rgb(69, 69, 69) !important;
-    text-align: center !important;
-    padding: 10px !important;
-}
 .ui-datepicker th {
     font-size: 0.9em !important;
     font-weight: 100 !important;
@@ -738,12 +695,6 @@ a.close-modal {
     text-align: center;
     font-size: 16px;
 }
-:lang(pt) ap-theme-ios .ap-header__title {
-    color: rgb(7, 7, 7);
-    margin-left: -15px;
-    text-align: center;
-    font-size: 13px !important;
-}
 :lang(pt) #ap-button-set {
     margin-right: -8px;
     text-align: center;
@@ -769,7 +720,6 @@ a.close-modal {
     border: 1px solid rgb(215, 215, 215) !important;
 }
 .ap-theme-ios .ap-button:not(:last-child) {
-    color: rgb(28, 117, 192);
     padding: 0px 0px 0px 12px !important;
 }
 .ap-theme-ios .ap-header__title {
@@ -780,7 +730,6 @@ a.close-modal {
 }
 .ap-theme-ios .ap-button:last-child {
     float: right;
-    color: rgb(28, 117, 192);
     padding: 0px 21px 0px 0px !important;
 }
 div.jquery-modal div#modal {

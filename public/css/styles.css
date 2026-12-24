@@ -285,7 +285,7 @@ li.menu-pages-replay-year a:hover {
 }
 
 li.menu-pages-replay-year a:active {
-  color: var(--aru-color-header-text);
+  color: var(--aru-color-on-accent);
   background-color: var(--aru-color-accent-strong);
 }
 
@@ -302,8 +302,6 @@ span.number-of-versions {
 }
 
 span.number-of-versions:hover {
-  padding: 4px 5px;
-  border: 1px solid var(--aru-color-menu-hover-bg);
   color: var(--aru-color-menu-hover-text);
   background-color: var(--aru-color-menu-hover-bg);
   display: block;
@@ -345,15 +343,6 @@ li.menu-pages-replay-date-hour a {
 
 li.menu-pages-replay-date-hour a:hover {
   color: var(--aru-color-menu-hover-text);
-}
-
-/* Date selected on the replay menu */
-li.date-selected a {
-  background-color: var(--aru-color-versions-selected-bg);
-}
-
-li.date-selected a:hover {
-  color: var(--aru-color-versions-selected-bg);
 }
 
 h3.accessibility,
@@ -424,7 +413,7 @@ ul li a:hover:after {
 }
 
 ul li a:active:after {
-  color: var(--aru-color-header-text);
+  color: var(--aru-color-on-accent);
   opacity: 1;
 }
 
@@ -625,10 +614,6 @@ input[type="text"].calendar-day-month-input {
   border-radius: 0;
 }
 
-section#search-tools-date-slider:hover input[type="text"].calendar-day-month {
-  border-top: 1px solid var(--aru-color-accent-strong);
-}
-
 /* Left and right calendar icon */
 section#search-tools-date-slider #date-container-start,
 section#search-tools-date-slider #date-container-end {
@@ -677,23 +662,6 @@ section#search-tools-date-slider #date-container-end li.search-calendar-year {
 
 }
 
-section#search-tools-date-slider #date-container-start li.search-calendar-year input[type="button"],
-section#search-tools-date-slider #date-container-end li.search-calendar-year input[type="button"] {
-  padding: 6.9px 0 0.3px 0;
-  margin: 0;
-  margin-top: 0.5px;
-  margin-bottom: 2.5px;
-  text-align: center;
-  font-size: 1.4em;
-  background-color: transparent;
-  color: var(--aru-color-on-accent);
-  background-image: none;
-  cursor: pointer;
-  outline: none;
-  border: none;
-  border-bottom: 1px solid var(--aru-color-date-year-line);
-}
-
 section#search-tools-date-slider input[type="text"] {
   padding: 0px 0px 14px 0px;
   margin: 0;
@@ -708,17 +676,8 @@ section#search-tools-date-slider #date-container-end:hover li.search-calendar-da
   border-top: 1px solid var(--aru-color-accent);
 }
 
-section#search-tools-date-slider #date-container-start:hover li.search-calendar-year input[type="button"],
-section#search-tools-date-slider #date-container-end:hover li.search-calendar-year input[type="button"] {
-  color: var(--aru-color-accent);
-}
-
 section#search-tools-date-slider #date-container-start:active li.search-calendar-day-month,
-section#search-tools-date-slider #date-container-end:active li.search-calendar-day-month,
-section#search-tools-date-slider #date-container-start:active li.search-calendar-month,
-section#search-tools-date-slider #date-container-end:active li.search-calendar-month,
-section#search-tools-date-slider #date-container-start:active li.search-calendar-year input[type="button"],
-section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="button"] {
+section#search-tools-date-slider #date-container-end:active li.search-calendar-day-month {
   color: var(--aru-color-on-accent);
 }
 
@@ -728,17 +687,6 @@ section#search-tools-date-slider #date-container-end li {
   text-align: center;
   cursor: pointer;
   display: block;
-}
-
-section#search-tools-date-slider #date-container-start li.search-calendar-month,
-section#search-tools-date-slider #date-container-end li.search-calendar-month {
-  position: relative;
-  left: -0.3px;
-  width: 12px;
-  margin-right: 2px;
-  text-align: left;
-  padding: 0;
-
 }
 
 section#search-tools-date-slider #date-container-start:hover,
@@ -784,7 +732,7 @@ section#search-tools-date-slider #date-container-end:active li.search-calendar-d
   background-color: var(--aru-color-surface) !important;
 }
 
-/* Datepicker: !mportant styles applied to override jquery UI default CSS */
+/* Datepicker: !important styles applied to override jquery UI default CSS */
 #ui-datepicker-div {
   position: absolute;
   top: 170.05px !important;
@@ -862,7 +810,6 @@ section.modal {
   box-sizing: border-box;
   width: auto;
   border-radius: var(--aru-radius-large) !important;
-  -webkit-box-shadow: 0 0 10px var(--aru-color-shadow-modal) !important;
   box-shadow: 0 0 10px var(--aru-color-shadow-modal) !important;
   text-align: center;
   height: auto;
@@ -941,13 +888,6 @@ section#confirm-narrative-modal {
   display: contents;
 }
 
-#ui-datepicker-calendar td a {
-  font-weight: normal !important;
-  color: var(--aru-color-calendar-text) !important;
-  text-align: center !important;
-  padding: 10px !important;
-}
-
 .ui-datepicker th {
   font-size: 0.9em !important;
   font-weight: 100 !important;
@@ -1014,13 +954,6 @@ a.close-modal {
   font-size: 16px;
 }
 
-:lang(pt) ap-theme-ios .ap-header__title {
-  color: var(--aru-color-picker-title);
-  margin-left: -15px;
-  text-align: center;
-  font-size: 13px !important;
-}
-
 :lang(pt) #ap-button-set {
   margin-right: -8px;
   text-align: center;
@@ -1056,7 +989,6 @@ a.close-modal {
 
 .ap-theme-ios .ap-button:not(:last-child) {
   padding: 0 0px 0 12px !important;
-  color: var(--aru-color-accent);
 }
 
 .ap-theme-ios .ap-header__title {
@@ -1069,7 +1001,6 @@ a.close-modal {
 .ap-theme-ios .ap-button:last-child {
   float: right;
   padding: 0 21px 0 0px !important;
-  color: var(--aru-color-accent);
 }
 
 div.jquery-modal div#modal {
