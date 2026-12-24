@@ -21,14 +21,14 @@ const themeState = (page) => page.evaluate((key) => ({
 }), THEME_KEY);
 
 // Marks the open document, so that a test can tell it was not reloaded.
+const markDocument = (page) => page.evaluate(() => { window.notReloaded = true; });
+const sameDocument = (page) => page.evaluate(() => window.notReloaded === true);
+
 // The outline of the focused element, as "<style> <width>".
 const focusOutline = (page) => page.evaluate(() => {
     const style = getComputedStyle(document.activeElement);
     return `${style.outlineStyle} ${style.outlineWidth}`;
 });
-
-const markDocument = (page) => page.evaluate(() => { window.notReloaded = true; });
-const sameDocument = (page) => page.evaluate(() => window.notReloaded === true);
 
 /**
  * Serves the pages as a version of the site with the Default, Escuro and Sistema themes
