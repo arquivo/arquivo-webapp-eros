@@ -46,9 +46,14 @@ rules are. A token the theme does not set keeps its Default value. A token whose
 Default is another token (`var(--aru-color-header-bg)`) follows that token in every
 theme, unless the theme sets it too.
 
-A theme also sets `color-scheme`. Input placeholders (`::placeholder`), selected text
-(`::selection`), scrollbars without a token and form controls have no tokens: they
-follow `color-scheme`, and disabled controls are drawn with `opacity`.
+A theme also sets `color-scheme`, which colours what has no token (see
+[What is a token](#what-is-a-token)). Every theme other than Default also needs a
+stylesheet rule on `html` that paints the page with `--aru-color-background`. In the
+Default theme no rule paints `html` or `body`: the page shows the browser's canvas, white
+under `color-scheme: light` like `--aru-color-background`. Under another `color-scheme`
+the canvas takes the browser's colour for it (`#121212` in Chromium's dark scheme), not
+the token's. The colour-contrast spec relies on the page being painted: axe takes a
+canvas that no rule paints as white.
 
 A stylesheet uses a token with `var()` and no fallback value. `var()` is resolved when
 the browser computes the styles, so the order of the stylesheets doesn't matter; what
@@ -65,44 +70,65 @@ footer {
 
 ## The tokens
 
-Each table says what the token's colour sits on, so a theme that changes a background
-knows which colours have to change with it (a background itself is in brackets):
+Each table says what the token's colour is drawn on (the On column), so a theme that
+changes a background knows which colours have to change with it. The backgrounds come
+in groups:
 
 - **light**: the page background and the light surfaces (`--aru-color-background`,
-  `--aru-color-surface` and the others in Surfaces);
-- **dark**: the site header and its menus, the footer, the versions lists and the bar
-  of the tool pages (`--aru-color-header-bg`, `--aru-color-footer-bg`). Several of these
-  are translucent whites, which only work on a dark colour;
-- **accent**: the accent colour (`--aru-color-accent`), such as the buttons and the
-  boxes of the date slider;
-- **any**: overlays, shadows, fonts and radii, which work under any theme as they are;
-- **overlay**: the overlay behind the menus, dialogs and modals (`--aru-color-overlay`),
-  dark in every theme;
+  `--aru-color-surface` and the others in Surfaces). A dark theme darkens them, and
+  lightens what is drawn on them;
+- **dark**: the site header and its menus, the footer, the versions lists, the bar of
+  the tool pages and its status, and the message shown after copying a link
+  (`--aru-color-header-bg`, `--aru-color-footer-bg`, `--aru-color-status-bg`,
+  `--aru-color-toast-bg`). They stay dark in every theme: several of the colours drawn
+  on them are translucent whites, which only work on a dark colour;
+- **accent**: the accent colours (`--aru-color-accent`, `--aru-color-accent-strong`,
+  `--aru-color-accent-pressed`): buttons and selected or pressed controls, drawn on the
+  light backgrounds;
+- **overlay**: the overlays behind the menus, dialogs, modals and the AnyPicker date
+  picker (`--aru-color-overlay`, `--aru-color-overlay-strong`), dark in every theme;
 - **card images**: the images of the homepage cards, the same light pictures in every
-  theme.
+  theme;
+- **`calendar.svg`**: the boxes of the date slider, an image filled with fixed blues
+  (`#1C73BA`, and `#184171` while pressed) that no token sets. On hover the box is only
+  an outline, and the year and day take `--aru-color-accent` on the page.
 
-A token name in the column is the one background the colour sits on.
+In the On column:
+
+- a background is in brackets with its group: `(light)` is one of the light
+  backgrounds, `(dark)`, `(accent)` and `(overlay)` likewise. A background that belongs
+  to no group gives what it is drawn on, `(on dark)`, and the colours drawn on it name
+  it;
+- a group without brackets is what the colour is drawn on: a dark theme lightens the
+  colours marked `light`;
+- a token name is the one background the colour is drawn on;
+- **any** marks shadows, fonts and radii, which work under any theme as they are.
+
+A translucent colour (an alpha below 1) is composited over the background its On column
+gives: for `dark`, `--aru-color-header-bg` (`--aru-color-footer-bg` in the footer). A
+translucent background says what it is drawn over. Its contrast is that of the
+composited colour.
 
 ### Core
 
-The tokens a personalised theme may edit (Phase 2,
-[#259](https://github.com/arquivo/arquivo-webapp-eros/issues/259), which also decides how
-the other tokens follow them).
+The tokens a personalised theme may edit.
+([#259](https://github.com/arquivo/arquivo-webapp-eros/issues/259) decides how a
+personalised theme edits them and how the other tokens follow.)
 
 | Token | Default | On | For |
 |---|---|---|---|
 | `--aru-color-background` | `#fff` | (light) | The page and content background; inputs, table headings, dialogs; the background of buttons on hover |
-| `--aru-color-surface` | `#f5f5f5` | light | Cards, modals, tables, date pickers, image cards, scrollbar tracks |
+| `--aru-color-surface` | `#f5f5f5` | (light) | Cards, modals, tables, date pickers, image cards, scrollbar tracks |
 | `--aru-color-text` | `#000` | light | Text; the border of the date picker input when focused |
 | `--aru-color-text-muted` | `#595959` | light | Secondary text, such as the ASCII form of a host |
 | `--aru-color-link` | `#1c75c0` | light | Links |
 | `--aru-color-link-visited` | `#83077d` | light | Visited result titles |
-| `--aru-color-accent` | `#1c75c0` | light | Buttons, selected and active controls, the date slider, the tooltip of the search impact graph |
-| `--aru-color-on-accent` | `#fff` | accent | Text and icons on the accent colour |
+| `--aru-color-accent` | `#1c75c0` | (accent) | Buttons, selected and active controls, the date slider's handles and its year and day on hover, the tooltip of the search impact graph |
+| `--aru-color-on-accent` | `#fff` | accent; `calendar.svg` | Text and icons on the accent colour; the year and day of the date slider |
 | `--aru-color-border` | `#ccc` | light | Borders of inputs and selects, dividers |
-| `--aru-color-focus` | `#1c75c0` | light | Every focus indicator outside the header (`--aru-color-header-focus` on the header) |
+| `--aru-color-focus` | `#1c75c0` | `--aru-color-background` | The focus ring in the replay UI dialogs. The header uses `--aru-color-header-focus`, and the webapp pages the browser's default ring ([#262](https://github.com/arquivo/arquivo-webapp-eros/issues/262)) |
 | `--aru-color-header-bg` | `#033f72` | (dark) | The site header, its menus, the replay UI and URL search versions lists |
-| `--aru-color-header-text` | `#fff` | dark | Text and icons on the header background; links on dark backgrounds |
+| `--aru-color-header-text` | `#fff` | dark | Text and icons on the header background; links on dark backgrounds; the ring of the recording indicator, on `--aru-color-status-bg` |
 | `--aru-font-family-base` | `Arial, sans-serif, Helvetica` | any | Text of the webapp pages |
 | `--aru-radius` | `4px` | any | Corners of buttons, inputs, header buttons and the days of the date picker, and of the message shown after copying a link |
 
@@ -110,12 +136,11 @@ the other tokens follow them).
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-surface-muted` | `#f0f0f0` | light | Homepage cards, the footer's institutional strip |
-| `--aru-color-surface-hover` | `#e9e9e9d1` | light | An image card on hover |
-| `--aru-color-surface-translucent` | `#f5f5f57a` | light | The close button of the modals |
-| `--aru-color-surface-message` | `#f6f6f6` | light | The lists in the no-results and suggestion messages |
-| `--aru-color-highlight` | `#c9e9ff` | light | Today in the date picker |
-| `--aru-color-input-hover-bg` | `rgb(239, 249, 252)` | light | The date picker input on hover and focus |
+| `--aru-color-surface-muted` | `#f0f0f0` | (light) | Homepage cards, the footer's institutional strip |
+| `--aru-color-surface-hover` | `#e9e9e9d1` | (light) | An image card on hover, over `--aru-color-background` |
+| `--aru-color-surface-translucent` | `#f5f5f57a` | (light) | The close button of the modals, over the modal (`--aru-color-surface`) |
+| `--aru-color-surface-message` | `#f6f6f6` | (light) | The lists in the no-results and suggestion messages |
+| `--aru-color-input-hover-bg` | `rgb(239, 249, 252)` | (light) | The date picker input on hover and focus |
 | `--aru-color-track` | `darkgray` | light | The date slider's track, the bars of the search impact graph |
 
 ### Text
@@ -124,7 +149,6 @@ the other tokens follow them).
 |---|---|---|---|
 | `--aru-color-text-emphasis` | `#333` | light | The number in the estimated results |
 | `--aru-color-text-hint` | `#555` | light | Hints in the modals and the replay UI dialogs |
-| `--aru-color-datepicker-prompt` | `#999` | light | The prompt under the date picker input (not `::placeholder`) |
 | `--aru-color-link-hover` | `#00294c` | light | Links in the advanced search hints, on hover and focus |
 | `--aru-color-link-pressed` | `hsl(207deg 75% 72%)` | light | The recording URL of ArchivePageNow, pressed |
 
@@ -132,9 +156,9 @@ the other tokens follow them).
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-accent-strong` | `#033f72` | light | The slider handle on hover, the selected day of the date picker, pressed years, the preloader, the titles of the replay UI dialogs |
-| `--aru-color-accent-pressed` | `#00101e` | light | A button while pressed (background and border) |
-| `--aru-color-on-accent-pressed` | `#f9fcff` | accent | Text on a pressed button and on the selected day |
+| `--aru-color-accent-strong` | `#033f72` | (accent) | The slider handle on hover, the selected day of the date picker, pressed years, the preloader, the titles of the replay UI dialogs |
+| `--aru-color-accent-pressed` | `#00101e` | (accent) | A button while pressed (background and border) |
+| `--aru-color-on-accent-pressed` | `#f9fcff` | `--aru-color-accent-pressed`, `--aru-color-accent-strong` | Text on a pressed button and on the selected day |
 
 ### Borders
 
@@ -142,29 +166,36 @@ the other tokens follow them).
 |---|---|---|---|
 | `--aru-color-border-input` | `rgb(184, 184, 184)` | light | The search field and its button |
 | `--aru-color-border-card` | `#e7e7e7` | light | Page search result cards |
-| `--aru-color-border-table` | `#b3b3b34d` | light | The left border of every table cell: the URL search table and the days of the jQuery UI date picker |
-| `--aru-color-divider` | `#cccccc69` | light | Dividers in the image details |
+
+### Tables
+
+| Token | Default | On | For |
+|---|---|---|---|
+| `--aru-color-table-border` | `#b3b3b34d` | `--aru-color-surface` | The left border of every table cell: the URL search table and the days of the jQuery UI date picker |
+| `--aru-color-table-text` | `#00294c` | light | Text of every table: the URL search versions table, the format list of the advanced searches and the cells of the jQuery UI date picker |
+| `--aru-color-table-link-bg` | `#e3ecf3` | (light) | A link in a table cell: a version in the URL search table (the date picker's days set their own) |
+| `--aru-color-table-link-outline` | `#cccccc8a` | `--aru-color-surface` | Its outline |
 
 ### Messages and states
 
 | Token | Default | On | For |
 |---|---|---|---|
 | `--aru-color-danger` | `#f00` | light | Errors (ArchivePageNow) |
-| `--aru-color-notice-text` | `#d05289` | light | The no-results message |
-| `--aru-color-notice-bg` | `#fbf2f2` | light | The no-results message |
-| `--aru-color-success-bg` | `#f2fbf6` | light | The search suggestion message |
-| `--aru-color-message-text` | `#70757a` | light | Text around the no-results and suggestion messages |
+| `--aru-color-notice-text` | `#d05289` | `--aru-color-notice-bg` | The no-results message |
+| `--aru-color-notice-bg` | `#fbf2f2` | (light) | The no-results message |
+| `--aru-color-success-bg` | `#f2fbf6` | (light) | The search suggestion message |
+| `--aru-color-message-text` | `#70757a` | light | Text around the no-results and suggestion messages, inherited only by their visually hidden headings, so it has no pair to check |
 
 ### Overlays and shadows
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-overlay` | `rgba(0, 0, 0, 0.65)` | any | Behind the menus, dialogs and modals |
-| `--aru-color-overlay-strong` | `rgba(0, 0, 0, 0.75)` | any | Behind the AnyPicker date picker |
-| `--aru-color-shadow` | `rgba(0, 0, 0, 0.3)` | any | Below the header bar |
-| `--aru-color-shadow-hover` | `rgba(0, 0, 0, 0.25)` | any | The search field and result cards on hover |
-| `--aru-color-shadow-card` | `rgb(0 0 0 / 20%)` | any | An image card on hover |
-| `--aru-color-shadow-image` | `rgb(0 0 0 / 60%)` | any | An image result on hover |
+| `--aru-color-overlay` | `rgba(0, 0, 0, 0.65)` | (overlay) | Behind the menus, dialogs and modals, over the page |
+| `--aru-color-overlay-strong` | `rgba(0, 0, 0, 0.75)` | (overlay) | Behind the AnyPicker date picker, over the page |
+| `--aru-color-shadow-header` | `rgba(0, 0, 0, 0.3)` | any | Below the header bar |
+| `--aru-color-shadow-raised-hover` | `rgba(0, 0, 0, 0.25)` | any | The search field and page result cards on hover |
+| `--aru-color-shadow-image-card-hover` | `rgb(0 0 0 / 20%)` | any | An image card on hover |
+| `--aru-color-shadow-image-hover` | `rgb(0 0 0 / 60%)` | any | The picture of an image result on hover |
 | `--aru-color-shadow-modal` | `#000` | any | Around the modals |
 | `--aru-color-overlay-icon` | `#ccc` | overlay | The arrows beside the image details modal, on the overlay |
 | `--aru-color-overlay-icon-hover` | `#fff` | overlay | Those arrows on hover |
@@ -176,9 +207,9 @@ the other tokens follow them).
 | `--aru-color-header-focus` | `var(--aru-color-header-text)` | dark | Every focus indicator on the header background |
 | `--aru-color-header-line` | `rgba(227, 227, 227, 0.18)` | dark | Dividers in the menus and the replay versions list |
 | `--aru-color-header-notice-line` | `#3b668b` | dark | The line above the replay cookie notice |
-| `--aru-color-menu-hover-bg` | `var(--aru-color-header-text)` | dark | A menu entry or version on hover, the selected version |
+| `--aru-color-menu-hover-bg` | `var(--aru-color-header-text)` | (on dark) | A menu entry or version on hover, the selected version |
 | `--aru-color-menu-hover-text` | `var(--aru-color-header-bg)` | `--aru-color-menu-hover-bg` | Its text |
-| `--aru-color-toast-bg` | `#011b31` | dark | The message shown after copying a link |
+| `--aru-color-toast-bg` | `#011b31` | (dark) | The message shown after copying a link |
 | `--aru-color-dialog-text` | `#222` | light | Text of the replay UI dialogs |
 | `--aru-color-dialog-input-border` | `#888` | light | The search field of the replay UI dialogs |
 | `--aru-font-family-ui` | `Roboto, Arial, Helvetica, sans-serif` | any | The site header and the replay UI |
@@ -188,7 +219,7 @@ the other tokens follow them).
 | Token | Default | On | For |
 |---|---|---|---|
 | `--aru-color-footer-bg` | `var(--aru-color-header-bg)` | (dark) | The footer |
-| `--aru-color-footer-text` | `#444` | dark | The footer's base text colour, inherited only by its hidden headings |
+| `--aru-color-footer-text` | `#444` | dark | The footer's base text colour, inherited only by its visually hidden headings, so it has no pair to check |
 | `--aru-color-footer-heading` | `#ffffffeb` | dark | The footer's headings |
 | `--aru-color-footer-link` | `#ffffffc4` | dark | The footer's links |
 | `--aru-color-footer-link-hover` | `var(--aru-color-header-text)` | dark | The footer's links on hover and pressed |
@@ -198,7 +229,7 @@ the other tokens follow them).
 | Token | Default | On | For |
 |---|---|---|---|
 | `--aru-font-family-field` | `Arial, sans-serif` | any | The search fields and the date slider's inputs |
-| `--aru-color-date-day-line` | `#ffffff6b` | accent | The line above the day and month of the date slider |
+| `--aru-color-date-day-line` | `#ffffff6b` | `calendar.svg` | The line above the day and month of the date slider |
 | `--aru-color-slider-handle-ring` | `#eef9ffed` | `--aru-color-accent-strong` | The ring of the slider handle while dragged |
 | `--aru-color-slider-handle-glow` | `rgb(255 255 255 / 30%)` | any | The shadow of the slider handle while dragged |
 | `--aru-color-form-hint` | `#777676` | light | Hints of the advanced search forms |
@@ -207,9 +238,10 @@ the other tokens follow them).
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-calendar-today-text` | `#3f3f3f` | light | Today in the date picker |
-| `--aru-color-picker-border` | `#d7d7d7` | light | The border of the AnyPicker date picker |
-| `--aru-color-scrollbar-thumb` | `#d6d6d6` | light | The scrollbar of the modals |
+| `--aru-color-datepicker-today-bg` | `#c9e9ff` | (light) | Today in the jQuery UI date picker |
+| `--aru-color-datepicker-today-text` | `#3f3f3f` | `--aru-color-datepicker-today-bg` | Its text |
+| `--aru-color-datepicker-prompt` | `#999` | light | The prompt under the date picker input (not `::placeholder`) |
+| `--aru-color-datepicker-border` | `#d7d7d7` | light | The border of the AnyPicker date picker |
 
 ### Search results
 
@@ -223,20 +255,19 @@ the other tokens follow them).
 | `--aru-color-image-details-label` | `gray` | light | Labels of the image technical details |
 | `--aru-color-image-details-value` | `#646464` | light | Values of the image technical details |
 | `--aru-color-image-details-caption` | `#777` | light | Secondary text of the image details |
-| `--aru-color-image-details-scrollbar` | `#bdbdbd` | light | The scrollbar of the image details |
+| `--aru-color-image-details-line` | `#cccccc69` | `--aru-color-surface` | Dividers in the image details |
+| `--aru-color-image-details-scrollbar` | `#bdbdbd` | `--aru-color-surface` | The scrollbar of the image details |
+| `--aru-color-modal-scrollbar` | `#d6d6d6` | `--aru-color-surface` | The scrollbar of the modals |
 
 ### URL search
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-versions-line` | `#ffffff2b` | dark | Dividers of the versions list |
-| `--aru-color-versions-divider` | `#cccccc47` | dark | Dividers of the versions table's navigation |
+| `--aru-color-versions-year-line` | `#ffffff2b` | dark | Dividers between the years of the versions list |
+| `--aru-color-versions-hour-line` | `#cccccc47` | dark | Dividers between the versions of a day, in the versions list and the table's navigation |
 | `--aru-color-versions-count-border` | `#ffffff7d` | dark | The border of the number of versions |
 | `--aru-color-versions-hover-text` | `#224d75` | `--aru-color-menu-hover-bg` | A year or month on hover |
 | `--aru-color-versions-pressed-bg` | `#00294c` | (dark); `--aru-color-menu-hover-bg` as a border | A month or version link while pressed; the number of versions' border on hover |
-| `--aru-color-versions-table-text` | `#00294c` | light | Text of every table: the URL search versions table, the format list of the advanced searches and the cells of the jQuery UI date picker |
-| `--aru-color-versions-table-link-bg` | `#e3ecf3` | light | A link in a table cell: a version in the URL search table (the date picker's days set their own) |
-| `--aru-color-versions-table-link-outline` | `#cccccc8a` | light | Its outline |
 
 ### Homepage cards, ArchivePageNow and the tool pages
 
@@ -246,11 +277,11 @@ the other tokens follow them).
 | `--aru-font-family-status` | `Arial, Helvetica, sans-serif` | any | The text of the preloader |
 | `--aru-color-tool-title` | `#002849` | light | The ArchivePageNow title |
 | `--aru-color-example-text` | `#767676` | light | The ArchivePageNow example |
-| `--aru-color-status-bg` | `#04252f` | dark | The status in the bar of the tool pages |
-| `--aru-color-status-text` | `bisque` | dark | Its text |
-| `--aru-color-pulse` | `rgba(255, 255, 255, 0.5)` | dark | The start of the recording indicator's pulse |
+| `--aru-color-status-bg` | `#04252f` | (dark) | The status in the bar of the tool pages |
+| `--aru-color-status-text` | `bisque` | `--aru-color-status-bg` | Its text |
+| `--aru-color-pulse` | `rgba(255, 255, 255, 0.5)` | `--aru-color-status-bg` | The start of the recording indicator's pulse |
 | `--aru-color-card-text` | `#000` | card images | Homepage card text, on the card images |
-| `--aru-color-status-alert` | `#f00` | dark | The recording indicator and the alternating status text, on the status |
+| `--aru-color-status-alert` | `#f00` | `--aru-color-status-bg` | The recording indicator and the alternating status text, on the status |
 
 ### Corner radii
 
@@ -259,11 +290,10 @@ the other tokens follow them).
 | `--aru-radius-small` | `3px` | any | Messages, tags, homepage card corners, image results and the image in their details, the tooltip of the search impact graph, the date picker input when focused |
 | `--aru-radius-large` | `5px` | any | Cards, modals and their close button, the search field, the fields of the advanced searches, the preloader |
 | `--aru-radius-dialog` | `6px` | any | The replay UI dialogs |
-| `--aru-radius-round` | `10px` | any | The slider handle, the preloader's dots |
-| `--aru-radius-handle` | `20px` | any | The slider handle while dragged |
+| `--aru-radius-slider-handle` | `10px` | any | The slider handle |
+| `--aru-radius-preloader-dot` | `10px` | any | The preloader's dots |
+| `--aru-radius-slider-handle-dragged` | `20px` | any | The slider handle while dragged |
 | `--aru-radius-pill` | `50px` | any | The status in the bar of the tool pages |
-
-Spacing, sizes, font sizes and layout are not tokens: every theme keeps them.
 
 ## What is a token
 
@@ -274,18 +304,31 @@ Spacing, sizes, font sizes and layout are not tokens: every theme keeps them.
 - Each token holds the exact value it replaces, so moving a rule to a token changes no
   computed value. Equal values in different notations (`white`, `#fff`,
   `rgb(255, 255, 255)`) have the same computed value and share a token.
-- These are not tokens: `transparent`, `currentColor` and the CSS-wide keywords;
-  colours drawn in images (`public/img/`, the logos); the stylesheets in
-  `public/vendor/`, which `styles.css` overrides where the pages show their colours;
-  the fallback header of `views/pages/replay.ejs`, shown only when `replay-ui.css`, and
-  so the tokens, can't be loaded; and archived content.
-- Nor are these values, which no theme changes: a radius of `0` or `50%` (a circle), the
-  1px corners of the strip above the footer, fully transparent colours (`rgba(…, 0)`,
-  the resting shadows and the end of the recording pulse), `currentColor` and
-  `inherit`. The `#e8e8e8` of the image results' navigation (`border-top: 0px solid`
-  in `styles-search-results.css`) also stays as written: the rule removes the 1px
-  border of `section.navigation-tools` on that page, its colour is never drawn, and
-  the computed-style snapshot records it.
+- These are not tokens, and every theme keeps them as they are:
+  - spacing, sizes, font sizes and layout;
+  - values that draw no colour or only give a shape: `transparent`, fully transparent
+    colours (`rgba(…, 0)`: the resting shadows and the end of the recording pulse), a
+    radius of `0` or `50%` (a circle) and the 1px corners of the strip above the footer;
+  - `currentColor` and the CSS-wide keywords (`inherit`, `initial`, `unset`);
+  - what follows `color-scheme` instead: input placeholders (`::placeholder`), selected
+    text (`::selection`), scrollbars without a token and form controls. Disabled
+    controls are drawn with `opacity`;
+  - the `#e8e8e8` of the image results' navigation (`border-top: 0px solid` in
+    `styles-search-results.css`): the rule removes the 1px border of
+    `section.navigation-tools` on that page, so the colour is never drawn, and the
+    computed-style snapshot records it. Writing the rule another way
+    (`border-top-width: 0`) would change that snapshot;
+  - colours drawn in images (`public/img/`, the logos, the date slider's
+    `calendar.svg`);
+  - the stylesheets in `public/vendor/`. `styles.css` overrides some of their colours
+    with tokens, and [#255](https://github.com/arquivo/arquivo-webapp-eros/issues/255)
+    lists the vendor colours a dark theme overrides;
+  - the colours `public/js/annotate.js` sets from script on the result cards and the
+    buttons of the relevance annotation tool: they are set inline, outside the
+    stylesheets;
+  - the fallback header of `views/pages/replay.ejs`, shown only when `replay-ui.css`,
+    and so the tokens, can't be loaded;
+  - archived content.
 
 ## Contrast
 
@@ -302,12 +345,18 @@ sits on, in every state. These are the main pairs:
 
 - text, muted text and links on the background and the surfaces;
 - visited links on the background;
-- text on the accent colour, also pressed (`--aru-color-on-accent`,
-  `--aru-color-on-accent-pressed` on `--aru-color-accent`, `--aru-color-accent-pressed`);
+- text on the accent colours, also pressed (`--aru-color-on-accent` on
+  `--aru-color-accent`; `--aru-color-on-accent-pressed` on `--aru-color-accent-pressed`
+  and `--aru-color-accent-strong`);
+- the date slider's year and day (`--aru-color-on-accent`) on `calendar.svg`
+  (`#1C73BA`, and `#184171` while pressed), which no token sets: `--aru-color-on-accent`
+  has to read on those blues as well as on the accent colour;
 - the accent colour against the background: 4.5:1 where it is drawn as text (the
-  secondary buttons of the replay UI dialogs, buttons on hover), 3:1 where it is only a
-  boundary (buttons and controls, such as the slider handles, also on hover and while
-  dragged in `--aru-color-accent-strong`);
+  secondary buttons of the replay UI dialogs, buttons on hover, the date slider's year
+  and day on hover), 3:1 where it is only a boundary (buttons and controls, such as the
+  slider handles, also on hover and while dragged in `--aru-color-accent-strong`) or an
+  icon (the close button of the modals, on `--aru-color-surface-translucent` over
+  `--aru-color-surface`);
 - graphical objects at 3:1 where they are needed to understand the content, and the
   parts of a control needed to identify it and its state. The slider's track
   (`--aru-color-track`) isn't: the handles identify the slider and the date boxes give
@@ -318,26 +367,31 @@ sits on, in every state. These are the main pairs:
 - the copy-link message (`--aru-color-header-text` on `--aru-color-toast-bg`);
 - the replay dialogs' titles (`--aru-color-accent-strong` on `--aru-color-background`);
 - the footer's links and headings on the footer;
-- the focus indicators: `--aru-color-focus` against the background and the surfaces,
-  `--aru-color-header-focus` against the header;
+- the focus indicators: `--aru-color-focus` against the background of the replay UI
+  dialogs (`--aru-color-background`), `--aru-color-header-focus` against the header;
 - input borders against the background;
 - the date picker prompt, danger and notice text on their backgrounds;
 - the hints of the advanced search forms (`--aru-color-form-hint`) on the background;
 - the date picker's selected day and today (`--aru-color-on-accent-pressed` on
-  `--aru-color-accent-strong`, `--aru-color-calendar-today-text` on `--aru-color-highlight`);
+  `--aru-color-accent-strong`, `--aru-color-datepicker-today-text` on
+  `--aru-color-datepicker-today-bg`);
 - a year or month of the versions list on hover (`--aru-color-versions-hover-text` on
-  `--aru-color-menu-hover-bg`), and a pressed year (`--aru-color-on-accent` on
-  `--aru-color-accent-strong`);
-- result titles, URLs and text, image links, the replay dialogs' text and the status
-  of the tool pages;
+  `--aru-color-menu-hover-bg`), a pressed year (`--aru-color-on-accent` on
+  `--aru-color-accent-strong`), and a pressed month or version link
+  (`--aru-color-header-text` on `--aru-color-versions-pressed-bg`);
+- result titles, URLs and text, image links and the replay dialogs' text;
+- text on the light backgrounds other than `--aru-color-background` and
+  `--aru-color-surface`, which a dark theme darkens with the rest:
+  `--aru-color-table-text` on `--aru-color-table-link-bg`, `--aru-color-text` on
+  `--aru-color-input-hover-bg`, `--aru-color-link` on `--aru-color-surface-message`,
+  `--aru-color-image-link` on `--aru-color-surface-hover`, `--aru-color-text` and
+  `--aru-color-link` on `--aru-color-success-bg`;
 - three that sit on something other than a theme's background: the homepage card text
   on the card images (`--aru-color-card-text`), the overlay icons on the overlay
-  (`--aru-color-overlay-icon`, `-hover`), and the status text, alert and pulse on the
-  status (`--aru-color-status-text`, `--aru-color-status-alert`, `--aru-color-pulse`
-  and the pulse's ring on `--aru-color-status-bg`).
-
-`--aru-color-footer-text` is used only by the footer's visually hidden headings, so it
-has no pair to check.
+  (`--aru-color-overlay-icon`, `-hover`), and, on the status (`--aru-color-status-bg`),
+  the status text, alert and pulse (`--aru-color-status-text`,
+  `--aru-color-status-alert`, `--aru-color-pulse`) and the ring of the recording
+  indicator (`--aru-color-header-text`).
 
 `e2e/webapp/accessibility/ColorContrastTest.spec.js` runs axe on the audited pages as
 they load. It doesn't see hover, pressed, visited or focus states, open menus, modals,
@@ -375,9 +429,10 @@ stylesheets and the pages that load them.
 
 The snapshot pages are in `e2e/audited-pages.js`: the audited pages (`/pages` and
 `/images` once, as the homepage), the 404 page, ArchivePageNow's recording page and the
-complete page tool. Both specs run in the `chromium` project only, and the snapshot
-files are the same on every operating system. A difference fails the test with a diff of
-the changed lines.
+complete page tool. Both specs run in the `chromium` project only (`playwright.config.js`
+leaves them out of the others), and the snapshot files are the same on every operating
+system, with LF line endings on every checkout (`.gitattributes`). A difference fails
+the test with a diff of the changed lines.
 
 ```bash
 npm run test:visual
@@ -387,7 +442,8 @@ npm run test:visual
 SCREENSHOTS=1 npm run test:visual
 ```
 
-Updating the snapshots (`npm run test:visual -- --update-snapshots`) is only right in a
+Updating the snapshots (`npm run test:visual -- --update-snapshots`) needs a fresh app on
+the mock backend ([TESTING.md](../TESTING.md#style-snapshots)). It is only right in a
 change that:
 
 - means to change how the Default theme looks;

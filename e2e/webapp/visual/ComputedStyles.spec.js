@@ -161,10 +161,6 @@ async function collectStyles({ properties, inherited, currentColor }) {
 
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-test.beforeEach(({}, testInfo) => {
-    test.skip(testInfo.project.name !== 'chromium', 'One set of snapshots, taken with the chromium project');
-});
-
 for (const [viewportName, options] of Object.entries(VIEWPORTS)) {
     test.describe(viewportName, () => {
         test.use(options);

@@ -26,14 +26,12 @@
   --aru-color-surface-hover: #e9e9e9d1;
   --aru-color-surface-translucent: #f5f5f57a;
   --aru-color-surface-message: #f6f6f6;
-  --aru-color-highlight: #c9e9ff;
   --aru-color-input-hover-bg: rgb(239, 249, 252);
   --aru-color-track: darkgray;
 
   /* Text */
   --aru-color-text-emphasis: #333;
   --aru-color-text-hint: #555;
-  --aru-color-datepicker-prompt: #999;
   --aru-color-link-hover: #00294c;
   --aru-color-link-pressed: hsl(207deg 75% 72%);
 
@@ -45,8 +43,12 @@
   /* Borders */
   --aru-color-border-input: rgb(184, 184, 184);
   --aru-color-border-card: #e7e7e7;
-  --aru-color-border-table: #b3b3b34d;
-  --aru-color-divider: #cccccc69;
+
+  /* Tables */
+  --aru-color-table-border: #b3b3b34d;
+  --aru-color-table-text: #00294c;
+  --aru-color-table-link-bg: #e3ecf3;
+  --aru-color-table-link-outline: #cccccc8a;
 
   /* Messages and states */
   --aru-color-danger: #f00;
@@ -58,10 +60,10 @@
   /* Overlays and shadows */
   --aru-color-overlay: rgba(0, 0, 0, 0.65);
   --aru-color-overlay-strong: rgba(0, 0, 0, 0.75);
-  --aru-color-shadow: rgba(0, 0, 0, 0.3);
-  --aru-color-shadow-hover: rgba(0, 0, 0, 0.25);
-  --aru-color-shadow-card: rgb(0 0 0 / 20%);
-  --aru-color-shadow-image: rgb(0 0 0 / 60%);
+  --aru-color-shadow-header: rgba(0, 0, 0, 0.3);
+  --aru-color-shadow-raised-hover: rgba(0, 0, 0, 0.25);
+  --aru-color-shadow-image-card-hover: rgb(0 0 0 / 20%);
+  --aru-color-shadow-image-hover: rgb(0 0 0 / 60%);
   --aru-color-shadow-modal: #000;
   --aru-color-overlay-icon: #ccc;
   --aru-color-overlay-icon-hover: #fff;
@@ -92,9 +94,10 @@
   --aru-color-form-hint: #777676;
 
   /* Date pickers (jQuery UI and AnyPicker) */
-  --aru-color-calendar-today-text: #3f3f3f;
-  --aru-color-picker-border: #d7d7d7;
-  --aru-color-scrollbar-thumb: #d6d6d6;
+  --aru-color-datepicker-today-bg: #c9e9ff;
+  --aru-color-datepicker-today-text: #3f3f3f;
+  --aru-color-datepicker-prompt: #999;
+  --aru-color-datepicker-border: #d7d7d7;
 
   /* Search results */
   --aru-color-result-title: #1a0dab;
@@ -105,17 +108,16 @@
   --aru-color-image-details-label: gray;
   --aru-color-image-details-value: #646464;
   --aru-color-image-details-caption: #777;
+  --aru-color-image-details-line: #cccccc69;
   --aru-color-image-details-scrollbar: #bdbdbd;
+  --aru-color-modal-scrollbar: #d6d6d6;
 
   /* URL search: the versions list and table */
-  --aru-color-versions-line: #ffffff2b;
-  --aru-color-versions-divider: #cccccc47;
+  --aru-color-versions-year-line: #ffffff2b;
+  --aru-color-versions-hour-line: #cccccc47;
   --aru-color-versions-count-border: #ffffff7d;
   --aru-color-versions-hover-text: #224d75;
   --aru-color-versions-pressed-bg: #00294c;
-  --aru-color-versions-table-text: #00294c;
-  --aru-color-versions-table-link-bg: #e3ecf3;
-  --aru-color-versions-table-link-outline: #cccccc8a;
 
   /* Homepage cards, ArchivePageNow and the tool pages */
   --aru-font-family-card: Roboto, sans-serif;
@@ -132,7 +134,8 @@
   --aru-radius-small: 3px;
   --aru-radius-large: 5px;
   --aru-radius-dialog: 6px;
-  --aru-radius-round: 10px;
-  --aru-radius-handle: 20px;
+  --aru-radius-slider-handle: 10px;
+  --aru-radius-preloader-dot: 10px;
+  --aru-radius-slider-handle-dragged: 20px;
   --aru-radius-pill: 50px;
 }

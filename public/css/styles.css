@@ -156,7 +156,7 @@ tbody {
   width: 100%;
   padding: 0px;
   overflow: hidden;
-  color: var(--aru-color-versions-table-text);
+  color: var(--aru-color-table-text);
   font-weight: 500;
   cursor: pointer;
 }
@@ -166,8 +166,8 @@ tr,
 td {
   padding: 10px;
   width: auto;
-  color: var(--aru-color-versions-table-text);
-  border-left: 0.5px solid var(--aru-color-border-table);
+  color: var(--aru-color-table-text);
+  border-left: 0.5px solid var(--aru-color-table-border);
   background-color: var(--aru-color-surface);
 }
 
@@ -183,19 +183,19 @@ th.year-table-head {
 td {
   padding: 0px;
   width: auto;
-  color: var(--aru-color-versions-table-text);
+  color: var(--aru-color-table-text);
 }
 
 table td a {
   display: block;
   padding: 10px 4px;
-  color: var(--aru-color-versions-table-text);
-  background-color: var(--aru-color-versions-table-link-bg);
+  color: var(--aru-color-table-text);
+  background-color: var(--aru-color-table-link-bg);
   transition: 0.2s;
   text-align: center;
   font-size: inherit;
   text-decoration: none;
-  outline: 1px solid var(--aru-color-versions-table-link-outline);
+  outline: 1px solid var(--aru-color-table-link-outline);
 }
 
 table td a:active {
@@ -252,7 +252,6 @@ p#modal-datepicker-input-p {
 }
 
 /* Main ************************************************************* */
-/* "hidden" white rectangle with both left and right top corners curved, below the arquivo.pt logo */
 
 main {
   display: flex;
@@ -276,7 +275,7 @@ li.menu-pages-replay-year a {
   padding: 16px 40px;
   display: block;
   font-size: 0.91em;
-  border-top: 1px solid var(--aru-color-versions-line);
+  border-top: 1px solid var(--aru-color-versions-year-line);
 }
 
 li.menu-pages-replay-year a:hover {
@@ -447,7 +446,7 @@ div.modal section::-webkit-scrollbar-track {
 }
 
 div.modal section::-webkit-scrollbar-thumb {
-  background-color: var(--aru-color-scrollbar-thumb);
+  background-color: var(--aru-color-modal-scrollbar);
 }
 
 /* starts Font Awesome icons ****************************************/
@@ -724,7 +723,7 @@ section#search-tools-date-slider #date-container-end:active li.search-calendar-d
 .ui-state-highlight,
 .ui-widget-content .ui-state-highlight,
 .ui-widget-header .ui-state-highlight {
-  color: var(--aru-color-calendar-today-text) !important;
+  color: var(--aru-color-datepicker-today-text) !important;
 }
 
 .ui-datepicker .ui-datepicker-title select,
@@ -746,7 +745,7 @@ td a.ui-state-default {
 }
 
 .ui-state-highlight {
-  background-color: var(--aru-color-highlight) !important;
+  background-color: var(--aru-color-datepicker-today-bg) !important;
 }
 
 .ui-datepicker table {
@@ -951,7 +950,7 @@ a.close-modal {
   max-width: 320px !important;
   width: 90%;
   border-radius: var(--aru-radius-large) !important;
-  border: 1px solid var(--aru-color-picker-border) !important;
+  border: 1px solid var(--aru-color-datepicker-border) !important;
   padding: 20px 10px 10px 10px;
 }
 
@@ -1075,7 +1074,7 @@ ul#date-container-end {
 
 .ui-state-default,
 .ui-widget-content .ui-state-default {
-  border-radius: var(--aru-radius-round);
+  border-radius: var(--aru-radius-slider-handle);
   outline: none;
   margin-top: 2px;
 }
@@ -1171,7 +1170,7 @@ body#homepage #slider-range-container {
   box-shadow: 0px 4px 5px -2px var(--aru-color-slider-handle-glow);
   transition: 0.2s !important;
   border: 4px solid var(--aru-color-slider-handle-ring) !important;
-  border-radius: var(--aru-radius-handle) !important;
+  border-radius: var(--aru-radius-slider-handle-dragged) !important;
 }
 
 section#search-tools-buttons {
@@ -1334,7 +1333,7 @@ form#search-form input#submit-search-input {
 }
 
 form#search-form input#submit-search-input:hover {
-  box-shadow: 0px 4px 5px -2px var(--aru-color-shadow-hover) !important;
+  box-shadow: 0px 4px 5px -2px var(--aru-color-shadow-raised-hover) !important;
 }
 /* Slider */
 
@@ -1460,7 +1459,7 @@ section#body-content h3 {
   left: 30px;
   width: 5px;
   height: 18px;
-  border-radius: var(--aru-radius-round);
+  border-radius: var(--aru-radius-preloader-dot);
   background-color: var(--aru-color-accent-strong);
 }
 
@@ -1744,7 +1743,7 @@ section#body-content h3 {
     box-shadow: 0px 4px 5px -2px var(--aru-color-slider-handle-glow);
     transition: 0.4s !important;
     border: 4px solid var(--aru-color-slider-handle-ring) !important;
-    border-radius: var(--aru-radius-handle) !important;
+    border-radius: var(--aru-radius-slider-handle-dragged) !important;
   }
 
 }

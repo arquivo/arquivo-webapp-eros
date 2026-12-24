@@ -7,7 +7,7 @@
 // Every function declared at the top level of this file is a global, called from the
 // templates (onclick attributes) and from the other scripts in public/js.
 /* exported setInlineStyle, openAdvancedSearchForm, closeAdvancedSearch,
-   showTable, showList, removeSearchBoxShadow, showsSearchBoxShadow,
+   showTable, showList, removeSearchBoxShadow,
    openImageDetailsModalWindow, closeImageDetailsModalWindow, dateFromTimestamp, isMobile,
    onSectionLoad, isValidUrl */
 // `lang` is defined by views/templates/translatelibs.ejs. No page defines `urlParam`,
@@ -59,11 +59,6 @@ function showList() {
 // removes shadow from search input: homepage, page and image pages
 function removeSearchBoxShadow() {
   setInlineStyle('submit-search-input', "-webkit-box-shadow: 0px 0px 0px 0px rgba(255 255 0 / 0%);box-shadow: 0px 0px 0px 0px rgba(255 255 0 / 0%);");
-}
-
-// shows shadow from search input: homepage, page and image pages
-function showsSearchBoxShadow() {
-  setInlineStyle('submit-search-input', "-webkit-box-shadow: 0px 4px 5px -2px rgba(0 0 0 / 25%);box-shadow: 0px 4px 5px -2px rgba(0 0 0 / 25%);");
 }
 
 // shows image technical details window that stays on top of modal image

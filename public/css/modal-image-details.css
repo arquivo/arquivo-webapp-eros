@@ -107,7 +107,7 @@ section#modal-window-image-technical-details div.modal-image-field:last-child {
 }
 
 section#modal-window-image-technical-details>h5 {
-    border-bottom: 1px solid var(--aru-color-divider);
+    border-bottom: 1px solid var(--aru-color-image-details-line);
     padding-bottom: 15px;
 }
 
@@ -216,7 +216,7 @@ button#copy-raw-api-data .fa-copy::before {
     font-weight: bold;
     padding: 13px 0 2px;
     font-size: 0.78em;
-    border-top: 1px solid var(--aru-color-divider);
+    border-top: 1px solid var(--aru-color-image-details-line);
     margin-top: 10px;
     min-width: 450px;
     width: 100%;

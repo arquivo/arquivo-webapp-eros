@@ -28,6 +28,10 @@ const mockedBackendEnv = {
     SERVICES_ARCHIVEPAGENOW_URL: `${MOCK_SERVER_URL}/save/now/record/`,
 };
 
+// The style snapshots (e2e/webapp/visual) run in the chromium project only: one set of
+// snapshots.
+const STYLE_SNAPSHOTS = /e2e[\\/]webapp[\\/]visual[\\/]/;
+
 const webServer = mode === 'mocked'
     ? [
         {
@@ -68,10 +72,10 @@ module.exports = defineConfig({
     grep: mode === 'live' ? /@live/ : undefined,
     projects: [
         { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-        { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-        { name: 'webkit', use: { ...devices['Desktop Safari'] } },
-        { name: 'Mobile Chrome', use: { ...devices['Pixel 7'] } },
-        { name: 'Mobile Safari', use: { ...devices['iPhone 14'] } },
+        { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testIgnore: STYLE_SNAPSHOTS },
+        { name: 'webkit', use: { ...devices['Desktop Safari'] }, testIgnore: STYLE_SNAPSHOTS },
+        { name: 'Mobile Chrome', use: { ...devices['Pixel 7'] }, testIgnore: STYLE_SNAPSHOTS },
+        { name: 'Mobile Safari', use: { ...devices['iPhone 14'] }, testIgnore: STYLE_SNAPSHOTS },
     ],
     webServer,
 });
