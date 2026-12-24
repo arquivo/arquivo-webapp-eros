@@ -11,7 +11,7 @@ div.modal-image-details-container section.modal-window-image-technical-details {
     top: 0px;
     max-width: calc(100vw - 150px);
     /* Its content fits it: only the focus outline of the image link at its top goes past
-       it. flow-root keeps it containing its children's margins, as overflow: hidden did. */
+       it. flow-root contains its children's margins without clipping. */
     display: flow-root;
     overflow: visible;
 }
@@ -211,9 +211,9 @@ a#image-website-url-button:hover {
 }
 
 a#image-website-url-button:active {
-    color: var(--aru-color-on-accent-pressed);
-    background-color: var(--aru-color-accent-pressed);
-    border-color: var(--aru-color-accent-pressed);
+    color: var(--aru-color-button-pressed-text);
+    background-color: var(--aru-color-button-pressed-bg);
+    border-color: var(--aru-color-button-pressed-bg);
     box-shadow: var(--aru-shadow-sunken);
 }
 

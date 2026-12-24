@@ -44,6 +44,8 @@
   --aru-color-field-bg: var(--aru-color-background);
   --aru-color-button-bg: var(--aru-color-accent);
   --aru-color-button-text: var(--aru-color-on-accent);
+  --aru-color-button-pressed-bg: var(--aru-color-accent-pressed);
+  --aru-color-button-pressed-text: var(--aru-color-on-accent-pressed);
   --aru-shadow-raised: none;
   --aru-shadow-sunken: none;
 
@@ -298,6 +300,8 @@
   --aru-color-field-bg: #fff;
   --aru-color-button-bg: #c0c0c0;
   --aru-color-button-text: #000;
+  --aru-color-button-pressed-bg: #c0c0c0;
+  --aru-color-button-pressed-text: #000;
   --aru-shadow-raised: inset -1px -1px #000, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
   --aru-shadow-sunken: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #000, inset -2px -2px #dfdfdf;
 

@@ -420,6 +420,7 @@ html.aru, html.aru body {
     border-radius: 6px;
     background: rgb(255, 255, 255);
     color: rgb(34, 34, 34);
+    box-shadow: none;
 }
 .aru-dialog::backdrop {
     background: var(--aru-color-overlay, rgba(0, 0, 0, 0.65));
@@ -452,7 +453,6 @@ html.aru, html.aru body {
     box-shadow: none;
 }
 .aru-dialog-buttons button:first-child {
-    border-color: rgb(28, 117, 192);
     background: rgb(28, 117, 192);
     color: rgb(255, 255, 255);
 }
@@ -476,6 +476,8 @@ html.aru, html.aru body {
     padding: 7px 10px;
     border: 1px solid rgb(136, 136, 136);
     border-radius: 4px;
+    background: rgb(255, 255, 255);
+    color: rgb(0, 0, 0);
     box-shadow: none;
     font: inherit;
 }

@@ -38,6 +38,12 @@ html {
   opacity: 1;
 }
 
+/* Checkboxes take the theme's accent, the browser's own blue in Default. The radios of
+   the Aparência entry, on the header's colour, keep the browser's (src/ui/header.css). */
+:root[data-theme]:not([data-theme="default"]) input[type="checkbox"] {
+  accent-color: var(--aru-color-accent);
+}
+
 /* Pages of other sites in iframes (the homepage's videos, archived pages) are never
    themed: under a theme other than Default the iframe keeps Default's color-scheme, so
    that the browser draws it as in Default (docs/themes.md, "Archived pages"). */
@@ -161,14 +167,14 @@ button {
 button:hover {
   color: var(--aru-color-accent);
   background-color: var(--aru-color-background);
-  border: 1px solid var(--aru-color-accent);
+  border: 1px solid var(--aru-color-button-bg);
   cursor: pointer;
 }
 
 button:active {
-  color: var(--aru-color-on-accent-pressed);
-  background-color: var(--aru-color-accent-pressed);
-  border: 1px solid var(--aru-color-accent-pressed);
+  color: var(--aru-color-button-pressed-text);
+  background-color: var(--aru-color-button-pressed-bg);
+  border: 1px solid var(--aru-color-button-pressed-bg);
   box-shadow: var(--aru-shadow-sunken);
   cursor: pointer;
 }
@@ -691,6 +697,12 @@ input[type="button"].calendar-day-month-input {
   border-radius: 0;
 }
 
+/* Retro 1995's Courier New is wider than Default's field font: at 10px a two-digit day
+   and its month still fit the box on one line (e2e/webapp/theme/DateBoxTest.spec.js). */
+:root[data-theme="retro-1995"] section#search-tools-date-slider input[type="button"].calendar-day-month-input {
+  font-size: 10px;
+}
+
 /* Left and right calendar icon */
 section#search-tools-date-slider #date-container-start,
 section#search-tools-date-slider #date-container-end {
@@ -1126,6 +1138,16 @@ div.jquery-modal div#modal {
   width: auto;
 }
 
+/* The bevel of the windows, in the themes that draw one, over the modals' own shadows
+   (docs/themes.md, "What is a token"). */
+:root[data-theme="retro-1995"] section.modal {
+  box-shadow: var(--aru-shadow-raised), 0 0 10px var(--aru-color-shadow-modal) !important;
+}
+
+:root[data-theme="retro-1995"] div.jquery-modal div#modal {
+  box-shadow: var(--aru-shadow-raised), 0 0 100px var(--aru-color-shadow-modal);
+}
+
 #modal-datepicker-datepicker .ui-datepicker .ui-datepicker-prev span {
   display: none;
   position: absolute;
@@ -1148,6 +1170,7 @@ div.jquery-modal div#modal {
 #modal-datepicker-datepicker select.ui-datepicker-year {
   border: 1px solid var(--aru-color-border) !important;
   border-radius: var(--aru-radius);
+  box-shadow: var(--aru-shadow-sunken);
   transition: 0.1s;
   padding: 5px;
 }
@@ -1527,10 +1550,9 @@ form#search-form input#submit-search-input:hover {
   box-shadow: 0px 4px 5px -2px var(--aru-color-shadow-raised-hover) !important;
 }
 
-/* The bevel of the fields, in the themes that draw one: the search field has shadows of
-   its own, which a shadow list can't combine with a token that is "none". The rest
-   state is !important because public/js/functions.js sets an inline shadow once the
-   pointer leaves the field. */
+/* The bevel of the search field, in the themes that draw one, with its own shadows
+   (docs/themes.md, "What is a token"). The rest state is !important because
+   public/js/functions.js sets an inline shadow once the pointer leaves the field. */
 :root[data-theme="retro-1995"] form#search-form input#submit-search-input {
   box-shadow: var(--aru-shadow-sunken) !important;
 }

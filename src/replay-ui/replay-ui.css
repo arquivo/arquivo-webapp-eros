@@ -187,6 +187,7 @@ html.aru body {
   border-radius: var(--aru-radius-dialog);
   background: var(--aru-color-background);
   color: var(--aru-color-dialog-text);
+  box-shadow: var(--aru-shadow-raised);
 }
 
 .aru-dialog::backdrop {
@@ -218,7 +219,7 @@ html.aru body {
 .aru-dialog-buttons button {
   min-width: 80px;
   padding: 7px 14px;
-  border: 1px solid var(--aru-color-accent);
+  border: 1px solid var(--aru-color-button-bg);
   border-radius: var(--aru-radius);
   background: var(--aru-color-background);
   color: var(--aru-color-accent);
@@ -226,7 +227,6 @@ html.aru body {
 }
 
 .aru-dialog-buttons button:first-child {
-  border-color: var(--aru-color-button-bg);
   background: var(--aru-color-button-bg);
   color: var(--aru-color-button-text);
 }
@@ -255,6 +255,8 @@ html.aru body {
   padding: 7px 10px;
   border: 1px solid var(--aru-color-dialog-input-border);
   border-radius: var(--aru-radius);
+  background: var(--aru-color-field-bg);
+  color: var(--aru-color-text);
   box-shadow: var(--aru-shadow-sunken);
   font: inherit;
 }

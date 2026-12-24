@@ -16,6 +16,9 @@ html {
     color: rgb(89, 89, 89);
     opacity: 1;
 }
+:root[data-theme]:not([data-theme="default"]) input[type="checkbox"] {
+    accent-color: rgb(28, 117, 192);
+}
 :root[data-theme]:not([data-theme="default"]) iframe {
     color-scheme: normal;
 }
@@ -472,6 +475,9 @@ section#search-tools-date-slider input[type="button"].calendar-day-month-input, 
     margin: 0px auto;
     border-radius: 0px;
 }
+:root[data-theme="retro-1995"] section#search-tools-date-slider input[type="button"].calendar-day-month-input {
+    font-size: 10px;
+}
 section#search-tools-date-slider #date-container-start, section#search-tools-date-slider #date-container-end {
     position: absolute;
     margin: 0px;
@@ -820,6 +826,7 @@ div.jquery-modal div#modal {
 }
 #modal-datepicker-datepicker select.ui-datepicker-month, #modal-datepicker-datepicker select.ui-datepicker-year {
     border-radius: 4px;
+    box-shadow: none;
     transition: 0.1s;
     padding: 5px;
     border: 1px solid rgb(142, 142, 142) !important;
