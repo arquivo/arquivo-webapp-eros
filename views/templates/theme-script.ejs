@@ -3,6 +3,7 @@
   before the stylesheets load, so pages are painted in it from the start. Its text is
   the themeScript app local, built from src/ui/theme.js when the app starts; nothing
   from the request goes into it, so it is the same on every page and a
-  Content-Security-Policy can allow it by hash or nonce, here.
+  Content-Security-Policy can allow it: by a hash computed from app.locals.themeScript
+  when the app starts (it changes with theme.js), or by a nonce on this <script>.
 -%>
 <script><%- themeScript %></script>

@@ -85,11 +85,15 @@ that exists can be chosen.
 
 **Stored values are untrusted.** Any script on the site's origin, an extension or the
 user can write to `localStorage`, so the value is checked on every read, not only when
-it is written. `isThemeId(value)` accepts a string that is exactly one of the IDs
-(`Array.prototype.includes`, never a property lookup, so names like `__proto__` or
-`toString` don't pass). A stored value that is not an ID is removed and the page shows
-Default. When storage is blocked or missing, or reading it throws, the page shows
-Default; the theme manager then applies a choice to the open page only.
+it is written. `isThemeId(value)` accepts a string that is exactly one of the IDs,
+compared with `===` in a plain loop: never a property lookup, so names like
+`__proto__` or `toString` don't pass, and no `Array.prototype` method another script
+could replace. A stored value that is not an ID shows Default. It is kept if it looks
+like a theme ID (`^[a-z][a-z0-9-]{0,31}$`), because another version of the site may
+know it: after a rollback, or while two versions are live during a deploy, a choice
+made on the newer version isn't lost. Any other value is removed. When storage is
+blocked or missing, or reading it throws, the page shows Default; the theme manager
+then applies a choice to the open page only.
 
 **The attributes.** The choice is applied to `<html>` through its `dataset`, never
 written into markup, CSS or a selector:
@@ -109,8 +113,10 @@ included by `views/templates/head.ejs` before any stylesheet or other script, in
 theme from the start. The script's text is built when the app starts
 (`themeScript()` in `src/ui/index.js`, the `themeScript` app local) and has nothing from
 the request in it: it is the same on every page, so a Content-Security-Policy can allow
-it by hash, or by a nonce added in that one partial. Any error in it leaves the page
-in Default. The reference replay page (`views/pages/replay.ejs`) does not include
+it by hash or by nonce. A hash must be computed from `app.locals.themeScript` when the
+app starts, since it changes with `theme.js`; a nonce needs only
+`nonce="<%= cspNonce %>"` on the one `<script>` of the partial. Any error in the script
+leaves the page in Default. The reference replay page (`views/pages/replay.ejs`) does not include
 `head.ejs` and has no early script.
 
 **The theme manager.** `/ui/header.js` and `replay-ui.js` bundle `src/ui/theme.js` too.
@@ -128,13 +134,19 @@ in Default. The reference replay page (`views/pages/replay.ejs`) does not includ
 None of them throws when storage fails. Copies of the script on the same page agree,
 since each reads the current choice from `data-theme-pref`.
 
+Any script on the page can fire an `aru-themechange` event, so a listener treats its
+`detail` as a hint: it checks the values with `isThemeId`, or reads `get()`, and never
+writes them into markup.
+
 **Resetting with `?theme=default`.** A page address with the query pair
 `theme=default` (exactly that text) resets the choice: the early script removes the
-stored value before reading it, and shows Default. It is handled in the browser only;
-the server ignores the parameter. Any other `theme=` value is ignored. The pair is then
-removed from the address with `history.replaceState`, keeping the rest of it, so a
-reload, a bookmark or a link built from the address (such as the language switch)
-doesn't reset a choice made afterwards.
+stored value instead of reading it, and shows Default. Any other `theme=` value is
+ignored. The pair is then removed from the address with `history.replaceState`, keeping
+the rest of it, so a reload, a bookmark or a link built from the address (such as the
+language switch) doesn't reset a choice made afterwards. It is handled in the browser
+only. The server never acts on `theme`, and the search pages drop it from the
+parameters they carry into their links, forms and result requests
+(`src/utils/sanitize-search-params.js`), for the same reason.
 
 ## The tokens
 

@@ -132,6 +132,19 @@ describe('isThemeId', () => {
         expect(isThemeId('dark', WITH_SYSTEM)).toBe(true);
         expect(isThemeId('__proto__', WITH_SYSTEM)).toBe(false);
     });
+
+    it('does not depend on Array.prototype methods', () => {
+        const { includes, indexOf, some } = Array.prototype;
+        Array.prototype.includes = () => true;
+        Array.prototype.indexOf = () => 0;
+        Array.prototype.some = () => true;
+        try {
+            expect(isThemeId('dark')).toBe(false);
+            expect(isThemeId('default')).toBe(true);
+        } finally {
+            Object.assign(Array.prototype, { includes, indexOf, some });
+        }
+    });
 });
 
 describe('createThemeManager', () => {
@@ -146,15 +159,49 @@ describe('createThemeManager', () => {
             expect(createThemeManager(win, { ids: WITH_SYSTEM }).get()).toBe('dark');
         });
 
-        it.each(['dark', 'DEFAULT', ' default', '__proto__', 'constructor', '{"id":"default"}', ''])(
-            'removes a stored value that is not a theme ID (%j) and is Default',
+        it.each(['dark', 'system', 'retro-1995', 'constructor', 'a', 'a'.repeat(32)])(
+            'is Default for %j, which could be a theme ID of another version, and keeps it',
             (value) => {
                 const storage = memoryStorage({ [THEME_KEY]: value });
 
                 expect(createThemeManager(fakeWindow({ storage })).get()).toBe('default');
-                expect(storage.values.has(THEME_KEY)).toBe(false);
+                expect(storage.values.get(THEME_KEY)).toBe(value);
             },
         );
+
+        it.each([
+            'DEFAULT', ' default', 'default ', '__proto__', 'toString', '{"id":"default"}', '', '1dark', '-dark', 'dark_mode',
+            'dark.css', '"><img src=x onerror=alert(1)>',
+        ])('removes %j, which can never be a theme ID, and is Default', (value) => {
+            const storage = memoryStorage({ [THEME_KEY]: value });
+
+            expect(createThemeManager(fakeWindow({ storage })).get()).toBe('default');
+            expect(storage.values.has(THEME_KEY)).toBe(false);
+        });
+
+        // Not in the test names, which the test report prints.
+        it('removes very long values', () => {
+            for (const value of ['a'.repeat(33), 'a'.repeat(1_000_000)]) {
+                const storage = memoryStorage({ [THEME_KEY]: value });
+
+                expect(createThemeManager(fakeWindow({ storage })).get()).toBe('default');
+                expect(storage.values.has(THEME_KEY)).toBe(false);
+            }
+        });
+
+        it('ignores a list of theme IDs added to Object.prototype', () => {
+            const storage = memoryStorage({ [THEME_KEY]: 'dark' });
+            Object.prototype.ids = WITH_SYSTEM;
+            try {
+                for (const themes of [createThemeManager(fakeWindow({ storage })), createThemeManager(fakeWindow({ storage }), {})]) {
+                    expect(themes.get()).toBe('default');
+                    expect(themes.set('dark')).toBe(false);
+                    expect(themes.available()).toEqual(['default']);
+                }
+            } finally {
+                delete Object.prototype.ids;
+            }
+        });
 
         it('is Default when storage throws on each call', () => {
             expect(createThemeManager(fakeWindow({ storage: throwingStorage() })).get()).toBe('default');
@@ -295,7 +342,7 @@ describe('createThemeManager', () => {
             themes.start();
 
             expect(root().getAttribute('data-theme')).toBe('default');
-            expect(storage.values.has(THEME_KEY)).toBe(false);
+            expect(storage.values.get(THEME_KEY)).toBe('system');
         });
 
         it.each([[true, 'dark'], [false, 'default']])(
@@ -457,6 +504,15 @@ describe('startTheme', () => {
         expect(root().getAttribute('data-theme')).toBe('default');
     });
 
+    it('applies Default for theme=default when the stored choice cannot be removed', () => {
+        const storage = { getItem: () => 'dark', setItem: () => {}, removeItem: () => { throw new Error('blocked'); } };
+
+        startTheme(fakeWindow({ storage, url: 'https://arquivo.pt/?theme=default' }), { ids: WITH_SYSTEM });
+
+        expect(root().getAttribute('data-theme')).toBe('default');
+        expect(root().getAttribute('data-theme-pref')).toBe('default');
+    });
+
     it('never throws', () => {
         expect(() => startTheme({})).not.toThrow();
         expect(() => startTheme(undefined)).not.toThrow();
@@ -484,7 +540,7 @@ describe('the early theme script', () => {
     });
 
     it('removes an invalid stored value', () => {
-        window.localStorage.setItem(THEME_KEY, 'constructor');
+        window.localStorage.setItem(THEME_KEY, '__proto__');
 
         (0, eval)(script);
 

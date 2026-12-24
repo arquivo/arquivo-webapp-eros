@@ -80,8 +80,8 @@ test.describe('the early theme script', () => {
         }
     });
 
-    for (const value of ['dark', '__proto__', '"><img src=x onerror=alert(1)>', ' default']) {
-        test(`removes the stored value ${JSON.stringify(value)}, which is not a theme ID, and shows Default`, async ({ page }) => {
+    for (const value of ['__proto__', '"><img src=x onerror=alert(1)>', ' default']) {
+        test(`removes the stored value ${JSON.stringify(value)}, which can never be a theme ID, and shows Default`, async ({ page }) => {
             await storeChoice(page, value);
             const errors = collectErrors(page);
 
@@ -92,6 +92,17 @@ test.describe('the early theme script', () => {
             expect(errors).toEqual([]);
         });
     }
+
+    test('shows Default for a stored value that could be a theme ID of another version, and keeps it', async ({ page }) => {
+        await storeChoice(page, 'dark');
+        const errors = collectErrors(page);
+
+        for (const path of PAGES) {
+            await page.goto(path);
+            expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: 'dark' });
+        }
+        expect(errors).toEqual([]);
+    });
 
     test('shows Default, without errors, when storage is blocked', async ({ page }) => {
         await page.addInitScript(() => {
@@ -129,6 +140,23 @@ test.describe('the early theme script', () => {
 
         expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: null });
         expect(new URL(page.url()).search).toBe('');
+    });
+
+    test('a search page opened with ?theme=default keeps a choice made on it', async ({ page }) => {
+        const requests = [];
+        page.on('request', (request) => requests.push(request.url()));
+
+        await page.goto('/page/search?q=fccn&theme=default');
+        await page.locator('.page-search-result').first().waitFor();
+        await page.evaluate((key) => localStorage.setItem(key, 'default'), THEME_KEY);
+        expect(await page.locator('input[name="theme"]').count()).toBe(0);
+
+        await page.locator('button.next-page').first().click();
+        await page.waitForURL(/[?&]offset=/);
+        await page.locator('.page-search-result').first().waitFor();
+
+        expect(requests.filter((url) => url.includes('theme='))).toEqual([new URL('/page/search?q=fccn&theme=default', page.url()).href]);
+        expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: 'default' });
     });
 
     for (const value of ['dark', 'DEFAULT', '%64efault']) {

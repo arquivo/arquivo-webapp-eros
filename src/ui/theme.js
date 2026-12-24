@@ -9,8 +9,10 @@
  * operating system's setting.
  *
  * THEME_IDS is the one list of theme IDs. A stored value is untrusted: it is checked
- * against the list on every read, and a value that isn't on it is removed and read as
- * Default. The attributes are only ever set to IDs from the list.
+ * against the list on every read, and a value that isn't on it is read as Default. It
+ * is kept when it could be a theme ID of another version of the site (a rollback, or
+ * two versions live during a deploy), and removed otherwise. The attributes are only
+ * ever set to IDs from the list.
  *
  * The webapp inlines this file in <head>, before the stylesheets, and runs
  * startTheme(window) there (views/templates/theme-script.ejs, built by
@@ -18,7 +20,7 @@
  * /ui/header.js and replay-ui.js bundle it too; there createThemeManager(window)
  * reads and changes the choice.
  */
-// Called by the code src/ui/index.js and src/replay-ui/index.js wrap around this file.
+// Called by the code that src/ui/index.js and src/replay-ui/index.js wrap around this file.
 /* exported isThemeId, createThemeManager, takeResetRequest, startTheme */
 
 // A theme ID is added here together with the theme's values in src/ui/tokens.css.
@@ -32,10 +34,17 @@ const DARK_QUERY = '(prefers-color-scheme: dark)';
 const THEME_EVENT = 'aru-themechange';
 // The query pair that resets the choice to Default, as a recovery link.
 const RESET_PAIR = 'theme=default';
+// What any theme ID looks like.
+const ID_FORMAT = /^[a-z][a-z0-9-]{0,31}$/;
 
-// Whether value is one of the theme IDs. Only an exact string match counts.
+// Whether value is one of the theme IDs. Only an exact string match counts; the plain
+// loop doesn't depend on any Array.prototype method.
 function isThemeId(value, ids = THEME_IDS) {
-    return typeof value === 'string' && ids.includes(value);
+    if (typeof value !== 'string') return false;
+    for (let i = 0; i < ids.length; i++) {
+        if (ids[i] === value) return true;
+    }
+    return false;
 }
 
 /**
@@ -45,9 +54,11 @@ function isThemeId(value, ids = THEME_IDS) {
  * change and returns a function that stops it. None of them throws when storage is
  * blocked or missing: the choice then applies to the page only.
  *
- * ids is the list of theme IDs, THEME_IDS unless a test gives another.
+ * options.ids is the list of theme IDs, THEME_IDS unless a test gives another. It is
+ * read only as an own property, so a value added to Object.prototype can't change it.
  */
-function createThemeManager(win, { ids = THEME_IDS } = {}) {
+function createThemeManager(win, options) {
+    const ids = options && Object.hasOwn(options, 'ids') ? options.ids : THEME_IDS;
     const root = win.document.documentElement;
     let darkQuery;
     let following = false;
@@ -57,7 +68,7 @@ function createThemeManager(win, { ids = THEME_IDS } = {}) {
             const value = win.localStorage.getItem(THEME_KEY);
             if (value === null) return DEFAULT_THEME;
             if (isThemeId(value, ids)) return value;
-            win.localStorage.removeItem(THEME_KEY);
+            if (!ID_FORMAT.test(value)) win.localStorage.removeItem(THEME_KEY);
         } catch {
             // Storage blocked or missing: the page shows Default.
         }
@@ -170,14 +181,14 @@ function takeResetRequest(win) {
 
 /**
  * Applies the chosen theme to a webapp page as it loads: theme=default in the page
- * address first resets the choice, then the stored choice is applied. Never throws:
+ * address resets the choice, and otherwise the stored choice is applied. Never throws:
  * on any error the page shows Default.
  */
 function startTheme(win, options) {
     try {
         const themes = createThemeManager(win, options);
         if (takeResetRequest(win)) themes.reset();
-        themes.start();
+        else themes.start();
     } catch {
         // The page shows Default.
     }
