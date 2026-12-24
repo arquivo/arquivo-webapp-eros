@@ -21,6 +21,12 @@ const themeState = (page) => page.evaluate((key) => ({
 }), THEME_KEY);
 
 // Marks the open document, so that a test can tell it was not reloaded.
+// The outline of the focused element, as "<style> <width>".
+const focusOutline = (page) => page.evaluate(() => {
+    const style = getComputedStyle(document.activeElement);
+    return `${style.outlineStyle} ${style.outlineWidth}`;
+});
+
 const markDocument = (page) => page.evaluate(() => { window.notReloaded = true; });
 const sameDocument = (page) => page.evaluate(() => window.notReloaded === true);
 
@@ -157,6 +163,7 @@ test.describe('the Aparência entry with more than one theme', () => {
 
             await expect(menuPage.theme(name)).toBeFocused();
             await expect(menuPage.theme(name)).toBeChecked();
+            expect(await focusOutline(page)).toBe('solid 2px');
             expect(await themeState(page)).toEqual(state);
         }
 

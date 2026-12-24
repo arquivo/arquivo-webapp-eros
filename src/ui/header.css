@@ -317,7 +317,14 @@
   cursor: inherit;
 }
 
-.aru-root .aru-theme:hover input:focus-visible {
+/* :focus, not :focus-visible: WebKit doesn't match :focus-visible on a radio reached with
+   the arrow keys. */
+.aru-root .aru-theme input:focus {
+  outline: 2px solid var(--aru-color-header-focus);
+  outline-offset: 2px;
+}
+
+.aru-root .aru-theme:hover input:focus {
   outline-color: var(--aru-color-menu-hover-text);
 }
 

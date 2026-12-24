@@ -70,8 +70,9 @@ function initHeader(root, { copyLink = () => window.location.href, themes } = {}
     // data-theme-pref on <html>, whichever copy of the theme manager made it, rather than
     // the event's detail; the attribute is only compared with the radios' values.
     const appearance = root.querySelector('#menu-appearance');
-    if (appearance && !themes) appearance.hidden = true;
-    if (appearance && themes) {
+    if (appearance && !themes) {
+        appearance.hidden = true;
+    } else if (appearance) {
         const radios = [...appearance.querySelectorAll('input[name="aru-theme"]')];
         const showChoice = () => {
             const shown = document.documentElement.dataset.themePref;
