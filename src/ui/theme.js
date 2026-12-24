@@ -37,12 +37,15 @@ const RESET_PAIR = 'theme=default';
 // What any theme ID looks like.
 const ID_FORMAT = /^[a-z][a-z0-9-]{0,31}$/;
 
-// Whether value is one of the theme IDs. Only an exact string match counts; the plain
-// loop doesn't depend on any Array.prototype method.
+// Whether value is one of the theme IDs. Only an exact string match counts. The loop
+// reads the list by index, not with includes() or an iterator, so it doesn't depend on
+// any Array.prototype method another script could replace.
 function isThemeId(value, ids = THEME_IDS) {
     if (typeof value !== 'string') return false;
-    for (let i = 0; i < ids.length; i++) {
+    let i = 0;
+    while (i < ids.length) {
         if (ids[i] === value) return true;
+        i++;
     }
     return false;
 }

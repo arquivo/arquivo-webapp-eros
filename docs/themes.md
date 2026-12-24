@@ -86,14 +86,14 @@ that exists can be chosen.
 **Stored values are untrusted.** Any script on the site's origin, an extension or the
 user can write to `localStorage`, so the value is checked on every read, not only when
 it is written. `isThemeId(value)` accepts a string that is exactly one of the IDs,
-compared with `===` in a plain loop: never a property lookup, so names like
-`__proto__` or `toString` don't pass, and no `Array.prototype` method another script
-could replace. A stored value that is not an ID shows Default. It is kept if it looks
-like a theme ID (`^[a-z][a-z0-9-]{0,31}$`), because another version of the site may
-know it: after a rollback, or while two versions are live during a deploy, a choice
+compared with `===` in a loop over the list by index: never a property lookup, so names
+like `__proto__` or `toString` don't pass, and no `Array.prototype` method another
+script could replace. A stored value that is not an ID shows Default. It is kept if it
+looks like a theme ID (`^[a-z][a-z0-9-]{0,31}$`), because another version of the site
+may know it: after a rollback, or while two versions are live during a deploy, a choice
 made on the newer version isn't lost. Any other value is removed. When storage is
-blocked or missing, or reading it throws, the page shows Default; the theme manager
-then applies a choice to the open page only.
+blocked or missing, or reading it throws, the page shows Default; the theme manager then
+applies a choice to the open page only.
 
 **The attributes.** The choice is applied to `<html>` through its `dataset`, never
 written into markup, CSS or a selector:

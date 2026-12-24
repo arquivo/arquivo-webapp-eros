@@ -135,15 +135,20 @@ describe('isThemeId', () => {
 
     it('does not depend on Array.prototype methods', () => {
         const { includes, indexOf, some } = Array.prototype;
+        const iterator = Array.prototype[Symbol.iterator];
         Array.prototype.includes = () => true;
         Array.prototype.indexOf = () => 0;
         Array.prototype.some = () => true;
+        Array.prototype[Symbol.iterator] = function* () { yield 'dark'; };
+        let results;
         try {
-            expect(isThemeId('dark')).toBe(false);
-            expect(isThemeId('default')).toBe(true);
+            results = [isThemeId('dark'), isThemeId('default')];
         } finally {
-            Object.assign(Array.prototype, { includes, indexOf, some });
+            Object.assign(Array.prototype, { includes, indexOf, some, [Symbol.iterator]: iterator });
         }
+
+        // Checked once the methods are back, which Jest uses too.
+        expect(results).toEqual([false, true]);
     });
 });
 
