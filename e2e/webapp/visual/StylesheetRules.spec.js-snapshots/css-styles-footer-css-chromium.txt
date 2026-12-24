@@ -100,7 +100,7 @@ footer section#institutional img {
     footer section#institutional a img:not(.ai2-logo-white) {
         forced-color-adjust: none;
         background-color: rgb(255, 255, 255);
-        box-shadow: rgb(255, 255, 255) 0px 0px 0px 8px;
+        box-shadow: rgb(255, 255, 255) 0px 0px 0px 4px;
     }
     :root[data-theme="dark"] footer section#institutional a img:not(.ai2-logo-white) {
         display: inline;

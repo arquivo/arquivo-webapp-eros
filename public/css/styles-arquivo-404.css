@@ -13,9 +13,8 @@ body#arquivo-404 main {
   }
   
   body#arquivo-404 main img {
-    width: 100%;
-    max-width: 400px;
-    object-fit: cover;
+    max-width: 100%;
+    height: auto;
   }
   
   body#arquivo-404 main h3 {
@@ -41,22 +40,39 @@ body#arquivo-404 main {
     text-decoration: none;
   }
   
-  /* Without margins, the logo keeps the width it had beside the links' margins. */
+  /* The focus outline is drawn 4px outside the link: margins as wide keep its sides on
+     screen when the logo fills a narrow screen. */
   body#arquivo-404 main a#logo-arquivo-link {
-    margin: 0;
+    margin: 0 4px;
   }
 
-  /* The logo is drawn for a light page: the dark theme shows the white wordmark
-     instead, which the page marks hidden for every other theme and for print. The SVG
-     has no size of its own: it takes the width of the other logo. */
+  /* The logo is drawn for a light page: the dark theme shows the version for a dark
+     one instead, which the page marks hidden for every other theme and for print. */
   :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo {
     display: none;
   }
 
   :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo-white {
     display: inline;
-    width: 400px;
-    max-width: 100%;
+  }
+
+  /* Forced colours paint the page in the system's background colour, where one of the
+     two logos can't be seen: every theme shows the logo for a light page, on a white
+     plate narrower than the gap to the focus outline. */
+  @media (forced-colors: active) {
+    body#arquivo-404 main img#logo-arquivo {
+      forced-color-adjust: none;
+      background-color: #fff;
+      box-shadow: 0 0 0 4px #fff;
+    }
+
+    :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo {
+      display: inline;
+    }
+
+    :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo-white {
+      display: none;
+    }
   }
 
   body#arquivo-404 main a:hover {

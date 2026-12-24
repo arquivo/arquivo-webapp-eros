@@ -451,12 +451,13 @@ the colour behind it in the theme, not for the theme's name:
 |---|---|---|
 | The site header | `--aru-color-header-bg`, dark in every theme | `arquivo-ai2-logo-white.svg` |
 | The footer's institutional strip | `--aru-color-surface-muted`: light in Default and Retro 1995, dark in Escuro | `ai2-logo.svg` on a light strip, `ai2-logo-white.svg` on a dark one |
-| The 404 page | `--aru-color-background`: light in Default and Retro 1995, dark in Escuro | `logoFace.png` on a light page, `arquivo-logo-white.svg` on a dark one |
+| The 404 page | `--aru-color-background`: light in Default and Retro 1995, dark in Escuro | `arquivo-ai2-logo.svg` on a light page, `arquivo-ai2-logo-white.svg` on a dark one |
+| A shared link (`og:image`) | Chosen by the social network, light or dark | `arquivo-ai2-logo.png`, the PNG of `arquivo-ai2-logo.svg`, transparent, in every theme |
 
 The version for a dark background is a second `<img>`, `hidden` in the markup and
-`loading="lazy"`, so that a theme that doesn't show it, and print, never load it. The
-swap rules (`styles-footer.css`, `styles-arquivo-404.css`) name the themes whose strip
-or page is dark: a theme with a dark one adds itself there.
+`loading="lazy"`, so that a page that never shows it, in another theme or in print,
+doesn't load it. The swap rules (`styles-footer.css`, `styles-arquivo-404.css`) name the
+themes whose strip or page is dark: a theme with a dark one adds itself there.
 
 ## Escuro, the dark theme
 
@@ -492,7 +493,7 @@ What it changes besides the tokens, all in `public/css` unless noted:
 | The search field's magnifier | `magnifier.svg` is drawn in black: from 768px up, where the field shows it, the dark theme shows `magnifier-mobile.svg`, the same icon in white |
 | The date slider's boxes | `calendar.svg` used as a mask on a `::before`, filled with `--aru-color-date-box`, in every theme |
 | The AI² logo of the footer | `ai2-logo.svg` has a navy wordmark, for a light background: the dark theme shows AI²'s own version for a dark one, `ai2-logo-white.svg` (white, with the same teal and green squares), from the `footer.institutional.ai2-logo.src-white` translation ([The logos](#the-logos)). In forced colours, which paint the strip in the system's background, every theme shows `ai2-logo.svg` on a white plate |
-| The 404 page's logo | `logoFace.png` has dark text: the dark theme shows `arquivo-logo-white.svg` instead, at the same 400px width ([The logos](#the-logos)). There is no white version of `logoFace.png`'s lockup: the white one is the wordmark without the symbol |
+| The 404 page's logo | `arquivo-ai2-logo.svg`, the header's Arquivo.pt + AI² lockup with navy text, is drawn for a light page: the dark theme shows the header's own `arquivo-ai2-logo-white.svg` instead ([The logos](#the-logos)). In forced colours, which paint the page in the system's background, every theme shows `arquivo-ai2-logo.svg` on a white plate |
 | The homepage cards | The pictures are drawn for dark text and stay. `--aru-color-card-image-bg`, behind each, keeps the text readable while a picture loads or if it fails to |
 | Vendor colours | AnyPicker sets white backgrounds, black rows, grey lines and a white fade, and jquery.modal a white `div.modal`: each takes the token whose Default is the vendor's value (`--aru-color-datepicker-bg`, `--aru-color-text`, `--aru-color-datepicker-border`, `--aru-color-datepicker-fade`; `--aru-color-background` for the modal), in every theme. Disabled AnyPicker rows keep the vendor's grey, which reads on either background. jQuery UI's own colours never show: `styles.css` sets, with tokens, those of every part of the date picker and the slider that is drawn |
 | The Aparência entry's radios | `color-scheme: light` (`src/ui/header.css`): the menu is the same in every theme, and so are its white radios |
@@ -707,14 +708,14 @@ sits on, in every state. These are the main pairs:
   `--aru-color-status-alert`, `--aru-color-pulse`) and the ring of the recording
   indicator (`--aru-color-header-text`).
 
-`e2e/webapp/accessibility/ColorContrastTest.spec.js` runs axe on the audited pages as
-they load. Where axe can't tell what is behind a text (its `incomplete` results: text
-over a background image or under another element), the spec measures the colours drawn
-there itself, and fails on a node it can't measure; the date slider's text is measured
-on the date box's colour (`e2e/contrast.js` reads it from the box's `::before`), and
-only the homepage cards' text, on their pictures, is left out. It also measures the
-placeholders of the empty fields, which axe doesn't check, except WebKit's own grey in
-Default (2.35:1 on white), which Default keeps. What opens over the pages
+`e2e/webapp/accessibility/ColorContrastTest.spec.js` runs axe on the audited pages and
+the 404 page as they load. Where axe can't tell what is behind a text (its `incomplete`
+results: text over a background image or under another element), the spec measures the
+colours drawn there itself, and fails on a node it can't measure; the date slider's text
+is measured on the date box's colour (`e2e/contrast.js` reads it from the box's
+`::before`), and only the homepage cards' text, on their pictures, is left out. It also
+measures the placeholders of the empty fields, which axe doesn't check, except WebKit's
+own grey in Default (2.35:1 on white), which Default keeps. What opens over the pages
 (`e2e/opened.js`: the date pickers, the main menu, the image details, the confirmations
 of the Narrativa button and of an ArchivePageNow recording, and the replay UI's main
 menu and dialogs) is audited open, within itself; the date picker's disabled days

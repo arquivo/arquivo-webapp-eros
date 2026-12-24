@@ -47,6 +47,7 @@ const BASE_LOCALS = {
     t: translate(TRANSLATIONS['common.months.01']),
     utils: { timestampToText, isValidUrl },
     config: { get: (key) => CONFIG[key] },
+    siteOrigin: 'https://www.example.org',
     getLanguage: () => 'en',
     icon: icons.svg,
     themeScript: themeScript(),

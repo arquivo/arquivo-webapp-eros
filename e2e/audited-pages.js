@@ -19,11 +19,14 @@ const AUDITED_PAGES = [
     { name: 'replay', path: '/wayback/20150615120000/http://www.fccn.pt/', ready: '.aru-versions .date-selected', readyState: 'attached' },
 ];
 
+// The not-found page, which the colour-contrast spec audits too.
+const NOT_FOUND_PAGE = { name: 'not found', path: '/no-such-page' };
+
 // The pages of the style snapshots (e2e/webapp/visual): the audited pages, once each,
 // and the pages with stylesheets of their own.
 const SNAPSHOT_PAGES = [
     ...AUDITED_PAGES.filter((page) => !page.sameAsHomepage),
-    { name: 'not found', path: '/no-such-page' },
+    NOT_FOUND_PAGE,
     { name: 'archive page now recording', path: '/services/archivepagenow/save?url=http://www.fccn.pt/' },
     { name: 'complete page', path: '/services/complete-page?url=http://www.fccn.pt/&timestamp=20150615120000' },
 ];
@@ -36,4 +39,4 @@ async function openAuditedPage(page, { path, ready, readyState = 'visible' }) {
     }
 }
 
-module.exports = { AUDITED_PAGES, SNAPSHOT_PAGES, openAuditedPage };
+module.exports = { AUDITED_PAGES, NOT_FOUND_PAGE, SNAPSHOT_PAGES, openAuditedPage };

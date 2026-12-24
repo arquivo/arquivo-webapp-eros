@@ -66,7 +66,7 @@ docker compose -f docker-compose.prod.yml logs -f
 docker compose -f docker-compose.prod.yml down
 ```
 
-In production mode (`NODE_ENV=production`), `/switchlang` only switches the language for pages on the `backend.url` host; from any other host, such as the production compose file at http://localhost:3000, it goes to the home page and the language stays the same. The Docker image and the production compose file already set `NODE_ENV=production`; production runs outside Docker should set it too.
+In production mode (`NODE_ENV=production`), `/switchlang` only switches the language for pages on the `backend.url` host; from any other host, such as the production compose file at http://localhost:3000, it goes to the home page and the language stays the same. The `og:image` of every page, the picture of a shared link, is also on the origin of `backend.url`: when `backend.url` is a host only reachable from inside the network, shared links get an image URL that the social networks can't fetch. The Docker image and the production compose file already set `NODE_ENV=production`; production runs outside Docker should set it too.
 
 **Production optimizations:**
 - Minimal image size (production dependencies only)
