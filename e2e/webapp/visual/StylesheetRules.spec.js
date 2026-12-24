@@ -90,10 +90,6 @@ function serialiseStylesheets(texts) {
     return result;
 }
 
-test.beforeEach(({}, testInfo) => {
-    test.skip(testInfo.project.name !== 'chromium', 'One set of snapshots, taken with the chromium project');
-});
-
 test('the stylesheets keep their rules', async ({ page }) => {
     // The webapp's own stylesheets (not public/vendor/), and the pages that load them.
     const loadedBy = new Map();

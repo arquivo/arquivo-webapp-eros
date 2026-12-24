@@ -175,7 +175,7 @@ body#table-list-results nav#replay-list-results-nav li.menu-pages-replay-date-ho
     display: block;
     text-decoration: none;
     font-weight: normal;
-    border-bottom: 1px solid var(--aru-color-versions-divider);
+    border-bottom: 1px solid var(--aru-color-versions-hour-line);
 }
 
 body#table-list-results nav#replay-table-results-nav li.menu-pages-replay-date-hour:hover a::after,
@@ -420,7 +420,7 @@ section#pages-results ul.sub-results {
 section#pages-results ul:hover,
 section#pages-results ul:active {
     transition: box-shadow 0.3s;
-    box-shadow: 0px 3px 5px 0px var(--aru-color-shadow-hover);
+    box-shadow: 0px 3px 5px 0px var(--aru-color-shadow-raised-hover);
 }
 
 section#pages-results ul>li>p {
@@ -524,8 +524,8 @@ section#images-results ul#image-cards-container>li:hover {
     position: relative;
     z-index: 1;
     background-color: var(--aru-color-surface-hover);
-    -webkit-box-shadow: 0px 20px 10px -7px var(--aru-color-shadow-card);
-    box-shadow: 0px 20px 10px -7px var(--aru-color-shadow-card);
+    -webkit-box-shadow: 0px 20px 10px -7px var(--aru-color-shadow-image-card-hover);
+    box-shadow: 0px 20px 10px -7px var(--aru-color-shadow-image-card-hover);
     transition: 0.3s;
 }
 
@@ -625,7 +625,7 @@ section#not-found-message ul {
 }
 
 section#images-results ul li:hover a img {
-    box-shadow: 0px 5px 12px 0px var(--aru-color-shadow-image);
+    box-shadow: 0px 5px 12px 0px var(--aru-color-shadow-image-hover);
     cursor: pointer;
     transition: box-shadow 0.3s;
 }

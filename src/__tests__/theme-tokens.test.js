@@ -15,15 +15,20 @@ const app = require('../../app');
 const ui = require('../ui');
 const replayUi = require('../replay-ui');
 
-const VIEWS = path.join(__dirname, '..', '..', 'views');
-const readView = (file) => fs.readFileSync(path.join(VIEWS, file), 'utf8');
+const ROOT = path.join(__dirname, '..', '..');
+const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
+const readView = (file) => read(path.join('views', file));
 
-const CORE_TOKENS = [
-    '--aru-color-background', '--aru-color-surface', '--aru-color-text', '--aru-color-text-muted',
-    '--aru-color-link', '--aru-color-link-visited', '--aru-color-accent', '--aru-color-on-accent',
-    '--aru-color-border', '--aru-color-focus', '--aru-color-header-bg', '--aru-color-header-text',
-    '--aru-font-family-base', '--aru-radius',
-];
+// Each token and its Default value, in order: the declarations of the :root block of
+// tokens.css, and the rows of the tables of docs/themes.md.
+const definedTokens = (css) => [.../^:root \{\n([^}]*)^\}/m.exec(css)[1].matchAll(/^ {2}(--aru-[a-z0-9-]+): ([^;]+);$/gm)]
+    .map((match) => [match[1], match[2]]);
+const documentedTokens = (markdown) => [...markdown.matchAll(/^\| `(--aru-[a-z0-9-]+)` \| `([^`]+)` \|/gm)]
+    .map((match) => [match[1], match[2]]);
+
+const DOCS = read('docs/themes.md');
+// The tokens a personalised theme may edit: the docs' Core table.
+const CORE_TOKENS = documentedTokens(/^### Core\n([\s\S]*?)^### /m.exec(DOCS)[1]).map(([token]) => token);
 
 // The stylesheets a piece of markup links, in order.
 const stylesheets = (html) => [...html.matchAll(/<link rel="stylesheet"[^>]*href="([^"]+)"/g)].map((match) => match[1]);
@@ -68,6 +73,22 @@ describe('GET /ui/tokens.css', () => {
     });
 });
 
+describe('docs/themes.md', () => {
+    it('documents every token of tokens.css with its Default value, in the same order', () => {
+        const defined = definedTokens(read('src/ui/tokens.css'));
+
+        expect(defined.length).toBeGreaterThan(CORE_TOKENS.length);
+        expect(documentedTokens(DOCS)).toEqual(defined);
+    });
+
+    it('starts the tokens with the Core table', () => {
+        const defined = definedTokens(read('src/ui/tokens.css')).map(([token]) => token);
+
+        expect(CORE_TOKENS).toContain('--aru-color-background');
+        expect(defined.slice(0, CORE_TOKENS.length)).toEqual(CORE_TOKENS);
+    });
+});
+
 describe('replay-ui.css', () => {
     it('starts with the tokens', async () => {
         const [{ css }, tokens] = await Promise.all([replayUi.build(), ui.buildTokens()]);
@@ -88,7 +109,7 @@ describe('the webapp pages', () => {
         expect(stylesheets(readView('templates/javascript_and_css_links.ejs'))).toContain('/ui/tokens.css');
     });
 
-    it.each(fs.readdirSync(path.join(VIEWS, 'pages')))('%s does not link the tokens itself', (file) => {
+    it.each(fs.readdirSync(path.join(ROOT, 'views', 'pages')))('%s does not link the tokens itself', (file) => {
         const own = stylesheets(readView(path.join('pages', file)));
 
         expect(own).not.toContain('/ui/tokens.css');
