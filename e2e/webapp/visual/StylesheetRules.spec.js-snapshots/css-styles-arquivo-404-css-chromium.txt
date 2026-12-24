@@ -37,6 +37,14 @@ body#arquivo-404 main a {
 body#arquivo-404 main a#logo-arquivo-link {
     margin: 0px;
 }
+:root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo {
+    display: none;
+}
+:root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo-white {
+    display: inline;
+    width: 400px;
+    max-width: 100%;
+}
 body#arquivo-404 main a:hover {
     text-decoration: underline;
 }

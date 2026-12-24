@@ -73,6 +73,9 @@ body#table-list-results section#list-results-container {
 body#table-list-results section#list-results-container :focus-visible, body#table-list-results section.table-results-buttons :focus-visible {
     outline-color: rgb(255, 255, 255);
 }
+body#table-list-results section#list-results-container .list-results-buttons button:focus-visible, body#table-list-results section.table-results-buttons button:focus-visible {
+    outline-color: rgb(255, 255, 255);
+}
 body#table-list-results section#list-results-container button:hover:focus-visible, body#table-list-results section.table-results-buttons button:hover:focus-visible {
     outline-color: rgb(28, 117, 192);
 }

@@ -244,6 +244,7 @@
     height: 1em;
     margin: 0px;
     cursor: inherit;
+    color-scheme: light;
 }
 .aru-root .aru-theme input:focus {
     outline: rgb(255, 255, 255) solid 2px;

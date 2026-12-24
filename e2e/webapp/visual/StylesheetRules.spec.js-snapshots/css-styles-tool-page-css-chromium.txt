@@ -25,6 +25,9 @@ iframe#replay_iframe {
     height: 100%;
     border: 0px;
 }
+:root[data-theme]:not([data-theme="default"]) iframe#replay_iframe {
+    background-color: rgb(255, 255, 255);
+}
 .aru-status {
     display: flex;
     flex: 0 0 auto;

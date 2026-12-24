@@ -240,6 +240,10 @@ institutional:
     src:
       en: /img/ai2-logo.svg
       pt: /img/ai2-logo.svg
+    # The same logo for a dark background, shown by the dark theme
+    src-white:
+      en: /img/ai2-logo-white.svg
+      pt: /img/ai2-logo-white.svg
     alt:
       en: AI² - Agência para a Investigação e Inovação
       pt: AI² - Agência para a Investigação e Inovação

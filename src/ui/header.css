@@ -322,6 +322,9 @@
   height: 1em;
   margin: 0;
   cursor: inherit;
+  /* The menu looks the same in every theme, and so do its radios: white, which reads on
+     the header's blue, also under a dark theme's color-scheme. */
+  color-scheme: light;
 }
 
 /* :focus, not :focus-visible: WebKit doesn't match :focus-visible on a radio reached with

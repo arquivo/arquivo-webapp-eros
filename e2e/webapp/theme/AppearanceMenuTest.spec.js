@@ -30,38 +30,6 @@ const focusOutline = (page) => page.evaluate(() => {
     return `${style.outlineStyle} ${style.outlineWidth}`;
 });
 
-/**
- * Serves the pages as a version of the site with the Default, Escuro and Sistema themes
- * would, whatever THEME_IDS lists: the list in the early script of each page and in
- * /ui/header.js has the three, and the Aparência entry has a radio for each.
- */
-const IDS = /const THEME_IDS = Object\.freeze\(\[[^\]]*\]\);/;
-const MORE_IDS = "const THEME_IDS = Object.freeze(['default', 'dark', 'system']);";
-const NAMES = {
-    Default: { dark: 'Dark', system: 'System' },
-    Predefinido: { dark: 'Escuro', system: 'Sistema' },
-};
-const DEFAULT_RADIO = /<label class="aru-theme"><input type="radio" name="aru-theme" value="default">([^<]+)<\/label>/;
-
-// The Default radio followed by one for each of the other themes it lacks.
-const addRadios = (body) => body.replace(DEFAULT_RADIO, (radio, name) => [radio,
-    ...['dark', 'system'].filter((id) => !body.includes(`value="${id}"`))
-        .map((id) => radio.replace('"default"', `"${id}"`).replace(name, NAMES[name][id]))].join(''));
-
-async function withMoreThemes(page) {
-    const rewrite = (change) => async (route) => {
-        const response = await route.fetch();
-        const body = await response.text();
-        if (!IDS.test(body)) throw new Error(`No theme IDs list in ${route.request().url()}`);
-        await route.fulfill({ response, body: change(body.replace(IDS, MORE_IDS)) });
-    };
-    await page.route((url) => url.pathname === '/ui/header.js', rewrite((body) => body));
-    await page.route((url) => url.hostname === 'localhost' && !/\.\w+$/.test(url.pathname), (route) => {
-        if (route.request().resourceType() !== 'document') return route.fallback();
-        return rewrite(addRadios)(route);
-    });
-}
-
 test.describe('the Aparência entry', () => {
     test('lists the themes, with the current one checked, on every page', async ({ page, menuPage }) => {
         for (const path of PAGES) {
@@ -72,6 +40,9 @@ test.describe('the Aparência entry', () => {
             await expect(menuPage.themes).toBeVisible();
             await expect(menuPage.themes).toHaveAccessibleName('Aparência');
             await expect(menuPage.themes.getByRole('radio')).toHaveCount(THEME_IDS.length);
+            for (const name of ['Predefinido', 'Escuro', 'Sistema']) {
+                await expect(menuPage.theme(name)).toBeVisible();
+            }
             await expect(menuPage.theme('Predefinido')).toBeChecked();
         }
     });
@@ -110,17 +81,13 @@ test.describe('the Aparência entry', () => {
     });
 });
 
-test.describe('the Aparência entry with more than one theme', () => {
-    test.beforeEach(async ({ page }) => {
-        await withMoreThemes(page);
-    });
-
+test.describe('choosing a theme in the Aparência entry', () => {
     test('chooses each theme with the mouse, at once and without a reload', async ({ page, menuPage }) => {
         await page.emulateMedia({ colorScheme: 'dark' });
         await page.goto('/');
         await markDocument(page);
         await menuPage.openAppearance();
-        await expect(menuPage.themes.getByRole('radio')).toHaveCount(3);
+        await expect(menuPage.themes.getByRole('radio')).toHaveCount(THEME_IDS.length);
 
         for (const [name, state] of [
             ['Escuro', { theme: 'dark', preference: 'dark', stored: 'dark' }],

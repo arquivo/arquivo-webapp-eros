@@ -60,7 +60,7 @@ describe('GET /ui/tokens.css', () => {
         expect(css.split('\n').filter((line) => /^\s|^\/\*/.test(line))).toEqual([]);
     });
 
-    it('only sets --aru- custom properties on :root, so it changes nothing on the pages that load it', async () => {
+    it('only sets --aru- custom properties and color-scheme on :root, so it changes nothing on the pages that load it', async () => {
         const { css } = await ui.buildTokens();
         const lines = css.split('\n');
         const selectors = lines.filter((line) => line.endsWith('{'));
@@ -69,7 +69,20 @@ describe('GET /ui/tokens.css', () => {
         expect(selectors).toContain(':root {');
         expect(selectors.filter((line) => !/^:root(\[data-theme="[a-z0-9-]+"\])? \{$/.test(line))).toEqual([]);
         expect(declarations.length).toBeGreaterThan(CORE_TOKENS.length);
-        expect(declarations.filter((line) => !/^--aru-[a-z0-9-]+: [^;]+;$/.test(line))).toEqual([]);
+        expect(declarations.filter((line) => !/^(--aru-[a-z0-9-]+: [^;]+|color-scheme: (light|dark));$/.test(line))).toEqual([]);
+    });
+
+    it('gives every theme but Default one color-scheme, and leaves Default the browser\'s', async () => {
+        const { css } = await ui.buildTokens();
+        const schemes = [...css.matchAll(/^(:root[^{]*) \{\n([^}]*)^\}/gm)]
+            .map(([, selector, body]) => [selector, body.match(/^color-scheme: .*$/gm) ?? []]);
+
+        expect(schemes.length).toBeGreaterThan(1);
+        for (const [selector, lines] of schemes) {
+            expect([selector, lines]).toEqual(selector === ':root'
+                ? [':root', []]
+                : [selector, [expect.stringMatching(/^color-scheme: (light|dark);$/)]]);
+        }
     });
 });
 

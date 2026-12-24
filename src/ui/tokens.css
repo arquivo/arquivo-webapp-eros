@@ -89,6 +89,8 @@
 
   /* Search fields and the date slider */
   --aru-font-family-field: Arial, sans-serif;
+  --aru-color-date-box: #1c73ba;
+  --aru-color-date-box-pressed: #184171;
   --aru-color-date-day-line: #ffffff6b;
   --aru-color-slider-handle-ring: #eef9ffed;
   --aru-color-slider-handle-glow: rgb(255 255 255 / 30%);
@@ -99,6 +101,8 @@
   --aru-color-datepicker-today-text: #3f3f3f;
   --aru-color-datepicker-prompt: #707070;
   --aru-color-datepicker-border: #d7d7d7;
+  --aru-color-datepicker-bg: #fff;
+  --aru-color-datepicker-fade: rgba(255, 255, 255, 0.7);
 
   /* Search results */
   --aru-color-result-title: #1a0dab;
@@ -129,6 +133,7 @@
   --aru-color-status-text: bisque;
   --aru-color-pulse: rgba(255, 255, 255, 0.5);
   --aru-color-card-text: #000;
+  --aru-color-card-image-bg: #f0f0f0;
   --aru-color-status-alert: #ff3a3a;
 
   /* Corner radii */
@@ -139,4 +144,101 @@
   --aru-radius-preloader-dot: 10px;
   --aru-radius-slider-handle-dragged: 20px;
   --aru-radius-pill: 50px;
+}
+
+/* Escuro, the dark theme: a deep blue-grey page with off-white text, and the Arquivo.pt
+   blues lightened to read on it. The dark backgrounds (the header and its menus, the
+   footer, the versions lists, the status of the tool pages), the overlays, the
+   homepage cards' pictures and the fonts and radii keep their Default values; a token
+   not set here keeps its Default value. docs/themes.md lists what the theme changes
+   besides the tokens. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core */
+  --aru-color-background: #121a22;
+  --aru-color-surface: #1a232d;
+  --aru-color-text: #e2e7ec;
+  --aru-color-text-muted: #a9b4bf;
+  --aru-color-link: #8cc4f2;
+  --aru-color-link-visited: #d3a8ea;
+  --aru-color-accent: #7ab8ec;
+  --aru-color-on-accent: #0a1826;
+  --aru-color-border: #6e7b88;
+  --aru-color-focus: #a3d0f6;
+
+  /* Surfaces */
+  --aru-color-surface-muted: #1d2731;
+  --aru-color-surface-hover: #283440d1;
+  --aru-color-surface-translucent: #2a36427a;
+  --aru-color-surface-message: #1d2731;
+  --aru-color-input-hover-bg: #1a2b3b;
+  --aru-color-track: #5f6c79;
+
+  /* Text */
+  --aru-color-text-emphasis: #d0d8df;
+  --aru-color-text-hint: #aab5c0;
+  --aru-color-link-hover: #c2e0fa;
+  --aru-color-link-pressed: #d7ebfc;
+
+  /* Accent states: lighter is more emphasis on the dark page */
+  --aru-color-accent-strong: #cde6fa;
+  --aru-color-accent-pressed: #e6f2fc;
+  --aru-color-on-accent-pressed: #0a1826;
+
+  /* Borders */
+  --aru-color-border-input: #7b8895;
+  --aru-color-border-card: #2b3642;
+  --aru-color-line: #3b4754;
+
+  /* Tables */
+  --aru-color-table-border: #8a97a44d;
+  --aru-color-table-text: #cfe2f4;
+  --aru-color-table-link-bg: #1e3447;
+  --aru-color-table-link-outline: #5d6a778a;
+
+  /* Messages and states */
+  --aru-color-danger: #ff8f85;
+  --aru-color-notice-text: #f3a5c6;
+  --aru-color-notice-bg: #2c1f26;
+  --aru-color-success-bg: #172a20;
+  --aru-color-message-text: #9aa5af;
+
+  /* Site header, menus and replay UI: a softer bar than white for a hovered entry */
+  --aru-color-menu-hover-bg: #dcebf8;
+  --aru-color-dialog-text: #dde3e9;
+  --aru-color-dialog-input-border: #8794a1;
+
+  /* Search fields and the date slider */
+  --aru-color-date-box: var(--aru-color-accent);
+  --aru-color-date-box-pressed: var(--aru-color-accent-strong);
+  --aru-color-date-day-line: #0a18266b;
+  --aru-color-slider-handle-ring: #121a22ed;
+  --aru-color-slider-handle-glow: rgb(0 0 0 / 30%);
+  --aru-color-form-hint: #9eaab6;
+
+  /* Date pickers (jQuery UI and AnyPicker) */
+  --aru-color-datepicker-today-bg: #1f4466;
+  --aru-color-datepicker-today-text: #e4f1fc;
+  --aru-color-datepicker-prompt: #9eaab6;
+  --aru-color-datepicker-border: #3b4754;
+  --aru-color-datepicker-bg: #1a232d;
+  --aru-color-datepicker-fade: rgba(26, 35, 45, 0.7);
+
+  /* Search results */
+  --aru-color-result-title: #a6c8fa;
+  --aru-color-result-url: #6fd1c2;
+  --aru-color-result-text: #b8c1ca;
+  --aru-color-result-count: #aab4be;
+  --aru-color-image-link: #72d0d0;
+  --aru-color-image-details-label: #a3aeb9;
+  --aru-color-image-details-value: #c5ced6;
+  --aru-color-image-details-caption: #a3aeb9;
+  --aru-color-image-details-line: #5d6a7769;
+  --aru-color-image-details-scrollbar: #4d5966;
+  --aru-color-modal-scrollbar: #43505d;
+
+  /* ArchivePageNow */
+  --aru-color-tool-title: #bcd9f2;
+  --aru-color-example-text: #a3adb8;
 }

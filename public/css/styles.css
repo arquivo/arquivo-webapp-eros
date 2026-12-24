@@ -6,6 +6,44 @@ html {
   overflow-x: hidden;
 }
 
+/* The page's canvas, in the theme's background (docs/themes.md, "How a theme sets the
+   tokens"). Without it the canvas takes the browser's colour for the theme's
+   color-scheme. */
+html {
+  background-color: var(--aru-color-background);
+}
+
+/* Text fields take the theme's background and text, the browser's own white and black
+   in Default. Without them they follow color-scheme, which in a dark theme gives the
+   browser's grey fields. Any rule of the stylesheets wins over this one. */
+:where(input:not([type]), input[type="text"], input[type="search"], input[type="url"], textarea) {
+  background-color: var(--aru-color-background);
+  color: var(--aru-color-text);
+}
+
+/* Selects keep the browser's own background in Default (a light grey in Chromium once
+   a border is set, which no single value gives in every browser). Under the dark
+   theme's color-scheme it would be a neutral grey: the theme gives them its colours.
+   No other rule sets a select's colours. */
+:root[data-theme="dark"] select {
+  background-color: var(--aru-color-background);
+  color: var(--aru-color-text);
+}
+
+/* The placeholders: Chromium's grey (#757575) reads on Default's white fields (4.61:1),
+   not on the dark theme's (3.81:1). Firefox's and WebKit's greys already read there. */
+:root[data-theme="dark"] ::placeholder {
+  color: var(--aru-color-text-muted);
+  opacity: 1;
+}
+
+/* Pages of other sites in iframes (the homepage's videos, archived pages) are never
+   themed: under a theme other than Default the iframe keeps Default's color-scheme, so
+   that the browser draws it as in Default (docs/themes.md, "Archived pages"). */
+:root[data-theme]:not([data-theme="default"]) iframe {
+  color-scheme: normal;
+}
+
 body {
   font-family: var(--aru-font-family-base);
   color: var(--aru-color-text);
@@ -665,11 +703,24 @@ section#search-tools-date-slider #date-container-end {
   font-size: 13.5px;
   font-weight: normal;
   color: var(--aru-color-on-accent);
-  background: transparent url(../img/calendar.svg) no-repeat center;
-  background-size: 100%;
   border: 0;
   align-items: center;
   align-content: center;
+  isolation: isolate;
+}
+
+/* The box is calendar.svg, a sprite used as a mask and filled with the theme's
+   colour: the full box, its outline while hovered and the full box while pressed. It
+   is drawn behind the year and day, which a mask on the box itself would cut. */
+section#search-tools-date-slider #date-container-start::before,
+section#search-tools-date-slider #date-container-end::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--aru-color-date-box);
+  -webkit-mask: url(../img/calendar.svg) no-repeat center / 100%;
+  mask: url(../img/calendar.svg) no-repeat center / 100%;
 }
 
 section#search-tools-date-slider #date-container-start,
@@ -741,18 +792,22 @@ section#search-tools-date-slider #date-container-end li {
   display: block;
 }
 
-section#search-tools-date-slider #date-container-start:hover,
-section#search-tools-date-slider #date-container-end:hover {
-  background: transparent url(../img/calendar.svg) no-repeat 0px -124px;
-  background-size: 100%;
+section#search-tools-date-slider #date-container-start:hover::before,
+section#search-tools-date-slider #date-container-end:hover::before {
+  -webkit-mask-position: 0px -124px;
+  mask-position: 0px -124px;
+}
+
+section#search-tools-date-slider #date-container-start:active::before,
+section#search-tools-date-slider #date-container-end:active::before {
+  background-color: var(--aru-color-date-box-pressed);
+  -webkit-mask-position: 0px 0.5px;
+  mask-position: 0px 0.5px;
 }
 
 section#search-tools-date-slider #date-container-start:active,
 section#search-tools-date-slider #date-container-end:active {
-  background: transparent url(../img/calendar.svg) no-repeat 0px 0.5px;
-  background-size: 100%;
   color: var(--aru-color-on-accent);
-
 }
 
 section#search-tools-date-slider #date-container-start:active li.search-calendar-year input[type="button"],
@@ -1105,8 +1160,47 @@ div.jquery-modal div#modal {
   background-color: var(--aru-color-accent-strong) !important;
 }
 
+/* The selected day is a lighter blue than the other days in the dark theme, close to
+   them: a ring in the colour of its text marks it too. */
+:root[data-theme="dark"] #modal-datepicker-datepicker .ui-state-active {
+  box-shadow: inset 0 0 0 2px var(--aru-color-on-accent-pressed);
+}
+
 .ui-datepicker .ui-datepicker-title {
   margin: 0 !important;
+}
+
+/* The colours the vendor stylesheets of the date pickers set, as tokens whose Default
+   is the vendor's value (#255 lists them). */
+.ap-cont,
+.ap-component-section,
+.ap-loading,
+.ap-theme-ios .ap-button,
+.ap-component-plus,
+.ap-component-minus {
+  background-color: var(--aru-color-datepicker-bg) !important;
+}
+
+/* Disabled rows keep the vendor's grey, which reads on either background. */
+.ap-theme-ios .ap-row:not(.ap-row-disabled) {
+  color: var(--aru-color-text);
+}
+
+.ap-theme-ios .ap-header {
+  border-bottom-color: var(--aru-color-datepicker-border) !important;
+}
+
+.ap-theme-ios .ap-component-selector {
+  border-top-color: var(--aru-color-datepicker-border) !important;
+  border-bottom-color: var(--aru-color-datepicker-border) !important;
+}
+
+/* The rows above and below the selected one fade into the picker's background. */
+.ap-theme-ios .ap-component-gradient {
+  background: linear-gradient(to bottom,
+    var(--aru-color-datepicker-fade) 0%, var(--aru-color-datepicker-fade) 40%,
+    transparent 45%, transparent 55%,
+    var(--aru-color-datepicker-fade) 60%, var(--aru-color-datepicker-fade) 100%) !important;
 }
 
 /* Date slider ***********************************************/
@@ -1412,6 +1506,15 @@ form#search-form input#submit-search-input {
   box-shadow: 0px 4px 5px -2px rgba(0, 0, 0, 0);
   /* Fix for Safari older versions: input height */
   -webkit-appearance: initial;
+}
+
+/* magnifier.svg is drawn in black, for a light field: the dark theme shows its white
+   variant. Narrow screens show no magnifier (see their rules below). */
+@media (min-width: 768px) {
+  :root[data-theme="dark"] form#search-form input#submit-search-input {
+    background-image: url(../img/magnifier-mobile.svg);
+    background-size: 14.5px;
+  }
 }
 
 form#search-form input#submit-search-input:hover {

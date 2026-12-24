@@ -20,6 +20,10 @@ const test = base.test.extend({
     mode: async ({}, use) => {
         await use(process.env.E2E_MODE === 'live' ? 'live' : 'mocked');
     },
+    // The theme the pages show (docs/themes.md): a theme ID, stored as the visitor's
+    // choice before each page of the site loads, or null to leave the choice as it is.
+    // Set with test.use({ theme }).
+    theme: [null, { option: true }],
     // Stub `gtag` as a no-op before any app script runs. Several call sites
     // (public/js/search-tools.js, exports.js, navigation-tools.ejs) still call
     // `gtag(...)` directly, but the GA4 bootstrap in
@@ -38,10 +42,17 @@ const test = base.test.extend({
     // body-home.ejs) can stall the `load` event that page.goto() waits for,
     // timing tests out intermittently on CI, and GTM/GA receive real hits
     // from every run. Live mode is left untouched.
-    page: async ({ page, mode }, use) => {
+    page: async ({ page, mode, theme }, use) => {
         await page.addInitScript(() => {
             window.gtag = window.gtag || function () {};
         });
+        if (theme) {
+            // In the top document only: the archived page in the replay iframe has its
+            // own storage, and the theme never reaches it.
+            await page.addInitScript((id) => {
+                if (window.top === window) localStorage.setItem('arquivo.theme', id);
+            }, theme);
+        }
         if (mode === 'mocked') {
             // On the context, so that it covers the tabs the page opens too.
             await page.context().route(

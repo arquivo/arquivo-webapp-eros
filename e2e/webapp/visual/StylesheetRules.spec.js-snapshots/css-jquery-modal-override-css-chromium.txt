@@ -8,6 +8,7 @@
 }
 .modal {
     max-width: 460px;
+    background-color: rgb(255, 255, 255);
 }
 .blocker:has(#modal-datepicker-container) {
     overflow: auto;

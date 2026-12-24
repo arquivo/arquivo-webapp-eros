@@ -52,7 +52,8 @@ radios in a group give, with no script:
 - the arrow keys move to the next or previous theme and choose it;
 - screen readers announce the group's name, each theme's name, its checked state and
   its position ("2 of 3");
-- the browser draws the radios, also in forced-colours modes.
+- the browser draws the radios, also in forced-colours modes. They keep
+  `color-scheme: light`, white on the menu's blue, which is the same in every theme.
 
 **Choosing.** `initHeader` gets a theme manager as its `themes` option
 (`createThemeManager(window)`, in `/ui/header.js`):

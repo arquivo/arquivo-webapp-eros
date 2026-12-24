@@ -49,14 +49,17 @@ rules are. A token the theme does not set keeps its Default value. A token whose
 Default is another token (`var(--aru-color-header-bg)`) follows that token in every
 theme, unless the theme sets it too.
 
-A theme also sets `color-scheme`, which colours what has no token (see
-[What is a token](#what-is-a-token)). Every theme other than Default also needs a
-stylesheet rule on `html` that paints the page with `--aru-color-background`. In the
-Default theme no rule paints `html` or `body`: the page shows the browser's canvas, white
-under `color-scheme: light` like `--aru-color-background`. Under another `color-scheme`
-the canvas takes the browser's colour for it (`#121212` in Chromium's dark scheme), not
-the token's. The colour-contrast spec relies on the page being painted: axe takes a
-canvas that no rule paints as white.
+A theme other than Default also sets `color-scheme` (`light` or `dark`), which colours
+what has no token (see [What is a token](#what-is-a-token)). Default sets none: an
+iframe's `color-scheme` decides, in Firefox, which colour scheme the archived page in it
+prefers, so setting one would change archived pages (see
+[Archived pages](#archived-pages)).
+
+`styles.css` paints the page's canvas with `--aru-color-background`
+(`html { background-color: … }`), in every theme. Without it the canvas takes the
+browser's colour for the `color-scheme` (`#121212` in Chromium's dark scheme), not the
+token's; in Default the two are the same white. The colour-contrast spec relies on the
+page being painted: axe takes a canvas that no rule paints as white.
 
 A stylesheet uses a token with `var()` and no fallback value. `var()` is resolved when
 the browser computes the styles, so the order of the stylesheets doesn't matter; what
@@ -104,9 +107,14 @@ written into markup, CSS or a selector:
 | `data-theme` | The theme the page shows, the one the stylesheets select |
 | `data-theme-pref` | The user's choice |
 
-They differ for the `system` choice only, once it is an ID: `data-theme` is then `dark`
-or `default`, following the operating system's setting
-(`matchMedia('(prefers-color-scheme: dark)')`), and changes when that setting does.
+They differ for the `system` choice (Sistema) only: `data-theme` is then `dark` or
+`default`, following the operating system's setting
+(`matchMedia('(prefers-color-scheme: dark)')`), and changes when that setting does. So
+the stylesheets only ever select an actual theme, and the dark values are written once.
+
+A theme changes at once, without a reload: every value is a `var()` of a token, and
+animations whose keyframes use a token (the recording indicator of the tool pages) take
+the new value while they run, in Chromium, Firefox and WebKit.
 
 **Before the first paint.** [`views/templates/theme-script.ejs`](../views/templates/theme-script.ejs),
 included by `views/templates/head.ejs` before any stylesheet or other script, inlines
@@ -175,9 +183,10 @@ in groups:
   picker (`--aru-color-overlay`, `--aru-color-overlay-strong`), dark in every theme;
 - **card images**: the images of the homepage cards, the same light pictures in every
   theme;
-- **`calendar.svg`**: the boxes of the date slider, an image filled with fixed blues
-  (`#1C73BA`, and `#184171` while pressed) that no token sets. On hover the box is only
-  an outline, and the year and day take `--aru-color-accent` on the page.
+- **date box**: the boxes of the date slider (`--aru-color-date-box`,
+  `--aru-color-date-box-pressed`), `calendar.svg` used as a mask and filled with the
+  token. On hover the box is only an outline, and the year and day take
+  `--aru-color-accent` on the page.
 
 In the On column:
 
@@ -210,7 +219,7 @@ personalised theme edits them and how the other tokens follow.)
 | `--aru-color-link` | `#1c73bd` | light | Links; the Cancel and Set buttons of the AnyPicker date picker |
 | `--aru-color-link-visited` | `#83077d` | light | Visited result titles |
 | `--aru-color-accent` | `#1c75c0` | (accent) | Buttons, selected and active controls, the date slider's handles and its year and day on hover, the tooltip of the search impact graph |
-| `--aru-color-on-accent` | `#fff` | accent; `calendar.svg` | Text and icons on the accent colour; the year and day of the date slider; the focus outline inside a button, a date picker day and a date slider box |
+| `--aru-color-on-accent` | `#fff` | accent; date box | Text and icons on the accent colour; the year and day of the date slider; the focus outline inside a button, a date picker day and a date slider box |
 | `--aru-color-border` | `#8e8e8e` | light | Borders of inputs and selects |
 | `--aru-color-focus` | `#1c75c0` | light | The focus outline of every control on the light backgrounds, and of a button or date picker day while hovered. On the dark backgrounds and the overlay the outline is `--aru-color-header-focus`; inside an accent button, a date picker day and a date slider box it is `--aru-color-on-accent` |
 | `--aru-color-header-bg` | `#033f72` | (dark) | The site header, its menus, the replay UI and URL search versions lists |
@@ -316,7 +325,9 @@ personalised theme edits them and how the other tokens follow.)
 | Token | Default | On | For |
 |---|---|---|---|
 | `--aru-font-family-field` | `Arial, sans-serif` | any | The search fields and the date slider's inputs |
-| `--aru-color-date-day-line` | `#ffffff6b` | `calendar.svg` | The line above the day and month of the date slider |
+| `--aru-color-date-box` | `#1c73ba` | (date box) | The date slider's boxes, and their outline on hover |
+| `--aru-color-date-box-pressed` | `#184171` | (date box) | A pressed date slider box |
+| `--aru-color-date-day-line` | `#ffffff6b` | date box | The line above the day and month of the date slider |
 | `--aru-color-slider-handle-ring` | `#eef9ffed` | `--aru-color-accent-strong` | The ring of the slider handle while dragged |
 | `--aru-color-slider-handle-glow` | `rgb(255 255 255 / 30%)` | any | The shadow of the slider handle while dragged |
 | `--aru-color-form-hint` | `#777676` | light | Hints of the advanced search forms |
@@ -328,7 +339,9 @@ personalised theme edits them and how the other tokens follow.)
 | `--aru-color-datepicker-today-bg` | `#c9e9ff` | (light) | Today in the jQuery UI date picker |
 | `--aru-color-datepicker-today-text` | `#3f3f3f` | `--aru-color-datepicker-today-bg` | Its text, and its focus outline |
 | `--aru-color-datepicker-prompt` | `#707070` | light | The prompt under the date picker input (not `::placeholder`) |
-| `--aru-color-datepicker-border` | `#d7d7d7` | light | The border of the AnyPicker date picker |
+| `--aru-color-datepicker-border` | `#d7d7d7` | light | The border of the AnyPicker date picker, and the lines of its header and selected row |
+| `--aru-color-datepicker-bg` | `#fff` | (light) | The AnyPicker date picker, the vendor's white |
+| `--aru-color-datepicker-fade` | `rgba(255, 255, 255, 0.7)` | (light) | The fade over the AnyPicker rows above and below the selected one, over `--aru-color-datepicker-bg` |
 
 ### Search results
 
@@ -368,6 +381,7 @@ personalised theme edits them and how the other tokens follow.)
 | `--aru-color-status-text` | `bisque` | `--aru-color-status-bg` | Its text |
 | `--aru-color-pulse` | `rgba(255, 255, 255, 0.5)` | `--aru-color-status-bg` | The start of the recording indicator's pulse |
 | `--aru-color-card-text` | `#000` | card images | Homepage card text, on the card images |
+| `--aru-color-card-image-bg` | `#f0f0f0` | (card images) | Behind each card image, so that the card text reads while the image loads or if it fails to |
 | `--aru-color-status-alert` | `#ff3a3a` | `--aru-color-status-bg` | The recording indicator and the alternating status text, on the status |
 
 ### Corner radii
@@ -381,6 +395,93 @@ personalised theme edits them and how the other tokens follow.)
 | `--aru-radius-preloader-dot` | `10px` | any | The preloader's dots |
 | `--aru-radius-slider-handle-dragged` | `20px` | any | The slider handle while dragged |
 | `--aru-radius-pill` | `50px` | any | The status in the bar of the tool pages |
+
+## Escuro, the dark theme
+
+`dark` (Escuro) is a calm, low-glare palette for long reading: a deep blue-grey page
+(`--aru-color-background` `#121a22`), surfaces a step lighter for each level of
+elevation, off-white text (`#e2e7ec`) and the Arquivo.pt blues lightened to read on the
+page. Pressed and selected states go lighter, further from the page, as Default's go
+darker. Its values are the `:root[data-theme="dark"]` block of `tokens.css`, with
+`color-scheme: dark`.
+
+- **What keeps its Default value:** the dark backgrounds and what is drawn on them (the
+  header and its menus, the footer, the versions lists, the bar and status of the tool
+  pages, the copy-link message), the overlays and shadows, the homepage cards' text and
+  pictures, the fonts and the radii. The header keeps its `#033f72`, the site's
+  identity, distinct from the page in hue. Only a hovered menu entry or version is
+  softer, `--aru-color-menu-hover-bg` `#dcebf8` instead of white, the brightest flash
+  on a dark page.
+- **Contrast:** every text pair of the theme is at least 6.7:1 (placeholders
+  6.86:1), input borders 3.67:1 on the surface and the focus outline 9.8:1. The status
+  alert, a dark-group token, keeps Default's 4.51:1.
+
+What it changes besides the tokens, all in `public/css` unless noted:
+
+| | |
+|---|---|
+| The page's canvas | `--aru-color-background`, in every theme (`styles.css`) |
+| Text fields | A rule of no specificity gives text inputs and text areas `--aru-color-background` and `--aru-color-text` in every theme, the browser's own white and black in Default; under a dark `color-scheme` the browser draws them grey |
+| Selects | The same colours, in the dark theme only: Default keeps the browser's own select (a light grey in Chromium once a border is set, which no single value gives in every browser) |
+| Placeholders | `--aru-color-text-muted`, in the dark theme only: Chromium's grey (`#757575`) reads on Default's white fields (4.61:1), not on the dark ones (3.81:1); Firefox's and WebKit's already read on them. Default keeps each browser's own placeholder |
+| The selected date picker day | A 2px ring inside it, in its text colour, in the dark theme only: its lighter blue is close to the other days' |
+| The search field's magnifier | `magnifier.svg` is drawn in black: from 768px up, where the field shows it, the dark theme shows `magnifier-mobile.svg`, the same icon in white |
+| The date slider's boxes | `calendar.svg` used as a mask on a `::before`, filled with `--aru-color-date-box`, in every theme |
+| The AI² logo of the footer | `ai2-logo.svg` has a navy wordmark, for a light background: the dark theme shows AI²'s own version for a dark one, `ai2-logo-white.svg` (white, with the same teal and green squares), from the `footer.institutional.ai2-logo.src-white` translation. It is a second `<img>`, `hidden` in the markup so that every other theme and print show only the first. In forced colours, which paint the strip in the system's background, every theme shows `ai2-logo.svg` on a white plate |
+| The 404 page's logo | `logoFace.png` has dark text: the dark theme shows `arquivo-logo-white.svg` instead, at the same 400px width. It is a second `<img>`, `hidden` in the markup so that every other theme and print show only the first. There is no white version of `logoFace.png`'s lockup: the white one is the wordmark without the symbol |
+| The homepage cards | The pictures are drawn for dark text and stay. `--aru-color-card-image-bg`, behind each, keeps the text readable while a picture loads or if it fails to |
+| Vendor colours | AnyPicker sets white backgrounds, black rows, grey lines and a white fade, and jquery.modal a white `div.modal`: each takes the token whose Default is the vendor's value (`--aru-color-datepicker-bg`, `--aru-color-text`, `--aru-color-datepicker-border`, `--aru-color-datepicker-fade`; `--aru-color-background` for the modal), in every theme. Disabled AnyPicker rows keep the vendor's grey, which reads on either background. jQuery UI's own colours never show: `styles.css` sets, with tokens, those of every part of the date picker and the slider that is drawn |
+| The Aparência entry's radios | `color-scheme: light` (`src/ui/header.css`): the menu is the same in every theme, and so are its white radios |
+| Iframes | Every iframe keeps Default's `color-scheme`: see [Archived pages](#archived-pages) |
+
+## Archived pages
+
+The archived page in an iframe (`/wayback`, ArchivePageNow's recording page and the
+complete page tool) is a document of its own: it never sees the tokens. Under a theme
+other than Default, every iframe takes `color-scheme: normal` (`styles.css`), and the
+replay iframe (`#replay_iframe`, `.aru-frame` in the replay UI) `background-color:
+Canvas` too, a white canvas:
+
+```css
+:root[data-theme]:not([data-theme="default"]) iframe {
+  color-scheme: normal;
+}
+
+:root[data-theme]:not([data-theme="default"]) iframe#replay_iframe {
+  background-color: Canvas;
+}
+```
+
+The homepage's videos follow the same rule: under the dark `color-scheme` Chromium
+paints an embedded page that sets no scheme on an opaque white canvas, a white rectangle
+until the video player paints. In turn, an embedded page that paints no background
+shows the page around it, dark under the dark theme: an embed added to the site needs a
+background of its own, as the replay iframe has.
+
+- An archived page that paints no background shows the iframe's canvas. Under the
+  page's dark `color-scheme` that canvas would be dark, behind the page's default black
+  text: `Canvas` under `normal` keeps it white, as in Default.
+- An archived page that supports a dark scheme
+  (`<meta name="color-scheme" content="light dark">`, `prefers-color-scheme` rules)
+  follows the visitor's system setting, never the theme. Under `normal`, as in Default,
+  Chromium and Firefox give it the system setting; an iframe with `color-scheme: light`
+  would make Firefox and WebKit always prefer light, and one that inherits `dark` would
+  make Firefox always prefer dark.
+- WebKit gives the page in an iframe whose `color-scheme` is set a light preference
+  whatever the system setting. So in Safari, under the dark theme (or Sistema) with the
+  system set to dark, such a page loses its own `prefers-color-scheme: dark` styles: a
+  page with those styles only shows its light version, and a page that declares
+  `color-scheme: light dark` and sets its text colour only in those styles is drawn on
+  its dark canvas with its light-theme text, which can be unreadable. No single rule
+  keeps archived pages as in Default in Chromium, Firefox and WebKit: `light dark` on
+  the iframe does it in Firefox and WebKit but turns a plain page's canvas dark in
+  Chromium, and leaving `color-scheme` unset does it only in WebKit.
+- Default sets no rule: archived pages look as they do with no theme, including the
+  site header's shadow over a page that paints no background.
+
+`e2e/webapp/theme/ArchivedPageTest.spec.js` checks it on each of those pages: under the
+dark theme the iframe's canvas is white and the archived page's colours, its preference
+and its pixels are those of Default.
 
 ## What is a token
 
@@ -397,19 +498,19 @@ personalised theme edits them and how the other tokens follow.)
     colours (`rgba(…, 0)`: the resting shadows and the end of the recording pulse), a
     radius of `0` or `50%` (a circle) and the 1px corners of the strip above the footer;
   - `currentColor` and the CSS-wide keywords (`inherit`, `initial`, `unset`);
-  - what follows `color-scheme` instead: input placeholders (`::placeholder`), selected
-    text (`::selection`), scrollbars without a token and form controls. Disabled
-    controls are drawn with `opacity`;
+  - what follows `color-scheme` instead: input placeholders (`::placeholder`, which the
+    dark theme sets), selected text (`::selection`), scrollbars without a token and form
+    controls. Disabled controls are drawn with `opacity`;
   - the `#e8e8e8` of the image results' navigation (`border-top: 0px solid` in
     `styles-search-results.css`): the rule removes the 1px border of
     `section.navigation-tools` on that page, so the colour is never drawn, and the
     computed-style snapshot records it. Writing the rule another way
     (`border-top-width: 0`) would change that snapshot;
-  - colours drawn in images (`public/img/`, the logos, the date slider's
-    `calendar.svg`);
-  - the stylesheets in `public/vendor/`. `styles.css` overrides some of their colours
-    with tokens, and [#255](https://github.com/arquivo/arquivo-webapp-eros/issues/255)
-    lists the vendor colours a dark theme overrides;
+  - colours drawn in images (`public/img/`, the logos); see
+    [The dark theme](#escuro-the-dark-theme) for the images it swaps;
+  - the stylesheets in `public/vendor/`. `styles.css` and `jquery.modal.override.css`
+    give the colours of theirs that show (the date pickers' backgrounds, rows and
+    lines, a plain jquery.modal) the token whose Default is the vendor's value;
   - the colours `public/js/annotate.js` sets from script on the result cards and the
     buttons of the relevance annotation tool: they are set inline, outside the
     stylesheets;
@@ -435,9 +536,9 @@ sits on, in every state. These are the main pairs:
 - text on the accent colours, also pressed (`--aru-color-on-accent` on
   `--aru-color-accent`; `--aru-color-on-accent-pressed` on `--aru-color-accent-pressed`
   and `--aru-color-accent-strong`);
-- the date slider's year and day (`--aru-color-on-accent`) on `calendar.svg`
-  (`#1C73BA`, and `#184171` while pressed), which no token sets: `--aru-color-on-accent`
-  has to read on those blues as well as on the accent colour;
+- the date slider's year and day (`--aru-color-on-accent`) on `--aru-color-date-box`
+  and `--aru-color-date-box-pressed`: `--aru-color-on-accent` has to read on those as
+  well as on the accent colour;
 - the accent colour against the background: 4.5:1 where it is drawn as text (the
   secondary buttons of the replay UI dialogs, buttons on hover, the date slider's year
   and day on hover), 3:1 where it is only a boundary (buttons and controls, such as the
@@ -459,7 +560,7 @@ sits on, in every state. These are the main pairs:
   `--aru-color-header-focus` on the dark backgrounds and the overlay,
   `--aru-color-on-accent` inside an accent button, a date picker day
   (`--aru-color-accent`, `--aru-color-accent-strong`) and a date slider box
-  (`calendar.svg`), `--aru-color-datepicker-today-text` inside today's day
+  (`--aru-color-date-box`), `--aru-color-datepicker-today-text` inside today's day
   (`--aru-color-datepicker-today-bg`), `--aru-color-menu-hover-text` on a hovered menu
   entry or version;
 - input borders against the background and the surface;
@@ -490,15 +591,24 @@ sits on, in every state. These are the main pairs:
 they load. Where axe can't tell what is behind a text (its `incomplete` results: text
 over a background image or under another element), the spec measures the colours drawn
 there itself, and fails on a node it can't measure; the date slider's text is measured
-on `calendar.svg`'s `#1C73BA`, and only the homepage cards' text, on their pictures, is
-left out. The spec doesn't see hover,
-pressed, visited or focus states, open menus, modals, dialogs and date pickers, or the
-no-results message, so the ratios of those pairs are computed for each theme.
+on the date box's colour (`e2e/contrast.js` reads it from the box's `::before`), and
+only the homepage cards' text, on their pictures, is left out. It also measures the
+placeholders of the empty fields, which axe doesn't check, except WebKit's own grey in
+Default (2.35:1 on white), which Default keeps. What opens over the pages
+(`e2e/opened.js`: the date pickers, the main menu, the image details and a replay UI
+dialog) is audited open, within itself; the date picker's disabled days are exempt. The
+spec doesn't see hover, pressed, visited or focus states, or the no-results message, so
+the ratios of those pairs are computed for each theme.
 
-Several values meet AA with almost no margin (`--aru-color-border` at 3.01:1 on the
-surface; `--aru-color-danger`, `--aru-color-notice-text`, `--aru-color-result-url`,
+Several Default values meet AA with almost no margin (`--aru-color-border` at 3.01:1 on
+the surface; `--aru-color-danger`, `--aru-color-notice-text`, `--aru-color-result-url`,
 `--aru-color-image-link` and `--aru-color-status-alert` at 4.5 to 4.55:1). A theme that
 changes a background, or a personalised theme, recomputes them and keeps a margin.
+
+Both specs below run every page in every theme, chosen as a visitor would before the
+page loads (the `theme` option of `e2e/fixtures.js`), except `system`, which shows one
+of the others. The replay page shows Default until the replay UI follows the chosen theme
+([#257](https://github.com/arquivo/arquivo-webapp-eros/issues/257)).
 
 `e2e/webapp/accessibility/FocusVisibleTest.spec.js` presses Tab through the audited
 pages, the 404 page and the URL search table, and through the date picker (also on a
@@ -549,13 +659,15 @@ to). The pages see a fixed date, so the parts that depend on today stay the same
 
 The rules snapshot writes each stylesheet's rules with every `var()` of a custom
 property replaced by the value the stylesheets define for it in the Default theme, and
-every colour written as the browser computes it. The definitions of a rule whose
-selector is exactly `:root[data-theme="<name>"]`, for a name other than `default`, are
-a theme's and are not used; every other definition counts as a Default value. A rule
-with `#1c75c0`, `white` or `var(--aru-color-accent)` gives the same text when the values
-are equal. A stylesheet that only defines custom properties, such as `tokens.css`, has
-no snapshot; its values show where they are used. `stylesheets-chromium.txt` lists the
-stylesheets and the pages that load them.
+every colour written as the browser computes it. A rule whose selector is exactly
+`:root[data-theme="<name>"]`, for a name other than `default`, is a theme's block: its
+definitions are not used, and it is left out when it holds only them and the theme's
+`color-scheme`; every other definition counts as a Default value. Other rules for a
+theme (`:root[data-theme="dark"] …`) are written like any rule. A rule with `#1c75c0`,
+`white` or `var(--aru-color-accent)` gives the same text when the values are equal. A
+stylesheet that only defines custom properties and themes' blocks, such as
+`tokens.css`, has no snapshot; its values show where they are used.
+`stylesheets-chromium.txt` lists the stylesheets and the pages that load them.
 
 The snapshot pages are in `e2e/audited-pages.js`: the audited pages (`/pages` and
 `/images` once, as the homepage), the 404 page, ArchivePageNow's recording page and the
