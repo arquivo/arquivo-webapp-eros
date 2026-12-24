@@ -35,7 +35,7 @@ iframe#replay_iframe {
     height: 21px;
     border: 2px solid rgb(255, 255, 255);
     border-radius: 50%;
-    background: rgb(255, 0, 0);
+    background: rgb(255, 58, 58);
     animation: 1s ease 0s infinite normal none running aru-pulse;
 }
 .aru-status-text {
@@ -57,7 +57,7 @@ iframe#replay_iframe {
 }
 @keyframes aru-status-text {
     0%, 100% {
-        color: rgb(255, 0, 0);
+        color: rgb(255, 58, 58);
     }
     70% {
         color: rgb(255, 228, 196);

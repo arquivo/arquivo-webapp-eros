@@ -28,6 +28,33 @@ body {
   height: 0;
 }
 
+/* FOCUS ************************************************************ */
+
+/* Where the keyboard focus is: an outline, which forced colours keep, with 3:1
+   against what it is drawn on. :focus-visible leaves it out when a button is clicked.
+   Text fields show it on click too, as browsers do. */
+:focus-visible {
+  outline: 2px solid var(--aru-color-focus);
+  outline-offset: 2px;
+}
+
+/* Inside the fields and buttons, so that a section that clips its overflow, as every
+   section does, doesn't cut it: over the border of a field, and in the colour of a
+   button's text, inside its border. */
+input:not([type="checkbox"], [type="radio"]):focus-visible,
+select:focus-visible {
+  outline-offset: -2px;
+}
+
+button:focus-visible {
+  outline-color: var(--aru-color-on-accent);
+  outline-offset: -4px;
+}
+
+button:hover:focus-visible {
+  outline-color: var(--aru-color-focus);
+}
+
 /* Skip navigation menu and go direct to main content */
 a#skip-navigation-links,
 a#skip-navigation-links:hover,
@@ -81,14 +108,12 @@ button {
   font-size: 0.7em;
   border-radius: var(--aru-radius);
   border: 1px solid var(--aru-color-accent);
-  outline: none;
 }
 
 button:hover {
   color: var(--aru-color-accent);
   background-color: var(--aru-color-background);
   border: 1px solid var(--aru-color-accent);
-  outline: none;
   cursor: pointer;
 }
 
@@ -96,7 +121,6 @@ button:active {
   color: var(--aru-color-on-accent-pressed);
   background-color: var(--aru-color-accent-pressed);
   border: 1px solid var(--aru-color-accent-pressed);
-  outline: none;
   cursor: pointer;
 }
 
@@ -239,6 +263,11 @@ p#modal-datepicker-input-p {
   letter-spacing: 1px;
 }
 
+.modal button.close:focus-visible {
+  outline-color: var(--aru-color-focus);
+  outline-offset: 2px;
+}
+
 .modal button.close {
   display: block;
   position: absolute;
@@ -326,11 +355,6 @@ li.menu-pages-replay-month a {
   padding-left: 55px;
 }
 
-li.menu-pages-replay-month a:active {
-  background-color: var(--aru-color-versions-pressed-bg);
-  color: var(--aru-color-header-text);
-}
-
 li.menu-pages-replay-month a:hover {
   color: var(--aru-color-versions-hover-text);
 }
@@ -343,6 +367,12 @@ li.menu-pages-replay-date-hour a {
 
 li.menu-pages-replay-date-hour a:hover {
   color: var(--aru-color-menu-hover-text);
+}
+
+/* After the hover rules, which a pressed link also matches. */
+li.menu-pages-replay-month a:active {
+  background-color: var(--aru-color-versions-pressed-bg);
+  color: var(--aru-color-header-text);
 }
 
 h3.accessibility,
@@ -415,12 +445,19 @@ ul li a:active:after {
   opacity: 1;
 }
 
+/* A closed panel of the URL search versions list is hidden as well as folded, so that
+   Tab skips its links. It stays visible while it folds. */
 .panel {
   padding: 0px;
   background-color: transparent;
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.2s ease-out;
+  visibility: hidden;
+  transition: max-height 0.2s ease-out, visibility 0.2s;
+}
+
+.accordion-replay-list.active + .panel {
+  visibility: inherit;
 }
 
 /* starts nav MENU: replay, left and right **************************************************
@@ -571,7 +608,6 @@ section#search-tools-date-slider input[type="text"].calendar-day-month-input {
   background-color: transparent;
   cursor: pointer;
   border: none;
-  outline: none;
   user-select: none;
 }
 
@@ -590,7 +626,6 @@ input[type="text"].calendar-day-month-input {
   background-color: transparent;
   border: none;
   border-top: 1px solid var(--aru-color-date-day-line);
-  outline: none;
   right: 0;
   margin: 0 auto;
   border-radius: 0;
@@ -648,6 +683,22 @@ section#search-tools-date-slider input[type="text"] {
   padding: 0px 0px 14px 0px;
   margin: 0;
   transition: none;
+}
+
+/* The fields of the date boxes are drawn on calendar.svg's blue, and on the page while
+   the box is hovered. */
+section#search-tools-date-slider input[type="text"]:focus-visible {
+  outline-color: var(--aru-color-on-accent);
+  outline-offset: -2px;
+}
+
+section#search-tools-date-slider input[type="text"].calendar-year-input:focus-visible {
+  outline-offset: -6px;
+}
+
+section#search-tools-date-slider #date-container-start:hover input[type="text"]:focus-visible,
+section#search-tools-date-slider #date-container-end:hover input[type="text"]:focus-visible {
+  outline-color: var(--aru-color-focus);
 }
 
 section#search-tools-date-slider #date-container-start:hover li.search-calendar-day-month input[type="text"],
@@ -869,7 +920,6 @@ input[type="text"]#modal-datepicker-input {
   border-radius: var(--aru-radius);
   text-align: center;
   border: 1px solid var(--aru-color-border);
-  outline: 1px solid transparent;
   transition: 0.5s;
   width: 99%;
 }
@@ -893,12 +943,22 @@ input[type="text"]#modal-datepicker-input:focus {
   font-weight: normal;
   font-size: 11px;
   color: var(--aru-color-on-accent);
-  outline: none;
   border: 1px solid var(--aru-color-accent) !important;
   margin-top: 0px;
   padding: 7px 6px;
   text-align: center;
   border-radius: var(--aru-radius);
+}
+
+/* The days touch each other: a day's outline is drawn inside it, in the colour of its
+   text. */
+#modal-datepicker-datepicker .ui-state-default:focus-visible {
+  outline-color: var(--aru-color-on-accent);
+  outline-offset: -4px;
+}
+
+#modal-datepicker-datepicker .ui-state-default:hover:focus-visible {
+  outline-color: var(--aru-color-focus);
 }
 
 /* Remove close modal button on home page and on both images and pages landing pages */
@@ -910,7 +970,6 @@ a.close-modal {
 .ui-state-hover {
   background-color: transparent !important;
   border: none !important;
-  outline: none;
 }
 
 /* Datepicker mobile */
@@ -956,6 +1015,11 @@ a.close-modal {
 
 .ap-theme-ios .ap-button:not(:last-child) {
   padding: 0 0px 0 12px !important;
+}
+
+/* The Cancel and Set buttons, in a link colour that reads on the picker's white */
+.ap-theme-ios .ap-button {
+  color: var(--aru-color-link) !important;
 }
 
 .ap-theme-ios .ap-header__title {
@@ -1009,7 +1073,6 @@ div.jquery-modal div#modal {
 #modal-datepicker-datepicker .ui-state-default:hover {
   color: var(--aru-color-accent) !important;
   background: var(--aru-color-background) !important;
-  outline: none !important;
   border: 1px solid var(--aru-color-accent) !important;
   transition: 0.1s;
 }
@@ -1017,7 +1080,6 @@ div.jquery-modal div#modal {
 #modal-datepicker-datepicker .ui-state-active {
   color: var(--aru-color-on-accent-pressed) !important;
   background-color: var(--aru-color-accent-strong) !important;
-  outline: none !important;
 }
 
 .ui-datepicker .ui-datepicker-title {
@@ -1075,7 +1137,6 @@ ul#date-container-end {
 .ui-state-default,
 .ui-widget-content .ui-state-default {
   border-radius: var(--aru-radius-slider-handle);
-  outline: none;
   margin-top: 2px;
 }
 
@@ -1149,7 +1210,6 @@ body#homepage #slider-range-container {
   width: 0.55em !important;
   height: 0.6em !important;
   background-color: var(--aru-color-accent) !important;
-  outline: none !important;
   cursor: grab !important;
   box-shadow: 0px 4px 5px -2px rgb(0 0 0 / 0%);
   transition: 0.5s !important;
@@ -1323,7 +1383,6 @@ form#search-form input#submit-search-input {
   padding-left: 42px;
   padding-right: 13px;
   border: 1px solid var(--aru-color-border-input);
-  outline: none;
   font-size: 1.1em;
   border-radius: var(--aru-radius-large);
   border-right: none;
@@ -1722,7 +1781,6 @@ section#body-content h3 {
     width: 0.75em !important;
     height: 0.84em !important;
     background-color: var(--aru-color-accent) !important;
-    outline: none !important;
     cursor: grab !important;
     box-shadow: 0px 4px 5px -2px rgb(0 0 0 / 0%);
     transition: 0.5s !important;

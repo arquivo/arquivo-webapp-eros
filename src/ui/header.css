@@ -107,6 +107,12 @@
   transform: translateX(-50%);
 }
 
+/* The logo is nearly as tall as the bar: its outline is drawn inside it, around the
+   logo's own margin, so that it stays on the bar. */
+.aru-root .aru-logo:focus-visible {
+  outline-offset: -2px;
+}
+
 .aru-logo img {
   width: 200px;
   max-width: 100%;
@@ -260,6 +266,18 @@
   border: 0;
   background: var(--aru-color-menu-hover-bg);
   color: var(--aru-color-menu-hover-text);
+}
+
+/* The entries fill the menu's width, which would cut an outline drawn around them: it
+   is drawn inside, in the colour of their text. */
+.aru-root .aru-menu li a:focus-visible,
+.aru-root .aru-menu li button:focus-visible {
+  outline-offset: -4px;
+}
+
+.aru-root .aru-menu li a:hover:focus-visible,
+.aru-root .aru-menu li button:hover:focus-visible {
+  outline-color: var(--aru-color-menu-hover-text);
 }
 
 .aru-toast {

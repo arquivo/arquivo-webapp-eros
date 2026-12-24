@@ -18,6 +18,20 @@ body {
     visibility: collapse;
     height: 0px;
 }
+:focus-visible {
+    outline: rgb(28, 117, 192) solid 2px;
+    outline-offset: 2px;
+}
+input:not([type="checkbox"], [type="radio"]):focus-visible, select:focus-visible {
+    outline-offset: -2px;
+}
+button:focus-visible {
+    outline-color: rgb(255, 255, 255);
+    outline-offset: -4px;
+}
+button:hover:focus-visible {
+    outline-color: rgb(28, 117, 192);
+}
 a#skip-navigation-links, a#skip-navigation-links:hover, a#skip-navigation-links:visited {
     position: absolute;
     top: -500px;
@@ -35,7 +49,7 @@ a {
     color: rgb(255, 255, 255);
 }
 a:hover {
-    color: rgb(28, 117, 192);
+    color: rgb(28, 115, 189);
     background-color: rgba(0, 0, 0, 0);
 }
 a.overlay-link {
@@ -57,20 +71,17 @@ button {
     font-size: 0.7em;
     border-radius: 4px;
     border: 1px solid rgb(28, 117, 192);
-    outline: none;
 }
 button:hover {
     color: rgb(28, 117, 192);
     background-color: rgb(255, 255, 255);
     border: 1px solid rgb(28, 117, 192);
-    outline: none;
     cursor: pointer;
 }
 button:active {
     color: rgb(249, 252, 255);
     background-color: rgb(0, 16, 30);
     border: 1px solid rgb(0, 16, 30);
-    outline: none;
     cursor: pointer;
 }
 button#submit-search {
@@ -164,9 +175,13 @@ button#modal-datepicker-confirm-button {
 p#modal-datepicker-input-p {
     padding: 5px 0px 10px 1px;
     font-style: italic;
-    color: rgb(153, 153, 153);
+    color: rgb(112, 112, 112);
     font-size: 0.7em;
     letter-spacing: 1px;
+}
+.modal button.close:focus-visible {
+    outline-color: rgb(28, 117, 192);
+    outline-offset: 2px;
 }
 .modal button.close {
     display: block;
@@ -240,10 +255,6 @@ li.menu-pages-replay-month a {
     font-size: 0.9em;
     padding-left: 55px;
 }
-li.menu-pages-replay-month a:active {
-    background-color: rgb(0, 41, 76);
-    color: rgb(255, 255, 255);
-}
 li.menu-pages-replay-month a:hover {
     color: rgb(34, 77, 117);
 }
@@ -254,6 +265,10 @@ li.menu-pages-replay-date-hour a {
 }
 li.menu-pages-replay-date-hour a:hover {
     color: rgb(3, 63, 114);
+}
+li.menu-pages-replay-month a:active {
+    background-color: rgb(0, 41, 76);
+    color: rgb(255, 255, 255);
 }
 h3.accessibility, h4.accessibility {
     visibility: collapse;
@@ -301,7 +316,11 @@ ul li a:active::after {
     background-color: rgba(0, 0, 0, 0);
     max-height: 0px;
     overflow: hidden;
-    transition: max-height 0.2s ease-out;
+    visibility: hidden;
+    transition: max-height 0.2s ease-out, visibility 0.2s;
+}
+.accordion-replay-list.active + .panel {
+    visibility: inherit;
 }
 div.modal section::-webkit-scrollbar {
     width: 10px;
@@ -379,7 +398,7 @@ section#search-tools-date-slider #date-container-start:active input[type="text"]
 section#search-tools form input[type="text"], section#search-tools-date-slider input[type="text"] {
     border-width: 1px medium 1px 1px;
     border-style: solid none solid solid;
-    border-color: rgb(204, 204, 204) currentcolor rgb(204, 204, 204) rgb(204, 204, 204);
+    border-color: rgb(142, 142, 142) currentcolor rgb(142, 142, 142) rgb(142, 142, 142);
     border-image: none;
     font-family: Arial, sans-serif;
 }
@@ -395,7 +414,6 @@ section#search-tools-date-slider input[type="text"].calendar-year-input, section
     border-style: none;
     border-color: currentcolor;
     border-image: none;
-    outline: none;
     user-select: none;
 }
 section#search-tools-date-slider input[type="text"].calendar-day-month-input, input[type="text"].calendar-day-month-input {
@@ -414,7 +432,6 @@ section#search-tools-date-slider input[type="text"].calendar-day-month-input, in
     border-style: solid none none;
     border-color: rgba(255, 255, 255, 0.42) currentcolor currentcolor;
     border-image: none;
-    outline: none;
     right: 0px;
     margin: 0px auto;
     border-radius: 0px;
@@ -458,6 +475,16 @@ section#search-tools-date-slider input[type="text"] {
     padding: 0px 0px 14px;
     margin: 0px;
     transition: none;
+}
+section#search-tools-date-slider input[type="text"]:focus-visible {
+    outline-color: rgb(255, 255, 255);
+    outline-offset: -2px;
+}
+section#search-tools-date-slider input[type="text"].calendar-year-input:focus-visible {
+    outline-offset: -6px;
+}
+section#search-tools-date-slider #date-container-start:hover input[type="text"]:focus-visible, section#search-tools-date-slider #date-container-end:hover input[type="text"]:focus-visible {
+    outline-color: rgb(28, 117, 192);
 }
 section#search-tools-date-slider #date-container-start:hover li.search-calendar-day-month input[type="text"], section#search-tools-date-slider #date-container-end:hover li.search-calendar-day-month input[type="text"] {
     text-align: center;
@@ -513,7 +540,7 @@ section#search-tools-date-slider #date-container-start:active li.search-calendar
 .ui-datepicker .ui-datepicker-title select, .ui-datepicker select.ui-datepicker-month, .ui-datepicker select.ui-datepicker-year {
     width: 45%;
     font-size: 0.8em !important;
-    border: 1px solid rgb(204, 204, 204) !important;
+    border: 1px solid rgb(142, 142, 142) !important;
 }
 .ui-widget-content .ui-state-default {
     border-width: medium !important;
@@ -626,8 +653,7 @@ input[type="text"]#modal-datepicker-input {
     font-family: unset;
     border-radius: 4px;
     text-align: center;
-    border: 1px solid rgb(204, 204, 204);
-    outline: rgba(0, 0, 0, 0) solid 1px;
+    border: 1px solid rgb(142, 142, 142);
     transition: 0.5s;
     width: 99%;
 }
@@ -648,18 +674,23 @@ input[type="text"]#modal-datepicker-input:focus {
     font-weight: normal;
     font-size: 11px;
     color: rgb(255, 255, 255);
-    outline: none;
     margin-top: 0px;
     padding: 7px 6px;
     text-align: center;
     border-radius: 4px;
     border: 1px solid rgb(28, 117, 192) !important;
 }
+#modal-datepicker-datepicker .ui-state-default:focus-visible {
+    outline-color: rgb(255, 255, 255);
+    outline-offset: -4px;
+}
+#modal-datepicker-datepicker .ui-state-default:hover:focus-visible {
+    outline-color: rgb(28, 117, 192);
+}
 a.close-modal {
     display: none !important;
 }
 .ui-state-hover {
-    outline: none;
     background-color: rgba(0, 0, 0, 0) !important;
     border-width: medium !important;
     border-style: none !important;
@@ -697,6 +728,9 @@ a.close-modal {
 }
 .ap-theme-ios .ap-button:not(:last-child) {
     padding: 0px 0px 0px 12px !important;
+}
+.ap-theme-ios .ap-button {
+    color: rgb(28, 115, 189) !important;
 }
 .ap-theme-ios .ap-header__title {
     text-align: center;
@@ -737,19 +771,17 @@ div.jquery-modal div#modal {
     border-radius: 4px;
     transition: 0.1s;
     padding: 5px;
-    border: 1px solid rgb(204, 204, 204) !important;
+    border: 1px solid rgb(142, 142, 142) !important;
 }
 #modal-datepicker-datepicker .ui-state-default:hover {
     transition: 0.1s;
     color: rgb(28, 117, 192) !important;
     background: rgb(255, 255, 255) !important;
-    outline: none !important;
     border: 1px solid rgb(28, 117, 192) !important;
 }
 #modal-datepicker-datepicker .ui-state-active {
     color: rgb(249, 252, 255) !important;
     background-color: rgb(3, 63, 114) !important;
-    outline: none !important;
 }
 .ui-datepicker .ui-datepicker-title {
     margin: 0px !important;
@@ -794,7 +826,6 @@ ul#date-container-end {
 }
 .ui-state-default, .ui-widget-content .ui-state-default {
     border-radius: 10px;
-    outline: none;
     margin-top: 2px;
 }
 #slider-range-container {
@@ -864,7 +895,6 @@ body#homepage #slider-range-container {
     width: 0.55em !important;
     height: 0.6em !important;
     background-color: rgb(28, 117, 192) !important;
-    outline: none !important;
     cursor: grab !important;
     transition: 0.5s !important;
     border: 1px solid rgba(0, 0, 0, 0) !important;
@@ -944,7 +974,7 @@ section.form-container input[type="text"], section.form-container select {
     max-width: -webkit-fill-available;
     transition: 0.5s;
     border-radius: 5px;
-    border: 1px solid rgb(204, 204, 204);
+    border: 1px solid rgb(142, 142, 142);
     font-size: 14px;
 }
 section.form-container select {
@@ -961,7 +991,7 @@ section.form-container select option {
 }
 section.form-container input[type="text"]:focus, section.form-container select:focus {
     transition: 0.5s;
-    border: 1px solid rgb(204, 204, 204);
+    border: 1px solid rgb(142, 142, 142);
 }
 section.form-container small {
     margin-bottom: 30px;
@@ -1004,9 +1034,8 @@ form#search-form input#submit-search-input {
     padding-right: 13px;
     border-width: 1px medium 1px 1px;
     border-style: solid none solid solid;
-    border-color: rgb(184, 184, 184) currentcolor rgb(184, 184, 184) rgb(184, 184, 184);
+    border-color: rgb(148, 148, 148) currentcolor rgb(148, 148, 148) rgb(148, 148, 148);
     border-image: none;
-    outline: none;
     font-size: 1.1em;
     border-radius: 5px;
     box-shadow: rgba(0, 0, 0, 0) 0px 4px 5px -2px;
@@ -1235,7 +1264,7 @@ section#home-content h3, section#body-content h3 {
         height: 45px;
         display: flex;
         flex-direction: row;
-        border: 1px solid rgb(184, 184, 184);
+        border: 1px solid rgb(148, 148, 148);
         border-radius: 5px;
     }
     form#search-form input#submit-search-input {
@@ -1270,7 +1299,6 @@ section#home-content h3, section#body-content h3 {
         width: 0.75em !important;
         height: 0.84em !important;
         background-color: rgb(28, 117, 192) !important;
-        outline: none !important;
         cursor: grab !important;
         transition: 0.5s !important;
         border: 1px solid rgba(0, 0, 0, 0) !important;

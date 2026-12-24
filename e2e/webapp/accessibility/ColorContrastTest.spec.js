@@ -3,6 +3,7 @@
 const { test, expect } = require('../../fixtures');
 const { default: AxeBuilder } = require('@axe-core/playwright');
 const { AUDITED_PAGES, openAuditedPage } = require('../../audited-pages');
+const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../contrast');
 
 // WCAG 2.1 AA colour contrast (axe rule `color-contrast`, SC 1.4.3), checked in
 // a real browser. The jest-axe suite (src/__tests__/accessibility.test.js) runs
@@ -12,6 +13,24 @@ const { AUDITED_PAGES, openAuditedPage } = require('../../audited-pages');
 // Result pages are audited after their results are fetched and rendered client
 // side, so the colours of the actual result cards are checked, not just the
 // page shell. The pages are listed in e2e/audited-pages.js.
+//
+// axe leaves a node `incomplete` when it can't tell what is drawn behind its text: a
+// background image, or another element over the text (such as the link that covers a
+// page result's card). This spec decides those nodes itself, from the colours drawn at
+// the middle of the node (e2e/contrast.js), and fails on any it can't decide.
+
+// Background images, by the colour drawn behind text: the date slider's boxes are
+// calendar.svg, filled with one blue; the search field's magnifier.svg is an icon at its
+// left end, beside the text, over the field's own background colour.
+const IMAGES = { 'calendar.svg': '#1c73ba', 'magnifier.svg': null };
+
+// Nodes no colour can be computed for, and why.
+const UNDECIDABLE = [
+    {
+        selector: '.card-text, .card-text *',
+        reason: 'the homepage cards\' text is drawn on their pictures, light images chosen for it (docs/themes.md: `--aru-color-card-text`)',
+    },
+];
 
 // One line per failing node: selector, colours and ratio, as reported by axe.
 function describeViolations(violations) {
@@ -19,6 +38,54 @@ function describeViolations(violations) {
         const data = node.any[0]?.data ?? {};
         return `${node.target.join(' ')} — ${data.fgColor} on ${data.bgColor} = ${data.contrastRatio}:1 (needs ${data.expectedContrastRatio})`;
     }));
+}
+
+/**
+ * Runs in the page. A node's text colour and size and the middle of its box, or
+ * { undecidable } with the reason it can't be measured.
+ */
+function textOf({ selector, undecidable }) {
+    const element = document.querySelector(selector);
+    const listed = undecidable.find((entry) => element.matches(entry.selector));
+    if (listed) {
+        return { undecidable: listed.reason };
+    }
+    const style = getComputedStyle(element);
+    const fontSize = Number.parseFloat(style.fontSize);
+    const { left, top, width, height } = element.getBoundingClientRect();
+    return {
+        colour: style.color,
+        large: fontSize >= 24 || (fontSize >= 18.66 && Number(style.fontWeight) >= 700),
+        point: { x: left + width / 2, y: top + height / 2 },
+    };
+}
+
+// One line per `incomplete` node this spec finds below AA, or can't decide.
+async function describeIncomplete(page, incomplete) {
+    const lines = [];
+    for (const node of incomplete.flatMap((result) => result.nodes)) {
+        const name = node.target.join(' ');
+        if (node.target.length > 1) {
+            lines.push(`${name} — in a frame, can't be decided`);
+            continue;
+        }
+        const text = await page.evaluate(textOf, { selector: node.target[0], undecidable: UNDECIDABLE });
+        if (text.undecidable) {
+            continue;
+        }
+        const behind = backdrop(await page.evaluate(layersAt, text.point), IMAGES);
+        if (!behind) {
+            lines.push(`${name} — over a background image, can't be decided`);
+            continue;
+        }
+        const colour = parseColour(text.colour);
+        const ratio = contrastRatio(colour, behind);
+        const needed = text.large ? 3 : 4.5;
+        if (ratio < needed) {
+            lines.push(`${name} — ${hex(colour)} on ${hex(behind)} = ${ratio.toFixed(2)}:1 (needs ${needed}:1)`);
+        }
+    }
+    return lines;
 }
 
 for (const audited of AUDITED_PAGES) {
@@ -30,5 +97,6 @@ for (const audited of AUDITED_PAGES) {
             .analyze();
 
         expect(describeViolations(results.violations)).toEqual([]);
+        expect(await describeIncomplete(page, results.incomplete)).toEqual([]);
     });
 }

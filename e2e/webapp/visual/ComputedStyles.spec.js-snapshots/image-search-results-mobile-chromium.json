@@ -153,16 +153,16 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > section.header-content-container > section#search-tools > form#search-form > span.search-input-button": {
-  "border-top-color": "rgb(184, 184, 184)",
+  "border-top-color": "rgb(148, 148, 148)",
   "border-top-style": "solid",
   "border-top-width": "1px",
-  "border-right-color": "rgb(184, 184, 184)",
+  "border-right-color": "rgb(148, 148, 148)",
   "border-right-style": "solid",
   "border-right-width": "1px",
-  "border-bottom-color": "rgb(184, 184, 184)",
+  "border-bottom-color": "rgb(148, 148, 148)",
   "border-bottom-style": "solid",
   "border-bottom-width": "1px",
-  "border-left-color": "rgb(184, 184, 184)",
+  "border-left-color": "rgb(148, 148, 148)",
   "border-left-style": "solid",
   "border-left-width": "1px",
   "border-top-left-radius": "5px",
@@ -184,6 +184,9 @@
   "border-top-right-radius": "5px",
   "border-bottom-right-radius": "5px",
   "border-bottom-left-radius": "5px",
+  "outline-color": "rgb(28, 117, 192)",
+  "outline-style": "solid",
+  "outline-width": "2px",
   "box-shadow": "rgba(0, 0, 0, 0) 0px 4px 5px -2px",
   "font-family": "Arial",
   "font-size": "17.6px",
@@ -652,7 +655,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-1.image-card:nth-of-type(1) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -672,7 +675,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-1.image-card:nth-of-type(1) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -720,7 +723,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-2.image-card:nth-of-type(2) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -740,7 +743,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-2.image-card:nth-of-type(2) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -788,7 +791,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-3.image-card:nth-of-type(3) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -808,7 +811,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-3.image-card:nth-of-type(3) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -856,7 +859,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-4.image-card:nth-of-type(4) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -876,7 +879,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-4.image-card:nth-of-type(4) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -924,7 +927,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-5.image-card:nth-of-type(5) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -944,7 +947,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-5.image-card:nth-of-type(5) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -992,7 +995,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-6.image-card:nth-of-type(6) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1012,7 +1015,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-6.image-card:nth-of-type(6) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1060,7 +1063,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-7.image-card:nth-of-type(7) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1080,7 +1083,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-7.image-card:nth-of-type(7) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1128,7 +1131,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-8.image-card:nth-of-type(8) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1148,7 +1151,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-8.image-card:nth-of-type(8) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1196,7 +1199,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-9.image-card:nth-of-type(9) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1216,7 +1219,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-9.image-card:nth-of-type(9) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1264,7 +1267,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-10.image-card:nth-of-type(10) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1284,7 +1287,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-10.image-card:nth-of-type(10) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1332,7 +1335,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-11.image-card:nth-of-type(11) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1352,7 +1355,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-11.image-card:nth-of-type(11) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1400,7 +1403,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-12.image-card:nth-of-type(12) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1420,7 +1423,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-12.image-card:nth-of-type(12) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1468,7 +1471,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-13.image-card:nth-of-type(13) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1488,7 +1491,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-13.image-card:nth-of-type(13) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1536,7 +1539,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-14.image-card:nth-of-type(14) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1556,7 +1559,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-14.image-card:nth-of-type(14) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1604,7 +1607,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-15.image-card:nth-of-type(15) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1624,7 +1627,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-15.image-card:nth-of-type(15) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1672,7 +1675,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-16.image-card:nth-of-type(16) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1692,7 +1695,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-16.image-card:nth-of-type(16) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1740,7 +1743,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-17.image-card:nth-of-type(17) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1760,7 +1763,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-17.image-card:nth-of-type(17) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1808,7 +1811,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-18.image-card:nth-of-type(18) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1828,7 +1831,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-18.image-card:nth-of-type(18) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1876,7 +1879,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-19.image-card:nth-of-type(19) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1896,7 +1899,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-19.image-card:nth-of-type(19) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1944,7 +1947,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-20.image-card:nth-of-type(20) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -1964,7 +1967,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-20.image-card:nth-of-type(20) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -2012,7 +2015,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-21.image-card:nth-of-type(21) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -2032,7 +2035,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-21.image-card:nth-of-type(21) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -2080,7 +2083,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-22.image-card:nth-of-type(22) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -2100,7 +2103,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-22.image-card:nth-of-type(22) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -2148,7 +2151,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-23.image-card:nth-of-type(23) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -2168,7 +2171,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-23.image-card:nth-of-type(23) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -2216,7 +2219,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-24.image-card:nth-of-type(24) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -2236,7 +2239,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-24.image-card:nth-of-type(24) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -2284,7 +2287,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-25.image-card:nth-of-type(25) > ul > li:nth-of-type(2) > a.results-image": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",
@@ -2304,7 +2307,7 @@
   "display": "flex"
  },
  "html > body#images-search-results.images-search-results-cl > main#main-content > section#images-results.images-results-cl > ul#image-cards-container > li#image-card-25.image-card:nth-of-type(25) > ul > li:nth-of-type(4) > a.results-url": {
-  "color": "rgb(0, 125, 125)",
+  "color": "rgb(0, 120, 120)",
   "font-size": "11.115px",
   "line-height": "11.115px",
   "padding-top": "10px",

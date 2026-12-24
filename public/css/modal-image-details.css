@@ -281,6 +281,19 @@ button.image-navigation-button {
     border: none;
 }
 
+/* The description scrolls, and some browsers stop on it with Tab: its outline is drawn
+   inside it, where the modal doesn't cut it. */
+section.image-details-description:focus-visible {
+    outline-offset: -2px;
+}
+
+/* The arrows are drawn on the overlay, beside the modal: their outline is drawn inside
+   them, on the overlay too. */
+button.image-navigation-button:focus-visible {
+    outline-color: var(--aru-color-header-focus);
+    outline-offset: -4px;
+}
+
 button.image-navigation-button span {
     font-size: 2em;
     color: var(--aru-color-overlay-icon);

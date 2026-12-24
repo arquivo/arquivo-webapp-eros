@@ -29,7 +29,7 @@ body#pages-advanced-search label, body#images-advanced-search label {
     width: auto;
 }
 section.form-container small a {
-    color: rgb(28, 117, 192);
+    color: rgb(28, 115, 189);
     text-decoration: underline;
 }
 section.form-container small a:hover, section.form-container small a:focus {

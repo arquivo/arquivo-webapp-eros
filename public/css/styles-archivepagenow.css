@@ -157,7 +157,7 @@ section#archivepagenow-modal h3 {
 section#archivepagenow-modal h4 {
     font-size: 13.5px;
     padding-bottom: 18px;
-    border-bottom: 1px solid var(--aru-color-border);
+    border-bottom: 1px solid var(--aru-color-line);
     margin-bottom: 18px;
 }
 

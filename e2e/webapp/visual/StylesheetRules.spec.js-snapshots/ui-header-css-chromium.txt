@@ -82,6 +82,9 @@
     left: 50%;
     transform: translateX(-50%);
 }
+.aru-root .aru-logo:focus-visible {
+    outline-offset: -2px;
+}
 .aru-logo img {
     width: 200px;
     max-width: 100%;
@@ -205,6 +208,12 @@
     border: 0px;
     background: rgb(255, 255, 255);
     color: rgb(3, 63, 114);
+}
+.aru-root .aru-menu li a:focus-visible, .aru-root .aru-menu li button:focus-visible {
+    outline-offset: -4px;
+}
+.aru-root .aru-menu li a:hover:focus-visible, .aru-root .aru-menu li button:hover:focus-visible {
+    outline-color: rgb(3, 63, 114);
 }
 .aru-toast {
     position: fixed;
