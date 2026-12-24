@@ -610,8 +610,8 @@ on the date box's colour (`e2e/contrast.js` reads it from the box's `::before`),
 only the homepage cards' text, on their pictures, is left out. It also measures the
 placeholders of the empty fields, which axe doesn't check, except WebKit's own grey in
 Default (2.35:1 on white), which Default keeps. What opens over the pages
-(`e2e/opened.js`: the date pickers, the main menu, the image details and a replay UI
-dialog) is audited open, within itself; the date picker's disabled days are exempt. The
+(`e2e/opened.js`: the date pickers, the main menu, the image details, and the replay
+UI's main menu and dialogs) is audited open, within itself; the date picker's disabled days are exempt. The
 spec doesn't see hover, pressed, visited or focus states, or the no-results message, so
 the ratios of those pairs are computed for each theme.
 
@@ -622,13 +622,12 @@ changes a background, or a personalised theme, recomputes them and keeps a margi
 
 Both specs below run every page in every theme, chosen as a visitor would before the
 page loads (the `theme` option of `e2e/fixtures.js`), except `system`, which shows one
-of the others. The replay page shows Default until the replay UI follows the chosen theme
-([#257](https://github.com/arquivo/arquivo-webapp-eros/issues/257)).
+of the others.
 
 `e2e/webapp/accessibility/FocusVisibleTest.spec.js` presses Tab through the audited
 pages, the 404 page and the URL search table, and through the date picker (also on a
 month with today), the main menu (also the replay UI's, with Aparência expanded), the
-image details and a replay UI dialog. At every
+image details and the replay UI's dialogs. At every
 Tab stop, as it is and with the pointer over it, the outline must have 3:1 against
 what is drawn along at least three quarters of it (it may cross a thin line, such as
 the date slider's range), and no part of it may be cut off by an ancestor that clips its

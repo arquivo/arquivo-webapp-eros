@@ -5,9 +5,8 @@ const { test, expect } = require('../../fixtures');
 // Archived pages are never themed (docs/themes.md, "Archived pages"): under the dark
 // theme, the iframe that shows one keeps the color-scheme and the light canvas it has in
 // Default, and the page in it looks exactly as it does in Default. Checked on the pages with such an
-// iframe: ArchivePageNow's recording page and the complete page tool, which follow the
-// chosen theme, and the replay page, given the dark theme here as it doesn't choose one
-// itself.
+// iframe, which follow the chosen theme: ArchivePageNow's recording page, the complete
+// page tool and the replay page.
 
 const ARCHIVED = {
     // Sets no colours, as many archived pages don't: it shows the iframe's canvas.
@@ -22,7 +21,7 @@ const ARCHIVED = {
 const PAGES = [
     { name: 'ArchivePageNow recording', path: '/services/archivepagenow/save?url=http://www.fccn.pt/' },
     { name: 'complete page', path: '/services/complete-page?url=http://www.fccn.pt/&timestamp=20150615120000' },
-    { name: 'replay', path: '/wayback/20150615120000/http://www.fccn.pt/', setTheme: true },
+    { name: 'replay', path: '/wayback/20150615120000/http://www.fccn.pt/' },
 ];
 
 const WHITE = 'rgb(255, 255, 255)';
@@ -40,13 +39,10 @@ const below = ({ x, y, width, height }, top) => ({ x: x + 1, y: y + top, width: 
  * shows: its colour scheme and background, the archived page's colours, and a
  * screenshot of it.
  */
-async function openArchived(page, { path, setTheme }, theme) {
+async function openArchived(page, { path }, theme) {
     await page.goto('/no-such-page');
     await page.evaluate(([key, id]) => localStorage.setItem(key, id), [THEME_KEY, theme]);
     await page.goto(path);
-    if (setTheme) {
-        await page.evaluate((id) => { document.documentElement.dataset.theme = id; }, theme);
-    }
     const iframe = page.locator('#replay_iframe');
     const frame = page.frameLocator('#replay_iframe');
     await frame.locator('h1').waitFor();

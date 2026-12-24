@@ -196,7 +196,7 @@ async function tabThrough(page, within = null) {
 }
 
 // Every theme, chosen as a visitor would before the page loads; "system" shows one of
-// the others. The replay page shows Default in every theme.
+// the others.
 for (const theme of THEME_IDS.filter((id) => id !== 'system')) {
     test.describe(`the ${theme} theme`, () => {
         test.use({ theme });

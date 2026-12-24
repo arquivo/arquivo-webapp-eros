@@ -1,9 +1,9 @@
 'use strict';
 
 // What opens over the audited pages (e2e/audited-pages.js): the date pickers, the main
-// menu, the image details and a replay UI dialog, which the accessibility specs
-// (e2e/webapp/accessibility) check in every theme. Only what is `within` is checked:
-// its colours, and its own Tab stops. `open({ page, replayUi })` opens it, and
+// menu, the image details, and the replay UI's main menu and dialogs, which the
+// accessibility specs (e2e/webapp/accessibility) check in every theme. Only what is
+// `within` is checked: its colours, and its own Tab stops. `open({ page, replayUi })` opens it, and
 // `desktopOnly` marks what mobile projects open as a touch widget instead.
 
 const { AUDITED_PAGES, SNAPSHOT_PAGES, openAuditedPage } = require('./audited-pages');
@@ -118,6 +118,31 @@ const OPENED = [
             await replayUi.goto(audited('replay').path);
             await replayUi.openOptions();
             await replayUi.option('Search on site').click();
+        },
+    },
+    {
+        name: 'the technical details dialog of the replay page',
+        within: 'dialog[open]',
+        open: async ({ replayUi }) => {
+            await replayUi.goto(audited('replay').path);
+            // By keyboard, as the Tab walk goes on: the dialog focuses its first button.
+            await replayUi.optionsButton.focus();
+            await replayUi.page.keyboard.press('Enter');
+            await replayUi.option('Technical details').focus();
+            await replayUi.page.keyboard.press('Enter');
+            await replayUi.page.locator('dialog[open]:not([aria-busy]) .technical-details-row').first().waitFor();
+        },
+    },
+    {
+        name: 'the screenshot dialog of the replay page',
+        within: 'dialog[open]',
+        open: async ({ replayUi }) => {
+            await replayUi.goto(audited('replay').path);
+            // By keyboard, as the Tab walk goes on: the dialog focuses its first button.
+            await replayUi.optionsButton.focus();
+            await replayUi.page.keyboard.press('Enter');
+            await replayUi.option('Screenshot').focus();
+            await replayUi.page.keyboard.press('Enter');
         },
     },
 ];
