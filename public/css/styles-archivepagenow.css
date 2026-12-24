@@ -43,7 +43,7 @@ body#archivepagenow small#archivepagenow-example {
     font-size: 12px;
     font-style: normal;
     line-height: 1.4em;
-    color: #767676; /* WCAG AA 4.5:1 on white */
+    color: var(--aru-color-example-text);
 }
 
 body#archivepagenow p#save-page-url-message-error {
@@ -52,7 +52,7 @@ body#archivepagenow p#save-page-url-message-error {
     font-size: 12px;
     font-style: normal;
     line-height: 1.4em;
-    color: red;
+    color: var(--aru-color-danger);
 }
 
 /* Hides "Copy link" when in ArchivePageNow mode */
@@ -63,7 +63,7 @@ section#archivepagenow-description {
 }
 
 section#archivepagenow-description a {
-    color: #1c75c0;
+    color: var(--aru-color-link);
 }
 
 section#archivepagenow-description p {
@@ -74,7 +74,7 @@ section#archivepagenow-description p {
 
 .archivepagenow-notice {
     max-width: 900px;
-    font-family: 'Roboto', sans-serif;
+    font-family: var(--aru-font-family-card);
 }
 
 .archivepagenow-notice p {
@@ -88,7 +88,7 @@ section#archivepagenow-description p {
 }
 
 .archivepagenow-notice a.learn-more {
-    color: #1c75c0;
+    color: var(--aru-color-link);
 }
 
 body#archivepagenow li#menu-copy-link {
@@ -157,21 +157,21 @@ section#archivepagenow-modal h3 {
 section#archivepagenow-modal h4 {
     font-size: 13.5px;
     padding-bottom: 18px;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--aru-color-border);
     margin-bottom: 18px;
 }
 
 section#archivepagenow-modal #recording-url {
-    color: #1c75c0;
+    color: var(--aru-color-link);
     cursor: pointer;
 }
 
 section#archivepagenow-modal #recording-url:hover {
-    color: black;
+    color: var(--aru-color-text);
 }
 
 section#archivepagenow-modal #recording-url:active {
-    color: hsl(207deg 75% 72%);
+    color: var(--aru-color-link-pressed);
 }
 
 /* English version advanced search button width */
@@ -247,7 +247,7 @@ section#archivepagenow-modal form button#copyUrl span {
 
 #archivepagenow-content .title-wrapper,
 #archivepagenow-landing #modal .title-wrapper {
-    color: #002849;
+    color: var(--aru-color-tool-title);
     margin-top: 0px;
 }
 #archivepagenow-landing #modal .title-wrapper {

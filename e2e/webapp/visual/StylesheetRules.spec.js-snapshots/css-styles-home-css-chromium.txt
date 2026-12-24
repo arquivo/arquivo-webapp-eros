@@ -125,13 +125,6 @@ figure {
     margin: 0px;
     padding: 0px;
 }
-article h3 {
-    padding: 13px 14px;
-    font-size: 1.05em;
-    font-weight: normal;
-    color: rgb(0, 0, 0) !important;
-    line-height: 0.9em !important;
-}
 @media (min-width: 0px) and (max-width: 767px) {
     article {
         width: 100%;

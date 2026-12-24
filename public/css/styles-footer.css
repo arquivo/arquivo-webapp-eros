@@ -1,4 +1,4 @@
-/* "hidden" white rectangle with both left and right bottom corners curved, above footer */
+/* "hidden" rectangle in the page background colour with both left and right bottom corners curved, above footer */
 
 footer .background-bottom-curve {
     position: relative;
@@ -7,7 +7,7 @@ footer .background-bottom-curve {
     margin: 0;
     width: 100%;
     height: 12px;
-    background-color: white;
+    background-color: var(--aru-color-background);
     border-bottom-left-radius: 1px;
     border-bottom-right-radius: 1px;
 }
@@ -15,9 +15,8 @@ footer .background-bottom-curve {
 /* Footer * ******************************************************/
 
 footer {
-    /*background-color:/* To use on future milestone: #e5e5e5*/
-    background-color: #033f72;
-    color: #444;
+    background-color: var(--aru-color-footer-bg);
+    color: var(--aru-color-footer-text);
     margin: 0px 0 0 0;
     padding: 50px 0 0 0;
 }
@@ -28,21 +27,18 @@ footer ul {
 }
 
 footer a {
-    color: #ffffffc4;
-    /*To use in future releases: #444 */
+    color: var(--aru-color-footer-link);
     font-size: 0.75em;
     text-decoration: none;
 }
 
 footer a:hover {
-    color: white;
-    /*To use in future releases: rgb(0, 0, 0)#444 */
+    color: var(--aru-color-footer-link-hover);
     background-color: transparent;
 }
 
 footer a:active {
-    color: white;
-    /*To use in future releases: rgb(0, 0, 0)#000 */
+    color: var(--aru-color-footer-link-hover);
 }
 
 footer section {
@@ -75,7 +71,7 @@ footer section section h4 {
     padding-bottom: 14px;
     font-size: 0.95em;
     font-weight: bold;
-    color: #ffffffeb;
+    color: var(--aru-color-footer-heading);
 }
 
 /* Hidden visually but still announced by screen readers */
@@ -95,7 +91,7 @@ footer section#institutional {
     max-width: 100%;
     margin: 50px auto 0 auto;
     padding: 40px 0;
-    background: #f0f0f0;
+    background: var(--aru-color-surface-muted);
     text-align: center;
 }
 
@@ -113,7 +109,7 @@ footer section#institutional p {
     max-width: 960px;
     margin: 0 auto;
     padding: 25px 0 0 0;
-    color: black;
+    color: var(--aru-color-text);
     font-size: x-small;
 }
 

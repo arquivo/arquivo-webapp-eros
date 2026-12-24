@@ -75,7 +75,11 @@ knows which colours have to change with it (a background itself is in brackets):
   are translucent whites, which only work on a dark colour;
 - **accent**: the accent colour (`--aru-color-accent`), such as the buttons and the
   boxes of the date slider;
-- **any**: overlays, shadows, fonts and radii, which work under any theme as they are.
+- **any**: overlays, shadows, fonts and radii, which work under any theme as they are;
+- **overlay**: the overlay behind the menus, dialogs and modals (`--aru-color-overlay`),
+  dark in every theme;
+- **card images**: the images of the homepage cards, the same light pictures in every
+  theme.
 
 A token name in the column is the one background the colour sits on.
 
@@ -145,7 +149,7 @@ the other tokens follow them).
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-danger` | `#f00` | light | Errors (ArchivePageNow), the recording indicator of the tool pages |
+| `--aru-color-danger` | `#f00` | light | Errors (ArchivePageNow) |
 | `--aru-color-notice-text` | `#d05289` | light | The no-results message |
 | `--aru-color-notice-bg` | `#fbf2f2` | light | The no-results message |
 | `--aru-color-success-bg` | `#f2fbf6` | light | The search suggestion message |
@@ -162,6 +166,8 @@ the other tokens follow them).
 | `--aru-color-shadow-card` | `rgb(0 0 0 / 20%)` | any | An image card on hover |
 | `--aru-color-shadow-image` | `rgb(0 0 0 / 60%)` | any | An image result on hover |
 | `--aru-color-shadow-modal` | `#000` | any | Around the modals |
+| `--aru-color-overlay-icon` | `#ccc` | overlay | The arrows beside the image details modal, on the overlay |
+| `--aru-color-overlay-icon-hover` | `#fff` | overlay | Those arrows on hover |
 
 ### Site header, menus and replay UI
 
@@ -182,7 +188,7 @@ the other tokens follow them).
 | Token | Default | On | For |
 |---|---|---|---|
 | `--aru-color-footer-bg` | `var(--aru-color-header-bg)` | (dark) | The footer |
-| `--aru-color-footer-text` | `#444` | dark | The footer's text |
+| `--aru-color-footer-text` | `#444` | dark | The footer's text that isn't a link or a heading: only its visually hidden headings |
 | `--aru-color-footer-heading` | `#ffffffeb` | dark | The footer's headings |
 | `--aru-color-footer-link` | `#ffffffc4` | dark | The footer's links |
 | `--aru-color-footer-link-hover` | `var(--aru-color-header-text)` | dark | The footer's links on hover and pressed |
@@ -211,14 +217,11 @@ the other tokens follow them).
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-result-title` | `#1a0dab` | light | Page result titles and dates |
+| `--aru-color-result-title` | `#1a0dab` | light | Page result titles |
 | `--aru-color-result-url` | `#009688` | light | Page result URLs |
-| `--aru-color-result-text` | `#4d5156` | light | Page result snippets, the text of the result pages' navigation |
+| `--aru-color-result-text` | `#4d5156` | light | Page result snippets and dates, the text of the result pages' navigation |
 | `--aru-color-result-count` | `#535353` | light | The estimated results |
 | `--aru-color-image-link` | `#007d7d` | light | Links of the image results |
-| `--aru-color-image-button-bg` | `#009687d0` | any | The buttons on an image result |
-| `--aru-color-image-button-bg-card-hover` | `#009687c5` | any | The buttons, when the image card is on hover |
-| `--aru-color-image-button-bg-hover` | `#026157c0` | any | A button on hover |
 | `--aru-color-image-details-label` | `gray` | light | Labels of the image technical details |
 | `--aru-color-image-details-value` | `#646464` | light | Values of the image technical details |
 | `--aru-color-image-details-caption` | `#777` | light | Secondary text of the image details |
@@ -248,6 +251,8 @@ the other tokens follow them).
 | `--aru-color-status-bg` | `#04252f` | dark | The status in the bar of the tool pages |
 | `--aru-color-status-text` | `bisque` | dark | Its text |
 | `--aru-color-pulse` | `rgba(255, 255, 255, 0.5)` | dark | The start of the recording indicator's pulse |
+| `--aru-color-card-text` | `#000` | card images | Homepage card text, on the card images |
+| `--aru-color-status-alert` | `#f00` | dark | The recording indicator and the alternating status text, on the status |
 
 ### Corner radii
 
@@ -277,6 +282,13 @@ Spacing, sizes, font sizes and layout are not tokens: every theme keeps them.
   `public/vendor/`, which `styles.css` overrides where the pages show their colours;
   the fallback header of `views/pages/replay.ejs`, shown only when `replay-ui.css`, and
   so the tokens, can't be loaded; and archived content.
+- Nor are these values, which no theme changes: a radius of `0` or `50%` (a circle), the
+  1px corners of the strip above the footer, fully transparent colours (`rgba(…, 0)`,
+  the start and end of shadows and of the recording pulse), `currentColor` and
+  `inherit`. The `#e8e8e8` of the image results' navigation (`border-top: 0px solid`
+  in `styles-search-results.css`) also stays as written: the rule removes the 1px
+  border of `section.navigation-tools` on that page, its colour is never drawn, and
+  the computed-style snapshot records it.
 
 ## Contrast
 
@@ -288,7 +300,8 @@ Every theme meets WCAG 2.1 AA:
 | Large text (24px, or 18.66px bold) | 3:1 | SC 1.4.3 |
 | Boundaries of UI components, graphical objects and focus indicators | 3:1 | SC 1.4.11 |
 
-These are the pairs a theme checks, in every state:
+A theme checks every text, icon and border token against what its On column says it
+sits on, in every state. These are the main pairs:
 
 - text, muted text and links on the background and the surfaces;
 - visited links on the background;
@@ -312,7 +325,15 @@ These are the pairs a theme checks, in every state:
   `--aru-color-menu-hover-bg`), and a pressed year (`--aru-color-on-accent` on
   `--aru-color-accent-strong`);
 - result titles, URLs and text, image links, the replay dialogs' text and the status
-  of the tool pages.
+  of the tool pages;
+- three that sit on something other than a theme's background: the homepage card text
+  on the card images (`--aru-color-card-text`), the overlay icons on the overlay
+  (`--aru-color-overlay-icon`, `-hover`), and the status text, alert and pulse on the
+  status (`--aru-color-status-text`, `--aru-color-status-alert`, `--aru-color-pulse`
+  and the pulse's ring on `--aru-color-status-bg`).
+
+`--aru-color-footer-text` is used only by the footer's visually hidden headings, so it
+has no pair to check.
 
 `e2e/webapp/accessibility/ColorContrastTest.spec.js` runs axe on the audited pages as
 they load. It doesn't see hover, pressed, visited or focus states, open menus, modals,
