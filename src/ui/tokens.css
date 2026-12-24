@@ -86,7 +86,6 @@
   --aru-color-footer-heading: #ffffffeb;
   --aru-color-footer-link: #ffffffc4;
   --aru-color-footer-link-hover: var(--aru-color-header-text);
-  --aru-color-logo-plate: transparent;
 
   /* Search fields and the date slider */
   --aru-font-family-field: Arial, sans-serif;
@@ -145,7 +144,6 @@
   --aru-radius-preloader-dot: 10px;
   --aru-radius-slider-handle-dragged: 20px;
   --aru-radius-pill: 50px;
-  --aru-radius-logo-plate: 0;
 }
 
 /* Escuro, the dark theme: a deep blue-grey page with off-white text, and the Arquivo.pt
@@ -210,10 +208,6 @@
   --aru-color-menu-hover-bg: #dcebf8;
   --aru-color-dialog-text: #dde3e9;
   --aru-color-dialog-input-border: #8794a1;
-
-  /* Footer: the AI² logo, drawn for a light background, on a light plate */
-  --aru-color-logo-plate: #e2e7ec;
-  --aru-radius-logo-plate: 5px;
 
   /* Search fields and the date slider */
   --aru-color-date-box: var(--aru-color-accent);

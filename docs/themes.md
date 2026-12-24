@@ -319,7 +319,6 @@ personalised theme edits them and how the other tokens follow.)
 | `--aru-color-footer-heading` | `#ffffffeb` | dark | The footer's headings |
 | `--aru-color-footer-link` | `#ffffffc4` | dark | The footer's links |
 | `--aru-color-footer-link-hover` | `var(--aru-color-header-text)` | dark | The footer's links on hover and pressed |
-| `--aru-color-logo-plate` | `transparent` | (light) | A plate around the AI² logo of the footer's institutional strip, drawn for a light background: none in Default, light where the strip is dark |
 
 ### Search fields and the date slider
 
@@ -396,7 +395,6 @@ personalised theme edits them and how the other tokens follow.)
 | `--aru-radius-preloader-dot` | `10px` | any | The preloader's dots |
 | `--aru-radius-slider-handle-dragged` | `20px` | any | The slider handle while dragged |
 | `--aru-radius-pill` | `50px` | any | The status in the bar of the tool pages |
-| `--aru-radius-logo-plate` | `0` | any | The corners of the AI² logo's plate: none in Default, where rounding the logo's corners would redraw its edges |
 
 ## Escuro, the dark theme
 
@@ -414,9 +412,9 @@ darker. Its values are the `:root[data-theme="dark"]` block of `tokens.css`, wit
   identity, distinct from the page in hue. Only a hovered menu entry or version is
   softer, `--aru-color-menu-hover-bg` `#dcebf8` instead of white, the brightest flash
   on a dark page.
-- **Contrast:** every text pair of the theme is at least 6.7:1 (placeholders 6.86:1),
-  input borders 3.67:1 on the surface and the focus outline 9.8:1. The status alert, a dark-group token,
-  keeps Default's 4.51:1.
+- **Contrast:** every text pair of the theme is at least 6.7:1 (placeholders
+  6.86:1), input borders 3.67:1 on the surface and the focus outline 9.8:1. The status
+  alert, a dark-group token, keeps Default's 4.51:1.
 
 What it changes besides the tokens, all in `public/css` unless noted:
 
@@ -425,11 +423,11 @@ What it changes besides the tokens, all in `public/css` unless noted:
 | The page's canvas | `--aru-color-background`, in every theme (`styles.css`) |
 | Text fields | A rule of no specificity gives text inputs and text areas `--aru-color-background` and `--aru-color-text` in every theme, the browser's own white and black in Default; under a dark `color-scheme` the browser draws them grey |
 | Selects | The same colours, in the dark theme only: Default keeps the browser's own select (a light grey in Chromium once a border is set, which no single value gives in every browser) |
-| Placeholders | `--aru-color-text-muted`, in the dark theme only: the browser's grey reads on Default's white fields (4.61:1), not on the dark ones (3.81:1). Default keeps each browser's own placeholder |
+| Placeholders | `--aru-color-text-muted`, in the dark theme only: Chromium's grey (`#757575`) reads on Default's white fields (4.61:1), not on the dark ones (3.81:1); Firefox's and WebKit's already read on them. Default keeps each browser's own placeholder |
 | The selected date picker day | A 2px ring inside it, in its text colour, in the dark theme only: its lighter blue is close to the other days' |
 | The search field's magnifier | `magnifier.svg` is drawn in black: from 768px up, where the field shows it, the dark theme shows `magnifier-mobile.svg`, the same icon in white |
 | The date slider's boxes | `calendar.svg` used as a mask on a `::before`, filled with `--aru-color-date-box`, in every theme |
-| The AI² logo of the footer | Drawn for a light background, with no white version: the dark theme draws a light plate around it (`--aru-color-logo-plate`, `--aru-radius-logo-plate`), with a shadow, so the logo keeps its size and place. In forced colours, which paint the strip in the system's background, the plate is white in every theme |
+| The AI² logo of the footer | `ai2-logo.svg` has a navy wordmark, for a light background: the dark theme shows AI²'s own version for a dark one, `ai2-logo-white.svg` (white, with the same teal and green squares), from the `footer.institutional.ai2-logo.src-white` translation. It is a second `<img>`, `hidden` in the markup so that every other theme and print show only the first. In forced colours, which paint the strip in the system's background, every theme shows `ai2-logo.svg` on a white plate |
 | The 404 page's logo | `logoFace.png` has dark text: the dark theme shows `arquivo-logo-white.svg` instead, at the same 400px width. It is a second `<img>`, `hidden` in the markup so that every other theme and print show only the first. There is no white version of `logoFace.png`'s lockup: the white one is the wordmark without the symbol |
 | The homepage cards | The pictures are drawn for dark text and stay. `--aru-color-card-image-bg`, behind each, keeps the text readable while a picture loads or if it fails to |
 | Vendor colours | AnyPicker sets white backgrounds, black rows, grey lines and a white fade, and jquery.modal a white `div.modal`: each takes the token whose Default is the vendor's value (`--aru-color-datepicker-bg`, `--aru-color-text`, `--aru-color-datepicker-border`, `--aru-color-datepicker-fade`; `--aru-color-background` for the modal), in every theme. Disabled AnyPicker rows keep the vendor's grey, which reads on either background. jQuery UI's own colours never show: `styles.css` sets, with tokens, those of every part of the date picker and the slider that is drawn |
@@ -454,18 +452,21 @@ Canvas` too, a white canvas:
 }
 ```
 
-The homepage's videos follow the same rule: under the dark `color-scheme` Chromium paints
-an embedded page that sets no scheme on an opaque white canvas, a white rectangle until
-the video player paints.
+The homepage's videos follow the same rule: under the dark `color-scheme` Chromium
+paints an embedded page that sets no scheme on an opaque white canvas, a white rectangle
+until the video player paints. In turn, an embedded page that paints no background
+shows the page around it, dark under the dark theme: an embed added to the site needs a
+background of its own, as the replay iframe has.
 
 - An archived page that paints no background shows the iframe's canvas. Under the
   page's dark `color-scheme` that canvas would be dark, behind the page's default black
   text: `Canvas` under `normal` keeps it white, as in Default.
-- An archived page that supports a dark scheme (`<meta name="color-scheme" content="light
-  dark">`, `prefers-color-scheme` rules) follows the visitor's system setting, never the
-  theme. Under `normal`, as in Default, Chromium and Firefox give it the system setting;
-  an iframe with `color-scheme: light` would make Firefox and WebKit always prefer light,
-  and one that inherits `dark` would make Firefox always prefer dark.
+- An archived page that supports a dark scheme
+  (`<meta name="color-scheme" content="light dark">`, `prefers-color-scheme` rules)
+  follows the visitor's system setting, never the theme. Under `normal`, as in Default,
+  Chromium and Firefox give it the system setting; an iframe with `color-scheme: light`
+  would make Firefox and WebKit always prefer light, and one that inherits `dark` would
+  make Firefox always prefer dark.
 - WebKit gives the page in an iframe whose `color-scheme` is set a light preference
   whatever the system setting. So in Safari, under the dark theme (or Sistema) with the
   system set to dark, such a page loses its own `prefers-color-scheme: dark` styles: a
@@ -474,7 +475,7 @@ the video player paints.
   its dark canvas with its light-theme text, which can be unreadable. No single rule
   keeps archived pages as in Default in Chromium, Firefox and WebKit: `light dark` on
   the iframe does it in Firefox and WebKit but turns a plain page's canvas dark in
-  Chromium, and no rule at all does it in WebKit only.
+  Chromium, and leaving `color-scheme` unset does it only in WebKit.
 - Default sets no rule: archived pages look as they do with no theme, including the
   site header's shadow over a page that paints no background.
 
@@ -590,11 +591,11 @@ sits on, in every state. These are the main pairs:
 they load. Where axe can't tell what is behind a text (its `incomplete` results: text
 over a background image or under another element), the spec measures the colours drawn
 there itself, and fails on a node it can't measure; the date slider's text is measured
-on the date box's colour (`e2e/contrast.js` reads it from the box's `::before`), and only
-the homepage cards' text, on their pictures, is left out. It also measures the
+on the date box's colour (`e2e/contrast.js` reads it from the box's `::before`), and
+only the homepage cards' text, on their pictures, is left out. It also measures the
 placeholders of the empty fields, which axe doesn't check, except WebKit's own grey in
-Default (2.35:1 on white), which Default keeps. The spec doesn't see hover,
-pressed, visited or focus states, open menus, modals, dialogs and date pickers, or the
+Default (2.35:1 on white), which Default keeps. The spec doesn't see hover, pressed,
+visited or focus states, open menus, modals, dialogs and date pickers, or the
 no-results message, so the ratios of those pairs are computed for each theme.
 
 Several Default values meet AA with almost no margin (`--aru-color-border` at 3.01:1 on
@@ -603,8 +604,8 @@ the surface; `--aru-color-danger`, `--aru-color-notice-text`, `--aru-color-resul
 changes a background, or a personalised theme, recomputes them and keeps a margin.
 
 Both specs below run every page in every theme, chosen as a visitor would before the
-page loads (the `theme` option of `e2e/fixtures.js`), except `system`, which shows one of
-the others. The replay page shows Default until the replay UI follows the chosen theme
+page loads (the `theme` option of `e2e/fixtures.js`), except `system`, which shows one
+of the others. The replay page shows Default until the replay UI follows the chosen theme
 ([#257](https://github.com/arquivo/arquivo-webapp-eros/issues/257)).
 
 `e2e/webapp/accessibility/FocusVisibleTest.spec.js` presses Tab through the audited
@@ -657,11 +658,12 @@ property replaced by the value the stylesheets define for it in the Default them
 every colour written as the browser computes it. A rule whose selector is exactly
 `:root[data-theme="<name>"]`, for a name other than `default`, is a theme's block: its
 definitions are not used, and it is left out when it holds only them and the theme's
-`color-scheme`; every other definition counts as a Default value. Other rules for a theme (`:root[data-theme="dark"] …`) are written like any rule.
-A rule with `#1c75c0`, `white` or `var(--aru-color-accent)` gives the same text when the
-values are equal. A stylesheet that only defines custom properties and themes' blocks,
-such as `tokens.css`, has no snapshot; its values show where they are used. `stylesheets-chromium.txt` lists the
-stylesheets and the pages that load them.
+`color-scheme`; every other definition counts as a Default value. Other rules for a
+theme (`:root[data-theme="dark"] …`) are written like any rule. A rule with `#1c75c0`,
+`white` or `var(--aru-color-accent)` gives the same text when the values are equal. A
+stylesheet that only defines custom properties and themes' blocks, such as
+`tokens.css`, has no snapshot; its values show where they are used.
+`stylesheets-chromium.txt` lists the stylesheets and the pages that load them.
 
 The snapshot pages are in `e2e/audited-pages.js`: the audited pages (`/pages` and
 `/images` once, as the homepage), the 404 page, ArchivePageNow's recording page and the

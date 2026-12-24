@@ -100,34 +100,37 @@ async function describeIncomplete(page, incomplete) {
 }
 
 /**
- * Runs in the page. The visible placeholders of the empty fields, which axe doesn't
- * check: their colour (with the opacity browsers give them), size and the middle of
- * the field.
+ * Runs in the page. The `index`-th visible placeholder of the empty fields, which axe
+ * doesn't check, scrolled into view: its colour (with the opacity browsers give it),
+ * size and the middle of the field; or null when there are no more.
  */
-function placeholders() {
-    return [...document.querySelectorAll('input[placeholder], textarea[placeholder]')]
-        .filter((field) => !field.value && field.placeholder.trim() && field.getClientRects().length > 0
-            && getComputedStyle(field).visibility === 'visible')
-        .map((field) => {
-            field.scrollIntoView({ block: 'center' });
-            const style = getComputedStyle(field, '::placeholder');
-            const fontSize = Number.parseFloat(style.fontSize);
-            const { left, top, width, height } = field.getBoundingClientRect();
-            return {
-                name: `${field.tagName.toLowerCase()}${field.id ? `#${field.id}` : ''} "${field.placeholder.slice(0, 30)}"`,
-                colour: style.color,
-                opacity: Number(style.opacity),
-                large: fontSize >= 24 || (fontSize >= 18.66 && Number(style.fontWeight) >= 700),
-                point: { x: left + width / 2, y: top + height / 2 },
-            };
-        });
+function placeholderAt(index) {
+    const field = [...document.querySelectorAll('input[placeholder], textarea[placeholder]')]
+        .filter((candidate) => !candidate.value && candidate.placeholder.trim() && candidate.getClientRects().length > 0
+            && getComputedStyle(candidate).visibility === 'visible')[index];
+    if (!field) {
+        return null;
+    }
+    field.scrollIntoView({ block: 'center' });
+    const style = getComputedStyle(field, '::placeholder');
+    const fontSize = Number.parseFloat(style.fontSize);
+    const { left, top, width, height } = field.getBoundingClientRect();
+    return {
+        name: `${field.tagName.toLowerCase()}${field.id ? `#${field.id}` : ''} "${field.placeholder.slice(0, 30)}"`,
+        colour: style.color,
+        opacity: Number(style.opacity),
+        large: fontSize >= 24 || (fontSize >= 18.66 && Number(style.fontWeight) >= 700),
+        point: { x: left + width / 2, y: top + height / 2 },
+    };
 }
 
 // One line per placeholder below AA, or that can't be measured, and how many there are.
+// Each is measured where it is right after it is scrolled into view.
 async function describePlaceholders(page) {
     const lines = [];
-    const shown = await page.evaluate(placeholders);
-    for (const placeholder of shown) {
+    let count = 0;
+    for (let placeholder = await page.evaluate(placeholderAt, 0); placeholder;
+        placeholder = await page.evaluate(placeholderAt, ++count)) {
         const [layers] = await page.evaluate(layersAt, [placeholder.point]);
         const behind = backdrop(layers);
         if (!behind) {
@@ -142,7 +145,7 @@ async function describePlaceholders(page) {
             lines.push(`${placeholder.name} — placeholder ${placeholder.colour} (opacity ${placeholder.opacity}) on ${hex(behind)} = ${ratio.toFixed(2)}:1 (needs ${needed}:1)`);
         }
     }
-    return { lines, count: shown.length };
+    return { lines, count };
 }
 
 for (const theme of THEMES) {
@@ -165,14 +168,14 @@ for (const theme of THEMES) {
                 });
                 expect(lines).toEqual([]);
 
-        // WebKit's own placeholder grey (#a9a9a9) is 2.35:1 on Default's white fields;
-        // Default keeps each browser's placeholder.
-        if (theme === 'default' && browserName === 'webkit') {
-            return;
-        }
-        const placeholderCheck = await describePlaceholders(page);
-        test.info().annotations.push({ type: 'placeholders', description: `${placeholderCheck.count} measured` });
-        expect(placeholderCheck.lines).toEqual([]);
+                // WebKit's own placeholder grey (#a9a9a9) is 2.35:1 on Default's white
+                // fields; Default keeps each browser's placeholder.
+                if (theme === 'default' && browserName === 'webkit') {
+                    return;
+                }
+                const placeholderCheck = await describePlaceholders(page);
+                test.info().annotations.push({ type: 'placeholders', description: `${placeholderCheck.count} measured` });
+                expect(placeholderCheck.lines).toEqual([]);
             });
         }
     });

@@ -30,8 +30,8 @@ html {
   color: var(--aru-color-text);
 }
 
-/* The placeholders: the browser's grey reads on Default's white fields (4.61:1), not on
-   the dark theme's (3.81:1). */
+/* The placeholders: Chromium's grey (#757575) reads on Default's white fields (4.61:1),
+   not on the dark theme's (3.81:1). Firefox's and WebKit's greys already read there. */
 :root[data-theme="dark"] ::placeholder {
   color: var(--aru-color-text-muted);
   opacity: 1;

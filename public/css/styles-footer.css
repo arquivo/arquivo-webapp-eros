@@ -114,23 +114,33 @@ footer section#institutional img {
     margin: 10px 5%;
 }
 
-/* The AI² logo is drawn for a light background. A theme whose strip is dark sets
-   --aru-color-logo-plate: a light plate around the logo, drawn with a shadow so that
-   the logo keeps its size and place. Default has no plate, and no rounded corners,
-   which would redraw the logo's edges. */
-footer section#institutional a img {
-    border-radius: var(--aru-radius-logo-plate);
-    background-color: var(--aru-color-logo-plate);
-    box-shadow: 0 0 0 8px var(--aru-color-logo-plate);
+/* The AI² logo is drawn for a light background: the dark theme shows AI²'s version for
+   a dark one instead, which the footer marks hidden for every other theme and for
+   print. */
+:root[data-theme="dark"] footer section#institutional a img:not(.ai2-logo-white) {
+    display: none;
 }
 
-/* Forced colours paint the strip in the system's background, often black, where the
-   logo's navy can't be seen: the logo keeps a white plate there, in every theme. */
+:root[data-theme="dark"] footer section#institutional a img.ai2-logo-white {
+    display: inline;
+}
+
+/* Forced colours paint the strip in the system's background, black or white, where one
+   of the two logos can't be seen: every theme shows the logo for a light background,
+   on a white plate. */
 @media (forced-colors: active) {
-    footer section#institutional a img {
+    footer section#institutional a img:not(.ai2-logo-white) {
         forced-color-adjust: none;
         background-color: #fff;
         box-shadow: 0 0 0 8px #fff;
+    }
+
+    :root[data-theme="dark"] footer section#institutional a img:not(.ai2-logo-white) {
+        display: inline;
+    }
+
+    :root[data-theme="dark"] footer section#institutional a img.ai2-logo-white {
+        display: none;
     }
 }
 
