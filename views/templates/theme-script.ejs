@@ -1,9 +1,11 @@
 <%#
   The early theme script (src/ui/theme.js, docs/themes.md): it applies the chosen theme
   before the stylesheets load, so pages are painted in it from the start. Its text is
-  the themeScript app local, built from src/ui/theme.js when the app starts; nothing
-  from the request goes into it, so it is the same on every page and a
-  Content-Security-Policy can allow it: by a hash computed from app.locals.themeScript
-  when the app starts (it changes with theme.js), or by a nonce on this <script>.
+  the themeScript app local, built from src/ui/theme.js when the app starts; the
+  reference replay page (views/pages/replay.ejs) gives the replayThemeScript app local
+  as themeScript instead. Nothing from the request goes into it, so it is the same on
+  every page of a kind and a Content-Security-Policy can allow it: by hashes computed
+  from app.locals.themeScript and app.locals.replayThemeScript when the app starts
+  (they change with theme.js), or by a nonce on this <script>.
 -%>
 <script><%- themeScript %></script>

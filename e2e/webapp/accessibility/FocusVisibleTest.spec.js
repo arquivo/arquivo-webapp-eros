@@ -110,6 +110,19 @@ const OPENED = [
         },
     },
     {
+        name: 'the main menu of the replay page with its Aparência entry expanded',
+        within: '#aru-main-menu',
+        trapped: true,
+        open: async ({ replayUi }) => {
+            await replayUi.goto(audited('replay').path);
+            await replayUi.menuButton.focus();
+            await replayUi.page.keyboard.press('Enter');
+            await replayUi.page.locator('#menu-appearance > button').focus();
+            await replayUi.page.keyboard.press('Enter');
+            await replayUi.page.locator('#aru-appearance-menu').waitFor();
+        },
+    },
+    {
         name: 'the search on site dialog of the replay page',
         within: 'dialog[open]',
         open: async ({ replayUi }) => {

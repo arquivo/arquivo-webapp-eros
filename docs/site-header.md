@@ -96,8 +96,8 @@ and `public/js/dynamic-header-url.js` updates the URL and date as the iframe nav
 after the theme tokens ([themes.md](themes.md)).
 The replay UI makes the header's links absolute so that they lead to the webapp, fills
 in the options menu, and sends the `data-track` names of the main menu entries as
-analytics events. It gives `initHeader` no theme manager, so the Aparência entry is
-hidden there.
+analytics events. It gives `initHeader` its theme manager, so the Aparência entry
+works there as on the webapp pages ([replay-ui.md](replay-ui.md#the-theme)).
 
 A change to the header, its menu entries or its styles is made in the files above and
 reaches both the webapp pages and the replay UI.

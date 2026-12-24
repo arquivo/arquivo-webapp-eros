@@ -100,13 +100,14 @@ test.describe('the Aparência entry', () => {
         await expect(menuPage.theme('Predefinido')).toBeChecked();
     });
 
-    test('is hidden in the replay UI, which has no theme manager', async ({ replayUi }) => {
-        await replayUi.goto('/wayback/19961013145650/http://www.fccn.pt/');
-        await replayUi.openMenu();
+    test('is in the main menu of the replay UI, with the current one checked', async ({ replayUi, menuPage }) => {
+        await replayUi.goto('/wayback/19961013145650/http://www.fccn.pt/', { language: 'pt' });
+        await menuPage.openAppearance();
 
-        await expect(replayUi.menuEntry('English')).toHaveCount(0);
-        await expect(replayUi.menuEntry('Português')).toBeVisible();
-        await expect(replayUi.page.locator('#menu-appearance')).toBeHidden();
+        await expect(menuPage.themes).toBeVisible();
+        await expect(menuPage.themes).toHaveAccessibleName('Aparência');
+        await expect(menuPage.themes.getByRole('radio')).toHaveCount(THEME_IDS.length);
+        await expect(menuPage.theme('Predefinido')).toBeChecked();
     });
 });
 

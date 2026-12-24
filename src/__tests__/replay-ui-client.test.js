@@ -9,6 +9,7 @@
 
 const createReplayUI = require('../replay-ui/client');
 const initHeader = require('../ui/header');
+const { THEME_IDS, THEME_KEY, createThemeManager } = require('../ui/theme');
 const { loadData, build } = require('../replay-ui');
 
 const PYWB = 'https://pywb.example.org';
@@ -54,6 +55,9 @@ beforeAll(async () => {
 
 beforeEach(() => {
     document.documentElement.className = '';
+    document.documentElement.removeAttribute('data-theme');
+    document.documentElement.removeAttribute('data-theme-pref');
+    window.localStorage.clear();
     document.title = 'Arquivo.pt';
     document.body.innerHTML = `<div id="replay-ui"><header>Plain header</header></div>
         <iframe id="replay_iframe" src="${PYWB}/noFrame/replay/${TIMESTAMP}/${URL_SHOWN}"></iframe>`;
@@ -70,7 +74,7 @@ beforeEach(() => {
     }));
     window.open = jest.fn();
     window.print = jest.fn();
-    ui = createReplayUI(data, initHeader);
+    ui = createReplayUI(data, initHeader, createThemeManager);
 });
 
 const flush = () => new Promise((resolve) => setTimeout(resolve));
@@ -184,14 +188,6 @@ describe('menus', () => {
         expect(toggle.getAttribute('aria-expanded')).toBe('true');
         toggle.click();
         expect($('#aru-pages-menu').hidden).toBe(true);
-    });
-
-    it('hides the Aparência entry, which it gives no theme manager', () => {
-        init({ language: 'pt' });
-
-        expect($('#menu-appearance').hidden).toBe(true);
-        expect($('#menu-appearance > button').textContent).toBe('Aparência');
-        expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
     });
 
     it('links to the webapp in the page language, and sends the analytics events', () => {
@@ -529,6 +525,149 @@ describe('dialogs', () => {
     });
 });
 
+describe('theme', () => {
+    const root = () => document.documentElement;
+    const themeState = () => ({
+        theme: root().getAttribute('data-theme'),
+        preference: root().getAttribute('data-theme-pref'),
+        stored: window.localStorage.getItem(THEME_KEY),
+    });
+    // The replay UI as a version of the site with a second theme would have it: a theme
+    // manager that knows it, and a radio for it under Aparência.
+    const IDS = ['default', 'dark'];
+    const addRadios = (header) => header.replace(/<label class="aru-theme"><input type="radio" name="aru-theme" value="default">[^<]*<\/label>/,
+        (radio) => [radio, ...IDS.filter((id) => !header.includes(`value="${id}"`)).map((id) => radio.replace('"default">', `"${id}">`))].join(''));
+    const withDark = () => createReplayUI(
+        { ...data, headers: Object.fromEntries(Object.entries(data.headers).map(([language, header]) => [language, addRadios(header)])) },
+        initHeader,
+        (win) => createThemeManager(win, { ids: IDS }),
+    );
+
+    it('applies the stored choice to the page in init', () => {
+        window.localStorage.setItem(THEME_KEY, 'dark');
+        ui = withDark();
+        expect(root().hasAttribute('data-theme')).toBe(false);
+
+        init({ language: 'en' });
+
+        expect(themeState()).toEqual({ theme: 'dark', preference: 'dark', stored: 'dark' });
+    });
+
+    it('applies Default when nothing is stored, and stores nothing', () => {
+        init({ language: 'en' });
+
+        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: null });
+    });
+
+    it.each(['__proto__', '"><img src=x onerror=alert(1)>', ' dark', 'DARK', 'dark\n', ''])(
+        'shows Default for the stored value %j, which can never be a theme ID, and removes it',
+        (value) => {
+            window.localStorage.setItem(THEME_KEY, value);
+            ui = withDark();
+
+            init({ language: 'en' });
+
+            expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: null });
+            expect(document.querySelector('img[src="x"]')).toBeNull();
+        },
+    );
+
+    it('shows Default for a stored value that could be a theme ID of another version, and keeps it', () => {
+        window.localStorage.setItem(THEME_KEY, 'retro-1995');
+        ui = withDark();
+
+        init({ language: 'en' });
+
+        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: 'retro-1995' });
+    });
+
+    it('takes no theme from the init options', () => {
+        ui = withDark();
+
+        init({
+            language: 'en', theme: 'dark', dataTheme: 'dark', themes: { get: () => 'dark', start: () => {} }, ids: IDS,
+            createThemeManager: () => { throw new Error('used'); },
+        });
+
+        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: null });
+    });
+
+    it('takes no theme from a list of theme IDs added to Object.prototype', () => {
+        window.localStorage.setItem(THEME_KEY, 'retro-1995');
+        Object.prototype.ids = [...THEME_IDS, 'retro-1995'];
+        try {
+            init({ language: 'en' });
+        } finally {
+            delete Object.prototype.ids;
+        }
+
+        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: 'retro-1995' });
+    });
+
+    it('takes no theme from the messages of the replayed page, or of any other window', () => {
+        window.localStorage.setItem(THEME_KEY, 'default');
+        ui = withDark();
+        init({ language: 'en' });
+
+        for (const message of [
+            { wb_type: 'load', url: 'http://www.fccn.pt/other', ts: '20160820130000', title: 'Other', theme: 'dark' },
+            { wb_type: 'theme', theme: 'dark' },
+            { type: 'aru-themechange', detail: { preference: 'dark', theme: 'dark' } },
+            { [THEME_KEY]: 'dark', 'data-theme': 'dark' },
+            'dark',
+        ]) {
+            post(message);
+            post(message, { source: window, origin: WEBAPP });
+        }
+
+        expect(themeState()).toEqual({ theme: 'default', preference: 'default', stored: 'default' });
+        expect($('.aru-date').textContent).toBe('20 August 13h00, 2016');
+    });
+
+    it('leaves the document of the replay iframe as it is', () => {
+        window.localStorage.setItem(THEME_KEY, 'dark');
+        ui = withDark();
+        // On the page's origin, as in framed pywb, so that its document can be read.
+        iframe.removeAttribute('src');
+        const archived = iframe.contentDocument.documentElement;
+        const before = archived.outerHTML;
+
+        init({ language: 'en' });
+        $('#menu-appearance input[value="default"]').click();
+
+        expect(root().getAttribute('data-theme')).toBe('default');
+        expect(archived.hasAttribute('data-theme')).toBe(false);
+        expect(archived.hasAttribute('data-theme-pref')).toBe(false);
+        expect(archived.outerHTML).toBe(before);
+    });
+
+    it('shows the Aparência entry in the main menu, with the stored choice checked', () => {
+        init({ language: 'pt' });
+        const entry = $('#menu-appearance');
+        const radios = [...entry.querySelectorAll('input[name="aru-theme"]')];
+
+        expect(entry.hidden).toBe(false);
+        expect(entry.querySelector('button').textContent).toBe('Aparência');
+        expect(radios.map((radio) => radio.value)).toEqual(THEME_IDS);
+        expect(radios.filter((radio) => radio.checked).map((radio) => radio.value)).toEqual(['default']);
+    });
+
+    it('applies and stores the theme chosen under Aparência at once', () => {
+        ui = withDark();
+        init({ language: 'en' });
+        $('.aru-menu-button').click();
+        $('#menu-appearance > button').click();
+
+        for (const id of ['dark', 'default']) {
+            $(`#menu-appearance input[value="${id}"]`).click();
+
+            expect(themeState()).toEqual({ theme: id, preference: id, stored: id });
+            expect([...document.querySelectorAll('#menu-appearance input:checked')].map((radio) => radio.value)).toEqual([id]);
+        }
+        expect($('#aru-main-menu').hidden).toBe(false);
+    });
+});
+
 describe('replay-ui.js', () => {
     let files;
 
@@ -556,6 +695,22 @@ describe('replay-ui.js', () => {
         expect(added).toEqual(['ArquivoReplayUI']);
         expect(document.querySelector('.aru-options-button').textContent).toBe('Options');
         expect(document.querySelector('.aru-menu-button svg path').getAttribute('d')).toMatch(/^M0 96C0/);
+    });
+
+    it('applies the stored theme in init, with the theme manager it bundles', () => {
+        document.documentElement.removeAttribute('data-theme');
+        window.localStorage.setItem('arquivo.theme', '__proto__');
+        document.body.innerHTML = '<div id="replay-ui"></div><iframe id="replay_iframe"></iframe>';
+        global.fetch = jest.fn(() => new Promise(() => {}));
+
+        (0, eval)(files.js);
+        window.ArquivoReplayUI.init({
+            container: '#replay-ui', iframe: '#replay_iframe', url: 'http://www.fccn.pt/', timestamp: '19961013145650', language: 'en', theme: 'dark',
+        });
+
+        expect(document.documentElement.getAttribute('data-theme')).toBe('default');
+        expect(window.localStorage.getItem('arquivo.theme')).toBeNull();
+        expect(document.querySelector('#menu-appearance').hidden).toBe(false);
     });
 
     it('leaves out comments and indentation', () => {

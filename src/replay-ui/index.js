@@ -98,7 +98,7 @@ async function build() {
     const data = await loadData();
     const js = ui.banner('replay UI')
         + `(function () {\n${[ui.THEME_JS, ui.HEADER_JS, CLIENT_FILE].map((file) => ui.compact(ui.read(file))).join('\n')}\n`
-        + `window.ArquivoReplayUI = createReplayUI(${ui.scriptLiteral(data)}, initHeader);\n})();\n`;
+        + `window.ArquivoReplayUI = createReplayUI(${ui.scriptLiteral(data)}, initHeader, createThemeManager);\n})();\n`;
     const css = ui.compact([ui.TOKENS_CSS, ui.HEADER_CSS, CSS_FILE].map(ui.read).join('\n'));
     return { js, css };
 }
