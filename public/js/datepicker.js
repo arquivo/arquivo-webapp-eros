@@ -53,9 +53,12 @@ $(function () {
                 $('#modal-datepicker-datepicker').datepicker('setDate', newDate);
             }
 
-            //Enter clicks on "ok" button
-            modalInput.on('keyup', function (e) {
+            //Enter clicks on "ok" button: on keydown, as the keyup of an Enter that opened
+            //the modal from a date box comes to this input, and without the key's default
+            //action, which would press the date box the focus goes back to.
+            modalInput.on('keydown', function (e) {
                 if ((e.key !== undefined && e.key === 'Enter') || (e.keyCode !== undefined && e.keyCode === 13)) {
+                    e.preventDefault();
                     $('#modal-datepicker-confirm-button').click()
                 }
             });
@@ -79,7 +82,15 @@ $(function () {
                 }
             });
 
-            $('#modal-datepicker-datepicker').datepicker({
+            //The month and year selects, which jQuery UI draws again on each change, are
+            //named by the labels of the modal.
+            const datepicker = $('#modal-datepicker-datepicker');
+            new MutationObserver(() => {
+                datepicker.find('select.ui-datepicker-month').attr('aria-labelledby', 'modal-datepicker-month-label');
+                datepicker.find('select.ui-datepicker-year').attr('aria-labelledby', 'modal-datepicker-year-label');
+            }).observe(datepicker[0], { childList: true, subtree: true });
+
+            datepicker.datepicker({
                 ...$.datepicker.regional[ lang ],
                 monthNamesShort: $.datepicker.regional[ lang ].monthNames, //Display full month names
                 defaultDate: stringToDate($('#' + outInputId).val()), // Set the date to highlight on first opening if the field is blank.
@@ -147,10 +158,16 @@ $(function () {
             }
         });
 
-        //Create datepickers
+        // The wheels of AnyPicker are made for touch: they can't be used with a keyboard.
+        // A narrow window without a touch screen (a desktop browser zoomed in, which
+        // isMobile() counts as mobile) gets the date picker dialog instead.
+        const touchPicker = () => isMobile() && window.matchMedia('(pointer: coarse)').matches;
+
+        //Create datepickers: the year and the day of each date box open them, by
+        //mouse, touch or keyboard (both are buttons).
         ['start', 'end'].forEach(type => {
-            $(".call-datepicker-" + type + "-year").click(function () {
-                if (isMobile()){
+            $(".call-datepicker-" + type + "-year, #" + type + "-day-month").click(function () {
+                if (touchPicker()){
                     const selectedDate = stringToDate($('#'+type+'-date').val());
                     $('#'+type+'-date').AnyPicker(
                         {

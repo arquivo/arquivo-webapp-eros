@@ -22,7 +22,7 @@ both start the app there.
 |---------------------------------|--------------------------------------------------------------------|
 | `npm run ci`                    | `test:coverage`, `test:a11y`                                       |
 | `npm run ci:all`                | `ci`, `test:smoke`, `test:e2e`                                     |
-| `npm run test:a11y:contrast`    | Colour-contrast and focus-visibility checks (`e2e/webapp/accessibility`), on `chromium` |
+| `npm run test:a11y:contrast`    | Colour-contrast, focus-visibility and keyboard checks (`e2e/webapp/accessibility`), on `chromium` |
 | `npm run test:visual`           | Style snapshots only, on `chromium`                                |
 | `npm run test:smoke`            | Starts the app and checks that `/` responds, then stops it         |
 | `npm run test:e2e`              | E2E suite on all 5 browser projects                                |
@@ -66,7 +66,9 @@ contrast (SC 1.4.3). `test:a11y:contrast` covers that with `@axe-core/playwright
 `e2e/webapp/accessibility/FocusVisibleTest.spec.js` presses Tab through the pages and their dialogs and
 checks that every Tab stop has a focus outline with 3:1 against what is around it (SC 2.4.7, 1.4.11)
 and that nothing traps the focus ([docs/themes.md](docs/themes.md#contrast)).
-It needs the Playwright setup described below.
+`e2e/webapp/accessibility/KeyboardTest.spec.js` opens, uses and closes the date pickers, the dialogs and
+the menus by keyboard ([docs/accessibility.md](docs/accessibility.md)).
+They need the Playwright setup described below.
 
 ## Style Snapshots
 

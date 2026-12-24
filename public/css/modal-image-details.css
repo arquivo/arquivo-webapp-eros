@@ -38,12 +38,13 @@ section#modal-window-image-technical-details h3 {
     font-size: 16px;
 }
 
-a#close-modal-tecnhical {
+/* The close button of the technical details, over them, beside where the close button
+   of the modal is. */
+button#close-modal-tecnhical {
     display: none;
-    position: absolute;
     z-index: 4;
-    top: 0;
-    right: 5px;
+    top: 5px;
+    right: 10px;
 }
 
 section#modal-window-image-technical-details h4 {
@@ -285,9 +286,11 @@ button.image-navigation-button {
     border: none;
 }
 
-/* The description scrolls, and some browsers stop on it with Tab: its outline is drawn
-   inside it, where the modal doesn't cut it. */
-section.image-details-description:focus-visible {
+/* The description scrolls, and some browsers stop on it with Tab, and the technical
+   details take the focus when they open: their outline is drawn inside them, where the
+   modal doesn't cut it. */
+section.image-details-description:focus-visible,
+section#modal-window-image-technical-details:focus-visible {
     outline-offset: -2px;
 }
 

@@ -9,3 +9,9 @@ header:
 datehint:
   pt: 'dd/mm/aaaa'
   en: 'dd/mm/yyyy'
+month:
+  pt: 'Mês'
+  en: 'Month'
+year:
+  pt: 'Ano'
+  en: 'Year'

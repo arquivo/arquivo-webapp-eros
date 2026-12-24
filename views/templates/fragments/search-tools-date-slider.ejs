@@ -25,15 +25,20 @@
     <section id="slider-range-container">
         <h4>Slider Date Calendars</h4>
 
+        <%# Each box is a button that opens the date picker (public/js/datepicker.js),
+            named by the date it sets and its own text: "Desde: 1991", "Desde: 6 Ago". -%>
+        <span id="date-start-label" hidden><%= t('modal-datepicker.header.start') %></span>
+        <span id="date-end-label" hidden><%= t('modal-datepicker.header.end') %></span>
+
         <!-- starts left calendar icon -->
         <ul id="date-container-start">
             <li class="search-calendar-year">
-                <input type="text" id="start-year" class="call-datepicker-start-year calendar-year-input"
-                    value="<%= startDate.getFullYear() %>" readonly aria-label="Choose your starting year">
+                <input type="button" id="start-year" class="call-datepicker-start-year calendar-year-input"
+                    value="<%= startDate.getFullYear() %>" aria-haspopup="dialog" aria-labelledby="date-start-label start-year">
             </li>
             <li class="search-calendar-day-month">
-                <input type="text" id="start-day-month" class="calendar-day-month-input" value="<%= startDate.getDate() %> <%= t('common.shortMonths.'+('0'+(startDate.getMonth()+1)).slice(-2)) %>"
-                    readonly  aria-label="Choose your starting day and month">
+                <input type="button" id="start-day-month" class="calendar-day-month-input" value="<%= startDate.getDate() %> <%= t('common.shortMonths.'+('0'+(startDate.getMonth()+1)).slice(-2)) %>"
+                    aria-haspopup="dialog" aria-labelledby="date-start-label start-day-month">
             </li>
         </ul>
         <input type="hidden" name="from" id="start-date" value="<%= startDate.toLocaleDateString('en-CA').split('-').join('') %>">
@@ -53,12 +58,12 @@
         
         <ul id="date-container-end">
             <li class="search-calendar-year">
-                <input type="text" id="end-year" class="call-datepicker-end-year calendar-year-input"
-                    value="<%= endDate.getFullYear() %>" readonly aria-label="Choose your ending year">
+                <input type="button" id="end-year" class="call-datepicker-end-year calendar-year-input"
+                    value="<%= endDate.getFullYear() %>" aria-haspopup="dialog" aria-labelledby="date-end-label end-year">
             </li>
             <li class="search-calendar-day-month">
-                <input type="text" id="end-day-month" class="call-datepicker calendar-day-month-input"
-                    value="<%= endDate.getDate() %> <%= t('common.shortMonths.'+('0'+(endDate.getMonth()+1)).slice(-2)) %>" readonly aria-label="Choose your ending day and month">
+                <input type="button" id="end-day-month" class="call-datepicker calendar-day-month-input"
+                    value="<%= endDate.getDate() %> <%= t('common.shortMonths.'+('0'+(endDate.getMonth()+1)).slice(-2)) %>" aria-haspopup="dialog" aria-labelledby="date-end-label end-day-month">
             </li>
             
         </ul>

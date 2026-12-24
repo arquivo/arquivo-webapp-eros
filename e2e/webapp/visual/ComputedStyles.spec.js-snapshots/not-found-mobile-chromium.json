@@ -11,8 +11,7 @@
  "html > body#arquivo-404.arquivo-404-cl > a#skip-navigation-links.button": {
   "color": "rgb(255, 255, 255)",
   "text-decoration-line": "underline",
-  "display": "block",
-  "visibility": "hidden"
+  "display": "block"
  },
  "html > body#arquivo-404.arquivo-404-cl > main": {
   "margin-right": "auto",

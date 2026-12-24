@@ -8,7 +8,7 @@ and image searches, ArchivePageNow, About); and the page's options menu. The rep
 | File | |
 |---|---|
 | [`views/partials/site-header.ejs`](../views/partials/site-header.ejs) | The markup |
-| [`src/ui/header.js`](../src/ui/header.js) | Opens and closes the menus, expands Aparência, Pages and Images, applies the theme chosen under Aparência, copies the link |
+| [`src/ui/header.js`](../src/ui/header.js) | Opens and closes the menus and keeps the focus in an open one, expands Aparência, Pages and Images, applies the theme chosen under Aparência, copies the link |
 | [`src/ui/header.css`](../src/ui/header.css) | The styles; every rule is scoped to `aru-` classes, and the colours, fonts and radii come from the theme tokens ([themes.md](themes.md)) |
 | [`src/ui/icons.js`](../src/ui/icons.js) | The Font Awesome Free icons, drawn as inline SVG |
 
@@ -67,6 +67,18 @@ radios in a group give, with no script:
   menu button.
 
 Without a `themes` option, `initHeader` hides the entry.
+
+## The menus and the focus
+
+The menu and options buttons say whether their menu is open (`aria-expanded`). Opening a
+menu moves the focus to its first entry, its close button. While it is open, the overlay
+dims the page behind it and the focus stays in the menu: focus that lands outside it,
+with Tab from its last entry or Shift+Tab from its first, goes on to its first or its
+last entry. `initHeader` moves it back from wherever it lands (a `focusin` listener)
+rather than handling Tab, so this also works in browsers that skip links with Tab.
+Escape, the close button and the overlay close the menu and give the focus back to its
+button. The other dialogs of the pages work the same way
+([accessibility.md](accessibility.md)).
 
 ## On the tool pages
 

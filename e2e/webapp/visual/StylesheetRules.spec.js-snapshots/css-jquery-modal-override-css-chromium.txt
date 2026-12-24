@@ -9,3 +9,11 @@
 .modal {
     max-width: 460px;
 }
+.blocker:has(#modal-datepicker-container) {
+    overflow: auto;
+    scroll-padding-top: 56px;
+}
+.blocker div#modal:has(#modal-datepicker-container) {
+    max-height: none;
+    margin: auto;
+}

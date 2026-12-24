@@ -176,6 +176,7 @@ $(function () {
         modal.find(buttonId).show().click(function () {
 
           let oldContainer = modal.find('section.modal-image-details-container');
+          const hadFocus = oldContainer.toArray().some((container) => container.contains(document.activeElement));
           let newContainer = $(modalImageDetails).hide();
           let newImageData = JSON.parse($(newSlide[0]).find('.image-data').first().text())
           setupModalImageDetails(newImageData, newContainer);
@@ -186,6 +187,11 @@ $(function () {
             newContainer.show();
             setupSlideOnClick(newSlide.prev(), 'previous');
             setupSlideOnClick(newSlide.next(), 'next');
+            // The focus stays on the arrow, or goes to the close button when there is no
+            // other image that way.
+            if (hadFocus) {
+              (newContainer.find(buttonId + ':visible')[0] || newContainer.find('button.close')[0])?.focus();
+            }
             if (isMobile()) {
               modal.find('#image-details-button').click(function () {
                 modal.draggable("disable");

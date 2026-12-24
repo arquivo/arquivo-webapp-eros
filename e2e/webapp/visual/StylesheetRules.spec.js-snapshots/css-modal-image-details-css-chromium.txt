@@ -30,12 +30,11 @@ section#modal-window-image-technical-details h3 {
     padding-bottom: 20px;
     font-size: 16px;
 }
-a#close-modal-tecnhical {
+button#close-modal-tecnhical {
     display: none;
-    position: absolute;
     z-index: 4;
-    top: 0px;
-    right: 5px;
+    top: 5px;
+    right: 10px;
 }
 section#modal-window-image-technical-details h4 {
     visibility: hidden;
@@ -232,7 +231,7 @@ button.image-navigation-button {
     border-color: currentcolor;
     border-image: none;
 }
-section.image-details-description:focus-visible {
+section.image-details-description:focus-visible, section#modal-window-image-technical-details:focus-visible {
     outline-offset: -2px;
 }
 button.image-navigation-button:focus-visible {

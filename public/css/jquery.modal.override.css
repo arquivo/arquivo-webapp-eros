@@ -11,3 +11,17 @@
 .modal {
     max-width: 460px;
 }
+
+/* The date picker keeps its full height, as nothing in it scrolls: in a window too small
+   for it (a desktop browser zoomed in), the overlay scrolls instead, from the top of the
+   picker, and what the focus scrolls into view stops below the site header, which stays
+   over the overlay (src/ui/header.css). */
+.blocker:has(#modal-datepicker-container) {
+    overflow: auto;
+    scroll-padding-top: 56px;
+}
+
+.blocker div#modal:has(#modal-datepicker-container) {
+    max-height: none;
+    margin: auto;
+}
