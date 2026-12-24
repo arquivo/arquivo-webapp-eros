@@ -13,8 +13,8 @@ body#arquivo-404 main {
   }
   
   body#arquivo-404 main img {
-    width: 100%;
-    max-width: 400px;
+    max-width: 100%;
+    height: auto;
     object-fit: cover;
   }
   
@@ -46,17 +46,33 @@ body#arquivo-404 main {
     margin: 0;
   }
 
-  /* The logo is drawn for a light page: the dark theme shows the white wordmark
-     instead, which the page marks hidden for every other theme and for print. The SVG
-     has no size of its own: it takes the width of the other logo. */
+  /* The logo is drawn for a light page: the dark theme shows the version for a dark
+     one instead, which the page marks hidden for every other theme and for print. */
   :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo {
     display: none;
   }
 
   :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo-white {
     display: inline;
-    width: 400px;
-    max-width: 100%;
+  }
+
+  /* Forced colours paint the page in the system's background, black or white, where
+     one of the two logos can't be seen: every theme shows the logo for a light page, on
+     a white plate. */
+  @media (forced-colors: active) {
+    body#arquivo-404 main img#logo-arquivo {
+      forced-color-adjust: none;
+      background-color: #fff;
+      box-shadow: 0 0 0 8px #fff;
+    }
+
+    :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo {
+      display: inline;
+    }
+
+    :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo-white {
+      display: none;
+    }
   }
 
   body#arquivo-404 main a:hover {
