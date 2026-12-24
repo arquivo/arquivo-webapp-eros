@@ -15,3 +15,10 @@ month:
 year:
   pt: 'Ano'
   en: 'Year'
+slider:
+  start:
+    pt: 'Desde (ano)'
+    en: 'From (year)'
+  end:
+    pt: 'Até (ano)'
+    en: 'To (year)'

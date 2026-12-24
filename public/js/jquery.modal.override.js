@@ -1,18 +1,12 @@
 'use strict';
 
 /*
- * The modals of the pages (jquery-modal: the date picker, the image details, and the
- * ArchivePageNow and narrative messages) are modal dialogs (docs/accessibility.md):
- * - the modal has role="dialog", aria-modal="true" and the name of its title: the
- *   element with data-dialog-title in it, or else its first heading;
- * - opening it moves the focus into it, to its first control, unless the script that
- *   opens it has already put the focus in it;
- * - while it is open the rest of the page is inert, and Tab and Shift+Tab go round its
- *   controls: a focusable guard before and after it sends the focus on to its last or
- *   first control;
- * - Escape closes it, unless it is opened with escapeClose: false, and closing it gives
- *   the focus back to what had it before it opened;
- * - a click on the overlay closes it only when the press started on the overlay too.
+ * The modals of the pages (jquery-modal) are modal dialogs, as docs/accessibility.md
+ * describes: a name, the focus moved in and kept in, the rest of the page inert, Escape,
+ * and the focus given back on close. The opener is the instance's `opener`, which a
+ * page's script may change while the modal is open (modal-image-result.js does, as the
+ * image changes). A click on the overlay closes a modal only when the press started on
+ * the overlay too.
  */
 if ($ && $.modal) {
     const CONTROLS = 'a[href], button, input, select, textarea, [tabindex]';
@@ -26,7 +20,7 @@ if ($ && $.modal) {
     // Focuses the first or last control of the dialog, or the dialog when it has none.
     const focusIn = (dialog, which) => {
         const controls = tabbable(dialog);
-        const control = which === 'last' ? controls.at(-1) : controls[0];
+        const control = which === 'last' ? controls[controls.length - 1] : controls[0];
         if (control) {
             control.focus();
         } else {
@@ -34,6 +28,8 @@ if ($ && $.modal) {
             dialog.focus();
         }
     };
+
+    let titles = 0;
 
     const guard = (dialog, which) => $('<span tabindex="0" class="modal-focus-guard"></span>')
         .on('focus', () => focusIn(dialog, which));
@@ -84,7 +80,10 @@ if ($ && $.modal) {
         dialog.setAttribute('role', 'dialog');
         dialog.setAttribute('aria-modal', 'true');
         if (title) {
-            title.id ||= 'modal-dialog-title';
+            if (!title.id) {
+                titles += 1;
+                title.id = 'modal-dialog-title-' + titles;
+            }
             dialog.setAttribute('aria-labelledby', title.id);
         } else {
             dialog.removeAttribute('aria-labelledby');
@@ -92,11 +91,11 @@ if ($ && $.modal) {
 
         this.guards = [guard(dialog, 'last'), guard(dialog, 'first')];
         this.$blocker.prepend(this.guards[0]).append(this.guards[1]);
-        this.inert = $(document.body).children().not(this.$blocker).not('[inert]').attr('inert', '');
-
         if (!dialog.contains(document.activeElement)) {
             focusIn(dialog, 'first');
         }
+        // Last, so that nothing can leave the page inert without a modal to close.
+        this.inert = $(document.body).children().not(this.$blocker).not('[inert]').attr('inert', '');
     };
 
     const close = $.modal.prototype.close;
@@ -105,6 +104,8 @@ if ($ && $.modal) {
         this.guards?.forEach((element) => element.remove());
         close.call(this);
         this.inert?.removeAttr('inert');
+        // What the modal's own script made inert in it (the image technical details).
+        this.$elm.find('[inert]').removeAttr('inert');
         const opener = this.opener;
         if (!$.modal.isActive() && opener && opener !== document.body && document.contains(opener)) {
             opener.focus();

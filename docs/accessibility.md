@@ -20,22 +20,31 @@ and the ArchivePageNow and narrative messages. `jquery.modal.override.js` makes 
 modal dialog:
 
 - it has `role="dialog"`, `aria-modal="true"` and the name of its title: the element
-  with `data-dialog-title` in it, or else its first heading. A new modal gives its title
-  one of these;
+  with `data-dialog-title` in it (the narrative's message, ArchivePageNow's heading), or
+  else its first heading. A title without an id gets a new one. A title replaced while
+  the modal is open (the image details, as the image changes) has a fixed id;
 - opening it moves the focus to its first control, unless the script that opens it has
   put the focus in it already (the date picker focuses its date field);
-- while it is open, the rest of the page is `inert`, and Tab and Shift+Tab go round its
-  controls: a focusable guard before and after it sends the focus on to its last or
-  first control;
+- while it is open, its overlay dims the whole page, the site header too, the rest of
+  the page is `inert`, and Tab and Shift+Tab go round its controls: a focusable guard
+  before and after it sends the focus on to its last or first control;
 - Escape closes it, unless it is opened with `escapeClose: false` (ArchivePageNow), and
-  closing it, in any way, gives the focus back to what had it before it opened.
+  closing it, in any way, gives the focus back to what had it before it opened (the
+  instance's `opener`, which the modal's script may change while it is open), and
+  removes the `inert` its script set in it.
+
+In a browser without `inert` (before Chrome 102, Firefox 112, Safari 15.5) the overlay
+still stops the pointer and the guards still keep Tab in the modal, but the browser's
+interface and a screen reader's reading cursor can reach the page behind it.
 
 ## The date picker
 
 The date boxes of the date slider (`#start-year`, `#start-day-month`, `#end-year`,
 `#end-day-month`) are buttons (`<input type="button">`, `aria-haspopup="dialog"`), named
 by the date they set and their own text: «Desde: 1991», «Desde: 6 Ago». A click, Enter or
-Space opens the picker of that date.
+Space opens the picker of that date. The handles of the slider (jQuery UI, with the
+arrow keys, Home and End) are sliders named «Desde (ano)» and «Até (ano)», with the
+year as their value.
 
 **Which picker.** On a touch screen (`isMobile()` and `(pointer: coarse)`), AnyPicker's
 wheels. Everywhere else the date picker dialog, also in a window as narrow as a phone,
@@ -46,12 +55,16 @@ be used with a keyboard. A touch device with a keyboard still gets the wheels.
 described by its `dd/mm/aaaa` hint):
 
 - typing a date and pressing Enter, or the OK button, sets it and closes the dialog;
-- choosing a month, a year (named selects) or a day sets it at once;
+- choosing a month, a year (named selects) or a day sets it at once. jQuery UI draws the
+  calendar again after each choice, and the focus goes to the new select or the chosen
+  day;
+- each day is named by its full date («6 de agosto de 1991», "6 August 1991"); the
+  chosen day has `aria-current="true"` and today `aria-current="date"`;
 - Escape closes the dialog;
 - the focus goes back to the date box that opened it.
 
-In a window too short for it, the overlay scrolls, and what the focus moves to stops
-below the site header (`jquery.modal.override.css`).
+In a window too short for it, the overlay scrolls, from the top of the picker
+(`jquery.modal.override.css`, with `:has()`: Chrome 105, Firefox 121, Safari 15.4).
 
 ## The image details
 
@@ -59,18 +72,23 @@ A result opens with Enter on its picture, and the focus goes to the close button
 close button, the arrows (to the previous and next image) and the close button of the
 technical details have names in PT and EN (`translations/modal-image-details.yml`). An
 arrow keeps the focus as the image changes, or gives it to the close button when there
-is no other image that way.
+is no other image that way. Closing the modal gives the focus to the result shown last.
+Visit is a button that opens the archived page the image is in.
 
 Details opens the technical details over the modal and moves the focus to them (a region
 named by their title). What they cover is `inert` while they are open, so Tab goes round
-the technical details, their close button and the arrows beside the modal. Closing them
-gives the focus back to Details.
+the technical details, their close button and the arrows beside the modal. Escape, or
+their close buttons, close them first and give the focus back to Details; a second
+Escape closes the modal.
 
 ## The rest of the page
 
-- **Skip link.** The first Tab stop of the pages that have one is «Saltar para o
-  conteúdo principal», shown at the top left of the window while it has the focus. It
-  leads to `main#main-content`, from where Tab goes on.
+- **Skip link.** The first Tab stop of the webapp pages (not the replay UI) is «Saltar
+  para o conteúdo principal»,
+  shown at the top left of the window while it has the focus. It leads to
+  `main#main-content`, from where Tab goes on. On ArchivePageNow's recording page and the
+  complete page tool, the main content is the iframe with the page, named «Página a
+  gravar» and «Página arquivada».
 - **Fixed header.** The site header is fixed at the top of the window, so the root has
   `scroll-padding-top` (`src/ui/header.css`): what the focus or a link scrolls into
   view stops below the header. An element taller than the room below the header can
@@ -88,3 +106,16 @@ gives the focus back to Details.
 - `e2e/webapp/accessibility/FocusVisibleTest.spec.js` walks each dialog and menu with
   Tab: every stop shows its focus, and the walk goes round without leaving it.
 - `src/__tests__/accessibility.test.js` runs jest-axe on the dialogs' partials.
+
+CI runs the Playwright specs in Chromium only (the `playwright` and `a11y-contrast` jobs);
+a change to keyboard behaviour is also run in the other four projects:
+`./node_modules/.bin/playwright test e2e/webapp/accessibility`.
+
+## Known gaps
+
+- **AnyPicker on a touch device with a keyboard** (SC 2.1.1): its wheels can't be used
+  with a keyboard, and its Cancel and Set are links without `href`, which Tab doesn't
+  reach. It is a vendored widget (`public/vendor/`); only touch screens get it.
+- **The site header menus** keep the focus in them, but don't make the page behind
+  `inert`: they are disclosure navigation menus, not modal dialogs, so a screen reader's
+  reading cursor can still reach the page.

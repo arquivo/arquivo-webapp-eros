@@ -50,12 +50,17 @@ describe('jquery.modal.override.js', () => {
         expect(dialog.closest('[inert]')).toBeNull();
     });
 
-    it('names a modal without a data-dialog-title by its first heading', () => {
+    it('names a modal without a data-dialog-title by its first heading, with an id of its own', () => {
         $('#message').modal();
-
         const title = document.querySelector('#message h3');
         expect(title.id).not.toBe('');
         expect(document.getElementById('message').getAttribute('aria-labelledby')).toBe(title.id);
+
+        $('#modal').html('<h4>Another</h4>').modal();
+        const other = document.querySelector('#modal h4');
+        expect(other.id).not.toBe('');
+        expect(other.id).not.toBe(title.id);
+        expect(document.getElementById('modal').getAttribute('aria-labelledby')).toBe(other.id);
     });
 
     it('moves the focus into the dialog, between two guards that send it back in', () => {
@@ -88,6 +93,18 @@ describe('jquery.modal.override.js', () => {
         expect(document.activeElement.id).toBe('opener');
         expect(inert()).toEqual([]);
         expect(document.querySelectorAll('.modal-focus-guard')).toHaveLength(0);
+    });
+
+    it('gives the focus to the opener its script sets while it is open, and clears what it made inert in it', () => {
+        $('#modal').modal();
+        const field = document.getElementById('field');
+        field.setAttribute('inert', '');
+        $.modal.getCurrent().opener = document.querySelector('main p');
+        document.querySelector('main p').tabIndex = -1;
+        $.modal.close();
+
+        expect(document.activeElement).toBe(document.querySelector('main p'));
+        expect(field.hasAttribute('inert')).toBe(false);
     });
 
     it('stays open on Escape when opened with escapeClose: false', () => {

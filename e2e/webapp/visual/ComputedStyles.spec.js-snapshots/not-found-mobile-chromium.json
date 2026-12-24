@@ -13,12 +13,12 @@
   "text-decoration-line": "underline",
   "display": "block"
  },
- "html > body#arquivo-404.arquivo-404-cl > main": {
+ "html > body#arquivo-404.arquivo-404-cl > main#main-content": {
   "margin-right": "auto",
   "margin-left": "auto",
   "display": "flex"
  },
- "html > body#arquivo-404.arquivo-404-cl > main > a#logo-arquivo-link:nth-of-type(1)": {
+ "html > body#arquivo-404.arquivo-404-cl > main#main-content > a#logo-arquivo-link:nth-of-type(1)": {
   "color": "rgb(28, 115, 189)",
   "font-size": "14.4px",
   "line-height": "14.4px",
@@ -28,8 +28,8 @@
   "padding-left": "5px",
   "display": "block"
  },
- "html > body#arquivo-404.arquivo-404-cl > main > a#logo-arquivo-link:nth-of-type(1) > img#logo-arquivo": {},
- "html > body#arquivo-404.arquivo-404-cl > main > h3": {
+ "html > body#arquivo-404.arquivo-404-cl > main#main-content > a#logo-arquivo-link:nth-of-type(1) > img#logo-arquivo": {},
+ "html > body#arquivo-404.arquivo-404-cl > main#main-content > h3": {
   "font-size": "19.2px",
   "line-height": "19.2px",
   "margin-top": "0px",
@@ -39,14 +39,14 @@
   "padding-bottom": "10px",
   "padding-left": "10px"
  },
- "html > body#arquivo-404.arquivo-404-cl > main > p": {
+ "html > body#arquivo-404.arquivo-404-cl > main#main-content > p": {
   "font-size": "14.4px",
   "line-height": "14.4px",
   "margin-top": "0px",
   "margin-bottom": "0px",
   "padding-bottom": "10px"
  },
- "html > body#arquivo-404.arquivo-404-cl > main > a:nth-of-type(2)": {
+ "html > body#arquivo-404.arquivo-404-cl > main#main-content > a:nth-of-type(2)": {
   "color": "rgb(28, 115, 189)",
   "font-size": "14.4px",
   "line-height": "14.4px",
@@ -58,7 +58,7 @@
   "padding-left": "5px",
   "display": "block"
  },
- "html > body#arquivo-404.arquivo-404-cl > main > a:nth-of-type(3)": {
+ "html > body#arquivo-404.arquivo-404-cl > main#main-content > a:nth-of-type(3)": {
   "color": "rgb(28, 115, 189)",
   "font-size": "14.4px",
   "line-height": "14.4px",
@@ -70,7 +70,7 @@
   "padding-left": "5px",
   "display": "block"
  },
- "html > body#arquivo-404.arquivo-404-cl > main > div#arquivo404-message": {
+ "html > body#arquivo-404.arquivo-404-cl > main#main-content > div#arquivo404-message": {
   "margin-top": "4px"
  },
  "html > body#arquivo-404.arquivo-404-cl > div#modal": {}

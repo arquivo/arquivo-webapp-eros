@@ -103,6 +103,56 @@ test.describe('the date picker', () => {
         expect(stops.map((stop) => stop.name)).toContain('input#modal-datepicker-input');
     });
 
+    test('choosing a month, a year or a day by keyboard keeps the focus on it', async ({ page, isMobile }) => {
+        test.skip(isMobile, 'touch screens open the AnyPicker wheels');
+        await openAuditedPage(page, audited('homepage'));
+        await page.locator('#start-year').focus();
+        await page.keyboard.press('Enter');
+        const dialog = page.getByRole('dialog', { name: 'Desde:' });
+
+        // jQuery UI draws the calendar again after each choice. The start date is 6 August
+        // 1991, the first day of the archive.
+        const month = dialog.getByRole('combobox', { name: 'Mês' });
+        await month.focus();
+        await page.keyboard.press('ArrowDown');
+        await expect(month).toBeFocused();
+        await expect(month).toHaveValue('8');
+        await page.keyboard.press('ArrowDown');
+        await expect(month).toBeFocused();
+        await expect(month).toHaveValue('9');
+
+        const year = dialog.getByRole('combobox', { name: 'Ano' });
+        await year.focus();
+        await page.keyboard.press('ArrowDown');
+        await expect(year).toBeFocused();
+        await expect(year).toHaveValue('1992');
+        await page.keyboard.press('ArrowDown');
+        await expect(year).toBeFocused();
+        await expect(year).toHaveValue('1993');
+
+        // Each day is named by its full date; the chosen one is marked.
+        await expect(dialog.getByRole('link', { name: '6 de outubro de 1993', exact: true })).toHaveAttribute('aria-current', 'true');
+        const day = dialog.getByRole('link', { name: '15 de outubro de 1993', exact: true });
+        await day.focus();
+        await page.keyboard.press('Enter');
+        await expect(day).toBeFocused();
+        await expect(day).toHaveAttribute('aria-current', 'true');
+        await expect(page.locator('#start-date')).toHaveValue('19931015');
+    });
+
+    test('the handles of the date slider are sliders named by the date they set, with the year as value', async ({ page }) => {
+        await openAuditedPage(page, audited('homepage'));
+        const start = page.getByRole('slider', { name: 'Desde (ano)' });
+        await expect(start).toHaveAttribute('aria-valuenow', '1991');
+        await expect(start).toHaveAttribute('aria-valuemin', '1991');
+        await expect(page.getByRole('slider', { name: 'Até (ano)' })).toHaveAttribute('aria-valuenow', /^\d{4}$/);
+
+        await start.focus();
+        await page.keyboard.press('ArrowRight');
+        await expect(start).toHaveAttribute('aria-valuenow', '1992');
+        await expect(page.locator('#start-year')).toHaveValue('1992');
+    });
+
     test('the picker is chosen by the pointer, not by the width of the window', async ({ page, isMobile }) => {
         // A desktop browser zoomed in is as narrow as a phone (isMobile() in functions.js),
         // but has no touch screen: it gets the dialog, which works with a keyboard.
@@ -158,12 +208,13 @@ test.describe('the image details', () => {
         // The arrows keep the focus as the image changes.
         // While the image changes, the modal has both; the new one last.
         const image = page.locator('#modal img.image-display').last();
-        const shown = await image.getAttribute('data-index');
+        const opened = await image.getAttribute('data-index');
         await dialog.getByRole('button', { name: 'Imagem seguinte' }).focus();
         await page.keyboard.press('Enter');
-        await expect(image).not.toHaveAttribute('data-index', shown);
+        await expect(image).not.toHaveAttribute('data-index', opened);
         await expect(page.locator('#modal section.modal-image-details-container')).toHaveCount(1);
         await expect(dialog.getByRole('button', { name: 'Imagem seguinte' })).toBeFocused();
+        const shown = await image.getAttribute('data-index');
 
         await page.locator('#image-details-button').focus();
         await page.keyboard.press('Enter');
@@ -181,7 +232,46 @@ test.describe('the image details', () => {
         await expect(technical).toBeHidden();
         await expect(page.locator('#image-details-button')).toBeFocused();
         await expect(page.locator('#modal .image-details-description')).not.toHaveAttribute('inert');
+
+        // Escape closes the technical details first, then the modal, which gives the focus
+        // to the result shown last.
+        await page.keyboard.press('Enter');
+        await expect(technical).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(technical).toBeHidden();
+        await expect(dialog).toBeVisible();
+        await expect(page.locator('#image-details-button')).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(dialog).toBeHidden();
+        await expect(page.locator(`#image-card-${shown} a.results-image`)).toBeFocused();
+        await expect(page.locator('[inert]')).toHaveCount(0);
     });
+
+    for (const viewport of [{ width: 320, height: 256 }, { width: 320, height: 180 }]) {
+        test(`the overlay is over the site header, and the close button is shown, at ${viewport.width}×${viewport.height}`, async ({ page, isMobile }) => {
+            test.skip(isMobile, 'the zoom is of a desktop window');
+            await page.setViewportSize(viewport);
+            await openAuditedPage(page, audited('image search results'));
+            await page.locator('.image-card a.results-image').first().focus();
+            await page.keyboard.press('Enter');
+            const close = page.getByRole('dialog').getByRole('button', { name: 'Fechar', exact: true });
+            await expect(close).toBeFocused();
+
+            // What is drawn at the middle of the close button and of the header's bar.
+            const drawn = await page.evaluate(() => {
+                const at = (element) => {
+                    const box = element.getBoundingClientRect();
+                    return document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+                };
+                const close = document.activeElement;
+                return {
+                    close: close.contains(at(close)),
+                    header: Boolean(at(document.querySelector('.aru-top')).closest('.aru-site')),
+                };
+            });
+            expect(drawn).toEqual({ close: true, header: false });
+        });
+    }
 });
 
 test('Tab and Shift+Tab stay in the open main menu', async ({ page }) => {
@@ -244,6 +334,45 @@ test('the skip link shows when it has the focus and leads to the main content', 
     await page.keyboard.press('Tab');
     expect(await page.evaluate(() => Boolean(document.activeElement.closest('main#main-content')))).toBe(true);
 });
+
+test('the narrative confirmation is a dialog named by its message, with one Cancel button', async ({ page }) => {
+    await openAuditedPage(page, audited('homepage'));
+    const narrative = page.locator('#search-tools-narrative-button');
+    await narrative.focus();
+    await page.keyboard.press('Enter');
+
+    const dialog = page.getByRole('dialog', { name: 'Vai sair do Arquivo.pt para o ContaMeHistorias.pt' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('a button')).toHaveCount(0);
+    const stops = await tabRound(page, '#confirm-narrative-modal', 4);
+    expect(outside(stops)).toEqual([]);
+    expect(new Set(stops.map((stop) => stop.name)).size).toBe(2);
+
+    await dialog.getByRole('button', { name: 'Cancelar' }).focus();
+    await page.keyboard.press('Enter');
+    await expect(dialog).toBeHidden();
+    await expect(narrative).toBeFocused();
+});
+
+for (const { name, path, frame } of [
+    { name: 'the 404 page', path: '/no-such-page' },
+    { name: 'the ArchivePageNow recording page', path: '/services/archivepagenow/save?url=http://www.fccn.pt/', frame: 'Página a gravar' },
+    { name: 'the complete page tool', path: '/services/complete-page?url=http://www.fccn.pt/&timestamp=20150615120000', frame: 'Página arquivada' },
+]) {
+    test(`the skip link of ${name} leads to its main content`, async ({ page }) => {
+        await page.goto(path);
+        await page.keyboard.press('Tab');
+        await expect(page.getByRole('link', { name: 'Saltar para o conteúdo principal' })).toBeFocused();
+        await expect(page.getByRole('main')).toHaveCount(1);
+        if (frame) {
+            await expect(page.getByRole('main').locator('iframe')).toHaveAttribute('title', frame);
+        }
+
+        await page.keyboard.press('Enter');
+        await page.keyboard.press('Tab');
+        expect(await page.evaluate(() => Boolean(document.activeElement.closest('main#main-content')))).toBe(true);
+    });
+}
 
 // Runs in the page: the focused element when the fixed site header hides it entirely, or
 // null (SC 2.4.11). scroll-padding-top keeps what the focus scrolls into view below the

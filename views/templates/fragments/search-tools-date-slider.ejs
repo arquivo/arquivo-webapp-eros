@@ -26,9 +26,12 @@
         <h4>Slider Date Calendars</h4>
 
         <%# Each box is a button that opens the date picker (public/js/datepicker.js),
-            named by the date it sets and its own text: "Desde: 1991", "Desde: 6 Ago". -%>
+            named by the date it sets and its own text: "Desde: 1991", "Desde: 6 Ago". The
+            handles of the slider are named "Desde (ano)" and "Até (ano)". -%>
         <span id="date-start-label" hidden><%= t('modal-datepicker.header.start') %></span>
         <span id="date-end-label" hidden><%= t('modal-datepicker.header.end') %></span>
+        <span id="slider-start-label" hidden><%= t('modal-datepicker.slider.start') %></span>
+        <span id="slider-end-label" hidden><%= t('modal-datepicker.slider.end') %></span>
 
         <!-- starts left calendar icon -->
         <ul id="date-container-start">

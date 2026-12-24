@@ -82,12 +82,36 @@ $(function () {
                 }
             });
 
-            //The month and year selects, which jQuery UI draws again on each change, are
-            //named by the labels of the modal.
+            //jQuery UI draws the calendar again on each change of month, year or day.
+            //After each drawing, the month and year selects are named by the labels of the
+            //modal, each day by its full date, the chosen day is marked aria-current="true"
+            //and today aria-current="date"; and the focus, which the drawing takes away
+            //with the control that had it, goes to the new select or the chosen day.
             const datepicker = $('#modal-datepicker-datepicker');
+            const fullDate = new Intl.DateTimeFormat(lang === 'pt' ? 'pt-PT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+            let focused = null;
+            datepicker.on('focusin', function (e) {
+                const control = $(e.target);
+                if (control.is('select.ui-datepicker-month')) {
+                    focused = 'select.ui-datepicker-month';
+                } else if (control.is('select.ui-datepicker-year')) {
+                    focused = 'select.ui-datepicker-year';
+                } else if (control.is('a')) {
+                    focused = 'td.ui-datepicker-current-day a';
+                }
+            });
             new MutationObserver(() => {
                 datepicker.find('select.ui-datepicker-month').attr('aria-labelledby', 'modal-datepicker-month-label');
                 datepicker.find('select.ui-datepicker-year').attr('aria-labelledby', 'modal-datepicker-year-label');
+                datepicker.find('td[data-handler="selectDay"] > a').each(function () {
+                    const day = this.parentElement.dataset;
+                    $(this).attr('aria-label', fullDate.format(new Date(day.year, day.month, Number(this.textContent))));
+                });
+                datepicker.find('td.ui-datepicker-today > a').attr('aria-current', 'date');
+                datepicker.find('td.ui-datepicker-current-day > a').attr('aria-current', 'true');
+                if (focused && document.activeElement === document.body) {
+                    datepicker.find(focused).first().trigger('focus');
+                }
             }).observe(datepicker[0], { childList: true, subtree: true });
 
             datepicker.datepicker({
@@ -134,6 +158,20 @@ $(function () {
             });
         }
 
+        //The handles of the slider are sliders for assistive technologies too, named by
+        //the hidden labels of the date slider, with the year as their value.
+        const describeHandles = function (values) {
+            $('#slider-range .ui-slider-handle').each(function (index) {
+                $(this).attr({
+                    role: 'slider',
+                    'aria-labelledby': index === 0 ? 'slider-start-label' : 'slider-end-label',
+                    'aria-valuemin': minYear,
+                    'aria-valuemax': maxYear,
+                    'aria-valuenow': values[index],
+                });
+            });
+        };
+
         //Setup slider
         $("#slider-range").slider({
             range: true,
@@ -145,6 +183,7 @@ $(function () {
             slide: function (event, ui) {
                 $("#start-year").val(ui.values[0]);
                 $("#end-year").val(ui.values[1]);
+                describeHandles(ui.values);
             },
 
             //Update the datepickers after the user drops the slider
@@ -155,8 +194,13 @@ $(function () {
                 $('#start-date').val(ui.values[0]+startDate.slice(4));
                 $('#end-date').val(ui.values[1]+endDate.slice(4));
 
+            },
+
+            change: function (event, ui) {
+                describeHandles(ui.values);
             }
         });
+        describeHandles($('#slider-range').slider('values'));
 
         // The wheels of AnyPicker are made for touch: they can't be used with a keyboard.
         // A narrow window without a touch screen (a desktop browser zoomed in, which

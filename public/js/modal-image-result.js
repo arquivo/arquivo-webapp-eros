@@ -10,6 +10,15 @@ $(function () {
       .then((response) => response.ok ? response.text() : Promise.reject(response))
       .then((data) => { modalImageDetails = data; }, () => {});
     const modal = $('#modal');
+    // Escape closes the technical details first, when they are open, and then the modal
+    // (jquery.modal.override.js, on the document).
+    modal.on('keydown', (e) => {
+      const close = modal.find('#close-modal-tecnhical:visible');
+      if (e.key === 'Escape' && close.length) {
+        e.stopPropagation();
+        close.first().trigger('click');
+      }
+    });
     document.onkeydown = (e) => {
       if ($.modal.isActive() && modal.find('.image-navigation-button').length) {
         if (e.keyCode == '37') {
@@ -112,7 +121,13 @@ $(function () {
         }
       }
 
-      setModalAttr('a#view-image-website-a', 'pageLinkToArchive', 'href')
+      // Visit opens the archived page the image is in.
+      setModalAttr('#image-website-url-button', 'pageLinkToArchive', 'data-href')
+      target.find('#image-website-url-button').on('click', function () {
+        if (this.dataset.href) {
+          window.location.assign(this.dataset.href);
+        }
+      });
 
       setModalAttr('a#image-container-a', 'imgLinkToArchive', 'href')
       setModalAttr('img.image-display', 'imgLinkToArchive', 'src')
@@ -187,6 +202,11 @@ $(function () {
             newContainer.show();
             setupSlideOnClick(newSlide.prev(), 'previous');
             setupSlideOnClick(newSlide.next(), 'next');
+            // Closing the modal gives the focus to the result shown last.
+            const current = $.modal.getCurrent();
+            if (current) {
+              current.opener = newSlide.find('a.results-image')[0] || current.opener;
+            }
             // The focus stays on the arrow, or goes to the close button when there is no
             // other image that way.
             if (hadFocus) {
