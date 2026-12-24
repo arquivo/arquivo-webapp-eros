@@ -28,7 +28,7 @@ html.aru body {
   flex-wrap: wrap;
   gap: 4px 16px;
   padding: 6px 16px;
-  border-top: 1px solid #3b668b;
+  border-top: 1px solid var(--aru-color-header-notice-line);
   font-size: 0.8em;
   text-align: center;
 }
@@ -39,15 +39,16 @@ html.aru body {
 
 .aru-notice button {
   padding: 5px 12px;
-  border: 1px solid var(--aru-light-blue);
-  border-radius: 4px;
-  background: var(--aru-light-blue);
+  border: 1px solid var(--aru-color-accent);
+  border-radius: var(--aru-radius);
+  background: var(--aru-color-accent);
+  color: var(--aru-color-on-accent);
   white-space: nowrap;
 }
 
 .aru-notice button:hover {
-  background: #fff;
-  color: var(--aru-light-blue);
+  background: var(--aru-color-background);
+  color: var(--aru-color-accent);
 }
 
 /* Versions list: a column on the left of wide screens -------------------------------- */
@@ -69,8 +70,8 @@ html.aru body {
     left: 0;
     width: 200px;
     overflow-y: auto;
-    background: var(--aru-blue);
-    border-top: 1px solid var(--aru-line);
+    background: var(--aru-color-header-bg);
+    border-top: 1px solid var(--aru-color-header-line);
   }
 }
 
@@ -81,7 +82,7 @@ html.aru body {
 }
 
 .aru-versions li {
-  border-top: 1px solid var(--aru-line);
+  border-top: 1px solid var(--aru-color-header-line);
 }
 
 .aru-versions a {
@@ -102,16 +103,16 @@ html.aru body {
   align-items: center;
   gap: 6px;
   padding: 5px 12px;
-  border: 1px solid var(--aru-light-blue);
-  border-radius: 4px;
-  background: var(--aru-light-blue);
-  color: #fff;
+  border: 1px solid var(--aru-color-accent);
+  border-radius: var(--aru-radius);
+  background: var(--aru-color-accent);
+  color: var(--aru-color-on-accent);
   font-size: 0.8em;
 }
 
 .aru-root .aru-versions .aru-versions-table a:hover {
-  background: #fff;
-  color: var(--aru-light-blue);
+  background: var(--aru-color-background);
+  color: var(--aru-color-accent);
 }
 
 .aru-versions ul ul a {
@@ -138,8 +139,8 @@ html.aru body {
 
 .aru-versions a:hover,
 .aru-versions .date-selected > a {
-  background: #fff;
-  color: var(--aru-blue);
+  background: var(--aru-color-menu-hover-bg);
+  color: var(--aru-color-menu-hover-text);
 }
 
 .aru-menu-capture {
@@ -161,19 +162,19 @@ html.aru body {
   max-height: calc(100% - 32px);
   padding: 20px 24px;
   border: 0;
-  border-radius: 6px;
-  background: #fff;
-  color: #222;
+  border-radius: var(--aru-radius-dialog);
+  background: var(--aru-color-background);
+  color: var(--aru-color-dialog-text);
 }
 
 .aru-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.65);
+  background: var(--aru-color-overlay, rgba(0, 0, 0, 0.65));
 }
 
 .aru-dialog h2 {
   margin: 0 0 12px;
   font-size: 1.15em;
-  color: var(--aru-blue);
+  color: var(--aru-color-accent-strong);
 }
 
 .aru-dialog p {
@@ -181,7 +182,7 @@ html.aru body {
 }
 
 .aru-dialog a {
-  color: var(--aru-light-blue);
+  color: var(--aru-color-link);
 }
 
 .aru-dialog-buttons {
@@ -195,15 +196,15 @@ html.aru body {
 .aru-dialog-buttons button {
   min-width: 80px;
   padding: 7px 14px;
-  border: 1px solid var(--aru-light-blue);
-  border-radius: 4px;
-  background: #fff;
-  color: var(--aru-light-blue);
+  border: 1px solid var(--aru-color-accent);
+  border-radius: var(--aru-radius);
+  background: var(--aru-color-background);
+  color: var(--aru-color-accent);
 }
 
 .aru-dialog-buttons button:first-child {
-  background: var(--aru-light-blue);
-  color: #fff;
+  background: var(--aru-color-accent);
+  color: var(--aru-color-on-accent);
 }
 
 .aru-dialog-buttons button:disabled {
@@ -212,7 +213,7 @@ html.aru body {
 }
 
 .aru-dialog :focus-visible {
-  outline-color: var(--aru-light-blue);
+  outline-color: var(--aru-color-focus);
 }
 
 .aru-dialog label {
@@ -224,8 +225,8 @@ html.aru body {
 .aru-dialog input[type="search"] {
   width: 100%;
   padding: 7px 10px;
-  border: 1px solid #888;
-  border-radius: 4px;
+  border: 1px solid var(--aru-color-dialog-input-border);
+  border-radius: var(--aru-radius);
   font: inherit;
 }
 
@@ -242,7 +243,7 @@ html.aru body {
 .aru-site-subdomains p {
   margin: 4px 0 0;
   font-size: 0.85em;
-  color: #555;
+  color: var(--aru-color-text-hint);
 }
 
 .aru-details {
@@ -265,7 +266,7 @@ html.aru body {
   display: block;
   overflow-wrap: anywhere;
   font-size: 0.85em;
-  color: #595959;
+  color: var(--aru-color-text-muted);
 }
 
 .aru-print {

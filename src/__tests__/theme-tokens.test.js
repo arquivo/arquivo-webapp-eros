@@ -74,6 +74,13 @@ describe('replay-ui.css', () => {
 
         expect(css.startsWith(tokens.css + '\n')).toBe(true);
     });
+
+    it('gives the dialog backdrop the Default overlay as its fallback', () => {
+        const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+        const overlay = /--aru-color-overlay: ([^;]+);/.exec(read('ui/tokens.css'))[1];
+
+        expect(read('replay-ui/replay-ui.css')).toContain(`background: var(--aru-color-overlay, ${overlay});`);
+    });
 });
 
 describe('the webapp pages', () => {
