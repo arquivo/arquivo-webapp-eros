@@ -248,7 +248,9 @@ section.image-details-description p.image-details-padding-right {
 section.image-details-description p a {
     color: rgb(28, 115, 189);
     text-decoration: none;
-    padding-left: 5px;
+    padding: 2px 2px 2px 5px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
     line-height: 1.4em;
     word-break: break-word;
 }
@@ -285,6 +287,9 @@ button.image-navigation-button {
     box-shadow: none;
 }
 section.image-details-description:focus-visible, section#modal-window-image-technical-details:focus-visible {
+    outline-offset: -2px;
+}
+section.image-details-description a:focus-visible {
     outline-offset: -2px;
 }
 button.image-navigation-button:focus-visible {

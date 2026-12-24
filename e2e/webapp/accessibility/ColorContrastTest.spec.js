@@ -4,7 +4,7 @@ const { test, expect } = require('../../fixtures');
 const { default: AxeBuilder } = require('@axe-core/playwright');
 const { AUDITED_PAGES, NOT_FOUND_PAGE, audited, openAuditedPage } = require('../../audited-pages');
 const { OPENED } = require('../../opened');
-const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../contrast');
+const { parseColour, contrastRatio, hex, layersAt, lowestContrast } = require('../../contrast');
 const { THEMES } = require('../../theme');
 
 // WCAG 2.1 AA colour contrast (axe rule `color-contrast`, SC 1.4.3), checked in
@@ -20,9 +20,11 @@ const { THEMES } = require('../../theme');
 // measures them as it measures what axe leaves undecided.
 //
 // axe leaves a node `incomplete` when it can't tell what is drawn behind its text: a
-// background image, or another element over the text (such as the link that covers a
-// page result's card). This spec decides those nodes itself, from the colours drawn at
-// the middle of the node (e2e/contrast.js), and fails on any it can't decide.
+// background image or gradient, or another element over the text (such as the link that
+// covers a page result's card). This spec decides those nodes itself from the colours
+// drawn at the middle of the node (e2e/contrast.js), and fails on any it can't decide.
+// Over a gradient it takes the gradient's colour that the text reads least on, as the
+// text may be anywhere along it.
 //
 // What opens over the pages (e2e/opened.js: the date pickers, the menu, the image
 // details, the Narrativa and ArchivePageNow confirmations, the replay UI's main menu and
@@ -92,17 +94,16 @@ async function describeIncomplete(page, incomplete) {
             continue;
         }
         const [layers] = await page.evaluate(layersAt, [text.point]);
-        const behind = backdrop(layers);
-        if (!behind) {
-            lines.push(`${name} — off screen or over a background image, can't be decided`);
+        const colour = parseColour(text.colour);
+        const lowest = lowestContrast(colour, layers);
+        if (!lowest) {
+            lines.push(`${name} — off screen, or over a background image or a gradient it can't read, can't be decided`);
             continue;
         }
         measured++;
-        const colour = parseColour(text.colour);
-        const ratio = contrastRatio(colour, behind);
         const needed = text.large ? 3 : 4.5;
-        if (ratio < needed) {
-            lines.push(`${name} — ${hex(colour)} on ${hex(behind)} = ${ratio.toFixed(2)}:1 (needs ${needed}:1)`);
+        if (lowest.ratio < needed) {
+            lines.push(`${name} — ${hex(colour)} on ${hex(lowest.background)} = ${lowest.ratio.toFixed(2)}:1 (needs ${needed}:1)`);
         }
     }
     return { lines, measured, undecidable };
@@ -141,17 +142,15 @@ async function describePlaceholders(page) {
     for (let placeholder = await page.evaluate(placeholderAt, 0); placeholder;
         placeholder = await page.evaluate(placeholderAt, ++count)) {
         const [layers] = await page.evaluate(layersAt, [placeholder.point]);
-        const behind = backdrop(layers);
-        if (!behind) {
-            lines.push(`${placeholder.name} — over a background image, can't be decided`);
+        const parsed = parseColour(placeholder.colour);
+        const lowest = lowestContrast({ ...parsed, a: parsed.a * placeholder.opacity }, layers);
+        if (!lowest) {
+            lines.push(`${placeholder.name} — over a background image or a gradient it can't read, can't be decided`);
             continue;
         }
-        const parsed = parseColour(placeholder.colour);
-        const colour = { ...parsed, a: parsed.a * placeholder.opacity };
-        const ratio = contrastRatio(colour, behind);
         const needed = placeholder.large ? 3 : 4.5;
-        if (ratio < needed) {
-            lines.push(`${placeholder.name} — placeholder ${placeholder.colour} (opacity ${placeholder.opacity}) on ${hex(behind)} = ${ratio.toFixed(2)}:1 (needs ${needed}:1)`);
+        if (lowest.ratio < needed) {
+            lines.push(`${placeholder.name} — placeholder ${placeholder.colour} (opacity ${placeholder.opacity}) on ${hex(lowest.background)} = ${lowest.ratio.toFixed(2)}:1 (needs ${needed}:1)`);
         }
     }
     return { lines, count };

@@ -69,6 +69,8 @@
   right: 0;
   z-index: 3;
   background: var(--aru-color-header-bg);
+  /* A theme may draw a gradient over the colour (docs/themes.md, "What is a token"). */
+  background-image: var(--aru-gradient-header);
   box-shadow: 0 5px 8px -2px var(--aru-color-shadow-header);
 }
 

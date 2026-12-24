@@ -34,7 +34,7 @@ test.describe('the Aparência entry', () => {
             await expect(menuPage.themes).toHaveAccessibleName('Aparência');
             const radios = menuPage.themes.getByRole('radio');
             await expect(radios).toHaveCount(THEME_IDS.length);
-            for (const [index, name] of ['Predefinido', 'Escuro', 'Retro 1995', 'Sistema'].entries()) {
+            for (const [index, name] of ['Predefinido', 'Escuro', 'Retro 1995', 'Retro 2000', 'Sistema'].entries()) {
                 await expect(radios.nth(index)).toHaveAccessibleName(name);
                 await expect(radios.nth(index)).toBeVisible();
             }
@@ -87,6 +87,7 @@ test.describe('choosing a theme in the Aparência entry', () => {
         for (const [name, state] of [
             ['Escuro', { theme: 'dark', preference: 'dark', stored: 'dark' }],
             ['Retro 1995', { theme: 'retro-1995', preference: 'retro-1995', stored: 'retro-1995' }],
+            ['Retro 2000', { theme: 'retro-2000', preference: 'retro-2000', stored: 'retro-2000' }],
             ['Sistema', { theme: 'dark', preference: 'system', stored: 'system' }],
             ['Predefinido', { theme: 'default', preference: 'default', stored: 'default' }],
         ]) {
@@ -119,7 +120,9 @@ test.describe('choosing a theme in the Aparência entry', () => {
         for (const [key, name, state] of [
             ['ArrowDown', 'Escuro', { theme: 'dark', preference: 'dark', stored: 'dark' }],
             ['ArrowDown', 'Retro 1995', { theme: 'retro-1995', preference: 'retro-1995', stored: 'retro-1995' }],
+            ['ArrowDown', 'Retro 2000', { theme: 'retro-2000', preference: 'retro-2000', stored: 'retro-2000' }],
             ['ArrowDown', 'Sistema', { theme: 'default', preference: 'system', stored: 'system' }],
+            ['ArrowUp', 'Retro 2000', { theme: 'retro-2000', preference: 'retro-2000', stored: 'retro-2000' }],
             ['ArrowUp', 'Retro 1995', { theme: 'retro-1995', preference: 'retro-1995', stored: 'retro-1995' }],
             ['ArrowUp', 'Escuro', { theme: 'dark', preference: 'dark', stored: 'dark' }],
             ['ArrowUp', 'Predefinido', { theme: 'default', preference: 'default', stored: 'default' }],

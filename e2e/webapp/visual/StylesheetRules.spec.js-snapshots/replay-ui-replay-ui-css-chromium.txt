@@ -44,7 +44,7 @@
     left: 0px;
     right: 0px;
     z-index: 3;
-    background: rgb(3, 63, 114);
+    background: none rgb(3, 63, 114);
     box-shadow: rgba(0, 0, 0, 0.3) 0px 5px 8px -2px;
 }
 .aru-root .aru-header {
@@ -455,6 +455,7 @@ html.aru, html.aru body {
     box-shadow: none;
 }
 .aru-dialog-buttons button:first-child {
+    border-color: rgb(28, 117, 192);
     background: rgb(28, 117, 192);
     color: rgb(255, 255, 255);
 }

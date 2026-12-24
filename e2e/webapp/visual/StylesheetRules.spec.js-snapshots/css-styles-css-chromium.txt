@@ -1000,8 +1000,12 @@ section#search-tools-buttons {
     width: 960px;
     display: flex;
     flex-flow: wrap;
+    row-gap: 7px;
     margin: 23px auto 5px;
     padding: 0px;
+}
+section#search-tools-buttons h4 {
+    position: absolute;
 }
 section#search-tools-buttons form {
     margin-right: 7px;
@@ -1011,12 +1015,14 @@ section#search-tools-buttons form button, button.search-form-advanced-button {
     width: auto;
 }
 section#search-tools-buttons form#search-form-advanced {
+    position: relative;
+    z-index: 0;
     height: auto;
     width: auto;
+    margin-left: auto;
+    margin-right: 0px;
 }
 section#search-tools-buttons form#search-form-advanced button {
-    position: absolute;
-    right: 0px;
     height: auto;
     width: auto;
     display: block;
@@ -1131,7 +1137,7 @@ form#search-form input#submit-search-input {
 form#search-form input#submit-search-input:hover {
     box-shadow: rgba(0, 0, 0, 0.25) 0px 4px 5px -2px !important;
 }
-:root[data-theme="retro-1995"] form#search-form input#submit-search-input {
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"]) form#search-form input#submit-search-input {
     box-shadow: none !important;
 }
 section#home-content, section#body-content {

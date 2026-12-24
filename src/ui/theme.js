@@ -25,7 +25,7 @@
 
 // A theme ID is added here together with the theme's values in src/ui/tokens.css and
 // its name in translations/menu.yml (menu.appearance.themes, the Aparência entry).
-const THEME_IDS = Object.freeze(['default', 'dark', 'retro-1995', 'system']);
+const THEME_IDS = Object.freeze(['default', 'dark', 'retro-1995', 'retro-2000', 'system']);
 const THEME_KEY = 'arquivo.theme';
 const DEFAULT_THEME = 'default';
 const SYSTEM_THEME = 'system';
