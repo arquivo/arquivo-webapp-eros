@@ -17,7 +17,7 @@
  * Framed pywb and /wayback (views/pages/replay.ejs, the reference page) both do so;
  * the init options are listed in client.js, and docs/replay-ui.md describes it all.
  *
- * replay-ui.js is src/ui/header.js and client.js, with the site header
+ * replay-ui.js is src/ui/theme.js, src/ui/header.js and client.js, with the site header
  * (views/partials/site-header.ejs) rendered in PT and EN, and the strings (from
  * translations/) and icons the client uses. replay-ui.css is src/ui/tokens.css (the
  * theme tokens), src/ui/header.css and replay-ui.css. See src/ui/index.js for how they
@@ -96,7 +96,7 @@ async function loadData() {
 async function build() {
     const data = await loadData();
     const js = ui.banner('replay UI')
-        + `(function () {\n${ui.compact(ui.read(ui.HEADER_JS))}\n${ui.compact(ui.read(CLIENT_FILE))}\n`
+        + `(function () {\n${[ui.THEME_JS, ui.HEADER_JS, CLIENT_FILE].map((file) => ui.compact(ui.read(file))).join('\n')}\n`
         + `window.ArquivoReplayUI = createReplayUI(${ui.scriptLiteral(data)}, initHeader);\n})();\n`;
     const css = ui.compact([ui.TOKENS_CSS, ui.HEADER_CSS, CSS_FILE].map(ui.read).join('\n'));
     return { js, css };
