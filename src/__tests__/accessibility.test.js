@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+/* global DOMParser */
 
 'use strict';
 
@@ -143,6 +144,21 @@ describe('Accessibility – WCAG 2.1 AA', () => {
         it('/image/advanced/search – advanced image search', () => testA11y('/image/advanced/search'));
         it('/services/archivepagenow – archive page now form', () => testA11y('/services/archivepagenow'));
         it('/services/archivepagenow/save – form with an invalid URL error', () => testA11y('/services/archivepagenow/save?url=not%20a%20url'));
+    });
+
+    describe('Site header', () => {
+        // The main menu and its submenus are hidden when a page loads, and axe leaves out
+        // what is hidden: they are shown for the audit.
+        it('/ – the main menu, with the Aparência, Pages and Images entries expanded', async () => {
+            const doc = new DOMParser().parseFromString(await getHtml('/'), 'text/html');
+            const menu = doc.querySelector('#aru-main-menu');
+            [menu, ...menu.querySelectorAll('[hidden]')].forEach((element) => { element.hidden = false; });
+            menu.querySelectorAll('[aria-expanded]').forEach((button) => button.setAttribute('aria-expanded', 'true'));
+            expect(menu.querySelectorAll('#aru-appearance-menu input[type="radio"]').length).toBeGreaterThan(0);
+
+            const results = await axe(doc.documentElement.outerHTML, WCAG_OPTIONS);
+            expect(results).toHaveNoViolations();
+        });
     });
 
     describe('Partials (mocked API responses)', () => {

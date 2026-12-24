@@ -1,14 +1,14 @@
 # Site header
 
 Every page has the same header: a bar with the menu button, the Arquivo.pt logo and,
-on some pages, an options button; the main menu (language, copy link, page and image
-searches, ArchivePageNow, About); and the page's options menu. The replay UI
+on some pages, an options button; the main menu (language, Aparência, copy link, page
+and image searches, ArchivePageNow, About); and the page's options menu. The replay UI
 ([replay-ui.md](replay-ui.md)) shows the same header around archived pages.
 
 | File | |
 |---|---|
 | [`views/partials/site-header.ejs`](../views/partials/site-header.ejs) | The markup |
-| [`src/ui/header.js`](../src/ui/header.js) | Opens and closes the menus, expands Pages and Images, copies the link |
+| [`src/ui/header.js`](../src/ui/header.js) | Opens and closes the menus, expands Aparência, Pages and Images, applies the theme chosen under Aparência, copies the link |
 | [`src/ui/header.css`](../src/ui/header.css) | The styles; every rule is scoped to `aru-` classes, and the colours, fonts and radii come from the theme tokens ([themes.md](themes.md)) |
 | [`src/ui/icons.js`](../src/ui/icons.js) | The Font Awesome Free icons, drawn as inline SVG |
 
@@ -29,6 +29,44 @@ the header with:
 | `capture` | A place in the bar for the URL and date of an archived page: `true` for an empty one that a script fills in (the replay UI), or `{ url, date }`, without the date when `date` is not set. The logo is then at the start of the bar; without it, the logo is in the middle. |
 | `barEnd` | A partial, next to `site-header.ejs`, with the page's own items at the end of the bar |
 
+The header also reads the `themeIds` app local (`THEME_IDS` of `src/ui/theme.js`, set in
+`app.js`) for the Aparência entry.
+
+## The Aparência entry
+
+Aparência, next to the language entry, lets the user choose the appearance theme
+([themes.md](themes.md#choosing-a-theme)). Like Pages and Images, it is a button that
+expands a list below it (`aria-expanded`). The list is a radio group
+(`role="radiogroup"`, named by the button) with a native radio for each theme ID of
+`THEME_IDS`, in its order, so a theme added to that list appears in the menu without a
+change to the header. Each theme's name is in `translations/menu.yml`, under
+`menu.appearance.themes.<id>`, in PT and EN: Predefinido/Default, Escuro/Dark,
+Sistema/System.
+
+**Why native radios.** The main menu is a navigation list of links and disclosure
+buttons, which Tab moves through, not an ARIA `menu`: `menuitemradio` is only valid
+inside a `menu`, and would need the menu's own keyboard model for every entry. Native
+radios in a group give, with no script:
+- Tab and Shift+Tab enter the group at the checked theme and leave it, to the next or
+  previous entry of the menu;
+- the arrow keys move to the next or previous theme and choose it;
+- screen readers announce the group's name, each theme's name, its checked state and
+  its position ("2 of 3");
+- the browser draws the radios, also in forced-colours modes.
+
+**Choosing.** `header.js` gets a theme manager (`createThemeManager(window)`, in
+`/ui/header.js`) as `initHeader`'s `themes` option. A theme applies as soon as it is
+chosen, by the mouse or the arrow keys, with no reload, through `themes.set(id)`, and is
+kept for the next pages. Default is always in the list. The checked radio is the choice
+the page shows, `data-theme-pref` on `<html>`, or the stored choice (`themes.get()`) when
+that is not one of the radios. It follows every change made on the page through
+`themes.onChange`, from any copy of the theme manager; it reads `data-theme-pref` again
+rather than the event's `detail`, and only compares it with the radios' values. A
+choice made in another tab applies to this one on its next page load. Escape closes the
+menu from a radio, as from any entry, and gives the focus back to the menu button.
+
+Without a `themes` option, `initHeader` hides the entry.
+
 ## On the tool pages
 
 ArchivePageNow's recording page and the complete page tool show the page being archived
@@ -45,7 +83,8 @@ and `public/js/dynamic-header-url.js` updates the URL and date as the iframe nav
 after the theme tokens ([themes.md](themes.md)).
 The replay UI makes the header's links absolute so that they lead to the webapp, fills
 in the options menu, and sends the `data-track` names of the main menu entries as
-analytics events.
+analytics events. It gives `initHeader` no theme manager, so the Aparência entry is
+hidden there.
 
 A change to the header, its menu entries or its styles is made in the files above and
 reaches both the webapp pages and the replay UI.

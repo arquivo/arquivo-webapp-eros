@@ -81,7 +81,8 @@ chooses a theme, so a new visitor sees Default.
 list of theme IDs: the early script and the theme manager check every choice against
 it, in the webapp pages and in the replay UI. A theme ID is added to it together with
 the theme's values in `tokens.css` (and `system` together with `dark`), so only a theme
-that exists can be chosen.
+that exists can be chosen, and with its name in `translations/menu.yml`, which the
+Aparência entry shows.
 
 **Stored values are untrusted.** Any script on the site's origin, an extension or the
 user can write to `localStorage`, so the value is checked on every read, not only when
@@ -133,6 +134,11 @@ leaves the page in Default. The reference replay page (`views/pages/replay.ejs`)
 
 None of them throws when storage fails. Copies of the script on the same page agree,
 since each reads the current choice from `data-theme-pref`.
+
+**The Aparência entry.** Users choose a theme in the site header's main menu, under
+Aparência: a radio group with a radio for each ID of `THEME_IDS`, named in
+`translations/menu.yml`, that applies a theme through `set(id)` as soon as it is chosen
+([site-header.md](site-header.md#the-aparência-entry)).
 
 Any script on the page can fire an `aru-themechange` event, so a listener treats its
 `detail` as a hint: it checks the values with `isThemeId`, or reads `get()`, and never
