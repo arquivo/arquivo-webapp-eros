@@ -54,6 +54,13 @@
 }
 
 /* Top bar ------------------------------------------------------------------------------ */
+
+/* The bar is fixed at the top of the window, 48px high: an element scrolled into view,
+   by the focus or by a link to it, stops below it instead of under it. */
+:root:has(.aru-site .aru-top) {
+  scroll-padding-top: 56px;
+}
+
 .aru-root .aru-top {
   position: fixed;
   top: 0;

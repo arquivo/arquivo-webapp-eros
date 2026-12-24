@@ -50,18 +50,28 @@ button:focus-visible {
 button:hover:focus-visible {
     outline-color: rgb(28, 117, 192);
 }
-a#skip-navigation-links, a#skip-navigation-links:hover, a#skip-navigation-links:visited {
+a#skip-navigation-links {
     position: absolute;
     top: -500px;
     left: 0px;
     width: 1px;
     height: 1px;
-    visibility: hidden;
+    overflow: hidden;
 }
-a#skip-navigation-links:active, a#skip-navigation-links:focus, a#skip-navigation-links:visited {
-    position: static;
+a#skip-navigation-links:focus {
+    position: fixed;
+    z-index: 6;
+    top: 6px;
+    left: 10px;
     width: auto;
     height: auto;
+    padding: 8px 12px;
+    border-radius: 4px;
+    background-color: rgb(28, 117, 192);
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    outline-color: rgb(255, 255, 255);
+    outline-offset: -4px;
 }
 a {
     color: rgb(255, 255, 255);
@@ -410,20 +420,23 @@ section#search-tools #submit-search {
 :lang(pt) section#search-tools #submit-search {
     max-width: 116.5px;
 }
-section#search-tools-date-slider #date-container-start:hover li input[type="text"], section#search-tools-date-slider #date-container-end:hover li input[type="text"] {
+section#search-tools-date-slider #date-container-start:hover li input[type="button"], section#search-tools-date-slider #date-container-end:hover li input[type="button"] {
     color: rgb(28, 117, 192);
 }
-section#search-tools-date-slider #date-container-start:active input[type="text"], section#search-tools-date-slider #date-container-end:active input[type="text"] {
+section#search-tools-date-slider #date-container-start:active input[type="button"], section#search-tools-date-slider #date-container-end:active input[type="button"] {
     color: rgb(255, 255, 255);
 }
-section#search-tools form input[type="text"], section#search-tools-date-slider input[type="text"] {
+section#search-tools form input[type="text"], section#search-tools-date-slider input[type="button"] {
     border-width: 1px medium 1px 1px;
     border-style: solid none solid solid;
     border-color: rgb(142, 142, 142) currentcolor rgb(142, 142, 142) rgb(142, 142, 142);
     border-image: none;
     font-family: Arial, sans-serif;
 }
-section#search-tools-date-slider input[type="text"].calendar-year-input, section#search-tools-date-slider input[type="text"].calendar-day-month-input {
+section#search-tools-date-slider input[type="button"].calendar-year-input, section#search-tools-date-slider input[type="button"].calendar-day-month-input {
+    box-sizing: content-box;
+    width: 100%;
+    white-space: normal;
     max-width: 100%;
     height: 40px;
     font-size: 16px;
@@ -437,7 +450,7 @@ section#search-tools-date-slider input[type="text"].calendar-year-input, section
     border-image: none;
     user-select: none;
 }
-section#search-tools-date-slider input[type="text"].calendar-day-month-input, input[type="text"].calendar-day-month-input {
+section#search-tools-date-slider input[type="button"].calendar-day-month-input, input[type="button"].calendar-day-month-input {
     position: absolute;
     z-index: -1;
     top: 38px;
@@ -500,22 +513,22 @@ section#search-tools-date-slider #date-container-start li.search-calendar-year, 
     justify-content: center;
     justify-items: center;
 }
-section#search-tools-date-slider input[type="text"] {
+section#search-tools-date-slider input[type="button"] {
     padding: 0px 0px 14px;
     margin: 0px;
     transition: none;
 }
-section#search-tools-date-slider input[type="text"]:focus-visible {
+section#search-tools-date-slider input[type="button"]:focus-visible {
     outline-color: rgb(255, 255, 255);
     outline-offset: -2px;
 }
-section#search-tools-date-slider input[type="text"].calendar-year-input:focus-visible {
+section#search-tools-date-slider input[type="button"].calendar-year-input:focus-visible {
     outline-offset: -6px;
 }
-section#search-tools-date-slider #date-container-start:hover input[type="text"]:focus-visible, section#search-tools-date-slider #date-container-end:hover input[type="text"]:focus-visible {
+section#search-tools-date-slider #date-container-start:hover input[type="button"]:focus-visible, section#search-tools-date-slider #date-container-end:hover input[type="button"]:focus-visible {
     outline-color: rgb(28, 117, 192);
 }
-section#search-tools-date-slider #date-container-start:hover li.search-calendar-day-month input[type="text"], section#search-tools-date-slider #date-container-end:hover li.search-calendar-day-month input[type="text"] {
+section#search-tools-date-slider #date-container-start:hover li.search-calendar-day-month input[type="button"], section#search-tools-date-slider #date-container-end:hover li.search-calendar-day-month input[type="button"] {
     text-align: center;
     cursor: pointer;
     color: rgb(28, 117, 192);
@@ -540,15 +553,15 @@ section#search-tools-date-slider #date-container-start:active::before, section#s
 section#search-tools-date-slider #date-container-start:active, section#search-tools-date-slider #date-container-end:active {
     color: rgb(255, 255, 255);
 }
-section#search-tools-date-slider #date-container-start:active li.search-calendar-year input[type="text"], section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="text"], section#search-tools-date-slider #date-container-start:active li.search-calendar-day-month input[type="text"], section#search-tools-date-slider #date-container-end:active li.search-calendar-day-month input[type="text"] {
+section#search-tools-date-slider #date-container-start:active li.search-calendar-year input[type="button"], section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="button"], section#search-tools-date-slider #date-container-start:active li.search-calendar-day-month input[type="button"], section#search-tools-date-slider #date-container-end:active li.search-calendar-day-month input[type="button"] {
     color: rgb(255, 255, 255);
 }
-section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="text"] {
+section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="button"] {
     border-top-width: medium;
     border-top-style: none;
     border-top-color: currentcolor;
 }
-section#search-tools-date-slider #date-container-start:active li.search-calendar-year input[type="text"], section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="text"], section#search-tools-date-slider #date-container-start:active li.search-calendar-day-month input[type="text"], section#search-tools-date-slider #date-container-end:active li.search-calendar-day-month input[type="text"] section#search-tools-date-slider a {
+section#search-tools-date-slider #date-container-start:active li.search-calendar-year input[type="button"], section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="button"], section#search-tools-date-slider #date-container-start:active li.search-calendar-day-month input[type="button"], section#search-tools-date-slider #date-container-end:active li.search-calendar-day-month input[type="button"] section#search-tools-date-slider a {
     text-decoration: none;
 }
 .ui-widget-header {

@@ -60,6 +60,7 @@ describe('datepicker.js', () => {
         delete window.lang;
         delete window.translations;
         delete window.isMobile;
+        delete window.matchMedia;
     });
 
     it('loads the datepicker modal in the page language', async () => {
@@ -82,6 +83,36 @@ describe('datepicker.js', () => {
         expect(document.getElementById('modal-datepicker-title').textContent).toBe('Start date');
         expect(document.getElementById('modal-datepicker-input').value).toBe('01/01/1996');
         expect($.fn.modal).toHaveBeenCalled();
+    });
+
+    it('opens it from the day and month of a date too', async () => {
+        server.respond('/partials/modal-datepicker', { body: MODAL_DATEPICKER });
+        loadScript('js/datepicker.js');
+        await flush();
+
+        click('#end-day-month');
+
+        expect(document.getElementById('modal-datepicker-title').textContent).toBe('End date');
+        expect(document.getElementById('modal-datepicker-input').value).toBe('31/12/2020');
+    });
+
+    // isMobile() is also true in a narrow desktop window, where the wheels of AnyPicker,
+    // made for touch, can't be used with a keyboard.
+    it.each([
+        ['AnyPicker', 'a touch screen', true],
+        ['the modal', 'a narrow window without a touch screen', false],
+    ])('opens %s where isMobile() is true, with %s', async (picker, _case, coarse) => {
+        window.isMobile = () => true;
+        window.matchMedia = jest.fn((query) => ({ matches: query === '(pointer: coarse)' && coarse }));
+        $.fn.AnyPicker = jest.fn(function () { return this; });
+        server.respond('/partials/modal-datepicker', { body: MODAL_DATEPICKER });
+        loadScript('js/datepicker.js');
+        await flush();
+
+        click('.call-datepicker-start-year');
+
+        expect($.fn.AnyPicker).toHaveBeenCalledTimes(coarse ? 1 : 0);
+        expect($.fn.modal).toHaveBeenCalledTimes(coarse ? 0 : 1);
     });
 
     it.each([

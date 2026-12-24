@@ -161,6 +161,18 @@ describe('Accessibility – WCAG 2.1 AA', () => {
         });
     });
 
+    describe('Dialogs (the partials public/js loads into the modal)', () => {
+        it('/partials/modal-image-details – the image details, with its technical details', () => testA11y('/partials/modal-image-details?l=pt'));
+        // public/js/datepicker.js writes the title, which names the date field, when it opens the picker.
+        it('/partials/modal-datepicker – the date picker', async () => {
+            const doc = new DOMParser().parseFromString(await getHtml('/partials/modal-datepicker?l=pt'), 'text/html');
+            doc.querySelector('#modal-datepicker-title').textContent = 'Desde:';
+
+            const results = await axe(doc.documentElement.outerHTML, WCAG_OPTIONS);
+            expect(results).toHaveNoViolations();
+        });
+    });
+
     describe('Partials (mocked API responses)', () => {
         it('/partials/pages-search-results – page search results',  () => testA11y('/partials/pages-search-results?q=portugal'));
         it('/partials/images-search-results – image search results', () => testA11y('/partials/images-search-results?q=portugal'));

@@ -134,6 +134,8 @@ npm run test:a11y
 
 Every page, and the replay UI around archived pages, has the same header, made from one template, script and stylesheet: see [docs/site-header.md](docs/site-header.md).
 
+How the date pickers, the dialogs and the menus work with a keyboard: see [docs/accessibility.md](docs/accessibility.md).
+
 The replay UI (in framed pywb and on `/wayback`) is served by this app as `/replay-ui/replay-ui.js` and `/replay-ui/replay-ui.css`. See [docs/replay-ui.md](docs/replay-ui.md) for how a replay page loads them.
 
 ## Appearance themes

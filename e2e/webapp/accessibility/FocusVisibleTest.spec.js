@@ -9,7 +9,9 @@ const { THEME_IDS } = require('../../../src/ui/theme');
 // against what is drawn around it (SC 1.4.11), measured against the backgrounds drawn
 // along it, as it is and with the pointer over the control. The audited pages, the 404
 // page and the URL search table are Tabbed through as they load, and what opens over
-// them from where it opens. The archived page in the replay iframe is not part of it.
+// them from where it opens; a modal dialog or menu keeps the focus while it is open, so
+// its walk goes round it without leaving it (SC 2.1.2, 2.4.3). The archived page in the
+// replay iframe is not part of it.
 
 const audited = (name) => [...AUDITED_PAGES, ...SNAPSHOT_PAGES].find((candidate) => candidate.name === name);
 
@@ -20,21 +22,38 @@ const PAGES = [
     { name: 'URL search table', path: '/url/search?q=fccn.pt&viewMode=table', ready: 'table td a' },
 ];
 
-// What opens over the pages: only its own Tab stops are checked.
+// What opens over the pages: only its own Tab stops are checked. Those that keep the
+// focus (trapped) are checked to: their walk never leaves them and ends back at a stop.
 const OPENED = [
     {
         name: 'the date picker',
         within: '.jquery-modal',
+        trapped: true,
         // Mobile projects open the AnyPicker wheels instead, a touch widget.
         desktopOnly: true,
         open: async ({ page }) => {
             await openAuditedPage(page, audited('homepage'));
-            await page.locator('#start-year').click();
+            await page.locator('#start-year').focus();
+            await page.keyboard.press('Enter');
+        },
+    },
+    {
+        name: 'the date picker in a narrow window',
+        within: '.jquery-modal',
+        trapped: true,
+        desktopOnly: true,
+        open: async ({ page }) => {
+            // A desktop window at 400% zoom, without a touch screen.
+            await page.setViewportSize({ width: 320, height: 180 });
+            await openAuditedPage(page, audited('homepage'));
+            await page.locator('#end-day-month').focus();
+            await page.keyboard.press('Enter');
         },
     },
     {
         name: 'the date picker on a month with today',
         within: '.jquery-modal',
+        trapped: true,
         desktopOnly: true,
         open: async ({ page }) => {
             // Today in the start date's month (August 1991), so the picker shows today's
@@ -47,6 +66,7 @@ const OPENED = [
     {
         name: 'the main menu',
         within: '#aru-main-menu',
+        trapped: true,
         open: async ({ page }) => {
             await openAuditedPage(page, audited('homepage'));
             await page.locator('.aru-menu-button').focus();
@@ -56,6 +76,7 @@ const OPENED = [
     {
         name: 'the main menu with its Aparência entry expanded',
         within: '#aru-main-menu',
+        trapped: true,
         open: async ({ page }) => {
             await openAuditedPage(page, audited('homepage'));
             await page.locator('.aru-menu-button').focus();
@@ -68,9 +89,25 @@ const OPENED = [
     {
         name: 'the image details',
         within: '.jquery-modal',
+        trapped: true,
         open: async ({ page }) => {
             await openAuditedPage(page, audited('image search results'));
-            await page.locator('.image-card a.results-image').first().click();
+            await page.locator('.image-card a.results-image').first().focus();
+            await page.keyboard.press('Enter');
+        },
+    },
+    {
+        name: 'the image technical details',
+        // What they cover is inert: Tab goes round them, their close button and the
+        // arrows beside the modal.
+        within: '#modal-window-image-technical-details, #close-modal-tecnhical, .image-navigation-button',
+        trapped: true,
+        open: async ({ page }) => {
+            await openAuditedPage(page, audited('image search results'));
+            await page.locator('.image-card a.results-image').nth(1).focus();
+            await page.keyboard.press('Enter');
+            await page.locator('#image-details-button').focus();
+            await page.keyboard.press('Enter');
         },
     },
     {
@@ -222,11 +259,13 @@ async function indicatorProblem(page, stop) {
         : null;
 }
 
-// Tabs through the page from where focus is, and returns how many Tab stops it found
-// and what is wrong with their indicators, with and without the pointer over them.
+// Tabs through the page from where focus is, and returns how many Tab stops it found,
+// what is wrong with their indicators, with and without the pointer over them, how many
+// were outside `within`, and why the walk ended.
 async function tabThrough(page, within = null) {
     const problems = [];
     let stops = 0;
+    let outside = 0;
     // The element focused before the first Tab, such as a field a dialog focuses.
     let stop = await page.evaluate(focusedControl, { within });
     if (stop.end) {
@@ -249,8 +288,11 @@ async function tabThrough(page, within = null) {
         }
         await page.keyboard.press('Tab');
         stop = await page.evaluate(focusedControl, { within });
+        if (stop.skip) {
+            outside++;
+        }
     }
-    return { stops, problems };
+    return { stops, problems, outside, end: stop.end };
 }
 
 // Every theme, chosen as a visitor would before the page loads; "system" shows one of
@@ -271,16 +313,19 @@ for (const theme of THEME_IDS.filter((id) => id !== 'system')) {
             });
         }
 
-        for (const { name, within, open, desktopOnly } of OPENED) {
+        for (const { name, within, trapped, open, desktopOnly } of OPENED) {
             test(`every Tab stop of ${name} shows a focus indicator with 3:1 contrast`, async ({ page, replayUi, isMobile }) => {
                 test.skip(desktopOnly && isMobile, 'opens a touch widget on mobile');
                 await open({ page, replayUi });
                 await page.locator(within).first().waitFor();
 
-                const { stops, problems } = await tabThrough(page, within);
+                const { stops, problems, outside, end } = await tabThrough(page, within);
 
                 expect(stops).toBeGreaterThan(0);
                 expect(problems).toEqual([]);
+                if (trapped) {
+                    expect({ outside, end }).toEqual({ outside: 0, end: 'back at a stop' });
+                }
             });
         }
     });

@@ -47,13 +47,7 @@ test('opens the image viewer modal and shows metadata + technical details for th
 
     // "copy API details" / close technical-details panel — no explicit assertions, just that the clicks succeed
     await page.locator('#copy-raw-api-data').click();
-    // #close-modal-tecnhical is a position:absolute <a> wrapping a
-    // position:absolute <button> (public/css/modal-image-details.css's
-    // generic `.modal button.close` rule) — the button is pulled out of the
-    // anchor's flow, so the anchor's own box collapses to 0x0. Real users
-    // still see/click the rendered button fine; the locator just needs to
-    // target the button itself rather than the zero-size wrapping anchor.
-    await page.locator('#close-modal-tecnhical button').click();
+    await page.locator('#close-modal-tecnhical').click();
 });
 
 test('shows the real shiva.di.uminho.pt 1996 capture in the image viewer @live', async ({ page, imageSearchPage }) => {
@@ -82,6 +76,5 @@ test('shows the real shiva.di.uminho.pt 1996 capture in the image viewer @live',
     await expect.soft(rawApiData).toContainText('arquivo.pt/wayback/19961013145930/http://shiva.di.uminho.pt:80/~pinj/');
 
     await page.locator('#copy-raw-api-data').click();
-    // See the mocked test above for why the button (not the wrapping anchor) is targeted.
-    await page.locator('#close-modal-tecnhical button').click();
+    await page.locator('#close-modal-tecnhical').click();
 });

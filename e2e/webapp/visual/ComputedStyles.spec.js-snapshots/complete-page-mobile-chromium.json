@@ -11,6 +11,11 @@
   "margin-left": "0px",
   "display": "flex"
  },
+ "html > body#complete-page > a#skip-navigation-links.button": {
+  "color": "rgb(255, 255, 255)",
+  "text-decoration-line": "underline",
+  "display": "block"
+ },
  "html > body#complete-page > div.aru-root.aru-site:nth-of-type(1)": {
   "color": "rgb(255, 255, 255)",
   "font-family": "Roboto, Arial, Helvetica, sans-serif",
@@ -106,8 +111,11 @@
   "margin-top": "0px",
   "margin-bottom": "0px"
  },
- "html > body#complete-page > div#iframe_div:nth-of-type(2)": {},
- "html > body#complete-page > div#iframe_div:nth-of-type(2) > iframe#replay_iframe.wb_iframe.noprint": {
+ "html > body#complete-page > main#main-content.tool-page-main": {
+  "display": "flex"
+ },
+ "html > body#complete-page > main#main-content.tool-page-main > div#iframe_div": {},
+ "html > body#complete-page > main#main-content.tool-page-main > div#iframe_div > iframe#replay_iframe.wb_iframe.noprint": {
   "border-top-style": "none",
   "border-top-width": "0px",
   "border-right-style": "none",
@@ -118,5 +126,5 @@
   "border-left-width": "0px",
   "display": "block"
  },
- "html > body#complete-page > div#modal:nth-of-type(3)": {}
+ "html > body#complete-page > div#modal:nth-of-type(2)": {}
 }
