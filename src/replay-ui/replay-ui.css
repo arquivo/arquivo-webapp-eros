@@ -42,6 +42,7 @@ html.aru body {
   border: 1px solid var(--aru-color-accent);
   border-radius: var(--aru-radius);
   background: var(--aru-color-accent);
+  color: var(--aru-color-on-accent);
   white-space: nowrap;
 }
 
@@ -167,7 +168,7 @@ html.aru body {
 }
 
 .aru-dialog::backdrop {
-  background: var(--aru-color-overlay);
+  background: var(--aru-color-overlay, rgba(0, 0, 0, 0.65));
 }
 
 .aru-dialog h2 {

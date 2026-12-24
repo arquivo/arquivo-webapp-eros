@@ -1,7 +1,7 @@
 /* The site header (views/partials/site-header.ejs) and its menus, on the webapp pages
    and in the replay UI. Every rule is scoped to the aru- classes; the .aru-root prefix
    keeps the webapp's element rules (header, button, a) from changing it. Colours, fonts
-   and radii are the theme tokens (src/ui/tokens.css, docs/themes.md). */
+   and radii come from the theme tokens (src/ui/tokens.css, docs/themes.md). */
 
 .aru-root {
   font: 16px/1.4 var(--aru-font-family-ui);

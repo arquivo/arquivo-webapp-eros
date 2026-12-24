@@ -9,7 +9,7 @@ searches, ArchivePageNow, About); and the page's options menu. The replay UI
 |---|---|
 | [`views/partials/site-header.ejs`](../views/partials/site-header.ejs) | The markup |
 | [`src/ui/header.js`](../src/ui/header.js) | Opens and closes the menus, expands Pages and Images, copies the link |
-| [`src/ui/header.css`](../src/ui/header.css) | The styles; every rule is scoped to `aru-` classes, and the colours, fonts and radii are the theme tokens ([themes.md](themes.md)) |
+| [`src/ui/header.css`](../src/ui/header.css) | The styles; every rule is scoped to `aru-` classes, and the colours, fonts and radii come from the theme tokens ([themes.md](themes.md)) |
 | [`src/ui/icons.js`](../src/ui/icons.js) | The Font Awesome Free icons, drawn as inline SVG |
 
 ## On a webapp page

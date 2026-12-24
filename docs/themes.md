@@ -52,7 +52,10 @@ follow `color-scheme`, and disabled controls are drawn with `opacity`.
 
 A stylesheet uses a token with `var()` and no fallback value. `var()` is resolved when
 the browser computes the styles, so the order of the stylesheets doesn't matter; what
-matters is that every page loads the tokens.
+matters is that every page loads the tokens. The one exception is
+`.aru-dialog::backdrop` in `src/replay-ui/replay-ui.css`, which gives the Default value
+as a fallback: older browsers (Chrome before 122, Firefox before 120, Safari before
+17.4) don't let `::backdrop` inherit custom properties from its dialog.
 
 ```css
 footer {
@@ -292,9 +295,13 @@ These are the pairs a theme checks, in every state:
 - visited links on the background;
 - text on the accent colour, also pressed (`--aru-color-on-accent`,
   `--aru-color-on-accent-pressed` on `--aru-color-accent`, `--aru-color-accent-pressed`);
-- the accent colour against the background (buttons and controls);
+- the accent colour against the background: 4.5:1 where it is drawn as text (the
+  secondary buttons of the replay UI dialogs, buttons on hover), 3:1 where it is only a
+  boundary (buttons and controls);
 - header text on the header, and a menu entry on hover (`--aru-color-menu-hover-text` on
   `--aru-color-menu-hover-bg`);
+- the copy-link message (`--aru-color-header-text` on `--aru-color-toast-bg`);
+- the replay dialogs' titles (`--aru-color-accent-strong` on `--aru-color-background`);
 - the footer's links and headings on the footer;
 - the focus indicators: `--aru-color-focus` against the background and the surfaces,
   `--aru-color-header-focus` against the header;
@@ -358,7 +365,11 @@ change that:
 - changes what the specs record;
 - deletes rules or `!important`s that never apply. This updates the rules snapshot
   only: its diff shows only removed lines or removed `!important`s, and the
-  computed-style snapshot stays unchanged.
+  computed-style snapshot stays unchanged;
+- sets a property to the token of its role where the element inherited an equal value,
+  or gives a token's `var()` a fallback value. This updates the rules snapshot only:
+  its diff shows only the added declaration or the `var()` written with its fallback,
+  and the computed-style snapshot stays unchanged.
 
 The change says which values changed and why. A change that moves the stylesheets to
 tokens keeps the snapshots as they are.
