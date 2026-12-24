@@ -7,7 +7,7 @@ files, and any replay page loads them:
 
 | File | Content |
 |---|---|
-| `/replay-ui/replay-ui.js` | [`src/replay-ui/client.js`](../src/replay-ui/client.js) and the site header ([site-header.md](site-header.md)), with the PT and EN strings (from `translations/`) and its icons |
+| `/replay-ui/replay-ui.js` | [`src/replay-ui/client.js`](../src/replay-ui/client.js), the site header ([site-header.md](site-header.md)) and the theme manager ([themes.md](themes.md#choosing-a-theme)), with the PT and EN strings (from `translations/`) and its icons |
 | `/replay-ui/replay-ui.css` | The theme tokens ([themes.md](themes.md)), the site header's styles and [`src/replay-ui/replay-ui.css`](../src/replay-ui/replay-ui.css); every rule is scoped to `aru-` classes and the colours, fonts and radii come from the theme tokens |
 
 Framed pywb ([pywb-arquivo](https://github.com/arquivo/pywb-arquivo),

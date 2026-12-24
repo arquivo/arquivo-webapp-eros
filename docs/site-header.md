@@ -15,7 +15,8 @@ searches, ArchivePageNow, About); and the page's options menu. The replay UI
 ## On a webapp page
 
 `views/templates/javascript_and_css_links.ejs` loads `/ui/header.css` and
-`/ui/header.js` on every page; the script runs the header of the page. A page renders
+`/ui/header.js` on every page; the script runs the header of the page, and includes the
+theme manager ([themes.md](themes.md#choosing-a-theme)). A page renders
 the header with:
 
 ```ejs

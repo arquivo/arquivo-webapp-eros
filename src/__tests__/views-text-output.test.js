@@ -14,6 +14,7 @@ const ejs = require('ejs');
 const timestampToText = require('../utils/timestamp-to-text');
 const isValidUrl = require('../utils/is-valid-url');
 const icons = require('../ui/icons');
+const { themeScript } = require('../ui');
 
 const VIEWS = path.join(__dirname, '../../views');
 
@@ -47,6 +48,7 @@ const BASE_LOCALS = {
     config: { get: (key) => CONFIG[key] },
     getLanguage: () => 'en',
     icon: icons.svg,
+    themeScript: themeScript(),
 };
 
 const render = (template, locals) =>
