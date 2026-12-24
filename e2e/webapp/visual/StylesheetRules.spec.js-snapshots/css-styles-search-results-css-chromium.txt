@@ -2,9 +2,6 @@ section#pages-results, section#images-results {
     padding-bottom: 0px !important;
     margin-bottom: -55px !important;
 }
-body#pages-search-results ul > li > a.results-title:visited {
-    color: rgb(0, 139, 58);
-}
 body#table-list-results table td a {
     font-size: 12px;
 }

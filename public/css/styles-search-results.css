@@ -4,12 +4,6 @@ section#images-results {
     margin-bottom: -55px !important;
 }
 
-/* ANCHOR LINKS for search results page: visited ********************************************************** */
-
-body#pages-search-results ul>li>a.results-title:visited {
-    color: rgb(0, 139, 58);
-}
-
 body#table-list-results table td a {
     font-size: 12px;
 }
@@ -84,16 +78,16 @@ body#table-list-results main {
     display: flex;
     flex-direction: row;
     justify-content: center;
-    background-color: white;
-    border-radius: 3px;
+    background-color: var(--aru-color-background);
+    border-radius: var(--aru-radius-small);
 }
 
 body#table-list-results section#list-results-container {
     width: 100%;
     max-width: 958px;
     padding: 20px 1px 20px 1px;
-    background-color: #033f72;
-    border-radius: 5px;
+    background-color: var(--aru-color-header-bg);
+    border-radius: var(--aru-radius-large);
     margin-bottom: 100px;
 }
 
@@ -104,8 +98,8 @@ body#list-results main {
     display: flex;
     flex-direction: row;
     justify-content: center;
-    background-color: white;
-    border-radius: 3px;
+    background-color: var(--aru-color-background);
+    border-radius: var(--aru-radius-small);
 }
 
 body#table-list-results #replay-list-results-nav {
@@ -121,7 +115,7 @@ body#table-list-results section.table-results-buttons {
     z-index: 0;
     padding-top: 14px;
     padding-bottom: 14px;
-    background-color: #033f72;
+    background-color: var(--aru-color-header-bg);
 }
 
 body#table-list-results section.list-results-buttons {
@@ -192,7 +186,7 @@ body#table-list-results nav#replay-list-results-nav li.menu-pages-replay-date-ho
     display: block;
     text-decoration: none;
     font-weight: normal;
-    border-bottom: 1px solid #cccccc47;
+    border-bottom: 1px solid var(--aru-color-versions-divider);
 }
 
 body#table-list-results nav#replay-table-results-nav li.menu-pages-replay-date-hour:hover a::after,
@@ -223,7 +217,7 @@ section#not-found-message {
     width: 100%;
     max-width: 960px;
     font-size: 13px;
-    border-radius: 5px;
+    border-radius: var(--aru-radius-large);
 }
 
 body#table-list-results section#url-results {
@@ -290,7 +284,7 @@ body#images-search-results p#estimated-results {
     padding-bottom: 10px;
     padding-left: 9px;
     font-size: 12px;
-    color: #535353;
+    color: var(--aru-color-result-count);
     max-width: 970px;
     margin: 0 auto;
 }
@@ -300,7 +294,7 @@ body#list-results p#estimated-results strong,
 body#pages-search-results p#estimated-results strong,
 body#images-search-results p#estimated-results strong {
     font-weight: 700;
-    color: #333;
+    color: var(--aru-color-text-emphasis);
 }
 
 /* Not found and search suggestion page */
@@ -312,8 +306,8 @@ body#images-search-results section#images-results {
 }
 
 section#not-found-container p#no-results-were-found {
-    background-color: #fbf2f2;
-    color: #d05289;
+    background-color: var(--aru-color-notice-bg);
+    color: var(--aru-color-notice-text);
     margin: auto;
     width: auto;
     max-width: 955px;
@@ -321,7 +315,7 @@ section#not-found-container p#no-results-were-found {
     margin-top: 0;
     margin-bottom: 0;
     padding: 15px;
-    border-radius: 3px;
+    border-radius: var(--aru-radius-small);
 }
 
 section#not-found-container ul:hover {
@@ -342,22 +336,22 @@ section#search-suggestion-message ul li.list-title {
 }
 
 section#search-suggestion-message p {
-    background-color: #f2fbf6;
+    background-color: var(--aru-color-success-bg);
     ;
-    color: #000000;
+    color: var(--aru-color-text);
     margin: 10px auto 0 auto;
     width: auto;
     max-width: 930px;
     font-size: 13px;
     padding: 15px;
-    border-radius: 3px;
+    border-radius: var(--aru-radius-small);
 }
 
 section#not-found-container,
 section#search-suggestion-container {
     padding: 0 0px;
     font-size: 13px;
-    color: #70757a;
+    color: var(--aru-color-message-text);
     margin: 0 auto 10px auto;
     width: 100%;
     max-width: 100%;
@@ -369,7 +363,7 @@ section#search-suggestion-message ul li {
     width: 100%;
     font-size: inherit;
     margin-top: 5px;
-    border-radius: 5px;
+    border-radius: var(--aru-radius-large);
     list-style-type: disc;
     list-style-position: inside;
     padding-left: 20px;
@@ -377,15 +371,15 @@ section#search-suggestion-message ul li {
 
 section#not-found-message>ul,
 section#search-suggestion-message>ul {
-    background-color: #f6f6f6;
-    color: #000000;
+    background-color: var(--aru-color-surface-message);
+    color: var(--aru-color-text);
     margin: auto;
     margin-bottom: 150px;
     width: auto;
     font-size: 13px;
     margin-top: 10px;
     padding: 15px 15px 20px 15px;
-    border-radius: 3px;
+    border-radius: var(--aru-radius-small);
     display: list-item;
 }
 
@@ -406,14 +400,14 @@ section#search-suggestion-message span.bold-text {
 section#not-found-message>ul li a,
 section#search-suggestion-message>ul li a,
 section#search-suggestion-message p a {
-    color: #1c75c0;
+    color: var(--aru-color-link);
     text-decoration: none;
 }
 
 section#not-found-message>ul li a:hover,
 section#search-suggestion-message>ul li a:hover,
 section#search-suggestion-message p a:hover {
-    color: #1c75c0;
+    color: var(--aru-color-link);
     background-color: transparent;
     text-decoration: underline;
 }
@@ -424,8 +418,8 @@ section#pages-results ul {
     margin-right: 0;
     margin-bottom: 10px;
     padding: 23px 20px 20px 20px;
-    border: 1px solid #e7e7e7;
-    border-radius: 5px;
+    border: 1px solid var(--aru-color-border-card);
+    border-radius: var(--aru-radius-large);
     box-shadow: 0px 3px 5px 0px rgba(0, 0, 0, 0);
     cursor: pointer;
     transition: box-shadow 0.3s;
@@ -439,11 +433,11 @@ section#pages-results ul.sub-results {
 section#pages-results ul:hover,
 section#pages-results ul:active {
     transition: box-shadow 0.3s;
-    box-shadow: 0px 3px 5px 0px rgba(0, 0, 0, 0.25);
+    box-shadow: 0px 3px 5px 0px var(--aru-color-shadow-hover);
 }
 
 section#pages-results ul>li>p {
-    color: #4d5156;
+    color: var(--aru-color-result-text);
     font-size: 13px;
     font-weight: bold;
     line-height: 1.58;
@@ -465,7 +459,7 @@ section#pages-results ul>li>a:hover {
 
 section#pages-results ul>li>a.results-url {
     display: block;
-    color: #009688;
+    color: var(--aru-color-result-url);
     font-size: 12px;
     text-overflow: ellipsis;
     overflow: hidden;
@@ -479,14 +473,14 @@ section#pages-results ul>li>a.results-title {
     display: block;
     padding: 5px 0;
     font-size: 20px;
-    color: #1a0dab;
+    color: var(--aru-color-result-title);
     line-height: normal;
     text-overflow: ellipsis;
     overflow: hidden;
 }
 
 section#pages-results ul>li>a.results-title:visited {
-    color: #83077d;
+    color: var(--aru-color-link-visited);
 }
 
 section#pages-results ul>li>a.results-title em {
@@ -494,7 +488,7 @@ section#pages-results ul>li>a.results-title em {
 }
 
 section#pages-results ul>li>a.results-date {
-    color: #1a0dab;
+    color: var(--aru-color-result-title);
     font-size: 20px;
     font-style: italic;
 }
@@ -503,7 +497,7 @@ section#pages-results ul>li>.results-summary {
     display: block;
     text-decoration: none;
     padding-bottom: 0;
-    color: #4d5156;
+    color: var(--aru-color-result-text);
     font-size: 14px;
     line-height: 1.58;
     font-weight: normal;
@@ -531,7 +525,7 @@ section#images-results ul#image-cards-container>li {
     width: 150px;
     margin: 0 1px 2px 1px;
     padding: 7px 10px 15px;
-    background-color: #f5f5f5;
+    background-color: var(--aru-color-surface);
     flex-direction: row;
     flex-wrap: wrap;
     flex-grow: 1;
@@ -548,9 +542,9 @@ section#images-results ul#image-cards-container>li {
 section#images-results ul#image-cards-container>li:hover {
     position: relative;
     z-index: 1;
-    background-color: #e9e9e9d1;
-    -webkit-box-shadow: 0px 20px 10px -7px rgb(0 0 0 / 20%);
-    box-shadow: 0px 20px 10px -7px rgb(0 0 0 / 20%);
+    background-color: var(--aru-color-surface-hover);
+    -webkit-box-shadow: 0px 20px 10px -7px var(--aru-color-shadow-card);
+    box-shadow: 0px 20px 10px -7px var(--aru-color-shadow-card);
     transition: 0.3s;
 }
 
@@ -563,8 +557,8 @@ section#images-results ul>li a.zoom-image {
     padding: 5px;
     font-size: small;
     display: none;
-    color: white;
-    background-color: #009687d0;
+    color: var(--aru-color-on-accent);
+    background-color: var(--aru-color-image-button-bg);
     border: none;
 
 }
@@ -572,15 +566,15 @@ section#images-results ul>li a.zoom-image {
 section#images-results ul>li:hover button.zoom-image,
 section#images-results ul>li:hover a.zoom-image {
     display: none;
-    color: white;
-    background-color: #009687c5;
+    color: var(--aru-color-on-accent);
+    background-color: var(--aru-color-image-button-bg-card-hover);
     transition: 0.5s;
 }
 
 section#images-results ul>li button.zoom-image:hover,
 section#images-results ul>li a.zoom-image:hover {
-    color: white;
-    background-color: #026157c0;
+    color: var(--aru-color-on-accent);
+    background-color: var(--aru-color-image-button-bg-hover);
     cursor: pointer;
     display: none;
 }
@@ -622,7 +616,7 @@ section#images-results a.results-url {
 
 section#images-results ul>li>ul>li a {
     padding-top: 10px;
-    color: #007d7d; /* teal, darkened for WCAG AA 4.5:1 on #f5f5f5 */
+    color: var(--aru-color-image-link);
     text-decoration: none;
     text-overflow: ellipsis;
     overflow: hidden;
@@ -656,7 +650,7 @@ section#not-found-message ul {
 }
 
 section#images-results ul li:hover a img {
-    box-shadow: 0px 5px 12px 0px rgb(0 0 0 / 60%);
+    box-shadow: 0px 5px 12px 0px var(--aru-color-shadow-image);
     cursor: pointer;
     transition: box-shadow 0.3s;
 }
@@ -669,7 +663,7 @@ section.navigation-tools {
     flex-wrap: wrap;
     justify-content: space-between;
     padding: 20px 0px 0px 0;
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--aru-color-border);
     align-content: center;
     align-items: center;
     font-size: small;
@@ -678,7 +672,7 @@ section.navigation-tools {
 body#pages-search-results section.navigation-tools button,
 body#images-search-results section.navigation-tools button {
     margin: 0 12px;
-    border-radius: 4px;
+    border-radius: var(--aru-radius);
     font-size: 0.9em;
     z-index: 0;
 }

@@ -63,6 +63,8 @@
   --aru-color-shadow-card: rgb(0 0 0 / 20%);
   --aru-color-shadow-image: rgb(0 0 0 / 60%);
   --aru-color-shadow-modal: #000;
+  --aru-color-overlay-icon: #ccc;
+  --aru-color-overlay-icon-hover: #fff;
 
   /* Site header, menus and replay UI */
   --aru-color-header-focus: var(--aru-color-header-text);

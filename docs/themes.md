@@ -157,6 +157,8 @@ the other tokens follow them).
 | `--aru-color-shadow-card` | `rgb(0 0 0 / 20%)` | any | An image card on hover |
 | `--aru-color-shadow-image` | `rgb(0 0 0 / 60%)` | any | An image result on hover |
 | `--aru-color-shadow-modal` | `#000` | any | Around the modals |
+| `--aru-color-overlay-icon` | `#ccc` | any | The arrows beside the image details modal, on the overlay |
+| `--aru-color-overlay-icon-hover` | `#fff` | any | Those arrows on hover |
 
 ### Site header, menus and replay UI
 

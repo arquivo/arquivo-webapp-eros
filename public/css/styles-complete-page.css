@@ -3,5 +3,5 @@
 
 .aru-pulse {
   border: 0;
-  background: #f00 url(../img/complete-page-icon.svg) no-repeat center;
+  background: var(--aru-color-danger) url(../img/complete-page-icon.svg) no-repeat center;
 }
