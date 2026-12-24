@@ -101,10 +101,12 @@ button:hover:focus-visible {
 }
 
 /* A button pressed with the keyboard while the pointer is over it: --aru-color-focus
-   may not read on a theme's pressed colour. Default keeps it (3.98:1). Of no more
-   weight than the rule above, so that the buttons whose outline is drawn on something
-   else (the header and its menus, the modals' close buttons) keep their own; the image
-   arrows, drawn on the overlay, are left out. */
+   may not read on a theme's pressed colour. Default keeps it (3.98:1). The theme
+   condition is in :where(), so the rule weighs as much as the own rules of the buttons
+   whose outline is drawn on something else (the header and its menus, the modals' close
+   buttons), which come after it; the image arrows, drawn on the overlay, are left out.
+   Those buttons keep their outline through source order: src/ui/header.css must stay
+   loaded after this stylesheet, and the close buttons' rule must stay below this one. */
 :where(:root[data-theme]:not([data-theme="default"])) button:where(:not(.image-navigation-button)):hover:active:focus-visible {
   outline-color: var(--aru-color-button-pressed-text);
 }
