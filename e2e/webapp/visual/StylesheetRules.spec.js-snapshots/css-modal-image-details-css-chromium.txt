@@ -248,8 +248,9 @@ section.image-details-description p.image-details-padding-right {
 section.image-details-description p a {
     color: rgb(28, 115, 189);
     text-decoration: none;
-    padding-left: 5px;
-    padding-right: 2px;
+    padding: 2px 2px 2px 5px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
     line-height: 1.4em;
     word-break: break-word;
 }

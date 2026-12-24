@@ -1151,13 +1151,11 @@ div.jquery-modal div#modal {
 
 /* The bevel of the windows, in the themes that draw one, over the modals' own shadows
    (docs/themes.md, "What is a token"). */
-:root[data-theme="retro-1995"] section.modal,
-:root[data-theme="retro-2000"] section.modal {
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"]) section.modal {
   box-shadow: var(--aru-shadow-raised), 0 0 10px var(--aru-color-shadow-modal) !important;
 }
 
-:root[data-theme="retro-1995"] div.jquery-modal div#modal,
-:root[data-theme="retro-2000"] div.jquery-modal div#modal {
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"]) div.jquery-modal div#modal {
   box-shadow: var(--aru-shadow-raised), 0 0 100px var(--aru-color-shadow-modal);
 }
 
@@ -1391,6 +1389,9 @@ body#homepage #slider-range-container {
   border-radius: var(--aru-radius-slider-handle-dragged) !important;
 }
 
+/* The buttons share a row, with the advanced search at its right end. A button that
+   doesn't fit, with a wider font or on a narrow screen, wraps onto a row of its own
+   below, 7px apart. */
 section#search-tools-buttons {
   position: relative;
   max-width: 100%;
@@ -1398,8 +1399,14 @@ section#search-tools-buttons {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
+  row-gap: 7px;
   margin: 23px auto 5px auto;
   padding: 0;
+}
+
+/* Out of the rows, so the gap is only between the buttons'. */
+section#search-tools-buttons h4 {
+  position: absolute;
 }
 
 section#search-tools-buttons form {
@@ -1412,14 +1419,19 @@ button.search-form-advanced-button {
   width: auto;
 }
 
+/* At the right end of the buttons' row, or of a row of its own when it doesn't fit. Its
+   stacking context (relative, z-index 0) draws it after the other buttons: drawn with
+   them, it changes how Chromium anti-aliases their rounded corners. */
 section#search-tools-buttons form#search-form-advanced {
+  position: relative;
+  z-index: 0;
   height: auto;
   width: auto;
+  margin-left: auto;
+  margin-right: 0;
 }
 
 section#search-tools-buttons form#search-form-advanced button {
-  position: absolute;
-  right: 0;
   height: auto;
   width: auto;
   display: block;
@@ -1566,13 +1578,11 @@ form#search-form input#submit-search-input:hover {
 /* The bevel of the search field, in the themes that draw one, with its own shadows
    (docs/themes.md, "What is a token"). The rest state is !important because
    public/js/functions.js sets an inline shadow once the pointer leaves the field. */
-:root[data-theme="retro-1995"] form#search-form input#submit-search-input,
-:root[data-theme="retro-2000"] form#search-form input#submit-search-input {
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"]) form#search-form input#submit-search-input {
   box-shadow: var(--aru-shadow-sunken) !important;
 }
 
-:root[data-theme="retro-1995"] form#search-form input#submit-search-input:hover,
-:root[data-theme="retro-2000"] form#search-form input#submit-search-input:hover {
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"]) form#search-form input#submit-search-input:hover {
   box-shadow: var(--aru-shadow-sunken), 0px 4px 5px -2px var(--aru-color-shadow-raised-hover) !important;
 }
 /* Slider */

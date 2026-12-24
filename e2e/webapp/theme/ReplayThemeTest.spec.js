@@ -16,15 +16,18 @@ const WAYBACK = `/wayback/20150615120000/${SITE}`;
 /**
  * Runs in the archived page. What a theme could change in it: the attributes of its
  * elements, every computed style of each of them, and the colour scheme it is given.
- * The styles that follow the size of the iframe are left out: the replay UI around it
- * is drawn in the theme's fonts, and its header may take another line, which changes
- * the iframe's height but nothing in the archived page.
+ * The sizes of <html> and <body>, which follow the iframe's, are left out: the replay
+ * UI around it is drawn in the theme's fonts, and its header may take another line,
+ * which changes the iframe's height but nothing in the archived page.
  */
 function archivedPage() {
     const SIZE = new Set(['width', 'height', 'inline-size', 'block-size', 'transform-origin', 'perspective-origin']);
+    const followsTheFrame = (element) => element === document.documentElement || element === document.body;
     const styles = (element) => {
         const style = getComputedStyle(element);
-        return Object.fromEntries([...style].filter((name) => !SIZE.has(name)).map((name) => [name, style.getPropertyValue(name)]));
+        return Object.fromEntries([...style]
+            .filter((name) => !(followsTheFrame(element) && SIZE.has(name)))
+            .map((name) => [name, style.getPropertyValue(name)]));
     };
     return {
         elements: [...document.querySelectorAll('*')].map((element) => ({

@@ -21,9 +21,10 @@ const { THEMES } = require('../../theme');
 //
 // axe leaves a node `incomplete` when it can't tell what is drawn behind its text: a
 // background image or gradient, or another element over the text (such as the link that
-// covers a page result's card). This spec decides those nodes itself, from the colours
-// drawn at the middle of the node (e2e/contrast.js), over a gradient the one of all its
-// colours the text reads least on, and fails on any it can't decide.
+// covers a page result's card). This spec decides those nodes itself from the colours
+// drawn at the middle of the node (e2e/contrast.js), and fails on any it can't decide.
+// Over a gradient it takes the gradient's colour that the text reads least on, as the
+// text may be anywhere along it.
 //
 // What opens over the pages (e2e/opened.js: the date pickers, the menu, the image
 // details, the Narrativa and ArchivePageNow confirmations, the replay UI's main menu and
@@ -96,7 +97,7 @@ async function describeIncomplete(page, incomplete) {
         const colour = parseColour(text.colour);
         const lowest = lowestContrast(colour, layers);
         if (!lowest) {
-            lines.push(`${name} — off screen or over a background image, can't be decided`);
+            lines.push(`${name} — off screen, or over a background image or a gradient it can't read, can't be decided`);
             continue;
         }
         measured++;
@@ -144,7 +145,7 @@ async function describePlaceholders(page) {
         const parsed = parseColour(placeholder.colour);
         const lowest = lowestContrast({ ...parsed, a: parsed.a * placeholder.opacity }, layers);
         if (!lowest) {
-            lines.push(`${placeholder.name} — over a background image, can't be decided`);
+            lines.push(`${placeholder.name} — over a background image or a gradient it can't read, can't be decided`);
             continue;
         }
         const needed = placeholder.large ? 3 : 4.5;

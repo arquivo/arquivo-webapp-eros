@@ -62,13 +62,25 @@ const hex = ({ r, g, b }) => `#${[r, g, b].map((c) => Math.round(c).toString(16)
  */
 function layersAt(points) {
     const FILE = /url\(["']?[^"')]*?([^/"')]+)["']?\)/;
-    // The colours of a computed gradient, which browsers write as rgb(), rgba() or
-    // color(srgb …), or null if it has another one (currentcolor).
+    // The colours of a background image that is one gradient, as browsers compute them
+    // (rgb(), rgba(), color(srgb …)), mixed in sRGB; undefined for no gradient. null when
+    // it can't be read that way: several images, a gradient mixed in another colour space
+    // (`in oklab`), or a colour written otherwise (oklch(), lab(), color(display-p3 …)).
     const stops = (image) => {
-        if (!/gradient\(/.test(image)) {
+        const gradients = image.match(/gradient\(/g)?.length ?? 0;
+        if (gradients === 0) {
             return undefined;
         }
-        return /currentcolor/i.test(image) ? null : image.match(/rgba?\([^)]*\)|color\(srgb [^)]*\)/g);
+        const colours = image.match(/rgba?\([^)]*\)|color\(srgb [^)]*\)/g) ?? [];
+        const rest = colours.reduce((left, colour) => left.replace(colour, ''), image);
+        const functions = [...rest.matchAll(/([a-z-]+)\(/g)].map((match) => match[1]);
+        const known = /^((repeating-)?(linear|radial|conic)-gradient|calc|min|max|clamp)$/;
+        const interpolation = /^[a-z-]*gradient\(([^,]*)/.exec(image)?.[1] ?? '';
+        if (gradients > 1 || colours.length === 0 || !functions.every((name) => known.test(name))
+            || /(^|\s)in\s/.test(interpolation)) {
+            return null;
+        }
+        return colours;
     };
     return points.map(({ x, y }) => {
         const layers = [];
@@ -151,7 +163,7 @@ function gradientColours(stops) {
  * The opaque colours the layers make: one, or, under a gradient, one for each colour it
  * goes through, since the point measured may be anywhere along it. Undefined if they
  * can't tell: no layers (the point is off screen), an image or mask that
- * BACKGROUND_IMAGES or MASKS doesn't know, or a gradient with a colour it can't read.
+ * BACKGROUND_IMAGES or MASKS doesn't know, or a gradient layersAt can't read.
  */
 function backdrops(layers) {
     if (layers.length === 0) {

@@ -9,10 +9,10 @@ const { THEMES } = require('../../theme');
 // Every Tab stop shows a focus indicator (SC 2.4.7): an outline, with at least 3:1
 // against what is drawn around it (SC 1.4.11), measured against the backgrounds drawn
 // along it, as it is and with the pointer over the control. The audited pages, the 404
-// page and the URL search table are Tabbed through as they load, and what opens over
-// them from where it opens; a modal dialog or menu keeps the focus while it is open, so
-// its walk goes round it without leaving it (SC 2.1.2, 2.4.3). The archived page in the
-// replay iframe is not part of it.
+// page and the URL search table are Tabbed through from their start as they load, and
+// what opens over them from where it opens; a modal dialog or menu keeps the focus while
+// it is open, so its walk goes round it without leaving it (SC 2.1.2, 2.4.3). The
+// archived page in the replay iframe is not part of it.
 
 // /pages and /images are the homepage.
 const PAGES = [
@@ -155,7 +155,7 @@ async function indicatorProblem(page, stop) {
     for (const [index, point] of points.entries()) {
         const lowest = lowestContrast(outline, layers[index]);
         if (!lowest) {
-            return `has an outline over a background image at ${point.x},${point.y}`;
+            return `has an outline over a background image or a gradient it can't read at ${point.x},${point.y}`;
         }
         if (lowest.ratio < 3) {
             low.push(`${hex(outline)} on ${hex(lowest.background)} = ${lowest.ratio.toFixed(2)}:1`);
@@ -202,6 +202,17 @@ async function tabThrough(page, within = null) {
     return { stops, problems, outside, end: stop.end };
 }
 
+/**
+ * Runs in the page. Moves the focus to the start of the page, so that the next Tab goes
+ * to its first control: the pages whose search field takes the focus as they load would
+ * start the walk there, after the site header.
+ */
+function focusTheStart() {
+    document.body.tabIndex = -1;
+    document.body.focus();
+    document.body.removeAttribute('tabindex');
+}
+
 // Every theme a page can show, chosen as a visitor would before the page loads.
 for (const theme of THEMES) {
     test.describe(`the ${theme} theme`, () => {
@@ -210,6 +221,7 @@ for (const theme of THEMES) {
         for (const shown of PAGES) {
             test(`every Tab stop of the ${shown.name} (${shown.path}) shows a focus indicator with 3:1 contrast`, async ({ page }) => {
                 await openAuditedPage(page, shown);
+                await page.evaluate(focusTheStart);
 
                 const { stops, problems } = await tabThrough(page);
 

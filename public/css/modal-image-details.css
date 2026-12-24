@@ -308,13 +308,15 @@ section.image-details-description p.image-details-padding-right {
     display: block;
 }
 
-/* The 2px on the right keep the last letter clear of the focus outline, drawn inside the
-   link (below). */
+/* The 2px around the text keep it clear of the focus outline, drawn inside the link
+   (below), on each line of a title that wraps; the padding above and below changes no
+   layout. */
 section.image-details-description p a {
     color: var(--aru-color-link);
     text-decoration: none;
-    padding-left: 5px;
-    padding-right: 2px;
+    padding: 2px 2px 2px 5px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
     line-height: 1.4em;
     word-break: break-word;
 }

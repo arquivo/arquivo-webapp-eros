@@ -596,7 +596,9 @@ cream (`#ffffcc`). Its values are the `:root[data-theme="retro-2000"]` block of
 
 - **Colours of the era that don't meet AA** take the nearest value that does: the
   web-safe hover orange-red `#cc3300` (4.44:1 on the boxes) is `#b82e00` (5.23:1), for
-  links on hover and pressed; the green `#008000` (4.39:1 on the boxes) is the web-safe
+  the links of the advanced search hints on hover and the ArchivePageNow recording URL
+  while pressed (`--aru-color-link-hover`, `--aru-color-link-pressed`; the other links
+  keep their blue on hover); the green `#008000` (4.39:1 on the boxes) is the web-safe
   `#006600` (6.18:1), for result URLs; the title bar's light blue `#a6caf0`, which white
   text doesn't read on (1.70:1), ends the header's gradient as `#2a5a96` (7.00:1).
   `#99b3cc`, a light steel blue below 3:1, is used only where no 3:1 is needed (card
@@ -607,7 +609,10 @@ cream (`#ffffcc`). Its values are the `:root[data-theme="retro-2000"]` block of
   each stack names a font of the same proportions before its generic family: DejaVu
   Sans, the family of Bitstream Vera, drawn like Verdana, and DejaVu Sans Condensed for
   Tahoma; the fields' stack has Arial, Default's field font, after them and not Verdana,
-  which is too wide for the date boxes.
+  which is too wide for the date boxes. Verdana's width also makes the search tools
+  buttons wrap sooner: below about 370px the advanced search moves to a row of its own,
+  as it does in every theme once the row is full
+  (`e2e/webapp/theme/SearchToolsButtonsTest.spec.js`).
 - **What keeps its Default value:** the colours drawn on the navy (the menus' hover, the
   footer's links and headings, the versions lists), the status of the tool pages, the
   copy-link message, the overlays and shadows, the homepage cards' text and pictures,
@@ -632,7 +637,7 @@ rules; these are its own:
 | | |
 |---|---|
 | The header bar | The title bar's gradient, `--aru-gradient-header`, over `--aru-color-header-bg` (`src/ui/header.css`). Forced colours drop it |
-| Buttons | Orange (`--aru-color-button-bg`) with black text and a one-line raised edge (`--aru-shadow-raised`, translucent shades of the face), and a deeper orange, sunken, while pressed (`--aru-color-button-pressed-bg`, `--aru-shadow-sunken`): the page's buttons, the Visitar link, the header's Menu and Opções and the replay UI's buttons. On hover they keep Default's rule: the page's background with accent text |
+| Buttons | Orange (`--aru-color-button-bg`) with black text and a one-line raised edge (`--aru-shadow-raised`, translucent shades of the face): the page's buttons, the Visitar link, the header's Menu and Opções and the replay UI's buttons. While pressed, the page's buttons and the Visitar link turn a deeper orange (`--aru-color-button-pressed-bg`) and sunken (`--aru-shadow-sunken`); the header's and the replay UI's buttons keep their orange and go sunken. On hover they keep Default's rule: the page's background with accent text |
 | The replay UI dialogs' other buttons | White with steel-blue text, framed in the steel blue (`--aru-color-dialog-button-border`, 6.00:1 on the page), not in the orange, which is 2.14:1 there (`src/replay-ui/replay-ui.css`) |
 | Fields and windows | White fields with a one-line sunken edge, and modals and the replay UI dialogs with the raised edge: the search field's and the modals' bevel rules name this theme too ([What is a token](#what-is-a-token)) |
 | The date boxes | No rule: the day and month keep 11px. DejaVu Sans Condensed and Arial fit a two-digit day and its month on one line (`e2e/webapp/theme/DateBoxTest.spec.js`), and Tahoma's digits and letters are about as wide as Arial's |
@@ -817,11 +822,13 @@ sits on, in every state. These are the main pairs:
 `e2e/webapp/accessibility/ColorContrastTest.spec.js` runs axe on the audited pages and
 the 404 page as they load. Where axe can't tell what is behind a text (its `incomplete`
 results: text over a background image or gradient, or under another element), the spec
-measures the colours drawn there itself, and fails on a node it can't measure; the date
+measures the colours drawn there itself, and fails on a node it can't measure. The date
 slider's text is measured on the date box's colour (`e2e/contrast.js` reads it from the
-box's `::before`), text over a gradient on the colour of the gradient it reads least on
-(each colour stop and eight steps between each two, since a mix of two light colours can
-be darker than both), and only the homepage cards' text, on their pictures, is left out. It also
+box's `::before`). Text over a gradient is measured on the gradient's colour it reads
+least on: each colour stop and eight steps between each two, since a mix of two light
+colours can be darker than both. A gradient whose colours `e2e/contrast.js` can't read
+(several images, another colour space or notation, such as `in oklab` or `oklch()`)
+can't be measured. Only the homepage cards' text, on their pictures, is left out. It also
 measures the placeholders of the empty fields, which axe doesn't check, except WebKit's
 own grey in Default (2.35:1 on white), which Default keeps. What opens over the pages
 (`e2e/opened.js`: the date pickers, the main menu, the image details, the confirmations
@@ -843,16 +850,18 @@ theme, chosen as a visitor would before the page loads (the `theme` option of
 `e2e/theme.js`).
 
 `e2e/webapp/accessibility/FocusVisibleTest.spec.js` presses Tab through the audited
-pages, the 404 page and the URL search table, and through the date picker (also on a
+pages, the 404 page and the URL search table, from the start of each, site header
+included, even where the search field takes the focus as the page loads, and through
+the date picker (also on a
 month with today), the main menu (also the replay UI's, with Aparência expanded), the
 image details, the Narrativa and ArchivePageNow confirmations and the replay UI's
 dialogs; and it holds Space down on two of the search buttons, which presses them. At
 every Tab stop, as it is and with the pointer over it, the outline must have 3:1 against
-what is drawn along at least three quarters of it (it may cross a thin line, such as the
-date slider's range; over a gradient, against the colour of it the outline reads least
-on), and no part of it may be cut off by an ancestor that clips its
-overflow. Each page's walk must reach its last control, so nothing traps the focus; the
-walk of a modal dialog or an open menu goes round it without leaving it
+what is drawn along at least three quarters of it (it may cross a thin line, such as
+the date slider's range; over a gradient, against the gradient's colour it reads least
+on), and no part of it may be cut off by an ancestor that clips its overflow. Each
+page's walk must reach its last control, so nothing traps the focus; the walk of a modal
+dialog or an open menu goes round it without leaving it
 ([accessibility.md](accessibility.md)).
 
 ### Where an outline would be cut
@@ -866,9 +875,11 @@ them loses a side. Two ways keep it whole:
   (in `--aru-color-button-text`) and date picker days (in `--aru-color-on-accent`), the
   entries of the menus and versions lists and the cells of the URL search table, which
   fill their width, and the scrolling table and image description. The links of the
-  image description, its titles, take it too, in every theme, with 2px of padding on
-  their right that keeps their last letter clear of it: a title's line can reach the
-  edge of the description, which scrolls.
+  image description, its titles, take it too, in every theme, since a title's line can
+  reach the edge of the description, which scrolls. Their padding, 2px above, below and
+  on the right of every line of a title (`box-decoration-break: clone`), keeps the text
+  clear of it. In Default, as in every theme, this horizontal padding can make a title
+  wrap a word one line earlier, and a title that wraps starts each next line 5px in.
 - **`overflow: visible` on the section**, for links and pictures, which an outline
   inside would cover: a section whose content fits it, so only the outline goes past
   it. A block section also takes `display: flow-root`, which contains its children's

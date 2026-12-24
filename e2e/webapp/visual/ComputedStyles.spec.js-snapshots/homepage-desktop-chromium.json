@@ -518,7 +518,7 @@
   "display": "block"
  },
  "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > section#search-tools-buttons:nth-of-type(1) > form#search-form-advanced.search-type.buttons:nth-of-type(3)": {
-  "margin-right": "7px",
+  "margin-left": "auto",
   "display": "flex"
  },
  "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > section#search-tools-buttons:nth-of-type(1) > form#search-form-advanced.search-type.buttons:nth-of-type(3) > button": {
