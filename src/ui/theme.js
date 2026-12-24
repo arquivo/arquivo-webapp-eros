@@ -23,7 +23,8 @@
 // Called by the code that src/ui/index.js and src/replay-ui/index.js wrap around this file.
 /* exported isThemeId, createThemeManager, takeResetRequest, startTheme */
 
-// A theme ID is added here together with the theme's values in src/ui/tokens.css.
+// A theme ID is added here together with the theme's values in src/ui/tokens.css and
+// its name in translations/menu.yml (menu.appearance.themes, the Aparência entry).
 const THEME_IDS = Object.freeze(['default']);
 const THEME_KEY = 'arquivo.theme';
 const DEFAULT_THEME = 'default';

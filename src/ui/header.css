@@ -287,6 +287,47 @@
   outline-color: var(--aru-color-menu-hover-text);
 }
 
+/* The themes of the Aparência entry: a radio and the theme's name on each line, placed
+   like the entries of the Pages and Images submenus. Labels are shown and sized here
+   since the webapp's styles.css hides every label. */
+.aru-root .aru-theme {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  visibility: visible;
+  width: auto;
+  height: auto;
+  padding: 10px 16px 10px 40px;
+  border-top: 1px solid var(--aru-color-header-line);
+  font-size: 0.9em;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.aru-root .aru-theme:hover {
+  background: var(--aru-color-menu-hover-bg);
+  color: var(--aru-color-menu-hover-text);
+}
+
+.aru-root .aru-theme input {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin: 0;
+  cursor: inherit;
+}
+
+/* :focus, not :focus-visible: WebKit doesn't match :focus-visible on a radio reached with
+   the arrow keys. */
+.aru-root .aru-theme input:focus {
+  outline: 2px solid var(--aru-color-header-focus);
+  outline-offset: 2px;
+}
+
+.aru-root .aru-theme:hover input:focus {
+  outline-color: var(--aru-color-menu-hover-text);
+}
+
 .aru-toast {
   position: fixed;
   top: 0;

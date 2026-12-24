@@ -218,6 +218,37 @@
 .aru-root .aru-menu li a:hover:focus-visible, .aru-root .aru-menu li button:hover:focus-visible {
     outline-color: rgb(3, 63, 114);
 }
+.aru-root .aru-theme {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    visibility: visible;
+    width: auto;
+    height: auto;
+    padding: 10px 16px 10px 40px;
+    border-top: 1px solid rgba(227, 227, 227, 0.18);
+    font-size: 0.9em;
+    line-height: 1.4;
+    cursor: pointer;
+}
+.aru-root .aru-theme:hover {
+    background: rgb(255, 255, 255);
+    color: rgb(3, 63, 114);
+}
+.aru-root .aru-theme input {
+    flex: 0 0 auto;
+    width: 1em;
+    height: 1em;
+    margin: 0px;
+    cursor: inherit;
+}
+.aru-root .aru-theme input:focus {
+    outline: rgb(255, 255, 255) solid 2px;
+    outline-offset: 2px;
+}
+.aru-root .aru-theme:hover input:focus {
+    outline-color: rgb(3, 63, 114);
+}
 .aru-toast {
     position: fixed;
     top: 0px;

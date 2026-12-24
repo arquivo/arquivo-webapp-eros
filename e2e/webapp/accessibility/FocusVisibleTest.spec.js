@@ -53,6 +53,18 @@ const OPENED = [
         },
     },
     {
+        name: 'the main menu with its Aparência entry expanded',
+        within: '#aru-main-menu',
+        open: async ({ page }) => {
+            await openAuditedPage(page, audited('homepage'));
+            await page.locator('.aru-menu-button').focus();
+            await page.keyboard.press('Enter');
+            await page.locator('#menu-appearance > button').focus();
+            await page.keyboard.press('Enter');
+            await page.locator('#aru-appearance-menu').waitFor();
+        },
+    },
+    {
         name: 'the image details',
         within: '.jquery-modal',
         open: async ({ page }) => {

@@ -45,6 +45,8 @@ app.locals.config = config;
 app.locals.icon = require('./src/ui/icons').svg;
 // The early theme script that views/templates/theme-script.ejs inlines (src/ui/index.js)
 app.locals.themeScript = require('./src/ui').themeScript();
+// The themes of the site header's Aparência entry (views/partials/site-header.ejs)
+app.locals.themeIds = require('./src/ui/theme').THEME_IDS;
 
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');

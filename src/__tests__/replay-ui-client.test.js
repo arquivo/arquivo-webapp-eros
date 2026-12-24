@@ -186,6 +186,14 @@ describe('menus', () => {
         expect($('#aru-pages-menu').hidden).toBe(true);
     });
 
+    it('hides the Aparência entry, which it gives no theme manager', () => {
+        init({ language: 'pt' });
+
+        expect($('#menu-appearance').hidden).toBe(true);
+        expect($('#menu-appearance > button').textContent).toBe('Aparência');
+        expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
+    });
+
     it('links to the webapp in the page language, and sends the analytics events', () => {
         init({ language: 'en' });
         const links = [...document.querySelectorAll('#aru-main-menu a')].map((link) => [link.textContent, link.getAttribute('href')]);

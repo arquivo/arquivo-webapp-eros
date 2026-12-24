@@ -6,7 +6,8 @@
  *   /ui/tokens.css  src/ui/tokens.css, the theme tokens (docs/themes.md)
  *   /ui/header.css  src/ui/header.css
  *   /ui/header.js   src/ui/theme.js and src/ui/header.js, run on each .aru-site
- *                   element (the header rendered by views/partials/site-header.ejs)
+ *                   element (the header rendered by views/partials/site-header.ejs),
+ *                   with a theme manager for its Aparência entry
  *
  * The replay UI (src/replay-ui) bundles the same files into replay-ui.js and
  * replay-ui.css. Files are built on the first request and kept in memory, without
@@ -74,7 +75,7 @@ function serve(build) {
 async function buildHeader() {
     const js = banner('site header')
         + `(function () {\n${compact(read(THEME_JS))}\n${compact(read(HEADER_JS))}\n`
-        + 'const start = () => document.querySelectorAll(\'.aru-site\').forEach((root) => initHeader(root));\n'
+        + 'const start = () => document.querySelectorAll(\'.aru-site\').forEach((root) => initHeader(root, { themes: createThemeManager(window) }));\n'
         + 'if (document.readyState === \'loading\') document.addEventListener(\'DOMContentLoaded\', start); else start();\n'
         + '})();\n';
     return { js, css: compact(read(HEADER_CSS)) };
