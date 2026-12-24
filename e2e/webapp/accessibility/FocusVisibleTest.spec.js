@@ -3,6 +3,7 @@
 const { test, expect } = require('../../fixtures');
 const { AUDITED_PAGES, SNAPSHOT_PAGES, openAuditedPage } = require('../../audited-pages');
 const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../contrast');
+const { THEME_IDS } = require('../../../src/ui/theme');
 
 // Every Tab stop shows a focus indicator (SC 2.4.7): an outline, with at least 3:1
 // against what is drawn around it (SC 1.4.11), measured against the backgrounds drawn
@@ -252,27 +253,35 @@ async function tabThrough(page, within = null) {
     return { stops, problems };
 }
 
-for (const shown of PAGES) {
-    test(`every Tab stop of the ${shown.name} (${shown.path}) shows a focus indicator with 3:1 contrast`, async ({ page }) => {
-        await openAuditedPage(page, shown);
+// Every theme, chosen as a visitor would before the page loads; "system" shows one of
+// the others. The replay page shows Default in every theme.
+for (const theme of THEME_IDS.filter((id) => id !== 'system')) {
+    test.describe(`the ${theme} theme`, () => {
+        test.use({ theme });
 
-        const { stops, problems } = await tabThrough(page);
+        for (const shown of PAGES) {
+            test(`every Tab stop of the ${shown.name} (${shown.path}) shows a focus indicator with 3:1 contrast`, async ({ page }) => {
+                await openAuditedPage(page, shown);
 
-        expect(stops).toBeGreaterThan(1);
-        expect(problems).toEqual([]);
-        expect(await page.evaluate(lastControl)).toMatchObject({ reached: true });
-    });
-}
+                const { stops, problems } = await tabThrough(page);
 
-for (const { name, within, open, desktopOnly } of OPENED) {
-    test(`every Tab stop of ${name} shows a focus indicator with 3:1 contrast`, async ({ page, replayUi, isMobile }) => {
-        test.skip(desktopOnly && isMobile, 'opens a touch widget on mobile');
-        await open({ page, replayUi });
-        await page.locator(within).first().waitFor();
+                expect(stops).toBeGreaterThan(1);
+                expect(problems).toEqual([]);
+                expect(await page.evaluate(lastControl)).toMatchObject({ reached: true });
+            });
+        }
 
-        const { stops, problems } = await tabThrough(page, within);
+        for (const { name, within, open, desktopOnly } of OPENED) {
+            test(`every Tab stop of ${name} shows a focus indicator with 3:1 contrast`, async ({ page, replayUi, isMobile }) => {
+                test.skip(desktopOnly && isMobile, 'opens a touch widget on mobile');
+                await open({ page, replayUi });
+                await page.locator(within).first().waitFor();
 
-        expect(stops).toBeGreaterThan(0);
-        expect(problems).toEqual([]);
+                const { stops, problems } = await tabThrough(page, within);
+
+                expect(stops).toBeGreaterThan(0);
+                expect(problems).toEqual([]);
+            });
+        }
     });
 }

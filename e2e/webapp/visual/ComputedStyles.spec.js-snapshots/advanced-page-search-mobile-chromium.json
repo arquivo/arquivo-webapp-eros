@@ -1,5 +1,7 @@
 {
- "html": {},
+ "html": {
+  "background-color": "rgb(255, 255, 255)"
+ },
  "html > body#pages-advanced-search.pages-advanced-search-cl": {
   "font-family": "Arial, sans-serif, Helvetica",
   "line-height": "16px",
@@ -319,7 +321,6 @@
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > section#search-tools-date-slider:nth-of-type(1) > section#slider-range-container > ul#date-container-start:nth-of-type(1)": {
   "color": "rgb(255, 255, 255)",
-  "background-image": "url(\"/img/calendar.svg\")",
   "font-size": "13.5px",
   "line-height": "13.5px",
   "margin-top": "0px",
@@ -328,6 +329,10 @@
   "padding-right": "8px",
   "padding-left": "6.9px",
   "display": "flex"
+ },
+ "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > section#search-tools-date-slider:nth-of-type(1) > section#slider-range-container > ul#date-container-start:nth-of-type(1)::before": {
+  "background-color": "rgb(28, 115, 186)",
+  "display": "block"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > section#search-tools-date-slider:nth-of-type(1) > section#slider-range-container > ul#date-container-start:nth-of-type(1) > li.search-calendar-year:nth-of-type(1)": {
   "font-size": "10px",
@@ -458,7 +463,6 @@
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > section#search-tools-date-slider:nth-of-type(1) > section#slider-range-container > ul#date-container-end:nth-of-type(2)": {
   "color": "rgb(255, 255, 255)",
-  "background-image": "url(\"/img/calendar.svg\")",
   "font-size": "13.5px",
   "line-height": "13.5px",
   "margin-top": "0px",
@@ -467,6 +471,10 @@
   "padding-right": "8px",
   "padding-left": "6.9px",
   "display": "flex"
+ },
+ "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > section#search-tools-date-slider:nth-of-type(1) > section#slider-range-container > ul#date-container-end:nth-of-type(2)::before": {
+  "background-color": "rgb(28, 115, 186)",
+  "display": "block"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-pages.advanced-search-form > fieldset > section#search-tools-date-slider:nth-of-type(1) > section#slider-range-container > ul#date-container-end:nth-of-type(2) > li.search-calendar-year:nth-of-type(1)": {
   "font-size": "10px",
@@ -1365,6 +1373,7 @@
   "line-height": "12px"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > footer > section#institutional:nth-of-type(2) > a > img": {
+  "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 8px",
   "margin-top": "10px",
   "margin-right": "5%",
   "margin-bottom": "10px",

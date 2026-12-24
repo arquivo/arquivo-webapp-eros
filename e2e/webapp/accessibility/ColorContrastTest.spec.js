@@ -4,6 +4,7 @@ const { test, expect } = require('../../fixtures');
 const { default: AxeBuilder } = require('@axe-core/playwright');
 const { AUDITED_PAGES, openAuditedPage } = require('../../audited-pages');
 const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../contrast');
+const { THEME_IDS } = require('../../../src/ui/theme');
 
 // WCAG 2.1 AA colour contrast (axe rule `color-contrast`, SC 1.4.3), checked in
 // a real browser. The jest-axe suite (src/__tests__/accessibility.test.js) runs
@@ -18,6 +19,11 @@ const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../c
 // background image, or another element over the text (such as the link that covers a
 // page result's card). This spec decides those nodes itself, from the colours drawn at
 // the middle of the node (e2e/contrast.js), and fails on any it can't decide.
+//
+// Every page is audited in every theme, chosen as a visitor would before it loads.
+// "system" shows one of the others, so it is left out. The replay page shows Default
+// in every theme.
+const THEMES = THEME_IDS.filter((id) => id !== 'system');
 
 // Nodes no colour can be computed for, and why.
 const UNDECIDABLE = [
@@ -90,20 +96,26 @@ async function describeIncomplete(page, incomplete) {
     return { lines, measured, undecidable };
 }
 
-for (const audited of AUDITED_PAGES) {
-    test(`${audited.name} (${audited.path}) meets WCAG 2.1 AA colour contrast`, async ({ page }) => {
-        await openAuditedPage(page, audited);
+for (const theme of THEMES) {
+    test.describe(`the ${theme} theme`, () => {
+        test.use({ theme });
 
-        const results = await new AxeBuilder({ page })
-            .withRules(['color-contrast'])
-            .analyze();
+        for (const audited of AUDITED_PAGES) {
+            test(`${audited.name} (${audited.path}) meets WCAG 2.1 AA colour contrast`, async ({ page }) => {
+                await openAuditedPage(page, audited);
 
-        expect(describeViolations(results.violations)).toEqual([]);
-        const { lines, measured, undecidable } = await describeIncomplete(page, results.incomplete);
-        test.info().annotations.push({
-            type: 'incomplete',
-            description: `${measured} measured, ${undecidable} undecidable (listed)`,
-        });
-        expect(lines).toEqual([]);
+                const results = await new AxeBuilder({ page })
+                    .withRules(['color-contrast'])
+                    .analyze();
+
+                expect(describeViolations(results.violations)).toEqual([]);
+                const { lines, measured, undecidable } = await describeIncomplete(page, results.incomplete);
+                test.info().annotations.push({
+                    type: 'incomplete',
+                    description: `${measured} measured, ${undecidable} undecidable (listed)`,
+                });
+                expect(lines).toEqual([]);
+            });
+        }
     });
 }

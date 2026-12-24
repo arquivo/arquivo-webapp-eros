@@ -114,6 +114,16 @@ footer section#institutional img {
     margin: 10px 5%;
 }
 
+/* The AI² logo is drawn for a light background. A theme whose strip is dark sets
+   --aru-color-logo-plate: a light plate around the logo, drawn with a shadow so that
+   the logo keeps its size and place. Default has no plate, and no rounded corners,
+   which would redraw the logo's edges. */
+footer section#institutional a img {
+    border-radius: var(--aru-radius-logo-plate);
+    background-color: var(--aru-color-logo-plate);
+    box-shadow: 0 0 0 8px var(--aru-color-logo-plate);
+}
+
 footer section#institutional p {
     max-width: 960px;
     margin: 0 auto;

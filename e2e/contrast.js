@@ -49,9 +49,12 @@ const hex = ({ r, g, b }) => `#${[r, g, b].map((c) => Math.round(c).toString(16)
 /**
  * Runs in the page. What is drawn at each point, from the top down to the first opaque
  * background colour: each element's background colour, and the file name and position
- * of its background image, if it has one.
+ * of its background image, if it has one. A ::before drawn through a mask image, behind
+ * the element's content (the date slider's boxes), comes before the element's own
+ * background, with its colour and the file name and position of the mask.
  */
 function layersAt(points) {
+    const FILE = /url\(["']?[^"')]*?([^/"')]+)["']?\)/;
     return points.map(({ x, y }) => {
         const layers = [];
         for (const element of document.elementsFromPoint(x, y)) {
@@ -59,7 +62,12 @@ function layersAt(points) {
             if (style.opacity === '0') {
                 continue;
             }
-            const image = /url\(["']?[^"')]*?([^/"')]+)["']?\)/.exec(style.backgroundImage);
+            const before = getComputedStyle(element, '::before');
+            const mask = FILE.exec(before.maskImage || before.webkitMaskImage || '');
+            if (before.content !== 'none' && mask) {
+                layers.push({ colour: before.backgroundColor, mask: mask[1], position: before.maskPosition || before.webkitMaskPosition });
+            }
+            const image = FILE.exec(style.backgroundImage);
             layers.push({ colour: style.backgroundColor, image: image?.[1], position: style.backgroundPosition });
             if (/^rgb\(/.test(style.backgroundColor)) {
                 break;
@@ -69,29 +77,37 @@ function layersAt(points) {
     });
 }
 
-// Background images, by the colour they draw under the text and outlines the specs
-// measure, or null where they draw nothing there and the element's own background
-// colour shows:
-// - the date slider's boxes are calendar.svg, a sprite no token sets, chosen by
-//   background-position: the box filled with `#1C73BA` (centred), only its frame while
-//   hovered (`0px -124px`) and filled with `#184171` while pressed (`0px 0.5px`);
-// - the search field's magnifier.svg is an icon at its left end, beside its text and
-//   away from its outline.
-const BACKGROUND_IMAGES = {
-    'calendar.svg': { '50% 50%': '#1c73ba', '0px -124px': null, '0px 0.5px': '#184171' },
-    'magnifier.svg': null,
+// Background images that draw nothing under the text and outlines the specs measure,
+// so that the element's own background colour shows: the search field's magnifier
+// (magnifier-mobile.svg in the dark theme) is an icon at its left end, beside its text
+// and away from its outline.
+const BACKGROUND_IMAGES = new Set(['magnifier.svg', 'magnifier-mobile.svg']);
+
+// Mask images, by whether they let the ::before's colour show under the text and
+// outlines, for each mask position: the date slider's boxes are calendar.svg, a sprite
+// that shows the full box (centred) and while pressed (`0px 0.5px`), and only its frame
+// while hovered (`0px -124px`).
+const MASKS = {
+    'calendar.svg': { '50% 50%': true, '0px -124px': false, '0px 0.5px': true },
 };
 
-// The colour a layer's background image draws (see BACKGROUND_IMAGES): a colour, null
-// for none, or undefined if unknown.
-function imageColour({ image, position }) {
-    const known = BACKGROUND_IMAGES[image];
-    return known !== null && typeof known === 'object' ? known[position] : known;
+// The colour a layer draws: a colour, null for none, or undefined if unknown (a
+// background image not in BACKGROUND_IMAGES, a mask or position not in MASKS).
+function layerColour({ colour, image, mask, position }) {
+    if (mask) {
+        const shown = MASKS[mask]?.[position];
+        return shown === undefined ? undefined : (shown ? colour : null);
+    }
+    if (image) {
+        return BACKGROUND_IMAGES.has(image) ? colour : undefined;
+    }
+    return colour;
 }
 
 /**
  * The opaque colour the layers make, or undefined if they can't tell: no layers (the
- * point is off screen) or a background image that BACKGROUND_IMAGES doesn't name.
+ * point is off screen), or an image or mask that BACKGROUND_IMAGES or MASKS doesn't
+ * know.
  */
 function backdrop(layers) {
     if (layers.length === 0) {
@@ -99,15 +115,13 @@ function backdrop(layers) {
     }
     const colours = [];
     for (const layer of layers) {
-        const drawn = layer.image ? imageColour(layer) : null;
+        const drawn = layerColour(layer);
         if (drawn === undefined) {
             return undefined;
         }
         if (drawn !== null) {
             colours.push(parseColour(drawn));
-            break;
         }
-        colours.push(parseColour(layer.colour));
     }
     return flatten(colours);
 }

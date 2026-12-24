@@ -1,5 +1,7 @@
 {
- "html": {},
+ "html": {
+  "background-color": "rgb(255, 255, 255)"
+ },
  "html > body#archivepagenow.homepage-cl": {
   "font-family": "Arial, sans-serif, Helvetica",
   "line-height": "16px",
@@ -513,6 +515,7 @@
   "line-height": "12px"
  },
  "html > body#archivepagenow.homepage-cl > footer > section#institutional:nth-of-type(2) > a > img": {
+  "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 8px",
   "margin-top": "10px",
   "margin-right": "5%",
   "margin-bottom": "10px",

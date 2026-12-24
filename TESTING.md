@@ -65,7 +65,8 @@ contrast (SC 1.4.3). `test:a11y:contrast` covers that with `@axe-core/playwright
 (`e2e/webapp/accessibility/ColorContrastTest.spec.js`), auditing each page after its results are rendered.
 `e2e/webapp/accessibility/FocusVisibleTest.spec.js` presses Tab through the pages and their dialogs and
 checks that every Tab stop has a focus outline with 3:1 against what is around it (SC 2.4.7, 1.4.11)
-and that nothing traps the focus ([docs/themes.md](docs/themes.md#contrast)).
+and that nothing traps the focus ([docs/themes.md](docs/themes.md#contrast)). Both run every page in
+every appearance theme.
 It needs the Playwright setup described below.
 
 ## Style Snapshots

@@ -8,4 +8,5 @@
 }
 .modal {
     max-width: 460px;
+    background-color: rgb(255, 255, 255);
 }

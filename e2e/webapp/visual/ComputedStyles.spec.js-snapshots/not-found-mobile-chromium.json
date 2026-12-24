@@ -1,5 +1,7 @@
 {
- "html": {},
+ "html": {
+  "background-color": "rgb(255, 255, 255)"
+ },
  "html > body#arquivo-404.arquivo-404-cl": {
   "font-family": "Arial, sans-serif, Helvetica",
   "line-height": "16px",
@@ -29,7 +31,7 @@
   "padding-left": "5px",
   "display": "block"
  },
- "html > body#arquivo-404.arquivo-404-cl > main > a#logo-arquivo-link:nth-of-type(1) > img#logo-arquivo": {},
+ "html > body#arquivo-404.arquivo-404-cl > main > a#logo-arquivo-link:nth-of-type(1) > img#logo-arquivo:nth-of-type(1)": {},
  "html > body#arquivo-404.arquivo-404-cl > main > h3": {
   "font-size": "19.2px",
   "line-height": "19.2px",

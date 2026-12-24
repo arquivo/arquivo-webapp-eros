@@ -90,6 +90,11 @@ footer section#institutional img {
     height: 100px;
     margin: 10px 5%;
 }
+footer section#institutional a img {
+    border-radius: 0px;
+    background-color: rgba(0, 0, 0, 0);
+    box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 8px;
+}
 footer section#institutional p {
     max-width: 960px;
     margin: 0px auto;

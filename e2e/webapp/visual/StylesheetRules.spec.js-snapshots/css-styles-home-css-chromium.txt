@@ -91,6 +91,10 @@ article.home-card figure a {
     height: 200px;
     display: block;
 }
+article.home-card figure {
+    border-radius: 5px;
+    background-color: rgb(240, 240, 240);
+}
 article figure img {
     height: 100%;
     filter: saturate(1) sepia(0.1);

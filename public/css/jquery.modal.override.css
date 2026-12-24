@@ -10,4 +10,5 @@
 
 .modal {
     max-width: 460px;
+    background-color: var(--aru-color-background);
 }

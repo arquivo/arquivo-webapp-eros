@@ -1,6 +1,17 @@
 html {
     overflow-x: hidden;
 }
+html {
+    background-color: rgb(255, 255, 255);
+}
+:where(input:not([type]), input[type="text"], input[type="search"], input[type="url"], textarea) {
+    background-color: rgb(255, 255, 255);
+    color: rgb(0, 0, 0);
+}
+:root[data-theme="dark"] :where(select) {
+    background-color: rgb(255, 255, 255);
+    color: rgb(0, 0, 0);
+}
 body {
     font-family: Arial, sans-serif, Helvetica;
     color: rgb(0, 0, 0);
@@ -452,9 +463,17 @@ section#search-tools-date-slider #date-container-start, section#search-tools-dat
     font-size: 13.5px;
     font-weight: normal;
     color: rgb(255, 255, 255);
-    background: url("../img/calendar.svg") center center / 100% no-repeat rgba(0, 0, 0, 0);
     border: 0px;
     align-items: center;
+    isolation: isolate;
+}
+section#search-tools-date-slider #date-container-start::before, section#search-tools-date-slider #date-container-end::before {
+    content: "";
+    position: absolute;
+    inset: 0px;
+    z-index: -1;
+    background-color: rgb(28, 115, 186);
+    mask: url("../img/calendar.svg") center center / 100% no-repeat;
 }
 section#search-tools-date-slider #date-container-start, #date-container-start {
     top: 0px;
@@ -504,11 +523,14 @@ section#search-tools-date-slider #date-container-start li, section#search-tools-
     cursor: pointer;
     display: block;
 }
-section#search-tools-date-slider #date-container-start:hover, section#search-tools-date-slider #date-container-end:hover {
-    background: url("../img/calendar.svg") 0px -124px / 100% no-repeat rgba(0, 0, 0, 0);
+section#search-tools-date-slider #date-container-start:hover::before, section#search-tools-date-slider #date-container-end:hover::before {
+    mask-position: 0px -124px;
+}
+section#search-tools-date-slider #date-container-start:active::before, section#search-tools-date-slider #date-container-end:active::before {
+    background-color: rgb(24, 65, 113);
+    mask-position: 0px 0.5px;
 }
 section#search-tools-date-slider #date-container-start:active, section#search-tools-date-slider #date-container-end:active {
-    background: url("../img/calendar.svg") 0px 0.5px / 100% no-repeat rgba(0, 0, 0, 0);
     color: rgb(255, 255, 255);
 }
 section#search-tools-date-slider #date-container-start:active li.search-calendar-year input[type="text"], section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="text"], section#search-tools-date-slider #date-container-start:active li.search-calendar-day-month input[type="text"], section#search-tools-date-slider #date-container-end:active li.search-calendar-day-month input[type="text"] {
@@ -792,6 +814,22 @@ div.jquery-modal div#modal {
 .ui-datepicker .ui-datepicker-title {
     margin: 0px !important;
 }
+.ap-cont, .ap-component-section, .ap-loading, .ap-theme-ios .ap-button, .ap-component-plus, .ap-component-minus {
+    background-color: rgb(255, 255, 255) !important;
+}
+.ap-theme-ios .ap-row:not(.ap-row-disabled) {
+    color: rgb(0, 0, 0);
+}
+.ap-theme-ios .ap-header {
+    border-bottom-color: rgb(215, 215, 215) !important;
+}
+.ap-theme-ios .ap-component-selector {
+    border-top-color: rgb(215, 215, 215) !important;
+    border-bottom-color: rgb(215, 215, 215) !important;
+}
+.ap-theme-ios .ap-component-gradient {
+    background: linear-gradient(rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.7) 40%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0) 55%, rgba(255, 255, 255, 0.7) 60%, rgba(255, 255, 255, 0.7) 100%) !important;
+}
 section#search-tools-date-slider {
     display: flex;
     width: 100%;
@@ -1046,6 +1084,12 @@ form#search-form input#submit-search-input {
     border-radius: 5px;
     box-shadow: rgba(0, 0, 0, 0) 0px 4px 5px -2px;
     appearance: initial;
+}
+@media (min-width: 768px) {
+    :root[data-theme="dark"] form#search-form input#submit-search-input {
+        background-image: url("../img/magnifier-mobile.svg");
+        background-size: 14.5px;
+    }
 }
 form#search-form input#submit-search-input:hover {
     box-shadow: rgba(0, 0, 0, 0.25) 0px 4px 5px -2px !important;

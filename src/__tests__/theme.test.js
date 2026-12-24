@@ -19,8 +19,8 @@ const {
 const ui = require('../ui');
 const replayUi = require('../replay-ui');
 
-// The IDs 1.2 adds, to check the "system" choice before it is offered.
-const WITH_SYSTEM = ['default', 'dark', 'system'];
+// A value that looks like a theme ID but isn't one, as a theme of another version would.
+const OTHER_ID = 'retro-1995';
 
 const root = () => document.documentElement;
 
@@ -101,13 +101,13 @@ beforeEach(() => {
 
 describe('isThemeId', () => {
     it('accepts the theme IDs, which are a fixed list', () => {
-        expect(THEME_IDS).toEqual(['default']);
+        expect(THEME_IDS).toEqual(['default', 'dark', 'system']);
         expect(Object.isFrozen(THEME_IDS)).toBe(true);
         THEME_IDS.forEach((id) => expect(isThemeId(id)).toBe(true));
     });
 
     it.each([
-        'dark', 'system', '__proto__', 'constructor', 'toString', 'hasOwnProperty', 'valueOf', 'length', '0',
+        OTHER_ID, 'light', '__proto__', 'constructor', 'toString', 'hasOwnProperty', 'valueOf', 'length', '0',
         ' default', 'default ', 'DEFAULT', 'Default', 'default\0', 'default\n', 'de fault', '', 'default,dark',
         '"><img src=x onerror=alert(1)>', '"] html { display: none } [x="',
     ])('rejects the string %j', (value) => {
@@ -129,8 +129,9 @@ describe('isThemeId', () => {
     });
 
     it('checks against the list it is given', () => {
-        expect(isThemeId('dark', WITH_SYSTEM)).toBe(true);
-        expect(isThemeId('__proto__', WITH_SYSTEM)).toBe(false);
+        expect(isThemeId(OTHER_ID, ['default', OTHER_ID])).toBe(true);
+        expect(isThemeId('dark', ['default'])).toBe(false);
+        expect(isThemeId('__proto__', ['default', OTHER_ID])).toBe(false);
     });
 
     it('does not depend on Array.prototype methods', () => {
@@ -139,10 +140,10 @@ describe('isThemeId', () => {
         Array.prototype.includes = () => true;
         Array.prototype.indexOf = () => 0;
         Array.prototype.some = () => true;
-        Array.prototype[Symbol.iterator] = function* () { yield 'dark'; };
+        Array.prototype[Symbol.iterator] = function* () { yield OTHER_ID; };
         let results;
         try {
-            results = [isThemeId('dark'), isThemeId('default')];
+            results = [isThemeId(OTHER_ID), isThemeId('default')];
         } finally {
             Object.assign(Array.prototype, { includes, indexOf, some, [Symbol.iterator]: iterator });
         }
@@ -161,10 +162,10 @@ describe('createThemeManager', () => {
         it('is the stored theme ID', () => {
             const win = fakeWindow({ storage: memoryStorage({ [THEME_KEY]: 'dark' }) });
 
-            expect(createThemeManager(win, { ids: WITH_SYSTEM }).get()).toBe('dark');
+            expect(createThemeManager(win).get()).toBe('dark');
         });
 
-        it.each(['dark', 'system', 'retro-1995', 'constructor', 'a', 'a'.repeat(32)])(
+        it.each([OTHER_ID, 'light', 'high-contrast', 'constructor', 'a', 'a'.repeat(32)])(
             'is Default for %j, which could be a theme ID of another version, and keeps it',
             (value) => {
                 const storage = memoryStorage({ [THEME_KEY]: value });
@@ -195,13 +196,13 @@ describe('createThemeManager', () => {
         });
 
         it('ignores a list of theme IDs added to Object.prototype', () => {
-            const storage = memoryStorage({ [THEME_KEY]: 'dark' });
-            Object.prototype.ids = WITH_SYSTEM;
+            const storage = memoryStorage({ [THEME_KEY]: OTHER_ID });
+            Object.prototype.ids = [...THEME_IDS, OTHER_ID];
             try {
                 for (const themes of [createThemeManager(fakeWindow({ storage })), createThemeManager(fakeWindow({ storage }), {})]) {
                     expect(themes.get()).toBe('default');
-                    expect(themes.set('dark')).toBe(false);
-                    expect(themes.available()).toEqual(['default']);
+                    expect(themes.set(OTHER_ID)).toBe(false);
+                    expect(themes.available()).toEqual(THEME_IDS);
                 }
             } finally {
                 delete Object.prototype.ids;
@@ -251,7 +252,7 @@ describe('createThemeManager', () => {
         it('stores and applies a theme ID, and fires the change event', () => {
             const storage = memoryStorage();
             const seen = events();
-            const themes = createThemeManager(fakeWindow({ storage }), { ids: WITH_SYSTEM });
+            const themes = createThemeManager(fakeWindow({ storage }));
             themes.start();
 
             expect(themes.set('dark')).toBe(true);
@@ -263,7 +264,7 @@ describe('createThemeManager', () => {
             expect(seen).toEqual([{ preference: 'dark', theme: 'dark' }]);
         });
 
-        it.each(['dark', '__proto__', 'constructor', 'toString', 'DEFAULT', 1, null, undefined, { id: 'default' }])(
+        it.each([OTHER_ID, '__proto__', 'constructor', 'toString', 'DEFAULT', 1, null, undefined, { id: 'default' }])(
             'changes nothing for %p, which is not a theme ID',
             (id) => {
                 const storage = memoryStorage();
@@ -280,7 +281,7 @@ describe('createThemeManager', () => {
         );
 
         it('applies the theme to the page when storage throws, without throwing', () => {
-            const themes = createThemeManager(fakeWindow({ storage: 'throws' }), { ids: WITH_SYSTEM });
+            const themes = createThemeManager(fakeWindow({ storage: 'throws' }));
 
             expect(themes.set('dark')).toBe(true);
             expect(root().getAttribute('data-theme')).toBe('dark');
@@ -301,7 +302,7 @@ describe('createThemeManager', () => {
         it('removes the stored choice and applies Default', () => {
             const storage = memoryStorage({ [THEME_KEY]: 'dark' });
             const seen = events();
-            const themes = createThemeManager(fakeWindow({ storage }), { ids: WITH_SYSTEM });
+            const themes = createThemeManager(fakeWindow({ storage }));
             themes.start();
 
             themes.reset();
@@ -321,13 +322,13 @@ describe('createThemeManager', () => {
     it('lists the theme IDs in a copy', () => {
         const themes = createThemeManager(fakeWindow());
         const ids = themes.available();
-        ids.push('dark');
+        ids.push(OTHER_ID);
 
         expect(themes.available()).toEqual(THEME_IDS);
     });
 
     it('calls change listeners until they are removed', () => {
-        const themes = createThemeManager(fakeWindow(), { ids: WITH_SYSTEM });
+        const themes = createThemeManager(fakeWindow());
         const listener = jest.fn();
         const stop = themes.onChange(listener);
 
@@ -339,9 +340,9 @@ describe('createThemeManager', () => {
     });
 
     describe('the "system" choice', () => {
-        it('is not a theme ID until the dark theme exists', () => {
+        it('is not a theme ID without the dark theme', () => {
             const storage = memoryStorage({ [THEME_KEY]: 'system' });
-            const themes = createThemeManager(fakeWindow({ storage, matchMedia: () => mediaQuery(true) }));
+            const themes = createThemeManager(fakeWindow({ storage, matchMedia: () => mediaQuery(true) }), { ids: ['default'] });
 
             expect(themes.set('system')).toBe(false);
             themes.start();
@@ -357,7 +358,7 @@ describe('createThemeManager', () => {
                 const matchMedia = jest.fn(() => query);
                 const storage = memoryStorage({ [THEME_KEY]: 'system' });
 
-                createThemeManager(fakeWindow({ storage, matchMedia }), { ids: WITH_SYSTEM }).start();
+                createThemeManager(fakeWindow({ storage, matchMedia })).start();
 
                 expect(matchMedia).toHaveBeenCalledWith('(prefers-color-scheme: dark)');
                 expect(root().getAttribute('data-theme')).toBe(theme);
@@ -368,7 +369,7 @@ describe('createThemeManager', () => {
         it('follows changes of the system setting while it is the choice', () => {
             const query = mediaQuery(false);
             const seen = events();
-            const themes = createThemeManager(fakeWindow({ matchMedia: () => query }), { ids: WITH_SYSTEM });
+            const themes = createThemeManager(fakeWindow({ matchMedia: () => query }));
             themes.set('system');
 
             query.change(true);
@@ -393,8 +394,8 @@ describe('createThemeManager', () => {
             const query = mediaQuery(false);
             const seen = events();
             const win = fakeWindow({ storage: memoryStorage({ [THEME_KEY]: 'system' }), matchMedia: () => query });
-            createThemeManager(win, { ids: WITH_SYSTEM }).start();
-            createThemeManager(win, { ids: WITH_SYSTEM }).start();
+            createThemeManager(win).start();
+            createThemeManager(win).start();
 
             query.change(true);
 
@@ -408,7 +409,7 @@ describe('createThemeManager', () => {
         ])('does not throw %s', (name, matchMedia, theme) => {
             const storage = memoryStorage({ [THEME_KEY]: 'system' });
 
-            expect(() => createThemeManager(fakeWindow({ storage, matchMedia }), { ids: WITH_SYSTEM }).start()).not.toThrow();
+            expect(() => createThemeManager(fakeWindow({ storage, matchMedia })).start()).not.toThrow();
             expect(root().getAttribute('data-theme')).toBe(theme);
             expect(root().getAttribute('data-theme-pref')).toBe('system');
         });
@@ -463,7 +464,7 @@ describe('takeResetRequest', () => {
 
 describe('startTheme', () => {
     it('applies the stored choice', () => {
-        startTheme(fakeWindow({ storage: memoryStorage({ [THEME_KEY]: 'dark' }) }), { ids: WITH_SYSTEM });
+        startTheme(fakeWindow({ storage: memoryStorage({ [THEME_KEY]: 'dark' }) }));
 
         expect(root().getAttribute('data-theme')).toBe('dark');
     });
@@ -471,7 +472,7 @@ describe('startTheme', () => {
     it('removes the stored choice for theme=default before reading it', () => {
         const storage = memoryStorage({ [THEME_KEY]: 'dark' });
 
-        startTheme(fakeWindow({ storage, url: 'https://arquivo.pt/?theme=default' }), { ids: WITH_SYSTEM });
+        startTheme(fakeWindow({ storage, url: 'https://arquivo.pt/?theme=default' }));
 
         expect(storage.calls[0]).toEqual(['removeItem', THEME_KEY]);
         expect(storage.values.has(THEME_KEY)).toBe(false);
@@ -492,7 +493,7 @@ describe('startTheme', () => {
         const storage = memoryStorage({ [THEME_KEY]: 'dark' });
         const win = fakeWindow({ storage, url: `https://arquivo.pt/?theme=${value}` });
 
-        startTheme(win, { ids: WITH_SYSTEM });
+        startTheme(win);
 
         expect(storage.values.get(THEME_KEY)).toBe('dark');
         expect(root().getAttribute('data-theme')).toBe('dark');
@@ -512,7 +513,7 @@ describe('startTheme', () => {
     it('applies Default for theme=default when the stored choice cannot be removed', () => {
         const storage = { getItem: () => 'dark', setItem: () => {}, removeItem: () => { throw new Error('blocked'); } };
 
-        startTheme(fakeWindow({ storage, url: 'https://arquivo.pt/?theme=default' }), { ids: WITH_SYSTEM });
+        startTheme(fakeWindow({ storage, url: 'https://arquivo.pt/?theme=default' }));
 
         expect(root().getAttribute('data-theme')).toBe('default');
         expect(root().getAttribute('data-theme-pref')).toBe('default');

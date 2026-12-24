@@ -46,6 +46,16 @@ body#arquivo-404 main {
     margin: 0;
   }
 
+  /* The logo is drawn for a light page: the dark theme shows its white version. */
+  body#arquivo-404 main img#logo-arquivo-white,
+  :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo {
+    display: none;
+  }
+
+  :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo-white {
+    display: inline;
+  }
+
   body#arquivo-404 main a:hover {
     text-decoration: underline;
   }

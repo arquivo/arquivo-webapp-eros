@@ -241,6 +241,7 @@
     height: 1em;
     margin: 0px;
     cursor: inherit;
+    color-scheme: light;
 }
 .aru-root .aru-theme input:focus {
     outline: rgb(255, 255, 255) solid 2px;
@@ -276,6 +277,10 @@ html.aru, html.aru body {
     width: 100%;
     height: calc(100% - var(--aru-top, 48px));
     border: 0px;
+}
+:root[data-theme]:not([data-theme="default"]) .aru-frame {
+    color-scheme: normal;
+    background-color: rgb(255, 255, 255);
 }
 .aru-notice {
     display: flex;
