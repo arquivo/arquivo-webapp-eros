@@ -85,6 +85,14 @@ describe('lowestContrast', () => {
         expect(lowest.background).toEqual({ r: 132.5, g: 145.5, b: 180.5, a: 1 });
     });
 
+    it('mixes the stops premultiplied by their alpha, as browsers draw them', () => {
+        // From transparent to white over a white page is white all along; mixed without
+        // the alpha, the steps would be greys.
+        const page = layersOver([{ backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0), rgb(255, 255, 255))', backgroundColor: 'rgb(255, 255, 255)' }]);
+
+        expect(lowestContrast(BLACK, page).ratio).toBeCloseTo(21, 5);
+    });
+
     it('can\'t tell over a gradient it can\'t read', () => {
         expect(lowestContrast(WHITE, bar('linear-gradient(rgb(10, 36, 106), oklch(0.9 0.05 250))'))).toBeUndefined();
     });

@@ -7,7 +7,8 @@ const { THEMES } = require('../../theme');
 // Pesquisa avançada, views/templates/fragments/search-tools-buttons.ejs) share a row. A
 // theme changes their font (`--aru-font-family-base`), so in every theme, on the
 // narrowest screens, none may cover another or go past the row: the ones that don't fit
-// wrap.
+// wrap. The relevance annotation mode (?annotate=true, public/js/annotate.js) puts its
+// own buttons in the row, before the advanced search.
 
 const PAGES = [
     (language) => `/?l=${language}`,
@@ -15,7 +16,9 @@ const PAGES = [
     (language) => `/image/search?q=fccn&l=${language}`,
     (language) => `/url/search?q=fccn.pt&l=${language}`,
 ];
-const WIDTHS = [320, 360];
+const WIDTHS = [280, 320, 360];
+const ANNOTATION_PAGES = ['/page/search?q=fccn&annotate=true', '/image/search?q=fccn&annotate=true'];
+const ANNOTATION_WIDTHS = [280, 320, 360, 768];
 
 /**
  * Runs in the page. Each visible button of the row that covers another or goes past the
@@ -53,7 +56,7 @@ for (const theme of THEMES) {
             test(`keeps the search tools buttons apart and in their row on narrow screens (${language})`, async ({ page }) => {
                 const problems = [];
                 for (const width of WIDTHS) {
-                    await page.setViewportSize({ width, height: 800 });
+                    await page.setViewportSize({ width, height: 653 });
                     for (const path of PAGES) {
                         const url = path(language);
                         await page.goto(url);
@@ -64,5 +67,18 @@ for (const theme of THEMES) {
                 expect(problems).toEqual([]);
             });
         }
+
+        test('keeps the search tools buttons apart and in their row in the annotation mode', async ({ page }) => {
+            const problems = [];
+            for (const width of ANNOTATION_WIDTHS) {
+                await page.setViewportSize({ width, height: 653 });
+                for (const url of ANNOTATION_PAGES) {
+                    await page.goto(url);
+                    await expect(page.locator('#clearAnnotationsButton button')).toBeVisible();
+                    problems.push(...(await page.evaluate(buttonsOutOfPlace)).map((problem) => `${width}px ${url}: ${problem}`));
+                }
+            }
+            expect(problems).toEqual([]);
+        });
     });
 }

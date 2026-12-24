@@ -98,7 +98,13 @@ describeScript('js/annotate.js', { html: SEARCH_TOOLS + pagesResults(3) }, ({ se
         return bindings;
     }
 
-    const addedTools = () => Array.from($id('search-tools-buttons').children).slice(-4);
+    // What annotation mode adds to the search tools, before the advanced search that ends them.
+    const addedTools = () => {
+        const tools = Array.from($id('search-tools-buttons').children);
+        const advanced = tools.indexOf($id('search-form-advanced'));
+        expect(advanced).toBe(tools.length - 1);
+        return tools.slice(advanced - 4, advanced);
+    };
 
     describe('annotation mode off', () => {
         it('leaves the page alone', () => {
@@ -165,7 +171,7 @@ describeScript('js/annotate.js', { html: SEARCH_TOOLS + pagesResults(3) }, ({ se
             open('/page/search?q=sapo&annotate=true');
 
             expect(addedTools().map((x) => x.outerHTML)).toEqual([
-                '<a id="clearAnnotationsButton" style="margin-left:-7px" href="#" onclick="clearAnnotations()"><button>Limpar anotações</button></a>',
+                '<a id="clearAnnotationsButton" href="#" onclick="clearAnnotations()"><button>Limpar anotações</button></a>',
                 '<a id="exportAnnotationsButton" style="margin-left: 5px;" href="#" onclick="exportAnnotations()"><button>Exportar anotações</button></a>',
                 '<a id="turnOffAnnotationsButton" style="margin-left:5px" href="#" onclick="turnOffAnnotations()"><button>Desligar modo anotação</button></a>',
                 '<p id="startend" style="margin-left: 60px; margin-top: 5px;"><span>1 até 10</span></p>',

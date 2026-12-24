@@ -596,9 +596,9 @@ cream (`#ffffcc`). Its values are the `:root[data-theme="retro-2000"]` block of
 
 - **Colours of the era that don't meet AA** take the nearest value that does: the
   web-safe hover orange-red `#cc3300` (4.44:1 on the boxes) is `#b82e00` (5.23:1), for
-  the links of the advanced search hints on hover and the ArchivePageNow recording URL
-  while pressed (`--aru-color-link-hover`, `--aru-color-link-pressed`; the other links
-  keep their blue on hover); the green `#008000` (4.39:1 on the boxes) is the web-safe
+  the links of the advanced search hints on hover and focus and the ArchivePageNow
+  recording URL while pressed (`--aru-color-link-hover`, `--aru-color-link-pressed`; the
+  other links keep their blue on hover); the green `#008000` (4.39:1 on the boxes) is the web-safe
   `#006600` (6.18:1), for result URLs; the title bar's light blue `#a6caf0`, which white
   text doesn't read on (1.70:1), ends the header's gradient as `#2a5a96` (7.00:1).
   `#99b3cc`, a light steel blue below 3:1, is used only where no 3:1 is needed (card
