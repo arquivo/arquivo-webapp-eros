@@ -95,7 +95,7 @@ the other tokens follow them).
 | `--aru-color-header-bg` | `#033f72` | (dark) | The site header, its menus, the replay UI and URL search versions lists |
 | `--aru-color-header-text` | `#fff` | dark | Text and icons on the header background; links on dark backgrounds |
 | `--aru-font-family-base` | `Arial, sans-serif, Helvetica` | any | Text of the webapp pages |
-| `--aru-radius` | `4px` | any | Corners of buttons, inputs and header buttons |
+| `--aru-radius` | `4px` | any | Corners of buttons, inputs and header buttons, and of the message shown after copying a link |
 
 ### Surfaces
 
@@ -123,7 +123,7 @@ the other tokens follow them).
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-accent-strong` | `#033f72` | light | The slider handle on hover, the selected day of the date picker, pressed years, the preloader, the date slider's lines on hover |
+| `--aru-color-accent-strong` | `#033f72` | light | The slider handle on hover, the selected day of the date picker, pressed years, the preloader, the date slider's lines on hover, the titles of the replay UI dialogs |
 | `--aru-color-accent-pressed` | `#00101e` | light | A button while pressed (background and border) |
 | `--aru-color-on-accent-pressed` | `#f9fcff` | accent | Text on a pressed button and on the selected day |
 
