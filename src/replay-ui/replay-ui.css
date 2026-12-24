@@ -21,6 +21,13 @@ html.aru body {
   border: 0;
 }
 
+/* The archived page is never themed (docs/themes.md, "Archived pages"): under a theme
+   other than Default, the iframe keeps Default's color-scheme and light canvas. */
+:root[data-theme]:not([data-theme="default"]) .aru-frame {
+  color-scheme: normal;
+  background-color: Canvas;
+}
+
 .aru-notice {
   display: flex;
   align-items: center;
@@ -39,10 +46,11 @@ html.aru body {
 
 .aru-notice button {
   padding: 5px 12px;
-  border: 1px solid var(--aru-color-accent);
+  border: 1px solid var(--aru-color-button-bg);
   border-radius: var(--aru-radius);
-  background: var(--aru-color-accent);
-  color: var(--aru-color-on-accent);
+  background: var(--aru-color-button-bg);
+  color: var(--aru-color-button-text);
+  box-shadow: var(--aru-shadow-raised);
   white-space: nowrap;
 }
 
@@ -103,10 +111,11 @@ html.aru body {
   align-items: center;
   gap: 6px;
   padding: 5px 12px;
-  border: 1px solid var(--aru-color-accent);
+  border: 1px solid var(--aru-color-button-bg);
   border-radius: var(--aru-radius);
-  background: var(--aru-color-accent);
-  color: var(--aru-color-on-accent);
+  background: var(--aru-color-button-bg);
+  color: var(--aru-color-button-text);
+  box-shadow: var(--aru-shadow-raised);
   font-size: 0.8em;
 }
 
@@ -143,6 +152,19 @@ html.aru body {
   color: var(--aru-color-menu-hover-text);
 }
 
+/* The years, months and versions fill the list's width, which would cut an outline
+   drawn around them: it is drawn inside, in the colour of their text. */
+.aru-versions .accordion-header:focus-visible,
+.aru-versions .menu-pages-replay-date-hour > a:focus-visible {
+  outline-offset: -4px;
+}
+
+.aru-versions .accordion-header:hover:focus-visible,
+.aru-versions .menu-pages-replay-date-hour > a:hover:focus-visible,
+.aru-versions .date-selected > a:focus-visible {
+  outline-color: var(--aru-color-menu-hover-text);
+}
+
 .aru-menu-capture {
   margin: 0;
   padding: 0 16px 14px;
@@ -165,6 +187,7 @@ html.aru body {
   border-radius: var(--aru-radius-dialog);
   background: var(--aru-color-background);
   color: var(--aru-color-dialog-text);
+  box-shadow: var(--aru-shadow-raised);
 }
 
 .aru-dialog::backdrop {
@@ -196,15 +219,20 @@ html.aru body {
 .aru-dialog-buttons button {
   min-width: 80px;
   padding: 7px 14px;
-  border: 1px solid var(--aru-color-accent);
+  border: 1px solid var(--aru-color-button-bg);
   border-radius: var(--aru-radius);
   background: var(--aru-color-background);
   color: var(--aru-color-accent);
+  box-shadow: var(--aru-shadow-raised);
 }
 
 .aru-dialog-buttons button:first-child {
-  background: var(--aru-color-accent);
-  color: var(--aru-color-on-accent);
+  background: var(--aru-color-button-bg);
+  color: var(--aru-color-button-text);
+}
+
+.aru-dialog-buttons button:active {
+  box-shadow: var(--aru-shadow-sunken);
 }
 
 .aru-dialog-buttons button:disabled {
@@ -227,7 +255,16 @@ html.aru body {
   padding: 7px 10px;
   border: 1px solid var(--aru-color-dialog-input-border);
   border-radius: var(--aru-radius);
+  background: var(--aru-color-field-bg);
+  color: var(--aru-color-text);
+  box-shadow: var(--aru-shadow-sunken);
   font: inherit;
+}
+
+/* Checkboxes take the theme's accent, the browser's own blue in Default, as on the
+   webapp pages (public/css/styles.css). */
+:root[data-theme]:not([data-theme="default"]) .aru-dialog input[type="checkbox"] {
+  accent-color: var(--aru-color-accent);
 }
 
 .aru-site-subdomains {

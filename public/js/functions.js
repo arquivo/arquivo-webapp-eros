@@ -61,16 +61,26 @@ function removeSearchBoxShadow() {
   setInlineStyle('submit-search-input', "-webkit-box-shadow: 0px 0px 0px 0px rgba(255 255 0 / 0%);box-shadow: 0px 0px 0px 0px rgba(255 255 0 / 0%);");
 }
 
-// shows image technical details window that stays on top of modal image
+// shows image technical details window that stays on top of modal image, and moves the
+// focus to it. What it covers is inert while it is open, so that Tab and screen readers
+// stay out of it; the arrows beside the modal stay usable.
 function openImageDetailsModalWindow() {
   setInlineStyle('modal-window-image-technical-details', "display: block;transition:0.5s");
   setInlineStyle('close-modal-tecnhical', "display:block; transition:0.5s");  
+  document.querySelectorAll('.modal-image-details-container > button.close:not(#close-modal-tecnhical), '
+    + '.modal-image-details-container > section:not(#modal-window-image-technical-details)')
+    .forEach((element) => element.setAttribute('inert', ''));
+  document.getElementById('modal-window-image-technical-details')?.focus();
 }
 
-// closes image technical details window that stays on top of modal image
+// closes image technical details window that stays on top of modal image, and gives the
+// focus back to its Details button
 function closeImageDetailsModalWindow() {
   setInlineStyle('modal-window-image-technical-details', "display:none; transition:0.5s");   
   setInlineStyle('close-modal-tecnhical', "display:none; transition:0.5s");   
+  document.querySelectorAll('.modal-image-details-container > [inert]')
+    .forEach((element) => element.removeAttribute('inert'));
+  document.getElementById('image-details-button')?.focus();
 }
 
 

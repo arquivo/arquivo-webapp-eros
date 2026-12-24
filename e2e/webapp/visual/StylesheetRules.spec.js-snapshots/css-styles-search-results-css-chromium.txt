@@ -70,6 +70,21 @@ body#table-list-results section#list-results-container {
     border-radius: 5px;
     margin-bottom: 100px;
 }
+body#table-list-results section#list-results-container :focus-visible, body#table-list-results section.table-results-buttons :focus-visible {
+    outline-color: rgb(255, 255, 255);
+}
+body#table-list-results section#list-results-container .list-results-buttons button:focus-visible, body#table-list-results section.table-results-buttons button:focus-visible {
+    outline-color: rgb(255, 255, 255);
+}
+body#table-list-results section#list-results-container button:hover:focus-visible, body#table-list-results section.table-results-buttons button:hover:focus-visible {
+    outline-color: rgb(28, 117, 192);
+}
+body#table-list-results section#list-results-container li a:focus-visible {
+    outline-offset: -4px;
+}
+body#table-list-results section#list-results-container li a:hover:focus-visible {
+    outline-color: rgb(3, 63, 114);
+}
 body#table-list-results #replay-list-results-nav {
     width: 100%;
 }
@@ -174,6 +189,9 @@ body#table-list-results #tablePresentation {
 body#table-list-results #tablePresentation {
     scrollbar-width: none;
 }
+body#table-list-results #tablePresentation:focus-visible {
+    outline-offset: -2px;
+}
 body#table-list-results #tablePresentation::-webkit-scrollbar {
     display: none;
 }
@@ -189,6 +207,7 @@ body#images-search-results section.image-container {
     display: flex;
     justify-content: center;
     padding: 0px;
+    overflow: visible;
 }
 body#images-search-results div#ui-datepicker-div div.jquery-modal div#modal {
     width: 270px;
@@ -215,7 +234,7 @@ body#pages-search-results section#pages-results, body#images-search-results sect
 }
 section#not-found-container p#no-results-were-found {
     background-color: rgb(251, 242, 242);
-    color: rgb(208, 82, 137);
+    color: rgb(199, 54, 118);
     margin: 0px auto;
     width: auto;
     max-width: 955px;
@@ -282,11 +301,11 @@ section#not-found-message span.bold-text, section#search-suggestion-message span
     font-weight: bold;
 }
 section#not-found-message > ul li a, section#search-suggestion-message > ul li a, section#search-suggestion-message p a {
-    color: rgb(28, 117, 192);
+    color: rgb(28, 115, 189);
     text-decoration: none;
 }
 section#not-found-message > ul li a:hover, section#search-suggestion-message > ul li a:hover, section#search-suggestion-message p a:hover {
-    color: rgb(28, 117, 192);
+    color: rgb(28, 115, 189);
     background-color: rgba(0, 0, 0, 0);
     text-decoration: underline;
 }
@@ -328,7 +347,7 @@ section#pages-results ul > li > a:hover {
 }
 section#pages-results ul > li > a.results-url {
     display: block;
-    color: rgb(0, 150, 136);
+    color: rgb(0, 133, 121);
     font-size: 12px;
     text-overflow: ellipsis;
     overflow: hidden;
@@ -450,7 +469,7 @@ section#images-results a.results-url {
 }
 section#images-results ul > li > ul > li a {
     padding-top: 10px;
-    color: rgb(0, 125, 125);
+    color: rgb(0, 120, 120);
     text-decoration: none;
     text-overflow: ellipsis;
     overflow: hidden;

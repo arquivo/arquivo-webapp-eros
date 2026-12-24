@@ -6,6 +6,51 @@ html {
   overflow-x: hidden;
 }
 
+/* The page's canvas, in the theme's background (docs/themes.md, "How a theme sets the
+   tokens"). Without it the canvas takes the browser's colour for the theme's
+   color-scheme. */
+html {
+  background-color: var(--aru-color-background);
+}
+
+/* Text fields take the theme's field background and text, the browser's own white and
+   black in Default. Without them they follow color-scheme, which in a dark theme gives
+   the browser's grey fields. Any rule of the stylesheets wins over this one. */
+:where(input:not([type]), input[type="text"], input[type="search"], input[type="url"], textarea) {
+  background-color: var(--aru-color-field-bg);
+  color: var(--aru-color-text);
+}
+
+/* Selects keep the browser's own background in Default (a light grey in Chromium once
+   a border is set, which no single value gives in every browser). Under another
+   theme's color-scheme it would be a neutral grey: the theme gives them its colours.
+   No other rule sets a select's colours. */
+:root[data-theme]:not([data-theme="default"]) select {
+  background-color: var(--aru-color-field-bg);
+  color: var(--aru-color-text);
+}
+
+/* The placeholders, in the other themes: Chromium's grey (#757575) reads on Default's
+   white fields (4.61:1), not on the dark theme's (3.81:1), and WebKit's (#a9a9a9) on
+   no white field (2.35:1). Default keeps each browser's own. */
+:root[data-theme]:not([data-theme="default"]) ::placeholder {
+  color: var(--aru-color-text-muted);
+  opacity: 1;
+}
+
+/* Checkboxes take the theme's accent, the browser's own blue in Default. The radios of
+   the Aparência entry, on the header's colour, keep the browser's (src/ui/header.css). */
+:root[data-theme]:not([data-theme="default"]) input[type="checkbox"] {
+  accent-color: var(--aru-color-accent);
+}
+
+/* Pages of other sites in iframes (the homepage's videos, archived pages) are never
+   themed: under a theme other than Default the iframe keeps Default's color-scheme, so
+   that the browser draws it as in Default (docs/themes.md, "Archived pages"). */
+:root[data-theme]:not([data-theme="default"]) iframe {
+  color-scheme: normal;
+}
+
 body {
   font-family: var(--aru-font-family-base);
   color: var(--aru-color-text);
@@ -28,24 +73,70 @@ body {
   height: 0;
 }
 
-/* Skip navigation menu and go direct to main content */
-a#skip-navigation-links,
-a#skip-navigation-links:hover,
-a#skip-navigation-links:visited {
+/* FOCUS ************************************************************ */
+
+/* Where the keyboard focus is: an outline, which forced colours keep, with 3:1
+   against what it is drawn on. :focus-visible leaves it out when a button is clicked.
+   Text fields show it on click too, as browsers do. */
+:focus-visible {
+  outline: 2px solid var(--aru-color-focus);
+  outline-offset: 2px;
+}
+
+/* Inside the fields and buttons, so that a section that clips its overflow, as every
+   section does, doesn't cut it: over the border of a field, and in the colour of a
+   button's text, inside its border. */
+input:not([type="checkbox"], [type="radio"]):focus-visible,
+select:focus-visible {
+  outline-offset: -2px;
+}
+
+button:focus-visible {
+  outline-color: var(--aru-color-button-text);
+  outline-offset: -4px;
+}
+
+button:hover:focus-visible {
+  outline-color: var(--aru-color-focus);
+}
+
+/* A button pressed with the keyboard while the pointer is over it: --aru-color-focus
+   may not read on a theme's pressed colour. Default keeps it (3.98:1). The theme
+   condition is in :where(), so the rule weighs as much as the own rules of the buttons
+   whose outline is drawn on something else (the header and its menus, the modals' close
+   buttons), which come after it; the image arrows, drawn on the overlay, are left out.
+   Those buttons keep their outline through source order: src/ui/header.css must stay
+   loaded after this stylesheet, and the close buttons' rule must stay below this one. */
+:where(:root[data-theme]:not([data-theme="default"])) button:where(:not(.image-navigation-button)):hover:active:focus-visible {
+  outline-color: var(--aru-color-button-pressed-text);
+}
+
+/* The link to the main content, the first Tab stop of the page: out of sight until it
+   has the focus, then at the top left of the window, over the site header, like an
+   accent button. */
+a#skip-navigation-links {
   position: absolute;
   top: -500px;
   left: 0;
   width: 1px;
   height: 1px;
-  visibility: hidden;
+  overflow: hidden;
 }
 
-a#skip-navigation-links:active,
-a#skip-navigation-links:focus,
-a#skip-navigation-links:visited {
-  position: static;
+a#skip-navigation-links:focus {
+  position: fixed;
+  z-index: 6;
+  top: 6px;
+  left: 10px;
   width: auto;
   height: auto;
+  padding: 8px 12px;
+  border-radius: var(--aru-radius);
+  background-color: var(--aru-color-accent);
+  color: var(--aru-color-on-accent);
+  text-decoration: none;
+  outline-color: var(--aru-color-on-accent);
+  outline-offset: -4px;
 }
 
 /* ANCHOR LINKS ********************************************************** */
@@ -75,28 +166,27 @@ button {
   position: relative;
   z-index: 0;
   padding: 6px 8.65px 6.5px 8.65px;
-  color: var(--aru-color-on-accent);
-  background-color: var(--aru-color-accent);
+  color: var(--aru-color-button-text);
+  background-color: var(--aru-color-button-bg);
   font-family: inherit;
   font-size: 0.7em;
   border-radius: var(--aru-radius);
-  border: 1px solid var(--aru-color-accent);
-  outline: none;
+  border: 1px solid var(--aru-color-button-bg);
+  box-shadow: var(--aru-shadow-raised);
 }
 
 button:hover {
   color: var(--aru-color-accent);
   background-color: var(--aru-color-background);
-  border: 1px solid var(--aru-color-accent);
-  outline: none;
+  border: 1px solid var(--aru-color-button-bg);
   cursor: pointer;
 }
 
 button:active {
-  color: var(--aru-color-on-accent-pressed);
-  background-color: var(--aru-color-accent-pressed);
-  border: 1px solid var(--aru-color-accent-pressed);
-  outline: none;
+  color: var(--aru-color-button-pressed-text);
+  background-color: var(--aru-color-button-pressed-bg);
+  border: 1px solid var(--aru-color-button-pressed-bg);
+  box-shadow: var(--aru-shadow-sunken);
   cursor: pointer;
 }
 
@@ -191,7 +281,7 @@ table td a {
   padding: 10px 4px;
   color: var(--aru-color-table-text);
   background-color: var(--aru-color-table-link-bg);
-  transition: 0.2s;
+  transition: 0.2s, outline 0s;
   text-align: center;
   font-size: inherit;
   text-decoration: none;
@@ -201,6 +291,11 @@ table td a {
 table td a:active {
   color: var(--aru-color-header-text);
   background-color: var(--aru-color-versions-pressed-bg);
+}
+
+/* The table clips its overflow: a cell's outline is drawn inside it. */
+table td a:focus-visible {
+  outline-offset: -2px;
 }
 
 /* MODAL *************************************************************/
@@ -237,6 +332,11 @@ p#modal-datepicker-input-p {
   color: var(--aru-color-datepicker-prompt);
   font-size: 0.7em;
   letter-spacing: 1px;
+}
+
+.modal button.close:focus-visible {
+  outline-color: var(--aru-color-focus);
+  outline-offset: 2px;
 }
 
 .modal button.close {
@@ -326,11 +426,6 @@ li.menu-pages-replay-month a {
   padding-left: 55px;
 }
 
-li.menu-pages-replay-month a:active {
-  background-color: var(--aru-color-versions-pressed-bg);
-  color: var(--aru-color-header-text);
-}
-
 li.menu-pages-replay-month a:hover {
   color: var(--aru-color-versions-hover-text);
 }
@@ -343,6 +438,12 @@ li.menu-pages-replay-date-hour a {
 
 li.menu-pages-replay-date-hour a:hover {
   color: var(--aru-color-menu-hover-text);
+}
+
+/* After the hover rules, which a pressed link also matches. */
+li.menu-pages-replay-month a:active {
+  background-color: var(--aru-color-versions-pressed-bg);
+  color: var(--aru-color-header-text);
 }
 
 h3.accessibility,
@@ -415,12 +516,19 @@ ul li a:active:after {
   opacity: 1;
 }
 
+/* A closed panel of the URL search versions list is hidden as well as folded, so that
+   Tab skips its links. It stays visible while it folds. */
 .panel {
   padding: 0px;
   background-color: transparent;
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.2s ease-out;
+  visibility: hidden;
+  transition: max-height 0.2s ease-out, visibility 0.2s;
+}
+
+.accordion-replay-list.active + .panel {
+  visibility: inherit;
 }
 
 /* starts nav MENU: replay, left and right **************************************************
@@ -540,13 +648,13 @@ section#search-tools #submit-search {
   max-width: 116.5px;
 }
 
-section#search-tools-date-slider #date-container-start:hover li input[type="text"],
-section#search-tools-date-slider #date-container-end:hover li input[type="text"] {
+section#search-tools-date-slider #date-container-start:hover li input[type="button"],
+section#search-tools-date-slider #date-container-end:hover li input[type="button"] {
   color: var(--aru-color-accent);
 }
 
-section#search-tools-date-slider #date-container-start:active input[type="text"],
-section#search-tools-date-slider #date-container-end:active input[type="text"] {
+section#search-tools-date-slider #date-container-start:active input[type="button"],
+section#search-tools-date-slider #date-container-end:active input[type="button"] {
   color: var(--aru-color-on-accent);
 }
 
@@ -555,14 +663,20 @@ section#search-tools-date-slider #date-container-end:active input[type="text"] {
 /* Calendar buttons input values: year, day and month */
 
 section#search-tools form input[type="text"],
-section#search-tools-date-slider input[type="text"] {
+section#search-tools-date-slider input[type="button"] {
   border: 1px solid var(--aru-color-border);
   border-right: none;
   font-family: var(--aru-font-family-field);
 }
 
-section#search-tools-date-slider input[type="text"].calendar-year-input,
-section#search-tools-date-slider input[type="text"].calendar-day-month-input {
+section#search-tools-date-slider input[type="button"].calendar-year-input,
+section#search-tools-date-slider input[type="button"].calendar-day-month-input {
+  /* Each box is a button that opens the date picker. Unlike a text field, a button is
+     sized with its border box and fits its text on one line by default: the box takes
+     the width of its place instead. */
+  box-sizing: content-box;
+  width: 100%;
+  white-space: normal;
   max-width: 100%;
   height: 40px;
   font-size: 16px;
@@ -571,12 +685,11 @@ section#search-tools-date-slider input[type="text"].calendar-day-month-input {
   background-color: transparent;
   cursor: pointer;
   border: none;
-  outline: none;
   user-select: none;
 }
 
-section#search-tools-date-slider input[type="text"].calendar-day-month-input,
-input[type="text"].calendar-day-month-input {
+section#search-tools-date-slider input[type="button"].calendar-day-month-input,
+input[type="button"].calendar-day-month-input {
   position: absolute;
   z-index: -1;
   top: 38px;
@@ -590,10 +703,15 @@ input[type="text"].calendar-day-month-input {
   background-color: transparent;
   border: none;
   border-top: 1px solid var(--aru-color-date-day-line);
-  outline: none;
   right: 0;
   margin: 0 auto;
   border-radius: 0;
+}
+
+/* Retro 1995's Courier New is wider than Default's field font: at 10px a two-digit day
+   and its month still fit the box on one line (e2e/webapp/theme/DateBoxTest.spec.js). */
+:root[data-theme="retro-1995"] section#search-tools-date-slider input[type="button"].calendar-day-month-input {
+  font-size: 10px;
 }
 
 /* Left and right calendar icon */
@@ -611,11 +729,24 @@ section#search-tools-date-slider #date-container-end {
   font-size: 13.5px;
   font-weight: normal;
   color: var(--aru-color-on-accent);
-  background: transparent url(../img/calendar.svg) no-repeat center;
-  background-size: 100%;
   border: 0;
   align-items: center;
   align-content: center;
+  isolation: isolate;
+}
+
+/* The box is calendar.svg, a sprite used as a mask and filled with the theme's
+   colour: the full box, its outline while hovered and the full box while pressed. It
+   is drawn behind the year and day, which a mask on the box itself would cut. */
+section#search-tools-date-slider #date-container-start::before,
+section#search-tools-date-slider #date-container-end::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--aru-color-date-box);
+  -webkit-mask: url(../img/calendar.svg) no-repeat center / 100%;
+  mask: url(../img/calendar.svg) no-repeat center / 100%;
 }
 
 section#search-tools-date-slider #date-container-start,
@@ -644,14 +775,30 @@ section#search-tools-date-slider #date-container-end li.search-calendar-year {
 
 }
 
-section#search-tools-date-slider input[type="text"] {
+section#search-tools-date-slider input[type="button"] {
   padding: 0px 0px 14px 0px;
   margin: 0;
   transition: none;
 }
 
-section#search-tools-date-slider #date-container-start:hover li.search-calendar-day-month input[type="text"],
-section#search-tools-date-slider #date-container-end:hover li.search-calendar-day-month input[type="text"] {
+/* The fields of the date boxes are drawn on calendar.svg's blue, and on the page while
+   the box is hovered. */
+section#search-tools-date-slider input[type="button"]:focus-visible {
+  outline-color: var(--aru-color-on-accent);
+  outline-offset: -2px;
+}
+
+section#search-tools-date-slider input[type="button"].calendar-year-input:focus-visible {
+  outline-offset: -6px;
+}
+
+section#search-tools-date-slider #date-container-start:hover input[type="button"]:focus-visible,
+section#search-tools-date-slider #date-container-end:hover input[type="button"]:focus-visible {
+  outline-color: var(--aru-color-focus);
+}
+
+section#search-tools-date-slider #date-container-start:hover li.search-calendar-day-month input[type="button"],
+section#search-tools-date-slider #date-container-end:hover li.search-calendar-day-month input[type="button"] {
   text-align: center;
   cursor: pointer;
   color: var(--aru-color-accent);
@@ -671,35 +818,39 @@ section#search-tools-date-slider #date-container-end li {
   display: block;
 }
 
-section#search-tools-date-slider #date-container-start:hover,
-section#search-tools-date-slider #date-container-end:hover {
-  background: transparent url(../img/calendar.svg) no-repeat 0px -124px;
-  background-size: 100%;
+section#search-tools-date-slider #date-container-start:hover::before,
+section#search-tools-date-slider #date-container-end:hover::before {
+  -webkit-mask-position: 0px -124px;
+  mask-position: 0px -124px;
+}
+
+section#search-tools-date-slider #date-container-start:active::before,
+section#search-tools-date-slider #date-container-end:active::before {
+  background-color: var(--aru-color-date-box-pressed);
+  -webkit-mask-position: 0px 0.5px;
+  mask-position: 0px 0.5px;
 }
 
 section#search-tools-date-slider #date-container-start:active,
 section#search-tools-date-slider #date-container-end:active {
-  background: transparent url(../img/calendar.svg) no-repeat 0px 0.5px;
-  background-size: 100%;
-  color: var(--aru-color-on-accent);
-
-}
-
-section#search-tools-date-slider #date-container-start:active li.search-calendar-year input[type="text"],
-section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="text"],
-section#search-tools-date-slider #date-container-start:active li.search-calendar-day-month input[type="text"],
-section#search-tools-date-slider #date-container-end:active li.search-calendar-day-month input[type="text"] {
   color: var(--aru-color-on-accent);
 }
 
-section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="text"] {
+section#search-tools-date-slider #date-container-start:active li.search-calendar-year input[type="button"],
+section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="button"],
+section#search-tools-date-slider #date-container-start:active li.search-calendar-day-month input[type="button"],
+section#search-tools-date-slider #date-container-end:active li.search-calendar-day-month input[type="button"] {
+  color: var(--aru-color-on-accent);
+}
+
+section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="button"] {
   border-top: none;
 }
 
-section#search-tools-date-slider #date-container-start:active li.search-calendar-year input[type="text"],
-section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="text"],
-section#search-tools-date-slider #date-container-start:active li.search-calendar-day-month input[type="text"],
-section#search-tools-date-slider #date-container-end:active li.search-calendar-day-month input[type="text"] section#search-tools-date-slider a {
+section#search-tools-date-slider #date-container-start:active li.search-calendar-year input[type="button"],
+section#search-tools-date-slider #date-container-end:active li.search-calendar-year input[type="button"],
+section#search-tools-date-slider #date-container-start:active li.search-calendar-day-month input[type="button"],
+section#search-tools-date-slider #date-container-end:active li.search-calendar-day-month input[type="button"] section#search-tools-date-slider a {
   text-decoration: none;
 }
 
@@ -869,7 +1020,7 @@ input[type="text"]#modal-datepicker-input {
   border-radius: var(--aru-radius);
   text-align: center;
   border: 1px solid var(--aru-color-border);
-  outline: 1px solid transparent;
+  box-shadow: var(--aru-shadow-sunken);
   transition: 0.5s;
   width: 99%;
 }
@@ -893,12 +1044,26 @@ input[type="text"]#modal-datepicker-input:focus {
   font-weight: normal;
   font-size: 11px;
   color: var(--aru-color-on-accent);
-  outline: none;
   border: 1px solid var(--aru-color-accent) !important;
   margin-top: 0px;
   padding: 7px 6px;
   text-align: center;
   border-radius: var(--aru-radius);
+}
+
+/* The days touch each other: a day's outline is drawn inside it, in the colour of its
+   text. */
+#modal-datepicker-datepicker .ui-state-default:focus-visible {
+  outline-color: var(--aru-color-on-accent);
+  outline-offset: -4px;
+}
+
+#modal-datepicker-datepicker .ui-state-highlight:not(.ui-state-active):focus-visible {
+  outline-color: var(--aru-color-datepicker-today-text);
+}
+
+#modal-datepicker-datepicker .ui-state-default:hover:focus-visible {
+  outline-color: var(--aru-color-focus);
 }
 
 /* Remove close modal button on home page and on both images and pages landing pages */
@@ -910,7 +1075,6 @@ a.close-modal {
 .ui-state-hover {
   background-color: transparent !important;
   border: none !important;
-  outline: none;
 }
 
 /* Datepicker mobile */
@@ -958,6 +1122,11 @@ a.close-modal {
   padding: 0 0px 0 12px !important;
 }
 
+/* The Cancel and Set buttons, in a link colour that reads on the picker's white */
+.ap-theme-ios .ap-button {
+  color: var(--aru-color-link) !important;
+}
+
 .ap-theme-ios .ap-header__title {
   color: var(--aru-color-text) !important;
   font-size: 16px !important;
@@ -978,6 +1147,16 @@ div.jquery-modal div#modal {
   height: auto;
   max-height: 90vh;
   width: auto;
+}
+
+/* The bevel of the windows, in the themes that draw one, over the modals' own shadows
+   (docs/themes.md, "What is a token"). */
+:root[data-theme="retro-1995"] section.modal {
+  box-shadow: var(--aru-shadow-raised), 0 0 10px var(--aru-color-shadow-modal) !important;
+}
+
+:root[data-theme="retro-1995"] div.jquery-modal div#modal {
+  box-shadow: var(--aru-shadow-raised), 0 0 100px var(--aru-color-shadow-modal);
 }
 
 #modal-datepicker-datepicker .ui-datepicker .ui-datepicker-prev span {
@@ -1002,6 +1181,7 @@ div.jquery-modal div#modal {
 #modal-datepicker-datepicker select.ui-datepicker-year {
   border: 1px solid var(--aru-color-border) !important;
   border-radius: var(--aru-radius);
+  box-shadow: var(--aru-shadow-sunken);
   transition: 0.1s;
   padding: 5px;
 }
@@ -1009,7 +1189,6 @@ div.jquery-modal div#modal {
 #modal-datepicker-datepicker .ui-state-default:hover {
   color: var(--aru-color-accent) !important;
   background: var(--aru-color-background) !important;
-  outline: none !important;
   border: 1px solid var(--aru-color-accent) !important;
   transition: 0.1s;
 }
@@ -1017,11 +1196,50 @@ div.jquery-modal div#modal {
 #modal-datepicker-datepicker .ui-state-active {
   color: var(--aru-color-on-accent-pressed) !important;
   background-color: var(--aru-color-accent-strong) !important;
-  outline: none !important;
+}
+
+/* In the other themes the selected day is close to the other days (a lighter blue in
+   the dark theme, purple beside navy in Retro 1995): a ring in the colour of its text
+   marks it too. */
+:root[data-theme]:not([data-theme="default"]) #modal-datepicker-datepicker .ui-state-active {
+  box-shadow: inset 0 0 0 2px var(--aru-color-on-accent-pressed);
 }
 
 .ui-datepicker .ui-datepicker-title {
   margin: 0 !important;
+}
+
+/* The colours the vendor stylesheets of the date pickers set, as tokens whose Default
+   is the vendor's value (docs/themes.md, the "Vendor colours" row). */
+.ap-cont,
+.ap-component-section,
+.ap-loading,
+.ap-theme-ios .ap-button,
+.ap-component-plus,
+.ap-component-minus {
+  background-color: var(--aru-color-datepicker-bg) !important;
+}
+
+/* Disabled rows keep the vendor's grey, which reads on either background. */
+.ap-theme-ios .ap-row:not(.ap-row-disabled) {
+  color: var(--aru-color-text);
+}
+
+.ap-theme-ios .ap-header {
+  border-bottom-color: var(--aru-color-datepicker-border) !important;
+}
+
+.ap-theme-ios .ap-component-selector {
+  border-top-color: var(--aru-color-datepicker-border) !important;
+  border-bottom-color: var(--aru-color-datepicker-border) !important;
+}
+
+/* The rows above and below the selected one fade into the picker's background. */
+.ap-theme-ios .ap-component-gradient {
+  background: linear-gradient(to bottom,
+    var(--aru-color-datepicker-fade) 0%, var(--aru-color-datepicker-fade) 40%,
+    transparent 45%, transparent 55%,
+    var(--aru-color-datepicker-fade) 60%, var(--aru-color-datepicker-fade) 100%) !important;
 }
 
 /* Date slider ***********************************************/
@@ -1075,7 +1293,6 @@ ul#date-container-end {
 .ui-state-default,
 .ui-widget-content .ui-state-default {
   border-radius: var(--aru-radius-slider-handle);
-  outline: none;
   margin-top: 2px;
 }
 
@@ -1149,10 +1366,9 @@ body#homepage #slider-range-container {
   width: 0.55em !important;
   height: 0.6em !important;
   background-color: var(--aru-color-accent) !important;
-  outline: none !important;
   cursor: grab !important;
   box-shadow: 0px 4px 5px -2px rgb(0 0 0 / 0%);
-  transition: 0.5s !important;
+  transition: 0.5s, outline 0s !important;
   border: 1px solid transparent !important;
 }
 
@@ -1255,6 +1471,7 @@ section.form-container select {
   transition: 0.5s;
   border-radius: var(--aru-radius-large);
   border: 1px solid var(--aru-color-border);
+  box-shadow: var(--aru-shadow-sunken);
   font-size: 14px;
 }
 
@@ -1318,12 +1535,11 @@ form#search-form input#submit-search-input {
   height: 45px;
   display: flex;
   flex-direction: row;
-  background: var(--aru-color-background) url(../img/magnifier.svg) no-repeat 16px 14px;
+  background: var(--aru-color-field-bg) url(../img/magnifier.svg) no-repeat 16px 14px;
   padding-top: 0px;
   padding-left: 42px;
   padding-right: 13px;
   border: 1px solid var(--aru-color-border-input);
-  outline: none;
   font-size: 1.1em;
   border-radius: var(--aru-radius-large);
   border-right: none;
@@ -1332,8 +1548,28 @@ form#search-form input#submit-search-input {
   -webkit-appearance: initial;
 }
 
+/* magnifier.svg is drawn in black, for a light field: the dark theme shows its white
+   variant. Narrow screens show no magnifier (see their rules below). */
+@media (min-width: 768px) {
+  :root[data-theme="dark"] form#search-form input#submit-search-input {
+    background-image: url(../img/magnifier-mobile.svg);
+    background-size: 14.5px;
+  }
+}
+
 form#search-form input#submit-search-input:hover {
   box-shadow: 0px 4px 5px -2px var(--aru-color-shadow-raised-hover) !important;
+}
+
+/* The bevel of the search field, in the themes that draw one, with its own shadows
+   (docs/themes.md, "What is a token"). The rest state is !important because
+   public/js/functions.js sets an inline shadow once the pointer leaves the field. */
+:root[data-theme="retro-1995"] form#search-form input#submit-search-input {
+  box-shadow: var(--aru-shadow-sunken) !important;
+}
+
+:root[data-theme="retro-1995"] form#search-form input#submit-search-input:hover {
+  box-shadow: var(--aru-shadow-sunken), 0px 4px 5px -2px var(--aru-color-shadow-raised-hover) !important;
 }
 /* Slider */
 
@@ -1347,6 +1583,7 @@ section#body-content {
   flex-wrap: wrap;
   justify-content: space-between;
   padding: 0 10px;
+  overflow: visible; /* the cards fit it: only their focus outline goes past it */
 }
 
 section#home-content h4,
@@ -1722,10 +1959,9 @@ section#body-content h3 {
     width: 0.75em !important;
     height: 0.84em !important;
     background-color: var(--aru-color-accent) !important;
-    outline: none !important;
     cursor: grab !important;
     box-shadow: 0px 4px 5px -2px rgb(0 0 0 / 0%);
-    transition: 0.5s !important;
+    transition: 0.5s, outline 0s !important;
     border: 1px solid transparent !important;
   }
 

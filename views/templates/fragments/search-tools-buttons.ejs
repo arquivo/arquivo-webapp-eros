@@ -30,14 +30,14 @@ if(typeof requestData != 'undefined'){
     <h3>Janela de confirmação</h3>
     <ul class="replay-options">
         <li>
-            <p><%= t('home.search-tools.narrative-popup') %></p>
+            <p id="confirm-narrative-title" data-dialog-title><%= t('home.search-tools.narrative-popup') %></p>
         </li>
         
         <li><form id="search-form-narrative" role="search for narratives" class="buttons" action="<%- config.get('contame.historias.search.url') %>" method="get">
             <%- include('hidden-search-inputs', {requestData:narrativeRequestData}) %>
             <button type="submit"><%= t('wayback.popups.buttons.ok') %></button>
         </form></li>
-        <li><a href="#" rel="modal:close"><button class="cancel"><%= t('wayback.popups.buttons.cancel') %></button></a></li>
+        <li><button type="button" class="cancel" onclick="$.modal.close()"><%= t('wayback.popups.buttons.cancel') %></button></li>
     </ul>
     <a href="#close-modal" rel="modal:close" class="close-modal ">Close</a>
 </section>

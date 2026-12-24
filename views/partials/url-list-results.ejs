@@ -87,20 +87,20 @@
                 const yearItems = apiData.years[year].items;
                 %>
                 <li class="menu-pages-replay-year" id="list-results-year-<%= year %>">
-                  <a href="javascript:void(0)" class="accordion-replay-list"><%= year %><span class="number-of-versions">
+                  <a href="javascript:void(0)" class="accordion-replay-list" aria-expanded="false" aria-controls="list-results-year-<%= year %>-panel"><%= year %><span class="number-of-versions">
                     <%= yearItems %> <%= (yearItems == 1 ? t('url-search.list.version') : t('url-search.list.versions')) %>
                   </span></a>
-                  <ul class="panel">
+                  <ul class="panel" id="list-results-year-<%= year %>-panel">
                 <% 
                 Object.keys(apiData.years[year].months).sort().forEach(month => {
                   const monthItems = apiData.years[year].months[month].length;
                   %>
                     <li class="menu-pages-replay-month" id="list-results-month-<%= year %>-<%= month %>">
-                      <a href="javascript:void(0)" class="accordion-replay-list"><%= t('common.months.'+month) %>
+                      <a href="javascript:void(0)" class="accordion-replay-list" aria-expanded="false" aria-controls="list-results-month-<%= year %>-<%= month %>-panel"><%= t('common.months.'+month) %>
                         <span class="number-of-versions">
                           <%= monthItems %> <%= (monthItems == 1 ? t('url-search.list.version') : t('url-search.list.versions')) %>
                         </span></a>
-                    <ul class="panel">
+                    <ul class="panel" id="list-results-month-<%= year %>-<%= month %>-panel">
                   <% 
                   apiData.years[year].months[month].forEach(item => {
                   %>
@@ -132,7 +132,8 @@
     
     for (i = 0; i < replayList.length; i++) {
       replayList[i].addEventListener("click", function() {
-        this.classList.toggle("active");
+        var expanded = this.classList.toggle("active");
+        this.setAttribute("aria-expanded", String(expanded));
         var panel = this.nextElementSibling;
         var parentPanel = this.parentElement.parentElement;
         if (panel.style.maxHeight) {

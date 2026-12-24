@@ -1,5 +1,7 @@
 {
- "html": {},
+ "html": {
+  "background-color": "rgb(255, 255, 255)"
+ },
  "html > body#archivepagenow.homepage-cl": {
   "font-family": "Arial, sans-serif, Helvetica",
   "line-height": "16px",
@@ -11,8 +13,7 @@
  "html > body#archivepagenow.homepage-cl > a#skip-navigation-links.button": {
   "color": "rgb(255, 255, 255)",
   "text-decoration-line": "underline",
-  "display": "block",
-  "visibility": "hidden"
+  "display": "block"
  },
  "html > body#archivepagenow.homepage-cl > h1": {
   "margin-top": "0px",
@@ -140,7 +141,8 @@
  },
  "html > body#archivepagenow.homepage-cl > main#main-content > section#archivepagenow-content > section#archivepagenow-description:nth-of-type(1)": {
   "line-height": "27px",
-  "margin-bottom": "16px"
+  "margin-bottom": "16px",
+  "display": "flow-root"
  },
  "html > body#archivepagenow.homepage-cl > main#main-content > section#archivepagenow-content > section#archivepagenow-description:nth-of-type(1) > p:nth-of-type(1)": {
   "margin-top": "0px",
@@ -155,7 +157,7 @@
   "margin-bottom": "8px"
  },
  "html > body#archivepagenow.homepage-cl > main#main-content > section#archivepagenow-content > section#archivepagenow-description:nth-of-type(1) > p:nth-of-type(3) > a": {
-  "color": "rgb(28, 117, 192)",
+  "color": "rgb(28, 115, 189)",
   "text-decoration-line": "underline"
  },
  "html > body#archivepagenow.homepage-cl > main#main-content > section#archivepagenow-content > section#search-tools:nth-of-type(2)": {
@@ -181,7 +183,7 @@
   "margin-top": "0px"
  },
  "html > body#archivepagenow.homepage-cl > main#main-content > section#archivepagenow-content > section#search-tools:nth-of-type(2) > div#archivepagenow-notice.archivepagenow-notice > p:nth-of-type(3) > a.learn-more": {
-  "color": "rgb(28, 117, 192)",
+  "color": "rgb(28, 115, 189)",
   "text-decoration-line": "underline"
  },
  "html > body#archivepagenow.homepage-cl > main#main-content > section#archivepagenow-content > section#search-tools:nth-of-type(2) > form#search-form": {
@@ -191,16 +193,16 @@
   "display": "flex"
  },
  "html > body#archivepagenow.homepage-cl > main#main-content > section#archivepagenow-content > section#search-tools:nth-of-type(2) > form#search-form > span.search-input-button": {
-  "border-top-color": "rgb(184, 184, 184)",
+  "border-top-color": "rgb(148, 148, 148)",
   "border-top-style": "solid",
   "border-top-width": "1px",
-  "border-right-color": "rgb(184, 184, 184)",
+  "border-right-color": "rgb(148, 148, 148)",
   "border-right-style": "solid",
   "border-right-width": "1px",
-  "border-bottom-color": "rgb(184, 184, 184)",
+  "border-bottom-color": "rgb(148, 148, 148)",
   "border-bottom-style": "solid",
   "border-bottom-width": "1px",
-  "border-left-color": "rgb(184, 184, 184)",
+  "border-left-color": "rgb(148, 148, 148)",
   "border-left-style": "solid",
   "border-left-width": "1px",
   "border-top-left-radius": "5px",
@@ -511,7 +513,7 @@
   "font-size": "12px",
   "line-height": "12px"
  },
- "html > body#archivepagenow.homepage-cl > footer > section#institutional:nth-of-type(2) > a > img": {
+ "html > body#archivepagenow.homepage-cl > footer > section#institutional:nth-of-type(2) > a > img:nth-of-type(1)": {
   "margin-top": "10px",
   "margin-right": "5%",
   "margin-bottom": "10px",

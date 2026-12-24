@@ -10,9 +10,8 @@ body#arquivo-404 main {
     margin-bottom: 0px;
 }
 body#arquivo-404 main img {
-    width: 100%;
-    max-width: 400px;
-    object-fit: cover;
+    max-width: 100%;
+    height: auto;
 }
 body#arquivo-404 main h3 {
     width: fit-content;
@@ -30,9 +29,31 @@ body#arquivo-404 main a {
     font-size: 0.9em;
     padding: 5px;
     margin: 0px 5px;
-    width: 100%;
-    color: rgb(28, 117, 192);
+    width: fit-content;
+    color: rgb(28, 115, 189);
     text-decoration: none;
+}
+body#arquivo-404 main a#logo-arquivo-link {
+    margin: 0px 4px;
+}
+:root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo {
+    display: none;
+}
+:root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo-white {
+    display: inline;
+}
+@media (forced-colors: active) {
+    body#arquivo-404 main img#logo-arquivo {
+        forced-color-adjust: none;
+        background-color: rgb(255, 255, 255);
+        box-shadow: rgb(255, 255, 255) 0px 0px 0px 4px;
+    }
+    :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo {
+        display: inline;
+    }
+    :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo-white {
+        display: none;
+    }
 }
 body#arquivo-404 main a:hover {
     text-decoration: underline;

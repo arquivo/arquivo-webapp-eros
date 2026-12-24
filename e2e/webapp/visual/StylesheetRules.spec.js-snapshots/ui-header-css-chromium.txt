@@ -25,11 +25,18 @@
     outline: none;
     font: inherit;
     color: inherit;
+    box-shadow: none;
     cursor: pointer;
 }
 .aru-root :focus-visible {
     outline: rgb(255, 255, 255) solid 2px;
     outline-offset: 2px;
+}
+.aru-header button:hover:focus-visible, .aru-menu button:hover:focus-visible {
+    outline-color: rgb(255, 255, 255);
+}
+:root:has(.aru-site .aru-top) {
+    scroll-padding-top: 56px;
 }
 .aru-root .aru-top {
     position: fixed;
@@ -65,6 +72,12 @@
     color: rgb(255, 255, 255);
     font-size: 0.8em;
 }
+.aru-root .aru-bar-button:not(:active) {
+    box-shadow: none;
+}
+.aru-root .aru-bar-button:active {
+    box-shadow: none;
+}
 .aru-root .aru-bar-button:hover {
     background: rgb(255, 255, 255);
     color: rgb(28, 117, 192);
@@ -81,6 +94,9 @@
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
+}
+.aru-root .aru-logo:focus-visible {
+    outline-offset: -2px;
 }
 .aru-logo img {
     width: 200px;
@@ -205,6 +221,44 @@
     border: 0px;
     background: rgb(255, 255, 255);
     color: rgb(3, 63, 114);
+}
+.aru-root .aru-menu li a:focus-visible, .aru-root .aru-menu li button:focus-visible {
+    outline-offset: -4px;
+}
+.aru-root .aru-menu li a:hover:focus-visible, .aru-root .aru-menu li button:hover:focus-visible {
+    outline-color: rgb(3, 63, 114);
+}
+.aru-root .aru-theme {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    visibility: visible;
+    width: auto;
+    height: auto;
+    padding: 10px 16px 10px 40px;
+    border-top: 1px solid rgba(227, 227, 227, 0.18);
+    font-size: 0.9em;
+    line-height: 1.4;
+    cursor: pointer;
+}
+.aru-root .aru-theme:hover {
+    background: rgb(255, 255, 255);
+    color: rgb(3, 63, 114);
+}
+.aru-root .aru-theme input {
+    flex: 0 0 auto;
+    width: 1em;
+    height: 1em;
+    margin: 0px;
+    cursor: inherit;
+    color-scheme: light;
+}
+.aru-root .aru-theme input:focus {
+    outline: rgb(255, 255, 255) solid 2px;
+    outline-offset: 2px;
+}
+.aru-root .aru-theme:hover input:focus {
+    outline-color: rgb(3, 63, 114);
 }
 .aru-toast {
     position: fixed;

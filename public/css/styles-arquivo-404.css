@@ -13,9 +13,8 @@ body#arquivo-404 main {
   }
   
   body#arquivo-404 main img {
-    width: 100%;
-    max-width: 400px;
-    object-fit: cover;
+    max-width: 100%;
+    height: auto;
   }
   
   body#arquivo-404 main h3 {
@@ -36,11 +35,46 @@ body#arquivo-404 main {
     font-size: 0.9em;
     padding: 5px;
     margin: 0 5px;
-    width: 100%;
+    width: fit-content; /* centred as before, with a focus outline around the link only */
     color: var(--aru-color-link);
     text-decoration: none;
   }
   
+  /* The focus outline is drawn 4px outside the link: margins as wide keep its sides on
+     screen when the logo fills a narrow screen. */
+  body#arquivo-404 main a#logo-arquivo-link {
+    margin: 0 4px;
+  }
+
+  /* The logo is drawn for a light page: the dark theme shows the version for a dark
+     one instead, which the page marks hidden for every other theme and for print. */
+  :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo {
+    display: none;
+  }
+
+  :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo-white {
+    display: inline;
+  }
+
+  /* Forced colours paint the page in the system's background colour, where one of the
+     two logos can't be seen: every theme shows the logo for a light page, on a white
+     plate narrower than the gap to the focus outline. */
+  @media (forced-colors: active) {
+    body#arquivo-404 main img#logo-arquivo {
+      forced-color-adjust: none;
+      background-color: #fff;
+      box-shadow: 0 0 0 4px #fff;
+    }
+
+    :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo {
+      display: inline;
+    }
+
+    :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo-white {
+      display: none;
+    }
+  }
+
   body#arquivo-404 main a:hover {
     text-decoration: underline;
   }

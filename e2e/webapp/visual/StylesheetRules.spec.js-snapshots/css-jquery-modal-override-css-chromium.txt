@@ -1,6 +1,6 @@
 .blocker {
     overflow: hidden;
-    z-index: 2;
+    z-index: 4;
     background-color: rgba(0, 0, 0, 0.65);
     display: flex;
     place-content: center;
@@ -8,4 +8,12 @@
 }
 .modal {
     max-width: 460px;
+    background-color: rgb(255, 255, 255);
+}
+.blocker:has(#modal-datepicker-container) {
+    overflow: auto;
+}
+.blocker div#modal:has(#modal-datepicker-container) {
+    max-height: none;
+    margin: auto;
 }

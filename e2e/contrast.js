@@ -1,0 +1,135 @@
+'use strict';
+
+// WCAG 2.1 contrast ratios of the colours the browser computes, for the specs that
+// decide what axe leaves undecided (e2e/webapp/accessibility).
+
+// A computed colour, `rgb(r, g, b)`, `rgba(r, g, b, a)`, `color(srgb r g b / a)` (Firefox's
+// placeholders) or `#rrggbb`, as { r, g, b, a }.
+function parseColour(value) {
+    const srgb = /^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?\)$/.exec(value.trim());
+    if (srgb) {
+        const [r, g, b] = srgb.slice(1, 4).map((channel) => Number(channel) * 255);
+        return { r, g, b, a: srgb[4] === undefined ? 1 : Number(srgb[4]) };
+    }
+    const hexMatch = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(value.trim());
+    if (hexMatch) {
+        const [r, g, b] = hexMatch.slice(1).map((pair) => Number.parseInt(pair, 16));
+        return { r, g, b, a: 1 };
+    }
+    const match = /^rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)$/.exec(value.trim());
+    if (!match) {
+        throw new Error(`Not a computed colour: ${value}`);
+    }
+    const [r, g, b] = match.slice(1, 4).map(Number);
+    return { r, g, b, a: match[4] === undefined ? 1 : Number(match[4]) };
+}
+
+// A colour drawn over an opaque one.
+function composite(top, bottom) {
+    const mix = (channel) => top[channel] * top.a + bottom[channel] * (1 - top.a);
+    return { r: mix('r'), g: mix('g'), b: mix('b'), a: 1 };
+}
+
+// Layers from the top down, composited over white (axe's canvas) below the last one.
+function flatten(layers) {
+    return layers.reduceRight((below, layer) => composite(layer, below), { r: 255, g: 255, b: 255, a: 1 });
+}
+
+function luminance({ r, g, b }) {
+    const linear = (channel) => {
+        const c = channel / 255;
+        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+}
+
+// The contrast ratio of a colour (translucent or not) drawn on an opaque background.
+function contrastRatio(foreground, background) {
+    const [lighter, darker] = [luminance(composite(foreground, background)), luminance(background)]
+        .sort((x, y) => y - x);
+    return (lighter + 0.05) / (darker + 0.05);
+}
+
+const hex = ({ r, g, b }) => `#${[r, g, b].map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')}`;
+
+/**
+ * Runs in the page. What is drawn at each point, from the top down to the first opaque
+ * background colour: each element's background colour, and the file name and position
+ * of its background image, if it has one. A ::before drawn through a mask image, behind
+ * the element's content (the date slider's boxes), comes before the element's own
+ * background, with its colour and the file name and position of the mask.
+ */
+function layersAt(points) {
+    const FILE = /url\(["']?[^"')]*?([^/"')]+)["']?\)/;
+    return points.map(({ x, y }) => {
+        const layers = [];
+        for (const element of document.elementsFromPoint(x, y)) {
+            const style = getComputedStyle(element);
+            if (style.opacity === '0') {
+                continue;
+            }
+            const before = getComputedStyle(element, '::before');
+            const mask = FILE.exec(before.maskImage || before.webkitMaskImage || '');
+            if (before.content !== 'none' && mask) {
+                layers.push({ colour: before.backgroundColor, mask: mask[1], position: before.maskPosition || before.webkitMaskPosition });
+            }
+            const image = FILE.exec(style.backgroundImage);
+            layers.push({ colour: style.backgroundColor, image: image?.[1], position: style.backgroundPosition });
+            if (/^rgb\(/.test(style.backgroundColor)) {
+                break;
+            }
+        }
+        return layers;
+    });
+}
+
+// Background images that draw nothing under the text and outlines the specs measure,
+// so that the element's own background colour shows: the search field's magnifier
+// (magnifier-mobile.svg in the dark theme) is an icon at its left end, beside its text
+// and away from its outline.
+const BACKGROUND_IMAGES = new Set(['magnifier.svg', 'magnifier-mobile.svg']);
+
+// Mask images, by whether they let the ::before's colour show under the text and
+// outlines, for each mask position: the date slider's boxes are calendar.svg, a sprite
+// that shows the full box (centred) and while pressed (`0px 0.5px`), and only its frame
+// while hovered (`0px -124px`).
+const MASKS = {
+    'calendar.svg': { '50% 50%': true, '0px -124px': false, '0px 0.5px': true },
+};
+
+// The colour a layer draws: a colour, null for none, or undefined if unknown (a
+// background image not in BACKGROUND_IMAGES, a mask or position not in MASKS).
+function layerColour({ colour, image, mask, position }) {
+    if (mask) {
+        const shown = MASKS[mask]?.[position];
+        return shown === undefined ? undefined : (shown ? colour : null);
+    }
+    if (image) {
+        return BACKGROUND_IMAGES.has(image) ? colour : undefined;
+    }
+    return colour;
+}
+
+/**
+ * The opaque colour the layers make, or undefined if they can't tell: no layers (the
+ * point is off screen), or an image or mask that BACKGROUND_IMAGES or MASKS doesn't
+ * know.
+ */
+function backdrop(layers) {
+    if (layers.length === 0) {
+        return undefined;
+    }
+    const colours = [];
+    for (const layer of layers) {
+        const drawn = layerColour(layer);
+        if (drawn === undefined) {
+            return undefined;
+        }
+        if (drawn !== null) {
+            colours.push(parseColour(drawn));
+        }
+    }
+    return flatten(colours);
+}
+
+module.exports = { parseColour, contrastRatio, hex, layersAt, backdrop };

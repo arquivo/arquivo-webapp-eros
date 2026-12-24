@@ -15,10 +15,11 @@ const { SNAPSHOT_PAGES } = require('../../audited-pages');
  * Runs in the page. Returns the rules of each stylesheet text as lines: the selector or
  * at-rule, then one declaration per line, with nested rules indented. A var() of a
  * custom property that the stylesheets define once outside a theme's block is replaced
- * by that value (the Default theme's), custom property definitions are left out, and
- * colours are written as the browser computes them, so `#1c75c0`, `rgb(28, 117, 192)`
- * and a token whose value is `#1c75c0` give the same text. A stylesheet that only
- * defines custom properties gives no lines.
+ * by that value (the Default theme's), custom property definitions and a theme's block
+ * of values (custom properties and color-scheme) are left out, and colours are written
+ * as the browser computes them, so `#1c75c0`, `rgb(28, 117, 192)` and a token whose
+ * value is `#1c75c0` give the same text. A stylesheet that only defines custom
+ * properties and themes' blocks gives no lines.
  */
 function serialiseStylesheets(texts) {
     const parse = (text) => {
@@ -68,6 +69,11 @@ function serialiseStylesheets(texts) {
 
     const write = (rules, indent, lines) => {
         for (const rule of rules) {
+            // A theme's block holds its values: custom properties and its color-scheme.
+            if (THEME_BLOCK.test(rule.selectorText ?? '')
+                && [...rule.style].every((name) => name.startsWith('--') || name === 'color-scheme')) {
+                continue;
+            }
             const prelude = rule.selectorText ?? rule.keyText ?? rule.cssText.split('{')[0].trim();
             const style = rule.style;
             for (const name of [...style ?? []].filter((property) => property.startsWith('--'))) {

@@ -22,7 +22,7 @@ both start the app there.
 |---------------------------------|--------------------------------------------------------------------|
 | `npm run ci`                    | `test:coverage`, `test:a11y`                                       |
 | `npm run ci:all`                | `ci`, `test:smoke`, `test:e2e`                                     |
-| `npm run test:a11y:contrast`    | Colour-contrast checks only, on `chromium`                         |
+| `npm run test:a11y:contrast`    | Colour-contrast, focus-visibility and keyboard checks (`e2e/webapp/accessibility`), on `chromium` |
 | `npm run test:visual`           | Style snapshots only, on `chromium`                                |
 | `npm run test:smoke`            | Starts the app and checks that `/` responds, then stops it         |
 | `npm run test:e2e`              | E2E suite on all 5 browser projects                                |
@@ -52,14 +52,26 @@ npm run test:coverage
 # Run accessibility tests (part of `npm run ci`, so run in CI by .github/workflows/ci.yml)
 npm run test:a11y
 
-# Run colour-contrast checks in a real browser (the a11y-contrast job in .github/workflows/ci.yml)
+# Run the colour-contrast, focus-visibility and keyboard checks in a real browser (the
+# a11y-contrast job in .github/workflows/ci.yml)
 npm run test:a11y:contrast
+
+# Run the focus-visibility checks alone
+./node_modules/.bin/playwright test e2e/webapp/accessibility/FocusVisibleTest.spec.js --project=chromium
 ```
 
 `test:a11y` runs `jest-axe` in jsdom, which has no layout or computed styles, so it can't evaluate colour
 contrast (SC 1.4.3). `test:a11y:contrast` covers that with `@axe-core/playwright`
 (`e2e/webapp/accessibility/ColorContrastTest.spec.js`), auditing each page after its results are rendered.
-It needs the Playwright setup described below.
+`e2e/webapp/accessibility/FocusVisibleTest.spec.js` presses Tab through the pages and their dialogs and
+checks that every Tab stop has a focus outline with 3:1 against what is around it (SC 2.4.7, 1.4.11)
+and that nothing traps the focus ([docs/themes.md](docs/themes.md#contrast)). Both run every page in
+every appearance theme.
+`e2e/webapp/accessibility/KeyboardTest.spec.js` opens, uses and closes the date pickers, the dialogs and
+the menus by keyboard ([docs/accessibility.md](docs/accessibility.md)).
+They need the Playwright setup described below. In CI they run in the `a11y-contrast` job only: the
+`playwright` job (`.github/workflows/e2e.yml`) runs `test:e2e:chromium-desktop` with
+`E2E_SKIP_ACCESSIBILITY=1`, which leaves `e2e/webapp/accessibility` out (`playwright.config.js`).
 
 ## Style Snapshots
 
@@ -158,7 +170,7 @@ Each project has its own `test:e2e:<browser>-<desktop|mobile>` script:
 
 | Script                              | Project         |
 |-------------------------------------|-----------------|
-| `npm run test:e2e:chromium-desktop` | `chromium` (what CI runs) |
+| `npm run test:e2e:chromium-desktop` | `chromium` (what CI runs, split between two jobs) |
 | `npm run test:e2e:firefox-desktop`  | `firefox`       |
 | `npm run test:e2e:webkit-desktop`   | `webkit`        |
 | `npm run test:e2e:chromium-mobile`  | `Mobile Chrome` |
@@ -170,6 +182,10 @@ projects. Arguments after `--` are passed through to Playwright:
 ```bash
 # One project (chromium is what CI runs)
 npm run test:e2e:chromium-desktop
+
+# What the playwright CI job runs: chromium without e2e/webapp/accessibility, which the
+# a11y-contrast job runs (npm run test:a11y:contrast)
+E2E_SKIP_ACCESSIBILITY=1 npm run test:e2e:chromium-desktop
 
 # One spec on one project
 npm run test:e2e:firefox-desktop -- e2e/webapp/pagesearch/PageSearchTest.spec.js

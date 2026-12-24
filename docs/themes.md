@@ -1,17 +1,20 @@
 # Appearance themes
 
 A theme is a set of values for the theme tokens: the `--aru-*` custom properties that
-hold every colour, font family and corner radius of the interface. The stylesheets
-use the tokens instead of hard-coded values, so a theme changes the look of every page
-and of the replay UI by setting the tokens and nothing else. Archived pages, shown in
-the replay iframe, are never themed.
+hold every colour, font family and corner radius of the interface, and the bevels a
+theme may draw on its buttons and fields. The stylesheets use the tokens instead of
+hard-coded values, so a theme changes the look of every page and of the replay UI by
+setting the tokens and nothing else. Archived pages, shown in the replay iframe, are
+never themed.
 
 | File | |
 |---|---|
-| [`src/ui/tokens.css`](../src/ui/tokens.css) | The tokens, with the Default theme's values |
+| [`src/ui/tokens.css`](../src/ui/tokens.css) | The tokens: Default's values on `:root`, each theme's on `:root[data-theme=…]` |
+| [`src/ui/theme.js`](../src/ui/theme.js) | The theme IDs, and the script that reads, applies and changes the choice |
+| [`views/templates/theme-script.ejs`](../views/templates/theme-script.ejs) | The early theme script in each page's `<head>` |
 | [`e2e/webapp/visual/ComputedStyles.spec.js`](../e2e/webapp/visual/ComputedStyles.spec.js) | The computed-style snapshot |
 | [`e2e/webapp/visual/StylesheetRules.spec.js`](../e2e/webapp/visual/StylesheetRules.spec.js) | The stylesheet-rules snapshot |
-| [`e2e/audited-pages.js`](../e2e/audited-pages.js) | The pages of the colour-contrast spec and of the snapshots |
+| [`e2e/audited-pages.js`](../e2e/audited-pages.js) | The pages of the accessibility specs and of the snapshots |
 
 ## Where the tokens are loaded
 
@@ -22,38 +25,46 @@ the replay iframe, are never themed.
 
 `/ui/tokens.css` is built and served like `/ui/header.css` (`src/ui/index.js`): without
 comments or indentation, with an ETag and `Cache-Control: no-cache`. It only sets
-`--aru-*` custom properties on `:root`, so loading it changes nothing by itself, also on
-the pywb pages that load `replay-ui.css`. The archived page is a separate document in
-the iframe and does not see the tokens.
+`--aru-*` custom properties, Default's on `:root` and each theme's, with its
+`color-scheme`, on `:root[data-theme=…]`, so loading it changes nothing by itself,
+also on the pywb pages that load `replay-ui.css`. The archived page is a separate
+document in the iframe and does not see the tokens.
 
 ## How a theme sets the tokens
 
 `:root` has the Default theme's values. Another theme sets its own values on
-`:root[data-theme="<name>"]`, in `src/ui/tokens.css`:
+`:root[data-theme="<name>"]`, in `src/ui/tokens.css`, inside the `@media screen` block
+(see [Printing](#printing)):
 
 ```css
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --aru-color-background: …;
-  --aru-color-text: …;
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --aru-color-background: …;
+    --aru-color-text: …;
+  }
 }
 ```
 
-The theme is chosen with the `data-theme` attribute of `<html>`. Without the attribute,
-or with `data-theme="default"`, the page uses the Default values. A selector with the
-attribute is more specific than `:root` alone, so a theme's values win wherever its
-rules are. A token the theme does not set keeps its Default value. A token whose
-Default is another token (`var(--aru-color-header-bg)`) follows that token in every
-theme, unless the theme sets it too.
+The theme is chosen with the `data-theme` attribute of `<html>` (see
+[Choosing a theme](#choosing-a-theme)). Without the attribute, or with
+`data-theme="default"`, the page uses the Default values. A selector with the attribute
+is more specific than `:root` alone, so a theme's values win wherever its rules are. A
+token the theme does not set keeps its Default value. A token whose Default is another
+token (`var(--aru-color-header-bg)`) follows that token in every theme, unless the theme
+sets it too.
 
-A theme also sets `color-scheme`, which colours what has no token (see
-[What is a token](#what-is-a-token)). Every theme other than Default also needs a
-stylesheet rule on `html` that paints the page with `--aru-color-background`. In the
-Default theme no rule paints `html` or `body`: the page shows the browser's canvas, white
-under `color-scheme: light` like `--aru-color-background`. Under another `color-scheme`
-the canvas takes the browser's colour for it (`#121212` in Chromium's dark scheme), not
-the token's. The colour-contrast spec relies on the page being painted: axe takes a
-canvas that no rule paints as white.
+A theme other than Default also sets `color-scheme` (`light` or `dark`), which colours
+what has no token (see [What is a token](#what-is-a-token)). Default sets none: an
+iframe's `color-scheme` decides, in Firefox, which colour scheme the archived page in it
+prefers, so setting one would change archived pages (see
+[Archived pages](#archived-pages)).
+
+`styles.css` paints the page's canvas with `--aru-color-background`
+(`html { background-color: … }`), in every theme. Without it the canvas takes the
+browser's colour for the `color-scheme` (`#121212` in Chromium's dark scheme), not the
+token's; in Default the two are the same white. The colour-contrast spec relies on the
+page being painted: axe takes a canvas that no rule paints as white.
 
 A stylesheet uses a token with `var()` and no fallback value. `var()` is resolved when
 the browser computes the styles, so the order of the stylesheets doesn't matter; what
@@ -67,6 +78,133 @@ footer {
   background-color: var(--aru-color-footer-bg);
 }
 ```
+
+## Printing
+
+The themes apply to the screen only: a page prints as it does in Default, whatever the
+theme. The webapp's own page stylesheets, in `public/css/`, are linked with
+`media="screen"`, except `jquery.modal.override.css`, which uses only tokens. So a
+printed page is drawn in the browser's own colours, black text and its link colours on
+white paper, and the rules that name a theme don't print. The stylesheets that also
+print keep Default there: `jquery.modal.override.css`, some vendor stylesheets
+(`public/vendor/`), which name no theme, and the tokens and the site header's
+stylesheet (`/ui/tokens.css` and `/ui/header.css`, and `replay-ui.css`, which starts
+with the tokens). The themes' blocks of `tokens.css` are inside `@media screen`, so in
+print the Default values apply and `color-scheme` is the browser's. A dark
+`color-scheme` in print would draw the text in its light colour on the paper. The
+replay page prints only the screenshot of the Print option (`@media print` in
+`replay-ui.css`), so its rules that name a theme don't print either.
+
+`e2e/webapp/theme/ThemePrintTest.spec.js` prints pages in every theme (emulated print
+media): their text and links have the colours they have in Default, at least 4.5:1 on
+white, and the 404 page prints the logo for a light page.
+
+## Choosing a theme
+
+The user's choice is kept in the browser, in `localStorage` under the key
+`arquivo.theme`, with no account and no cookie. Nothing is stored until the user
+chooses a theme, so a new visitor sees Default.
+
+**The theme IDs.** `THEME_IDS` in [`src/ui/theme.js`](../src/ui/theme.js) is the one
+list of theme IDs: the early script and the theme manager check every choice against
+it, in the webapp pages and in the replay UI. A theme ID is added to it together with
+the theme's values in `tokens.css` (and `system` together with `dark`), so only a theme
+that exists can be chosen, and with its name in `translations/menu.yml`, which the
+Aparência entry shows.
+
+**Stored values are untrusted.** Any script on the site's origin, an extension or the
+user can write to `localStorage`, so the value is checked on every read, not only when
+it is written. `isThemeId(value)` accepts a string that is exactly one of the IDs,
+compared with `===` in a loop over the list by index: never a property lookup, so names
+like `__proto__` or `toString` don't pass, and no `Array.prototype` method another
+script could replace. A stored value that is not an ID shows Default. It is kept if it
+looks like a theme ID (`^[a-z][a-z0-9-]{0,31}$`), because another version of the site
+may know it: after a rollback, or while two versions are live during a deploy, a choice
+made on the newer version isn't lost. Any other value is removed. When storage is
+blocked or missing, or reading it throws, the page shows Default; the theme manager then
+applies a choice to the open page only.
+
+**The attributes.** The choice is applied to `<html>` through its `dataset`, never
+written into markup, CSS or a selector:
+
+| Attribute | |
+|---|---|
+| `data-theme` | The theme the page shows, the one the stylesheets select |
+| `data-theme-pref` | The user's choice |
+
+They differ for the `system` choice (Sistema) only: `data-theme` is then `dark` or
+`default`, following the operating system's setting
+(`matchMedia('(prefers-color-scheme: dark)')`), and changes when that setting does. So
+the stylesheets only ever select an actual theme, and the dark values are written once.
+
+A theme changes at once, without a reload: every value is a `var()` of a token, and
+animations whose keyframes use a token (the recording indicator of the tool pages) take
+the new value while they run, in Chromium, Firefox and WebKit.
+
+**Before the first paint.**
+[`views/templates/theme-script.ejs`](../views/templates/theme-script.ejs),
+included by `views/templates/head.ejs` before any stylesheet or other script, inlines
+`src/ui/theme.js` and runs `startTheme(window)`, so the page is painted in the chosen
+theme from the start. Any error in the script leaves the page in Default. The reference
+replay page (`views/pages/replay.ejs`) does not include `head.ejs`: it includes the
+partial with a script of its own, `app.locals.replayThemeScript` (see **Replay pages**
+below).
+
+The script's text is built when the app starts (`themeScript()` and
+`replayThemeScript()` in `src/ui/index.js`, the `themeScript` and `replayThemeScript`
+app locals) and has nothing from the request in it: it is the same on every page of a
+kind, so a Content-Security-Policy can allow it by hash or by nonce. A hash is computed
+from the app local when the app starts, since it changes with `theme.js`; a nonce needs
+only `nonce="<%= cspNonce %>"` on the one `<script>` of the partial. The replay page
+also has an inline `init` script, which carries values of the request, and an inline
+`<style>`, so it needs a nonce anyway.
+
+**The theme manager.** `/ui/header.js` and `replay-ui.js` bundle `src/ui/theme.js` too.
+`createThemeManager(window)` returns:
+
+| | |
+|---|---|
+| `get()` | The stored choice, checked; Default when there is none |
+| `set(id)` | Stores the choice and applies it at once; `false`, with nothing changed, when `id` is not a theme ID |
+| `reset()` | Removes the stored choice and applies Default |
+| `available()` | The theme IDs |
+| `onChange(listener)` | Calls `listener({ preference, theme })` after each change, from any copy of the script on the page (an `aru-themechange` event on `<html>`); returns a function that stops it |
+| `start()` | Applies the stored choice, as a page loads |
+
+None of them throws when storage fails. Copies of the script on the same page agree,
+since each reads the current choice from `data-theme-pref`.
+
+**The Aparência entry.** Users choose a theme in the site header's main menu, under
+Aparência: a radio group with a radio for each ID of `THEME_IDS`, in its order, named
+in `translations/menu.yml`, that applies a theme through `set(id)` as soon as it is
+chosen ([site-header.md](site-header.md#the-aparência-entry)).
+
+Any script on the page can fire an `aru-themechange` event, so a listener treats its
+`detail` as a hint: it checks the values with `isThemeId`, or reads `get()`, and never
+writes them into markup.
+
+**Resetting with `?theme=default`.** A page address with the query pair
+`theme=default` (exactly that text) resets the choice: the early script removes the
+stored value instead of reading it, and shows Default. Any other `theme=` value is
+ignored. The pair is then removed from the address with `history.replaceState`, keeping
+the rest of it, so a reload, a bookmark or a link built from the address (such as the
+language switch) doesn't reset a choice made afterwards. It is handled in the browser
+only. The server never acts on `theme`, and the search pages drop it from the
+parameters they carry into their links, forms and result requests
+(`src/utils/sanitize-search-params.js`), for the same reason.
+
+**Replay pages.** The replay UI follows the choice as the webapp pages do
+([replay-ui.md](replay-ui.md#the-theme)): `replay-ui.js` applies it in `init`, with the
+theme manager it bundles, and its Aparência entry changes it. The address of a replay
+page is the archived page's, query included (`/wayback/<timestamp>/<url>`), so there
+`theme=default` belongs to the archived page: it resets nothing and stays in the address.
+A replay page applies the stored choice only, with `startReplayTheme(window)`: in the
+reference replay page's early script (`replayThemeScript()` in `src/ui/index.js`, the
+`replayThemeScript` app local, which `views/pages/replay.ejs` gives `theme-script.ejs`
+as its `themeScript`), and in `init`. Nothing else chooses the theme of a replay page:
+not the `init` options, the messages of the replayed page or its address. The archived
+page in the replay iframe is a document of its own, and the theme never reaches it: no
+script sets an attribute on it or adds a style to it.
 
 ## The tokens
 
@@ -89,9 +227,10 @@ in groups:
   picker (`--aru-color-overlay`, `--aru-color-overlay-strong`), dark in every theme;
 - **card images**: the images of the homepage cards, the same light pictures in every
   theme;
-- **`calendar.svg`**: the boxes of the date slider, an image filled with fixed blues
-  (`#1C73BA`, and `#184171` while pressed) that no token sets. On hover the box is only
-  an outline, and the year and day take `--aru-color-accent` on the page.
+- **date box**: the boxes of the date slider (`--aru-color-date-box`,
+  `--aru-color-date-box-pressed`), `calendar.svg` used as a mask and filled with the
+  token. On hover the box is only an outline, and the year and day take
+  `--aru-color-accent` on the page.
 
 In the On column:
 
@@ -112,21 +251,21 @@ composited colour.
 ### Core
 
 The tokens a personalised theme may edit.
-([#259](https://github.com/arquivo/arquivo-webapp-eros/issues/259) decides how a
+([#282](https://github.com/arquivo/arquivo-webapp-eros/issues/282) decides how a
 personalised theme edits them and how the other tokens follow.)
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-background` | `#fff` | (light) | The page and content background; inputs, table headings, dialogs; the background of buttons on hover |
+| `--aru-color-background` | `#fff` | (light) | The page and content background; fields (through `--aru-color-field-bg`), table headings, dialogs; the background of buttons on hover |
 | `--aru-color-surface` | `#f5f5f5` | (light) | Cards, modals, tables, date pickers, image cards, scrollbar tracks |
 | `--aru-color-text` | `#000` | light | Text; the border of the date picker input when focused |
 | `--aru-color-text-muted` | `#595959` | light | Secondary text, such as the ASCII form of a host |
-| `--aru-color-link` | `#1c75c0` | light | Links |
+| `--aru-color-link` | `#1c73bd` | light | Links; the Cancel and Set buttons of the AnyPicker date picker |
 | `--aru-color-link-visited` | `#83077d` | light | Visited result titles |
-| `--aru-color-accent` | `#1c75c0` | (accent) | Buttons, selected and active controls, the date slider's handles and its year and day on hover, the tooltip of the search impact graph |
-| `--aru-color-on-accent` | `#fff` | accent; `calendar.svg` | Text and icons on the accent colour; the year and day of the date slider |
-| `--aru-color-border` | `#ccc` | light | Borders of inputs and selects, dividers |
-| `--aru-color-focus` | `#1c75c0` | `--aru-color-background` | The focus ring in the replay UI dialogs. The header uses `--aru-color-header-focus`, and the webapp pages the browser's default ring ([#262](https://github.com/arquivo/arquivo-webapp-eros/issues/262)) |
+| `--aru-color-accent` | `#1c75c0` | (accent) | Buttons (through `--aru-color-button-bg`) and their text on hover, selected and active controls, the date slider's handles and its year and day on hover, the tooltip of the search impact graph |
+| `--aru-color-on-accent` | `#fff` | accent; date box | Text and icons on the accent colour; the year and day of the date slider; the focus outline inside a date picker day and a date slider box |
+| `--aru-color-border` | `#8e8e8e` | light | Borders of inputs and selects |
+| `--aru-color-focus` | `#1c75c0` | light | The focus outline of every control on the light backgrounds, and of a button or date picker day while hovered. On the dark backgrounds and the overlay the outline is `--aru-color-header-focus`; inside a button it is `--aru-color-button-text`; inside a date picker day and a date slider box, `--aru-color-on-accent` |
 | `--aru-color-header-bg` | `#033f72` | (dark) | The site header, its menus, the replay UI and URL search versions lists |
 | `--aru-color-header-text` | `#fff` | dark | Text and icons on the header background; links on dark backgrounds; the ring of the recording indicator, on `--aru-color-status-bg` |
 | `--aru-font-family-base` | `Arial, sans-serif, Helvetica` | any | Text of the webapp pages |
@@ -150,22 +289,40 @@ personalised theme edits them and how the other tokens follow.)
 | `--aru-color-text-emphasis` | `#333` | light | The number in the estimated results |
 | `--aru-color-text-hint` | `#555` | light | Hints in the modals and the replay UI dialogs |
 | `--aru-color-link-hover` | `#00294c` | light | Links in the advanced search hints, on hover and focus |
-| `--aru-color-link-pressed` | `hsl(207deg 75% 72%)` | light | The recording URL of ArchivePageNow, pressed |
+| `--aru-color-link-pressed` | `#1a6eb5` | `--aru-color-surface` | The recording URL of ArchivePageNow, pressed, in its modal |
 
 ### Accent states
 
 | Token | Default | On | For |
 |---|---|---|---|
 | `--aru-color-accent-strong` | `#033f72` | (accent) | The slider handle on hover, the selected day of the date picker, pressed years, the preloader, the titles of the replay UI dialogs |
-| `--aru-color-accent-pressed` | `#00101e` | (accent) | A button while pressed (background and border) |
-| `--aru-color-on-accent-pressed` | `#f9fcff` | `--aru-color-accent-pressed`, `--aru-color-accent-strong` | Text on a pressed button and on the selected day |
+| `--aru-color-accent-pressed` | `#00101e` | (accent) | A button while pressed (through `--aru-color-button-pressed-bg`) |
+| `--aru-color-on-accent-pressed` | `#f9fcff` | `--aru-color-accent-pressed`, `--aru-color-accent-strong` | Text on a pressed button (through `--aru-color-button-pressed-text`) and on the selected day |
+
+### Buttons and fields
+
+The buttons and fields have tokens of their own, whose Default is the token they take
+in Default, so that a theme can draw them unlike the controls of its accent colour and
+its page. The shadows draw a bevel inside the border, and change no size (see
+[What is a token](#what-is-a-token) for shadows).
+
+| Token | Default | On | For |
+|---|---|---|---|
+| `--aru-color-field-bg` | `var(--aru-color-background)` | (light) | Text fields, and selects in the themes other than Default |
+| `--aru-color-button-bg` | `var(--aru-color-accent)` | (accent) | Buttons at rest (background and border): the page's buttons, the bar buttons of the site header, the buttons of the replay cookie notice and the replay UI dialogs' first button, the link to the versions table of the replay UI, the Visitar link of the image details |
+| `--aru-color-button-text` | `var(--aru-color-on-accent)` | `--aru-color-button-bg` | Their text, and the focus outline inside them, also while pressed |
+| `--aru-color-button-pressed-bg` | `var(--aru-color-accent-pressed)` | (accent) | A page button and the Visitar link while pressed (background and border) |
+| `--aru-color-button-pressed-text` | `var(--aru-color-on-accent-pressed)` | `--aru-color-button-pressed-bg` | Their text; in the themes other than Default, their focus outline while pressed with the keyboard under the pointer |
+| `--aru-shadow-raised` | `none` | any | Those buttons at rest and on hover, the replay UI dialogs' other buttons, and the replay UI dialogs; the modals in the themes that draw a bevel |
+| `--aru-shadow-sunken` | `none` | any | A pressed button, the text fields and selects of the forms, the month and year of the date picker, the date picker input and the search field of the replay UI dialogs; the search field in the themes that draw a bevel |
 
 ### Borders
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-border-input` | `rgb(184, 184, 184)` | light | The search field and its button |
+| `--aru-color-border-input` | `#949494` | light | The search field and its button |
 | `--aru-color-border-card` | `#e7e7e7` | light | Page search result cards |
+| `--aru-color-line` | `#ccc` | light | Dividers: above the navigation of the search results, below the ArchivePageNow recording title |
 
 ### Tables
 
@@ -180,8 +337,8 @@ personalised theme edits them and how the other tokens follow.)
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-danger` | `#f00` | light | Errors (ArchivePageNow) |
-| `--aru-color-notice-text` | `#d05289` | `--aru-color-notice-bg` | The no-results message |
+| `--aru-color-danger` | `#ee0000` | light | Errors (ArchivePageNow) |
+| `--aru-color-notice-text` | `#c73676` | `--aru-color-notice-bg` | The no-results message |
 | `--aru-color-notice-bg` | `#fbf2f2` | (light) | The no-results message |
 | `--aru-color-success-bg` | `#f2fbf6` | (light) | The search suggestion message |
 | `--aru-color-message-text` | `#70757a` | light | Text around the no-results and suggestion messages, inherited only by their visually hidden headings, so it has no pair to check |
@@ -204,11 +361,11 @@ personalised theme edits them and how the other tokens follow.)
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-header-focus` | `var(--aru-color-header-text)` | dark | Every focus indicator on the header background |
+| `--aru-color-header-focus` | `var(--aru-color-header-text)` | dark | The focus outline on the dark backgrounds: the header and its menus, the versions lists, the footer except its institutional strip, and the arrows of the image details on the overlay |
 | `--aru-color-header-line` | `rgba(227, 227, 227, 0.18)` | dark | Dividers in the menus and the replay versions list |
 | `--aru-color-header-notice-line` | `#3b668b` | dark | The line above the replay cookie notice |
 | `--aru-color-menu-hover-bg` | `var(--aru-color-header-text)` | (on dark) | A menu entry or version on hover, the selected version |
-| `--aru-color-menu-hover-text` | `var(--aru-color-header-bg)` | `--aru-color-menu-hover-bg` | Its text |
+| `--aru-color-menu-hover-text` | `var(--aru-color-header-bg)` | `--aru-color-menu-hover-bg` | Its text, and its focus outline |
 | `--aru-color-toast-bg` | `#011b31` | (dark) | The message shown after copying a link |
 | `--aru-color-dialog-text` | `#222` | light | Text of the replay UI dialogs |
 | `--aru-color-dialog-input-border` | `#888` | light | The search field of the replay UI dialogs |
@@ -229,7 +386,9 @@ personalised theme edits them and how the other tokens follow.)
 | Token | Default | On | For |
 |---|---|---|---|
 | `--aru-font-family-field` | `Arial, sans-serif` | any | The search fields and the date slider's inputs |
-| `--aru-color-date-day-line` | `#ffffff6b` | `calendar.svg` | The line above the day and month of the date slider |
+| `--aru-color-date-box` | `#1c73ba` | (date box) | The date slider's boxes, and their outline on hover |
+| `--aru-color-date-box-pressed` | `#184171` | (date box) | A pressed date slider box |
+| `--aru-color-date-day-line` | `#ffffff6b` | date box | The line above the day and month of the date slider |
 | `--aru-color-slider-handle-ring` | `#eef9ffed` | `--aru-color-accent-strong` | The ring of the slider handle while dragged |
 | `--aru-color-slider-handle-glow` | `rgb(255 255 255 / 30%)` | any | The shadow of the slider handle while dragged |
 | `--aru-color-form-hint` | `#777676` | light | Hints of the advanced search forms |
@@ -239,22 +398,24 @@ personalised theme edits them and how the other tokens follow.)
 | Token | Default | On | For |
 |---|---|---|---|
 | `--aru-color-datepicker-today-bg` | `#c9e9ff` | (light) | Today in the jQuery UI date picker |
-| `--aru-color-datepicker-today-text` | `#3f3f3f` | `--aru-color-datepicker-today-bg` | Its text |
-| `--aru-color-datepicker-prompt` | `#999` | light | The prompt under the date picker input (not `::placeholder`) |
-| `--aru-color-datepicker-border` | `#d7d7d7` | light | The border of the AnyPicker date picker |
+| `--aru-color-datepicker-today-text` | `#3f3f3f` | `--aru-color-datepicker-today-bg` | Its text, and its focus outline |
+| `--aru-color-datepicker-prompt` | `#707070` | light | The prompt under the date picker input (not `::placeholder`) |
+| `--aru-color-datepicker-border` | `#d7d7d7` | light | The border of the AnyPicker date picker, and the lines of its header and selected row |
+| `--aru-color-datepicker-bg` | `#fff` | (light) | The AnyPicker date picker, the vendor's white |
+| `--aru-color-datepicker-fade` | `rgba(255, 255, 255, 0.7)` | (light) | The fade over the AnyPicker rows above and below the selected one, over `--aru-color-datepicker-bg` |
 
 ### Search results
 
 | Token | Default | On | For |
 |---|---|---|---|
 | `--aru-color-result-title` | `#1a0dab` | light | Page result titles |
-| `--aru-color-result-url` | `#009688` | light | Page result URLs |
+| `--aru-color-result-url` | `#008579` | light | Page result URLs |
 | `--aru-color-result-text` | `#4d5156` | light | Page result snippets and dates |
 | `--aru-color-result-count` | `#535353` | light | The estimated results |
-| `--aru-color-image-link` | `#007d7d` | light | Links of the image results |
-| `--aru-color-image-details-label` | `gray` | light | Labels of the image technical details |
+| `--aru-color-image-link` | `#007878` | light | Links of the image results |
+| `--aru-color-image-details-label` | `#707070` | light | Labels of the image technical details |
 | `--aru-color-image-details-value` | `#646464` | light | Values of the image technical details |
-| `--aru-color-image-details-caption` | `#777` | light | Secondary text of the image details |
+| `--aru-color-image-details-caption` | `#707070` | light | Secondary text of the image details |
 | `--aru-color-image-details-line` | `#cccccc69` | `--aru-color-surface` | Dividers in the image details |
 | `--aru-color-image-details-scrollbar` | `#bdbdbd` | `--aru-color-surface` | The scrollbar of the image details |
 | `--aru-color-modal-scrollbar` | `#d6d6d6` | `--aru-color-surface` | The scrollbar of the modals |
@@ -281,7 +442,8 @@ personalised theme edits them and how the other tokens follow.)
 | `--aru-color-status-text` | `bisque` | `--aru-color-status-bg` | Its text |
 | `--aru-color-pulse` | `rgba(255, 255, 255, 0.5)` | `--aru-color-status-bg` | The start of the recording indicator's pulse |
 | `--aru-color-card-text` | `#000` | card images | Homepage card text, on the card images |
-| `--aru-color-status-alert` | `#f00` | `--aru-color-status-bg` | The recording indicator and the alternating status text, on the status |
+| `--aru-color-card-image-bg` | `#f0f0f0` | (card images) | Behind each card image, so that the card text reads while the image loads or if it fails to |
+| `--aru-color-status-alert` | `#ff3a3a` | `--aru-color-status-bg` | The recording indicator and the alternating status text, on the status |
 
 ### Corner radii
 
@@ -295,34 +457,209 @@ personalised theme edits them and how the other tokens follow.)
 | `--aru-radius-slider-handle-dragged` | `20px` | any | The slider handle while dragged |
 | `--aru-radius-pill` | `50px` | any | The status in the bar of the tool pages |
 
+## The themes
+
+| ID | Name (PT / EN) | |
+|---|---|---|
+| `default` | Predefinido / Default | The `:root` values: the site as it always looked |
+| `dark` | Escuro / Dark | [A calm dark palette](#escuro-the-dark-theme) |
+| `retro-1995` | Retro 1995 | [The Web of 1995](#retro-1995): a grey page, Times type, blue links and bevelled buttons |
+| `system` | Sistema / System | Shows `dark` or `default`, following the operating system's setting; never another theme |
+
+### The logos
+
+A logo is drawn for a light or a dark background, so each place shows the version for
+the colour behind it in the theme, not for the theme's name:
+
+| Where | Behind it | Shows |
+|---|---|---|
+| The site header | `--aru-color-header-bg`, dark in every theme | `arquivo-ai2-logo-white.svg` |
+| The footer's institutional strip | `--aru-color-surface-muted`: light in Default and Retro 1995, dark in Escuro | `ai2-logo.svg` on a light strip, `ai2-logo-white.svg` on a dark one |
+| The 404 page | `--aru-color-background`: light in Default and Retro 1995, dark in Escuro | `arquivo-ai2-logo.svg` on a light page, `arquivo-ai2-logo-white.svg` on a dark one |
+| A shared link (`og:image`) | Chosen by the social network, light or dark | `arquivo-ai2-logo.png`, the PNG of `arquivo-ai2-logo.svg`, transparent, in every theme |
+
+The version for a dark background is a second `<img>`, `hidden` in the markup and
+`loading="lazy"`, so that a page that never shows it, in another theme or in print,
+doesn't load it. The swap rules (`styles-footer.css`, `styles-arquivo-404.css`) name the
+themes whose strip or page is dark: a theme with a dark one adds itself there.
+
+## Escuro, the dark theme
+
+`dark` (Escuro) is a calm, low-glare palette for long reading: a deep blue-grey page
+(`--aru-color-background` `#121a22`), surfaces a step lighter for each level of
+elevation, off-white text (`#e2e7ec`) and the Arquivo.pt blues lightened to read on the
+page. Pressed and selected states go lighter, further from the page, as Default's go
+darker. Its values are the `:root[data-theme="dark"]` block of `tokens.css`, with
+`color-scheme: dark`.
+
+- **What keeps its Default value:** the dark backgrounds and what is drawn on them (the
+  header and its menus, the footer, the versions lists, the bar and status of the tool
+  pages, the copy-link message), the overlays and shadows, the homepage cards' text and
+  pictures, the fonts and the radii. The header keeps its `#033f72`, the site's
+  identity, distinct from the page in hue. Only a hovered menu entry or version is
+  softer, `--aru-color-menu-hover-bg` `#dcebf8` instead of white, the brightest flash
+  on a dark page.
+- **Contrast:** every text pair of the theme is at least 6.7:1 (placeholders
+  6.86:1), input borders 3.67:1 on the surface and the focus outline 9.8:1. The status
+  alert, a dark-group token, keeps Default's 4.51:1.
+
+What it changes besides the tokens, all in `public/css` unless noted:
+
+| | |
+|---|---|
+| The page's canvas | `--aru-color-background`, in every theme (`styles.css`) |
+| Text fields | A rule of no specificity gives text inputs and text areas `--aru-color-field-bg` and `--aru-color-text` in every theme, the browser's own white and black in Default; under a dark `color-scheme` the browser draws them grey |
+| Selects | The same colours, in every theme other than Default: Default keeps the browser's own select (a light grey in Chromium once a border is set, which no single value gives in every browser) |
+| Placeholders | `--aru-color-text-muted`, in every theme other than Default: Chromium's grey (`#757575`) reads on Default's white fields (4.61:1), not on the dark ones (3.81:1), and WebKit's (`#a9a9a9`) on no white field (2.35:1). Default keeps each browser's own placeholder |
+| The selected date picker day | A 2px ring inside it, in its text colour, in every theme other than Default: its lighter blue is close to the other days' |
+| Checkboxes | `accent-color: var(--aru-color-accent)`, in every theme other than Default, instead of the browser's blue, also in the replay UI dialogs (`src/replay-ui/replay-ui.css`). The Aparência entry's radios keep the browser's, on the header's colour |
+| A pressed button's focus | A button or the Visitar link pressed with the keyboard while the pointer is over it draws its outline in `--aru-color-button-pressed-text`, in every theme other than Default: `--aru-color-focus` is 1.43:1 on the dark theme's pressed colour. The theme condition is in `:where()`, so the rule weighs as much as the own rules of the buttons whose outline is drawn on something else (the header and its menus, the close buttons), which come after it (`header.css` loads after `styles.css`) or weigh more; the image arrows are left out |
+| The search field's magnifier | `magnifier.svg` is drawn in black: from 768px up, where the field shows it, the dark theme shows `magnifier-mobile.svg`, the same icon in white |
+| The date slider's boxes | `calendar.svg` used as a mask on a `::before`, filled with `--aru-color-date-box`, in every theme |
+| The AI² logo of the footer | The version for a dark strip, `ai2-logo-white.svg` (AI²'s own, white with the same teal and green squares), from the `footer.institutional.ai2-logo.src-white` translation ([The logos](#the-logos)). In forced colours, which paint the strip in the system's background, every theme shows `ai2-logo.svg` on a white plate |
+| The 404 page's logo | The version for a dark page, the header's own `arquivo-ai2-logo-white.svg` ([The logos](#the-logos)). In forced colours, which paint the page in the system's background, every theme shows `arquivo-ai2-logo.svg` on a white plate |
+| The homepage cards | The pictures are drawn for dark text and stay. `--aru-color-card-image-bg`, behind each, keeps the text readable while a picture loads or if it fails to |
+| Vendor colours | AnyPicker sets white backgrounds, black rows, grey lines and a white fade, and jquery.modal a white `div.modal`: each takes the token whose Default is the vendor's value (`--aru-color-datepicker-bg`, `--aru-color-text`, `--aru-color-datepicker-border`, `--aru-color-datepicker-fade`; `--aru-color-background` for the modal), in every theme. Disabled AnyPicker rows keep the vendor's grey, which reads on either background. jQuery UI's own colours never show: `styles.css` sets, with tokens, those of every part of the date picker and the slider that is drawn |
+| The Aparência entry's radios | `color-scheme: light` (`src/ui/header.css`): the menu is dark in every theme, so its radios stay white |
+| Iframes | Every iframe keeps Default's `color-scheme`: see [Archived pages](#archived-pages) |
+
+## Retro 1995
+
+`retro-1995` (Retro 1995) is the Web of 1995 as Netscape Navigator drew it on Windows
+95: a grey page (`#c0c0c0`) with black text in Times New Roman, the browsers' own link
+blue (`#0000ee`) and visited purple (`#551a8b`), square corners, the header and footer as
+a navy title bar (`#000080`), grey buttons with a raised bevel, sunken while pressed,
+and white fields with a sunken bevel. A selected control is navy with white text, the
+selected day and a pressed date box Windows 95's purple (`#800080`), and messages its
+tooltip yellow (`#ffffe1`). Its values are the `:root[data-theme="retro-1995"]` block of
+`tokens.css`, with `color-scheme: light`.
+
+- **Colours of the era that don't meet AA** take the nearest value that does: the
+  "active link" red `#ff0000` (2.20:1 on the grey) is `#990000` (4.90:1), for links on
+  hover and pressed and for errors; the desktop teal `#008080` (2.62:1) is `#004f4f`
+  (5.17:1), for result URLs; the `#808080` border grey (2.17:1) is `#404040` (5.70:1)
+  on the borders of fields, and stays only where no 3:1 is needed (card lines,
+  dividers, the slider's track, scrollbars).
+- **Fonts** are the system's, with no web font: Times New Roman for the page,
+  "Microsoft Sans Serif" (Windows 95's interface font) with Arial and Helvetica after it
+  for the header and the replay UI, and Courier New, Netscape's fixed-width form text,
+  for the date boxes and the preloader.
+- **What keeps its Default value:** the dark backgrounds' colours drawn on the navy
+  (the menus' hover, the footer's links, the versions lists), the status of the tool
+  pages, the copy-link message, the overlays and shadows, and the homepage cards' text
+  and pictures.
+- **The logos:** the header is navy and the footer's strip (`#dfdfdf`) and the 404 page
+  light, so they show the same logos as Default ([The logos](#the-logos)).
+- **Contrast:** every text pair is at least 4.90:1 on the page and more on the
+  surfaces, except the status alert of the tool pages, a dark-group token that keeps
+  Default's 4.51:1. Placeholders are `--aru-color-text-muted`, 10.4:1 on the white
+  fields. Borders of fields are 5.70:1 on the page; the focus outline is black, 11.5:1
+  on the page and inside a grey button, and white inside a navy control (16:1).
+
+What it changes besides the tokens, all in `public/css` unless noted. It shares those
+of Escuro that apply to every theme other than Default (selects, placeholders,
+checkboxes, the ring on the selected day, a pressed button's focus, iframes); these are
+its own:
+
+| | |
+|---|---|
+| Buttons | Grey (`--aru-color-button-bg`), with black text and a raised bevel (`--aru-shadow-raised`), and still grey but sunken while pressed (`--aru-color-button-pressed-bg`, `--aru-shadow-sunken`): the page's buttons, the Visitar link of the image details, the header's Menu and Opções (`src/ui/header.css`), and the replay UI's buttons (`src/replay-ui/replay-ui.css`). On hover they keep Default's rule: the page's background with accent text. The close buttons of the modals keep the bevel, as Windows 95's close box; the menus' entries and the arrows of the image details have none |
+| Fields | White (`--aru-color-field-bg`) with a sunken bevel, also the replay UI dialogs' search field. The search field's bevel, `!important` at rest because `public/js/functions.js` sets an inline shadow when the pointer leaves it, is a rule for this theme ([What is a token](#what-is-a-token)) |
+| Windows | The replay UI dialogs and the modals take the raised bevel; the modals keep their own shadow too, in a rule for this theme |
+| The date boxes | Courier New is wider than Default's field font: the day and month take 10px instead of 11px, so a two-digit day and its month fit on one line (`e2e/webapp/theme/DateBoxTest.spec.js` checks every theme) |
+| The AnyPicker date picker | `--aru-color-datepicker-bg` is white, as in Default, so its disabled rows keep the vendor's grey at Default's 2.68:1 (inactive, so exempt from SC 1.4.3) |
+
+## Archived pages
+
+The archived page in an iframe (`/wayback`, ArchivePageNow's recording page and the
+complete page tool) is a document of its own: it never sees the tokens. Under a theme
+other than Default, every iframe takes `color-scheme: normal`, and the replay iframe
+`background-color: Canvas` too, a white canvas:
+
+```css
+/* public/css/styles.css */
+:root[data-theme]:not([data-theme="default"]) iframe {
+  color-scheme: normal;
+}
+
+/* public/css/styles-tool-page.css */
+:root[data-theme]:not([data-theme="default"]) iframe#replay_iframe {
+  background-color: Canvas;
+}
+
+/* src/replay-ui/replay-ui.css, both on /wayback and in framed pywb */
+:root[data-theme]:not([data-theme="default"]) .aru-frame {
+  color-scheme: normal;
+  background-color: Canvas;
+}
+```
+
+The homepage's videos follow the same rule: under the dark `color-scheme` Chromium
+paints an embedded page that sets no scheme on an opaque white canvas, a white rectangle
+until the video player paints. In turn, an embedded page that paints no background
+shows the page around it, dark under the dark theme: an embed added to the site needs a
+background of its own, as the replay iframe has.
+
+- An archived page that paints no background shows the iframe's canvas. Under the
+  page's dark `color-scheme` that canvas would be dark, behind the page's default black
+  text: `Canvas` under `normal` keeps it white, as in Default.
+- An archived page that supports a dark scheme
+  (`<meta name="color-scheme" content="light dark">`, `prefers-color-scheme` rules)
+  follows the visitor's system setting, never the theme. Under `normal`, as in Default,
+  Chromium and Firefox give it the system setting; an iframe with `color-scheme: light`
+  would make Firefox and WebKit always prefer light, and one that inherits `dark` would
+  make Firefox always prefer dark.
+- WebKit gives the page in an iframe whose `color-scheme` is set a light preference
+  whatever the system setting. So in Safari, under the dark theme (or Sistema) with the
+  system set to dark, such a page loses its own `prefers-color-scheme: dark` styles: a
+  page with those styles only shows its light version, and a page that declares
+  `color-scheme: light dark` and sets its text colour only in those styles is drawn on
+  its dark canvas with its light-theme text, which can be unreadable. No single rule
+  keeps archived pages as in Default in Chromium, Firefox and WebKit: `light dark` on
+  the iframe does it in Firefox and WebKit but turns a plain page's canvas dark in
+  Chromium, and leaving `color-scheme` unset does it only in WebKit.
+- Default sets no rule: archived pages look as they do with no theme, including the
+  site header's shadow over a page that paints no background.
+
+`e2e/webapp/theme/ArchivedPageTest.spec.js` checks it on each of those pages: under the
+dark theme the iframe's canvas is white and the archived page's colours, its preference
+and its pixels are those of Default.
+
 ## What is a token
 
-- Each colour, font family and radius has the token of the role it plays. The same
-  value can stand for different roles (`#1c75c0` is both `--aru-color-link` and
+- Each colour, font family, radius and shadow has the token of the role it plays. The
+  same value can stand for different roles (`#1c75c0` is both `--aru-color-link` and
   `--aru-color-accent`; `#fff` is `--aru-color-background`, `--aru-color-on-accent`
   and `--aru-color-header-text`), and a rule takes the token of its role.
 - Each token holds the exact value it replaces, so moving a rule to a token changes no
   computed value. Equal values in different notations (`white`, `#fff`,
   `rgb(255, 255, 255)`) have the same computed value and share a token.
-- These are not tokens, and every theme keeps them as they are:
+- A shadow token (`--aru-shadow-*`) holds a whole `box-shadow` value, the bevel a theme
+  draws. Its Default is `none`, the value of every element that takes it, and a theme
+  that draws no bevel leaves it so. An element with a shadow of its own in Default (the
+  search field, the modals) takes the bevel in a rule for the themes that draw one,
+  which lists the bevel with that shadow: `none` can't be one of the shadows of a list.
+  Shadow tokens are not Core: a personalised theme doesn't edit them.
+- These are not tokens, and every theme keeps them as they are, except a size a theme
+  changes in a rule of its own (Retro 1995's date boxes):
   - spacing, sizes, font sizes and layout;
   - values that draw no colour or only give a shape: `transparent`, fully transparent
     colours (`rgba(…, 0)`: the resting shadows and the end of the recording pulse), a
     radius of `0` or `50%` (a circle) and the 1px corners of the strip above the footer;
   - `currentColor` and the CSS-wide keywords (`inherit`, `initial`, `unset`);
-  - what follows `color-scheme` instead: input placeholders (`::placeholder`), selected
-    text (`::selection`), scrollbars without a token and form controls. Disabled
-    controls are drawn with `opacity`;
+  - what follows `color-scheme` instead: input placeholders (`::placeholder`, which the
+    themes other than Default set), selected text (`::selection`), scrollbars without a
+    token and form controls. Disabled controls are drawn with `opacity`;
   - the `#e8e8e8` of the image results' navigation (`border-top: 0px solid` in
     `styles-search-results.css`): the rule removes the 1px border of
     `section.navigation-tools` on that page, so the colour is never drawn, and the
     computed-style snapshot records it. Writing the rule another way
     (`border-top-width: 0`) would change that snapshot;
-  - colours drawn in images (`public/img/`, the logos, the date slider's
-    `calendar.svg`);
-  - the stylesheets in `public/vendor/`. `styles.css` overrides some of their colours
-    with tokens, and [#255](https://github.com/arquivo/arquivo-webapp-eros/issues/255)
-    lists the vendor colours a dark theme overrides;
+  - colours drawn in images (`public/img/`, the logos); see
+    [The logos](#the-logos) for the images a theme swaps;
+  - the stylesheets in `public/vendor/`. `styles.css` and `jquery.modal.override.css`
+    give the colours of theirs that show (the date pickers' backgrounds, rows and
+    lines, a plain jquery.modal) the token whose Default is the vendor's value;
   - the colours `public/js/annotate.js` sets from script on the result cards and the
     buttons of the relevance annotation tool: they are set inline, outside the
     stylesheets;
@@ -348,9 +685,12 @@ sits on, in every state. These are the main pairs:
 - text on the accent colours, also pressed (`--aru-color-on-accent` on
   `--aru-color-accent`; `--aru-color-on-accent-pressed` on `--aru-color-accent-pressed`
   and `--aru-color-accent-strong`);
-- the date slider's year and day (`--aru-color-on-accent`) on `calendar.svg`
-  (`#1C73BA`, and `#184171` while pressed), which no token sets: `--aru-color-on-accent`
-  has to read on those blues as well as on the accent colour;
+- text on a button (`--aru-color-button-text` on `--aru-color-button-bg`, and
+  `--aru-color-button-pressed-text` on `--aru-color-button-pressed-bg`), and text and
+  placeholders in a field (on `--aru-color-field-bg`);
+- the date slider's year and day (`--aru-color-on-accent`) on `--aru-color-date-box`
+  and `--aru-color-date-box-pressed`: `--aru-color-on-accent` has to read on those as
+  well as on the accent colour;
 - the accent colour against the background: 4.5:1 where it is drawn as text (the
   secondary buttons of the replay UI dialogs, buttons on hover, the date slider's year
   and day on hover), 3:1 where it is only a boundary (buttons and controls, such as the
@@ -367,9 +707,16 @@ sits on, in every state. These are the main pairs:
 - the copy-link message (`--aru-color-header-text` on `--aru-color-toast-bg`);
 - the replay dialogs' titles (`--aru-color-accent-strong` on `--aru-color-background`);
 - the footer's links and headings on the footer;
-- the focus indicators: `--aru-color-focus` against the background of the replay UI
-  dialogs (`--aru-color-background`), `--aru-color-header-focus` against the header;
-- input borders against the background;
+- the focus outlines, 3:1 against what is drawn around them: `--aru-color-focus` on the
+  light backgrounds and on a hovered button or date picker day,
+  `--aru-color-header-focus` on the dark backgrounds and the overlay,
+  `--aru-color-button-text` inside a button (`--aru-color-button-bg`),
+  `--aru-color-on-accent` inside a date picker day
+  (`--aru-color-accent`, `--aru-color-accent-strong`) and a date slider box
+  (`--aru-color-date-box`), `--aru-color-datepicker-today-text` inside today's day
+  (`--aru-color-datepicker-today-bg`), `--aru-color-menu-hover-text` on a hovered menu
+  entry or version;
+- input borders against the background and the surface;
 - the date picker prompt, danger and notice text on their backgrounds;
 - the hints of the advanced search forms (`--aru-color-form-hint`) on the background;
 - the date picker's selected day and today (`--aru-color-on-accent-pressed` on
@@ -393,10 +740,61 @@ sits on, in every state. These are the main pairs:
   `--aru-color-status-alert`, `--aru-color-pulse`) and the ring of the recording
   indicator (`--aru-color-header-text`).
 
-`e2e/webapp/accessibility/ColorContrastTest.spec.js` runs axe on the audited pages as
-they load. It doesn't see hover, pressed, visited or focus states, open menus, modals,
-dialogs and date pickers, or the no-results message, so the ratios of those pairs are
-computed for each theme.
+`e2e/webapp/accessibility/ColorContrastTest.spec.js` runs axe on the audited pages and
+the 404 page as they load. Where axe can't tell what is behind a text (its `incomplete`
+results: text over a background image or under another element), the spec measures the
+colours drawn there itself, and fails on a node it can't measure; the date slider's text
+is measured on the date box's colour (`e2e/contrast.js` reads it from the box's
+`::before`), and only the homepage cards' text, on their pictures, is left out. It also
+measures the placeholders of the empty fields, which axe doesn't check, except WebKit's
+own grey in Default (2.35:1 on white), which Default keeps. What opens over the pages
+(`e2e/opened.js`: the date pickers, the main menu, the image details, the confirmations
+of the Narrativa button and of an ArchivePageNow recording, and the replay UI's main
+menu and dialogs) is audited open, within itself; the date picker's disabled days
+(`.ui-datepicker-unselectable`) are exempt. The status of the tool pages pulses its text
+between two colours, of which axe sees one: the spec measures both on the status. The
+spec doesn't see hover, pressed, visited or focus states, or the no-results message, so
+the ratios of those pairs are computed for each theme.
+
+Several Default values meet AA with almost no margin (`--aru-color-border` at 3.01:1 on
+the surface; `--aru-color-danger`, `--aru-color-notice-text`, `--aru-color-result-url`,
+`--aru-color-image-link` and `--aru-color-status-alert` at 4.5 to 4.55:1). A theme that
+changes a background, or a personalised theme, recomputes them and keeps a margin.
+
+`ColorContrastTest.spec.js` and `FocusVisibleTest.spec.js` run every page in every
+theme, chosen as a visitor would before the page loads (the `theme` option of
+`e2e/fixtures.js`), except `system`, which shows one of the others (`THEMES` in
+`e2e/theme.js`).
+
+`e2e/webapp/accessibility/FocusVisibleTest.spec.js` presses Tab through the audited
+pages, the 404 page and the URL search table, and through the date picker (also on a
+month with today), the main menu (also the replay UI's, with Aparência expanded), the
+image details, the Narrativa and ArchivePageNow confirmations and the replay UI's
+dialogs; and it holds Space down on two of the search buttons, which presses them. At
+every Tab stop, as it is and with the pointer over it, the outline must have 3:1 against
+what is drawn along at least three quarters of it (it may cross a thin line, such as the
+date slider's range), and no part of it may be cut off by an ancestor that clips its
+overflow. Each page's walk must reach its last control, so nothing traps the focus; the
+walk of a modal dialog or an open menu goes round it without leaving it
+([accessibility.md](accessibility.md)).
+
+### Where an outline would be cut
+
+Every `section` clips its overflow (`overflow: hidden` in `styles.css`), and so do the
+lists and menus that scroll. An outline drawn outside a control at the edge of one of
+them loses a side. Two ways keep it whole:
+
+- **Inside the control** (a negative `outline-offset`), for a control that has a
+  background of its own to draw it on: fields and selects (over their border), buttons
+  (in `--aru-color-button-text`) and date picker days (in `--aru-color-on-accent`), the
+  entries of the menus and versions lists and the cells of the URL search table, which
+  fill their width, and the scrolling table and image description.
+- **`overflow: visible` on the section**, for links and pictures, which an outline
+  inside would cover: a section whose content fits it, so only the outline goes past
+  it. A block section also takes `display: flow-root`, which contains its children's
+  margins and floats without clipping; a flex container or item does already. Used on
+  the footer's columns, the homepage cards, the ArchivePageNow description, search tools
+  and recording link dialog, and the image details.
 
 ## The style snapshots
 
@@ -419,20 +817,21 @@ to). The pages see a fixed date, so the parts that depend on today stay the same
 
 The rules snapshot writes each stylesheet's rules with every `var()` of a custom
 property replaced by the value the stylesheets define for it in the Default theme, and
-every colour written as the browser computes it. The definitions of a rule whose
-selector is exactly `:root[data-theme="<name>"]`, for a name other than `default`, are
-a theme's and are not used; every other definition counts as a Default value. A rule
-with `#1c75c0`, `white` or `var(--aru-color-accent)` gives the same text when the values
-are equal. A stylesheet that only defines custom properties, such as `tokens.css`, has
-no snapshot; its values show where they are used. `stylesheets-chromium.txt` lists the
-stylesheets and the pages that load them.
+every colour written as the browser computes it. A rule whose selector is exactly
+`:root[data-theme="<name>"]`, for a name other than `default`, is a theme's block: its
+definitions are not used, and it is left out when it holds only them and the theme's
+`color-scheme`; every other definition counts as a Default value. Other rules for a
+theme (`:root[data-theme="dark"] …`) are written like any rule. A rule with `#1c75c0`,
+`white` or `var(--aru-color-accent)` gives the same text when the values are equal. A
+stylesheet that only defines custom properties and themes' blocks, such as
+`tokens.css`, has no snapshot; its values show where they are used.
+`stylesheets-chromium.txt` lists the stylesheets and the pages that load them.
 
 The snapshot pages are in `e2e/audited-pages.js`: the audited pages (`/pages` and
-`/images` once, as the homepage), the 404 page, ArchivePageNow's recording page and the
-complete page tool. Both specs run in the `chromium` project only (`playwright.config.js`
-leaves them out of the others), and the snapshot files are the same on every operating
-system, with LF line endings on every checkout (`.gitattributes`). A difference fails
-the test with a diff of the changed lines.
+`/images` once, as the homepage) and the 404 page. Both specs run in the `chromium`
+project only (`playwright.config.js` leaves them out of the others), and the snapshot
+files are the same on every operating system, with LF line endings on every checkout
+(`.gitattributes`). A difference fails the test with a diff of the changed lines.
 
 ```bash
 npm run test:visual

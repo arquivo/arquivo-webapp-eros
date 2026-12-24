@@ -30,6 +30,12 @@ footer a:hover {
 footer a:active {
     color: rgb(255, 255, 255);
 }
+footer :focus-visible {
+    outline-color: rgb(255, 255, 255);
+}
+footer section#institutional :focus-visible {
+    outline-color: rgb(28, 117, 192);
+}
 footer section {
     padding: 0px;
     margin: 0px 18px;
@@ -50,6 +56,7 @@ footer section section {
     padding: 0px;
     margin: 0px;
     width: 25%;
+    overflow: visible;
 }
 footer section section h4 {
     padding-bottom: 14px;
@@ -82,6 +89,25 @@ footer section#institutional h4 {
 footer section#institutional img {
     height: 100px;
     margin: 10px 5%;
+}
+:root[data-theme="dark"] footer section#institutional a img:not(.ai2-logo-white) {
+    display: none;
+}
+:root[data-theme="dark"] footer section#institutional a img.ai2-logo-white {
+    display: inline;
+}
+@media (forced-colors: active) {
+    footer section#institutional a img:not(.ai2-logo-white) {
+        forced-color-adjust: none;
+        background-color: rgb(255, 255, 255);
+        box-shadow: rgb(255, 255, 255) 0px 0px 0px 4px;
+    }
+    :root[data-theme="dark"] footer section#institutional a img:not(.ai2-logo-white) {
+        display: inline;
+    }
+    :root[data-theme="dark"] footer section#institutional a img.ai2-logo-white {
+        display: none;
+    }
 }
 footer section#institutional p {
     max-width: 960px;

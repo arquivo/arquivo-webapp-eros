@@ -41,6 +41,14 @@ footer a:active {
     color: var(--aru-color-footer-link-hover);
 }
 
+footer :focus-visible {
+    outline-color: var(--aru-color-header-focus);
+}
+
+footer section#institutional :focus-visible {
+    outline-color: var(--aru-color-focus);
+}
+
 footer section {
     padding: 0;
     margin: 0 18px;
@@ -65,6 +73,7 @@ footer section section {
     padding: 0;
     margin: 0;
     width: 25%;
+    overflow: visible; /* the links fit it: only their focus outline goes past it */
 }
 
 footer section section h4 {
@@ -103,6 +112,36 @@ footer section#institutional h4 {
 footer section#institutional img {
     height: 100px;
     margin: 10px 5%;
+}
+
+/* The AI² logo is drawn for a light background: the dark theme shows AI²'s version for
+   a dark one instead, which the footer marks hidden for every other theme and for
+   print. */
+:root[data-theme="dark"] footer section#institutional a img:not(.ai2-logo-white) {
+    display: none;
+}
+
+:root[data-theme="dark"] footer section#institutional a img.ai2-logo-white {
+    display: inline;
+}
+
+/* Forced colours paint the strip in the system's background colour, where one of the
+   two logos can't be seen: every theme shows the logo for a light background, on a
+   white plate. */
+@media (forced-colors: active) {
+    footer section#institutional a img:not(.ai2-logo-white) {
+        forced-color-adjust: none;
+        background-color: #fff;
+        box-shadow: 0 0 0 4px #fff;
+    }
+
+    :root[data-theme="dark"] footer section#institutional a img:not(.ai2-logo-white) {
+        display: inline;
+    }
+
+    :root[data-theme="dark"] footer section#institutional a img.ai2-logo-white {
+        display: none;
+    }
 }
 
 footer section#institutional p {

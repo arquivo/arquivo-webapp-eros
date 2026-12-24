@@ -1,5 +1,7 @@
 {
- "html": {},
+ "html": {
+  "background-color": "rgb(255, 255, 255)"
+ },
  "html > body#pages-search-results.pages-search-results-cl": {
   "font-family": "Arial, sans-serif, Helvetica",
   "line-height": "16px",
@@ -11,8 +13,7 @@
  "html > body#pages-search-results.pages-search-results-cl > a#skip-navigation-links.button": {
   "color": "rgb(255, 255, 255)",
   "text-decoration-line": "underline",
-  "display": "block",
-  "visibility": "hidden"
+  "display": "block"
  },
  "html > body#pages-search-results.pages-search-results-cl > h1": {
   "margin-top": "0px",
@@ -160,21 +161,24 @@
  },
  "html > body#pages-search-results.pages-search-results-cl > section.header-content-container > section#search-tools > form#search-form > span.search-input-button > input#submit-search-input:nth-of-type(1)": {
   "background-image": "url(\"/img/magnifier.svg\")",
-  "border-top-color": "rgb(184, 184, 184)",
+  "border-top-color": "rgb(148, 148, 148)",
   "border-top-style": "solid",
   "border-top-width": "1px",
   "border-right-style": "none",
   "border-right-width": "0px",
-  "border-bottom-color": "rgb(184, 184, 184)",
+  "border-bottom-color": "rgb(148, 148, 148)",
   "border-bottom-style": "solid",
   "border-bottom-width": "1px",
-  "border-left-color": "rgb(184, 184, 184)",
+  "border-left-color": "rgb(148, 148, 148)",
   "border-left-style": "solid",
   "border-left-width": "1px",
   "border-top-left-radius": "5px",
   "border-top-right-radius": "5px",
   "border-bottom-right-radius": "5px",
   "border-bottom-left-radius": "5px",
+  "outline-color": "rgb(28, 117, 192)",
+  "outline-style": "solid",
+  "outline-width": "2px",
   "box-shadow": "rgba(0, 0, 0, 0) 0px 4px 5px -2px",
   "font-family": "Arial",
   "font-size": "17.6px",
@@ -242,7 +246,6 @@
  },
  "html > body#pages-search-results.pages-search-results-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container > ul#date-container-start:nth-of-type(1)": {
   "color": "rgb(255, 255, 255)",
-  "background-image": "url(\"/img/calendar.svg\")",
   "font-size": "13.5px",
   "line-height": "13.5px",
   "margin-top": "0px",
@@ -251,6 +254,10 @@
   "padding-right": "8px",
   "padding-left": "6.9px",
   "display": "flex"
+ },
+ "html > body#pages-search-results.pages-search-results-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container > ul#date-container-start:nth-of-type(1)::before": {
+  "background-color": "rgb(28, 115, 186)",
+  "display": "block"
  },
  "html > body#pages-search-results.pages-search-results-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container > ul#date-container-start:nth-of-type(1) > li.search-calendar-year:nth-of-type(1)": {
   "font-size": "10px",
@@ -428,7 +435,6 @@
  "html > body#pages-search-results.pages-search-results-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container > div#search-impact-graph:nth-of-type(2) > div.impact-bar-spacer:nth-of-type(36)": {},
  "html > body#pages-search-results.pages-search-results-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container > ul#date-container-end:nth-of-type(2)": {
   "color": "rgb(255, 255, 255)",
-  "background-image": "url(\"/img/calendar.svg\")",
   "font-size": "13.5px",
   "line-height": "13.5px",
   "margin-top": "0px",
@@ -437,6 +443,10 @@
   "padding-right": "8px",
   "padding-left": "6.9px",
   "display": "flex"
+ },
+ "html > body#pages-search-results.pages-search-results-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container > ul#date-container-end:nth-of-type(2)::before": {
+  "background-color": "rgb(28, 115, 186)",
+  "display": "block"
  },
  "html > body#pages-search-results.pages-search-results-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container > ul#date-container-end:nth-of-type(2) > li.search-calendar-year:nth-of-type(1)": {
   "font-size": "10px",
@@ -692,7 +702,7 @@
  },
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(1) > li:nth-of-type(2)": {},
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(1) > li:nth-of-type(2) > a.results-url.blockUrl": {
-  "color": "rgb(0, 150, 136)",
+  "color": "rgb(0, 133, 121)",
   "font-size": "12px",
   "line-height": "12px",
   "padding-bottom": "5px",
@@ -760,7 +770,7 @@
  },
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(2) > li:nth-of-type(2)": {},
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(2) > li:nth-of-type(2) > a.results-url.blockUrl": {
-  "color": "rgb(0, 150, 136)",
+  "color": "rgb(0, 133, 121)",
   "font-size": "12px",
   "line-height": "12px",
   "padding-bottom": "5px",
@@ -828,7 +838,7 @@
  },
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(3) > li:nth-of-type(2)": {},
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(3) > li:nth-of-type(2) > a.results-url.blockUrl": {
-  "color": "rgb(0, 150, 136)",
+  "color": "rgb(0, 133, 121)",
   "font-size": "12px",
   "line-height": "12px",
   "padding-bottom": "5px",
@@ -896,7 +906,7 @@
  },
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(4) > li:nth-of-type(2)": {},
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(4) > li:nth-of-type(2) > a.results-url.blockUrl": {
-  "color": "rgb(0, 150, 136)",
+  "color": "rgb(0, 133, 121)",
   "font-size": "12px",
   "line-height": "12px",
   "padding-bottom": "5px",
@@ -964,7 +974,7 @@
  },
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(5) > li:nth-of-type(2)": {},
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(5) > li:nth-of-type(2) > a.results-url.blockUrl": {
-  "color": "rgb(0, 150, 136)",
+  "color": "rgb(0, 133, 121)",
   "font-size": "12px",
   "line-height": "12px",
   "padding-bottom": "5px",
@@ -1032,7 +1042,7 @@
  },
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(6) > li:nth-of-type(2)": {},
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(6) > li:nth-of-type(2) > a.results-url.blockUrl": {
-  "color": "rgb(0, 150, 136)",
+  "color": "rgb(0, 133, 121)",
   "font-size": "12px",
   "line-height": "12px",
   "padding-bottom": "5px",
@@ -1100,7 +1110,7 @@
  },
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(7) > li:nth-of-type(2)": {},
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(7) > li:nth-of-type(2) > a.results-url.blockUrl": {
-  "color": "rgb(0, 150, 136)",
+  "color": "rgb(0, 133, 121)",
   "font-size": "12px",
   "line-height": "12px",
   "padding-bottom": "5px",
@@ -1168,7 +1178,7 @@
  },
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(8) > li:nth-of-type(2)": {},
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(8) > li:nth-of-type(2) > a.results-url.blockUrl": {
-  "color": "rgb(0, 150, 136)",
+  "color": "rgb(0, 133, 121)",
   "font-size": "12px",
   "line-height": "12px",
   "padding-bottom": "5px",
@@ -1236,7 +1246,7 @@
  },
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(9) > li:nth-of-type(2)": {},
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(9) > li:nth-of-type(2) > a.results-url.blockUrl": {
-  "color": "rgb(0, 150, 136)",
+  "color": "rgb(0, 133, 121)",
   "font-size": "12px",
   "line-height": "12px",
   "padding-bottom": "5px",
@@ -1304,7 +1314,7 @@
  },
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(10) > li:nth-of-type(2)": {},
  "html > body#pages-search-results.pages-search-results-cl > main#main-content > section#pages-results.pages-results-cl > ul.page-search-result:nth-of-type(10) > li:nth-of-type(2) > a.results-url.blockUrl": {
-  "color": "rgb(0, 150, 136)",
+  "color": "rgb(0, 133, 121)",
   "font-size": "12px",
   "line-height": "12px",
   "padding-bottom": "5px",
@@ -1622,7 +1632,7 @@
   "font-size": "12px",
   "line-height": "12px"
  },
- "html > body#pages-search-results.pages-search-results-cl > footer > section#institutional:nth-of-type(2) > a > img": {
+ "html > body#pages-search-results.pages-search-results-cl > footer > section#institutional:nth-of-type(2) > a > img:nth-of-type(1)": {
   "margin-top": "10px",
   "margin-right": "5%",
   "margin-bottom": "10px",

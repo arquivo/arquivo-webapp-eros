@@ -32,6 +32,12 @@ const mockedBackendEnv = {
 // snapshots.
 const STYLE_SNAPSHOTS = /e2e[\\/]webapp[\\/]visual[\\/]/;
 
+// The accessibility specs (e2e/webapp/accessibility) are the a11y-contrast CI job's (npm
+// run test:a11y:contrast). E2E_SKIP_ACCESSIBILITY=1, and only that value, leaves them
+// out: the playwright CI job (.github/workflows/e2e.yml) sets it, so CI runs them once.
+const ACCESSIBILITY_SPECS = /e2e[\\/]webapp[\\/]accessibility[\\/]/;
+const ignored = (...specs) => (process.env.E2E_SKIP_ACCESSIBILITY === '1' ? [...specs, ACCESSIBILITY_SPECS] : specs);
+
 const webServer = mode === 'mocked'
     ? [
         {
@@ -71,11 +77,11 @@ module.exports = defineConfig({
     grepInvert: mode === 'live' ? undefined : /@live/,
     grep: mode === 'live' ? /@live/ : undefined,
     projects: [
-        { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-        { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testIgnore: STYLE_SNAPSHOTS },
-        { name: 'webkit', use: { ...devices['Desktop Safari'] }, testIgnore: STYLE_SNAPSHOTS },
-        { name: 'Mobile Chrome', use: { ...devices['Pixel 7'] }, testIgnore: STYLE_SNAPSHOTS },
-        { name: 'Mobile Safari', use: { ...devices['iPhone 14'] }, testIgnore: STYLE_SNAPSHOTS },
+        { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: ignored() },
+        { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testIgnore: ignored(STYLE_SNAPSHOTS) },
+        { name: 'webkit', use: { ...devices['Desktop Safari'] }, testIgnore: ignored(STYLE_SNAPSHOTS) },
+        { name: 'Mobile Chrome', use: { ...devices['Pixel 7'] }, testIgnore: ignored(STYLE_SNAPSHOTS) },
+        { name: 'Mobile Safari', use: { ...devices['iPhone 14'] }, testIgnore: ignored(STYLE_SNAPSHOTS) },
     ],
     webServer,
 });

@@ -66,7 +66,7 @@ docker compose -f docker-compose.prod.yml logs -f
 docker compose -f docker-compose.prod.yml down
 ```
 
-In production mode (`NODE_ENV=production`), `/switchlang` only switches the language for pages on the `backend.url` host; from any other host, such as the production compose file at http://localhost:3000, it goes to the home page and the language stays the same. The Docker image and the production compose file already set `NODE_ENV=production`; production runs outside Docker should set it too.
+In production mode (`NODE_ENV=production`), `/switchlang` only switches the language for pages on the `backend.url` host; from any other host, such as the production compose file at http://localhost:3000, it goes to the home page and the language stays the same. The `og:image` of every page, the picture of a shared link, is also on the origin of `backend.url`: when `backend.url` is a host only reachable from inside the network, shared links get an image URL that the social networks can't fetch. The Docker image and the production compose file already set `NODE_ENV=production`; production runs outside Docker should set it too.
 
 **Production optimizations:**
 - Minimal image size (production dependencies only)
@@ -134,11 +134,15 @@ npm run test:a11y
 
 Every page, and the replay UI around archived pages, has the same header, made from one template, script and stylesheet: see [docs/site-header.md](docs/site-header.md).
 
+How the date pickers, the dialogs and the menus work with a keyboard: see [docs/accessibility.md](docs/accessibility.md).
+
 The replay UI (in framed pywb and on `/wayback`) is served by this app as `/replay-ui/replay-ui.js` and `/replay-ui/replay-ui.css`. See [docs/replay-ui.md](docs/replay-ui.md) for how a replay page loads them.
 
 ## Appearance themes
 
-Every colour, font family and corner radius of the interface is a theme token, a `--aru-*` custom property defined in `src/ui/tokens.css` and loaded on every page and in the replay UI: see [docs/themes.md](docs/themes.md).
+Users choose Predefinido, Escuro, Retro 1995 or Sistema (which follows the operating system's light or dark setting) under Aparência, in the site header's main menu; the choice is kept in the browser, with no account or cookie.
+
+Every colour, font family, corner radius and bevel of the interface is a theme token, a `--aru-*` custom property defined in `src/ui/tokens.css` and loaded on every page and in the replay UI: see [docs/themes.md](docs/themes.md).
 
 ## Health Check
 

@@ -9,10 +9,23 @@ class MenuPage {
         this.page = page;
         this.openButton = page.locator('.aru-menu-button');
         this.leftNav = page.locator('#aru-main-menu');
+        this.appearanceButton = page.locator('#menu-appearance > button');
+        this.themes = page.getByRole('radiogroup');
     }
 
     async open() {
         await this.openButton.click();
+    }
+
+    // Opens the menu and expands its Aparência entry.
+    async openAppearance() {
+        await this.open();
+        await this.appearanceButton.click();
+    }
+
+    // A theme of the Aparência entry, by its name.
+    theme(name) {
+        return this.themes.getByRole('radio', { name, exact: true });
     }
 }
 

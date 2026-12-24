@@ -9,3 +9,16 @@ header:
 datehint:
   pt: 'dd/mm/aaaa'
   en: 'dd/mm/yyyy'
+month:
+  pt: 'Mês'
+  en: 'Month'
+year:
+  pt: 'Ano'
+  en: 'Year'
+slider:
+  start:
+    pt: 'Desde (ano)'
+    en: 'From (year)'
+  end:
+    pt: 'Até (ano)'
+    en: 'To (year)'
