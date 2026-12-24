@@ -77,6 +77,8 @@ knows which colours have to change with it (a background itself is in brackets):
   boxes of the date slider;
 - **any**: overlays, shadows, fonts and radii, which work under any theme as they are.
 
+A token name in the column is the one background the colour sits on.
+
 ### Core
 
 The tokens a personalised theme may edit (Phase 2,
@@ -87,7 +89,7 @@ the other tokens follow them).
 |---|---|---|---|
 | `--aru-color-background` | `#fff` | (light) | The page and content background; inputs, table headings, dialogs; the background of buttons on hover |
 | `--aru-color-surface` | `#f5f5f5` | light | Cards, modals, tables, date pickers, image cards, scrollbar tracks |
-| `--aru-color-text` | `#000` | light | Text |
+| `--aru-color-text` | `#000` | light | Text; the border of the date picker input when focused |
 | `--aru-color-text-muted` | `#595959` | light | Secondary text, such as the ASCII form of a host |
 | `--aru-color-link` | `#1c75c0` | light | Links |
 | `--aru-color-link-visited` | `#83077d` | light | Visited result titles |
@@ -126,7 +128,7 @@ the other tokens follow them).
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-accent-strong` | `#033f72` | light | The slider handle on hover, the selected day of the date picker, pressed years, the preloader, the date slider's lines on hover, the titles of the replay UI dialogs |
+| `--aru-color-accent-strong` | `#033f72` | light | The slider handle on hover, the selected day of the date picker, pressed years, the preloader, the titles of the replay UI dialogs |
 | `--aru-color-accent-pressed` | `#00101e` | light | A button while pressed (background and border) |
 | `--aru-color-on-accent-pressed` | `#f9fcff` | accent | Text on a pressed button and on the selected day |
 
@@ -136,7 +138,7 @@ the other tokens follow them).
 |---|---|---|---|
 | `--aru-color-border-input` | `rgb(184, 184, 184)` | light | The search field and its button |
 | `--aru-color-border-card` | `#e7e7e7` | light | Page search result cards |
-| `--aru-color-border-table` | `#b3b3b34d` | light | Cells of the URL search table |
+| `--aru-color-border-table` | `#b3b3b34d` | light | The left border of every table cell: the URL search table and the days of the jQuery UI date picker |
 | `--aru-color-divider` | `#cccccc69` | light | Dividers in the image details |
 
 ### Messages and states
@@ -169,7 +171,7 @@ the other tokens follow them).
 | `--aru-color-header-line` | `rgba(227, 227, 227, 0.18)` | dark | Dividers in the menus and the replay versions list |
 | `--aru-color-header-notice-line` | `#3b668b` | dark | The line above the replay cookie notice |
 | `--aru-color-menu-hover-bg` | `var(--aru-color-header-text)` | dark | A menu entry or version on hover, the selected version |
-| `--aru-color-menu-hover-text` | `var(--aru-color-header-bg)` | dark | Its text |
+| `--aru-color-menu-hover-text` | `var(--aru-color-header-bg)` | `--aru-color-menu-hover-bg` | Its text |
 | `--aru-color-toast-bg` | `#011b31` | dark | The message shown after copying a link |
 | `--aru-color-dialog-text` | `#222` | light | Text of the replay UI dialogs |
 | `--aru-color-dialog-input-border` | `#888` | light | The search field of the replay UI dialogs |
@@ -190,7 +192,6 @@ the other tokens follow them).
 | Token | Default | On | For |
 |---|---|---|---|
 | `--aru-font-family-field` | `Arial, sans-serif` | any | The search fields and the date slider's inputs |
-| `--aru-color-date-year-line` | `#ffffff91` | accent | The line under the years of the date slider |
 | `--aru-color-date-day-line` | `#ffffff6b` | accent | The line above the day and month of the date slider |
 | `--aru-color-slider-date-line` | `#ffffff8a` | accent | The line above the day and month of the slider range |
 | `--aru-color-slider-handle-ring` | `#eef9ffed` | accent | The ring of the slider handle while dragged |
@@ -203,7 +204,6 @@ the other tokens follow them).
 |---|---|---|---|
 | `--aru-color-calendar-text` | `#454545` | light | Days of the date picker |
 | `--aru-color-calendar-today-text` | `#3f3f3f` | light | Today in the date picker |
-| `--aru-color-picker-title` | `#070707` | light | The title of the AnyPicker date picker |
 | `--aru-color-picker-border` | `#d7d7d7` | light | The border of the AnyPicker date picker |
 | `--aru-color-scrollbar-thumb` | `#d6d6d6` | light | The scrollbar of the modals |
 
@@ -231,11 +231,10 @@ the other tokens follow them).
 | `--aru-color-versions-line` | `#ffffff2b` | dark | Dividers of the versions list |
 | `--aru-color-versions-divider` | `#cccccc47` | dark | Dividers of the versions table's navigation |
 | `--aru-color-versions-count-border` | `#ffffff7d` | dark | The border of the number of versions |
-| `--aru-color-versions-hover-text` | `#224d75` | dark | A year or month on hover |
-| `--aru-color-versions-selected-bg` | `#00324b` | dark | The selected date |
-| `--aru-color-versions-pressed-bg` | `#00294c` | dark | A month or version link while pressed; the number of versions' border on hover |
-| `--aru-color-versions-table-text` | `#00294c` | light | Text of the versions table |
-| `--aru-color-versions-table-link-bg` | `#e3ecf3` | light | A version link in the table |
+| `--aru-color-versions-hover-text` | `#224d75` | `--aru-color-menu-hover-bg` | A year or month on hover |
+| `--aru-color-versions-pressed-bg` | `#00294c` | (dark); `--aru-color-menu-hover-bg` as a border | A month or version link while pressed; the number of versions' border on hover |
+| `--aru-color-versions-table-text` | `#00294c` | light | Text of every table: the URL search versions table, the format list of the advanced searches and the cells of the jQuery UI date picker |
+| `--aru-color-versions-table-link-bg` | `#e3ecf3` | light | A link in a table cell: a version in the URL search table (the date picker's days set their own) |
 | `--aru-color-versions-table-link-outline` | `#cccccc8a` | light | Its outline |
 
 ### Homepage cards, ArchivePageNow and the tool pages
@@ -255,8 +254,8 @@ the other tokens follow them).
 | Token | Default | On | For |
 |---|---|---|---|
 | `--aru-radius-picker` | `2px` | any | The jQuery UI date picker |
-| `--aru-radius-small` | `3px` | any | Messages, tags, homepage card corners, image results |
-| `--aru-radius-large` | `5px` | any | Cards, modals, the search field |
+| `--aru-radius-small` | `3px` | any | Messages, tags, homepage card corners, image results, the left corners of the mobile search button, the date picker input when focused |
+| `--aru-radius-large` | `5px` | any | Cards, modals and their close button, the search field |
 | `--aru-radius-dialog` | `6px` | any | The replay UI dialogs |
 | `--aru-radius-round` | `10px` | any | Date picker days, the preloader's dots |
 | `--aru-radius-handle` | `20px` | any | The slider handle while dragged |
@@ -307,6 +306,11 @@ These are the pairs a theme checks, in every state:
   `--aru-color-header-focus` against the header;
 - input borders against the background;
 - the date picker prompt, danger and notice text on their backgrounds;
+- the date picker's selected day and today (`--aru-color-on-accent-pressed` on
+  `--aru-color-accent-strong`, `--aru-color-calendar-today-text` on `--aru-color-highlight`);
+- a year or month of the versions list on hover (`--aru-color-versions-hover-text` on
+  `--aru-color-menu-hover-bg`), and a pressed year (`--aru-color-on-accent` on
+  `--aru-color-accent-strong`);
 - result titles, URLs and text, image links, the replay dialogs' text and the status
   of the tool pages.
 
