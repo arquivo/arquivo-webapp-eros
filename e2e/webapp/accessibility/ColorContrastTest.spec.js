@@ -25,11 +25,10 @@ const { THEME_IDS } = require('../../../src/ui/theme');
 // the middle of the node (e2e/contrast.js), and fails on any it can't decide.
 //
 // What opens over the pages (e2e/opened.js: the date pickers, the menu, the image
-// details, a replay UI dialog) is audited too, open, within itself.
+// details, the replay UI's main menu and dialogs) is audited too, open, within itself.
 //
 // Every page is audited in every theme, chosen as a visitor would before it loads.
-// "system" shows one of the others, so it is left out. The replay page shows Default
-// in every theme.
+// "system" shows one of the others, so it is left out.
 const THEMES = THEME_IDS.filter((id) => id !== 'system');
 
 // Nodes no colour can be computed for, and why.

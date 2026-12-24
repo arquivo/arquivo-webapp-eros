@@ -17,6 +17,8 @@
   <meta name="robots" content="noindex">
   <title>Arquivo.pt</title>
   <link rel="icon" href="/img/Favicon.ico" type="image/x-icon">
+  <%# Before the stylesheets: the replay UI is painted in the chosen theme from the start. -%>
+  <%- include("../templates/theme-script", { themeScript: replayThemeScript }) -%>
   <link rel="stylesheet" href="/replay-ui/replay-ui.css">
   <script src="/replay-ui/replay-ui.js"></script>
   <style>

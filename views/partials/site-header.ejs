@@ -73,5 +73,9 @@
 <% } -%>
   </nav>
 <% } -%>
+<%# Shown while a menu is open: Tab from the menu's last entry stops here, and header.js
+    takes the focus back to the menu. Without it, the focus could go on into an iframe
+    or out of the page, where this page sees no focusin. -%>
+  <span class="aru-focus-guard" tabindex="0" hidden></span>
   <p class="aru-toast" role="status"></p>
 </div>

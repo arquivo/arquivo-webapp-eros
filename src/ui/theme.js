@@ -16,12 +16,12 @@
  *
  * The webapp inlines this file in <head>, before the stylesheets, and runs
  * startTheme(window) there (views/templates/theme-script.ejs, built by
- * src/ui/index.js), so pages are painted in the chosen theme from the start.
- * /ui/header.js and replay-ui.js bundle it too; there createThemeManager(window)
- * reads and changes the choice.
+ * src/ui/index.js), so pages are painted in the chosen theme from the start; the
+ * reference replay page runs startReplayTheme(window). /ui/header.js and replay-ui.js
+ * bundle it too; there createThemeManager(window) reads and changes the choice.
  */
 // Called by the code that src/ui/index.js and src/replay-ui/index.js wrap around this file.
-/* exported isThemeId, createThemeManager, takeResetRequest, startTheme */
+/* exported isThemeId, createThemeManager, takeResetRequest, startTheme, startReplayTheme */
 
 // A theme ID is added here together with the theme's values in src/ui/tokens.css and
 // its name in translations/menu.yml (menu.appearance.themes, the Aparência entry).
@@ -198,6 +198,20 @@ function startTheme(win, options) {
     }
 }
 
+/**
+ * Applies the stored choice to a replay page as it loads. The address of a replay page
+ * is that of the archived page it shows, query included, so a theme=default in it is
+ * the archived page's: it is left in the address and resets nothing. Never throws: on
+ * any error the page shows Default.
+ */
+function startReplayTheme(win, options) {
+    try {
+        createThemeManager(win, options).start();
+    } catch {
+        // The page shows Default.
+    }
+}
+
 if (typeof module !== 'undefined') {
     module.exports = {
         THEME_IDS,
@@ -207,5 +221,6 @@ if (typeof module !== 'undefined') {
         createThemeManager,
         takeResetRequest,
         startTheme,
+        startReplayTheme,
     };
 }

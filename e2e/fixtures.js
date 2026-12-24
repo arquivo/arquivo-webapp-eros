@@ -8,6 +8,7 @@ const { AdvancedSearchPage } = require('./pages/AdvancedSearchPage');
 const { MenuPage } = require('./pages/MenuPage');
 const { ReplayUI } = require('./pages/ReplayUI');
 const { UrlSearchPage } = require('./pages/UrlSearchPage');
+const { THEME_KEY } = require('../src/ui/theme');
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1']);
 
@@ -49,9 +50,9 @@ const test = base.test.extend({
         if (theme) {
             // In the top document only: the archived page in the replay iframe has its
             // own storage, and the theme never reaches it.
-            await page.addInitScript((id) => {
-                if (window.top === window) localStorage.setItem('arquivo.theme', id);
-            }, theme);
+            await page.addInitScript(([key, id]) => {
+                if (window.top === window) localStorage.setItem(key, id);
+            }, [THEME_KEY, theme]);
         }
         if (mode === 'mocked') {
             // On the context, so that it covers the tabs the page opens too.

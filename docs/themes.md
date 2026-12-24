@@ -125,8 +125,12 @@ the request in it: it is the same on every page, so a Content-Security-Policy ca
 it by hash or by nonce. A hash must be computed from `app.locals.themeScript` when the
 app starts, since it changes with `theme.js`; a nonce needs only
 `nonce="<%= cspNonce %>"` on the one `<script>` of the partial. Any error in the script
-leaves the page in Default. The reference replay page (`views/pages/replay.ejs`) does not include
-`head.ejs` and has no early script.
+leaves the page in Default. The reference replay page (`views/pages/replay.ejs`) does not
+include `head.ejs`: it includes the partial with a script of its own,
+`app.locals.replayThemeScript` (see **Replay pages** below). That page also has an
+inline `init` script, which carries values of the request, and an inline `<style>`, so a
+Content-Security-Policy allows it by nonce: its early script then takes the nonce too, or
+the hash of `app.locals.replayThemeScript`.
 
 **The theme manager.** `/ui/header.js` and `replay-ui.js` bundle `src/ui/theme.js` too.
 `createThemeManager(window)` returns:
@@ -161,6 +165,19 @@ language switch) doesn't reset a choice made afterwards. It is handled in the br
 only. The server never acts on `theme`, and the search pages drop it from the
 parameters they carry into their links, forms and result requests
 (`src/utils/sanitize-search-params.js`), for the same reason.
+
+**Replay pages.** The replay UI follows the choice as the webapp pages do
+([replay-ui.md](replay-ui.md#the-theme)): `replay-ui.js` applies it in `init`, with the
+theme manager it bundles, and its Aparência entry changes it. The address of a replay
+page is the archived page's, query included (`/wayback/<timestamp>/<url>`), so there
+`theme=default` belongs to the archived page: it resets nothing and stays in the address.
+A replay page applies the stored choice only, with `startReplayTheme(window)`: in the
+reference replay page's early script (`replayThemeScript()` in `src/ui/index.js`, the
+`replayThemeScript` app local, which `views/pages/replay.ejs` gives `theme-script.ejs`
+as its `themeScript`), and in `init`. Nothing else chooses the theme of a replay page:
+not the `init` options, the messages of the replayed page or its address. The archived
+page in the replay iframe is a document of its own, and the theme never reaches it: no
+script sets an attribute on it or adds a style to it.
 
 ## The tokens
 
@@ -595,10 +612,10 @@ on the date box's colour (`e2e/contrast.js` reads it from the box's `::before`),
 only the homepage cards' text, on their pictures, is left out. It also measures the
 placeholders of the empty fields, which axe doesn't check, except WebKit's own grey in
 Default (2.35:1 on white), which Default keeps. What opens over the pages
-(`e2e/opened.js`: the date pickers, the main menu, the image details and a replay UI
-dialog) is audited open, within itself; the date picker's disabled days are exempt. The
-spec doesn't see hover, pressed, visited or focus states, or the no-results message, so
-the ratios of those pairs are computed for each theme.
+(`e2e/opened.js`: the date pickers, the main menu, the image details, and the replay
+UI's main menu and dialogs) is audited open, within itself; the date picker's disabled
+days are exempt. The spec doesn't see hover, pressed, visited or focus states, or the
+no-results message, so the ratios of those pairs are computed for each theme.
 
 Several Default values meet AA with almost no margin (`--aru-color-border` at 3.01:1 on
 the surface; `--aru-color-danger`, `--aru-color-notice-text`, `--aru-color-result-url`,
@@ -607,12 +624,12 @@ changes a background, or a personalised theme, recomputes them and keeps a margi
 
 Both specs below run every page in every theme, chosen as a visitor would before the
 page loads (the `theme` option of `e2e/fixtures.js`), except `system`, which shows one
-of the others. The replay page shows Default until the replay UI follows the chosen theme
-([#257](https://github.com/arquivo/arquivo-webapp-eros/issues/257)).
+of the others.
 
 `e2e/webapp/accessibility/FocusVisibleTest.spec.js` presses Tab through the audited
 pages, the 404 page and the URL search table, and through the date picker (also on a
-month with today), the main menu, the image details and a replay UI dialog. At every
+month with today), the main menu (also the replay UI's, with Aparência expanded), the
+image details and the replay UI's dialogs. At every
 Tab stop, as it is and with the pointer over it, the outline must have 3:1 against
 what is drawn along at least three quarters of it (it may cross a thin line, such as
 the date slider's range), and no part of it may be cut off by an ancestor that clips its

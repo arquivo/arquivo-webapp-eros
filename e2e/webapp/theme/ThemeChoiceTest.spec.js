@@ -1,6 +1,7 @@
 'use strict';
 
 const { test, expect } = require('../../fixtures');
+const { THEME_KEY, themeState, collectErrors, storeChoice } = require('../../theme');
 
 // The early theme script (views/templates/theme-script.ejs, src/ui/theme.js; docs/themes.md
 // "Choosing a theme"): it applies the stored choice to <html> before the page is painted,
@@ -8,32 +9,7 @@ const { test, expect } = require('../../fixtures');
 // blocked, and resets the choice for ?theme=default. The Jest tests in
 // src/__tests__/theme.test.js cover each case; these check them on real pages.
 
-const THEME_KEY = 'arquivo.theme';
 const PAGES = ['/', '/page/advanced/search', '/services/archivepagenow', '/no-such-page'];
-
-// The attributes the script sets, and the stored choice.
-const themeState = (page) => page.evaluate((key) => ({
-    theme: document.documentElement.getAttribute('data-theme'),
-    preference: document.documentElement.getAttribute('data-theme-pref'),
-    stored: localStorage.getItem(key),
-}), THEME_KEY);
-
-// Errors the page throws or logs. Failed requests are left out: the not-found page is
-// sent with a 404 status and asks for a script that doesn't exist.
-function collectErrors(page) {
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    page.on('console', (message) => {
-        if (message.type() === 'error' && !message.text().startsWith('Failed to load resource')) errors.push(message.text());
-    });
-    return errors;
-}
-
-// Stores a choice on the site's origin before the test's first page.
-async function storeChoice(page, value) {
-    await page.goto('/no-such-page');
-    await page.evaluate(([key, stored]) => localStorage.setItem(key, stored), [THEME_KEY, value]);
-}
 
 test.describe('the early theme script', () => {
     for (const path of PAGES) {

@@ -1,8 +1,8 @@
 'use strict';
 
-// The early theme script in the webapp pages (views/templates/theme-script.ejs,
-// docs/themes.md "Choosing a theme"): static text, the same for every request, before
-// every stylesheet and script of the page.
+// The early theme script in the webapp pages and the reference replay page
+// (views/templates/theme-script.ejs, docs/themes.md "Choosing a theme"): static text,
+// the same for every request, before every stylesheet and script of the page.
 
 jest.mock('../../src/apis/page-search-api');
 jest.mock('../../src/apis/image-search-api');
@@ -15,6 +15,7 @@ const ejs = require('ejs');
 const request = require('supertest');
 const app = require('../../app');
 const ui = require('../ui');
+const timestampToText = require('../utils/timestamp-to-text');
 
 const VIEWS = path.join(__dirname, '..', '..', 'views');
 const PARTIAL = path.join(VIEWS, 'templates', 'theme-script.ejs');
@@ -98,5 +99,40 @@ describe('the webapp pages', () => {
             .set('Cookie', `i18n=${encodeURIComponent(HOSTILE)}`);
 
         expect(inlineScripts(response.text)[0]).toBe(ui.themeScript());
+    });
+});
+
+describe('the reference replay page (views/pages/replay.ejs)', () => {
+    // The page as src/wayback.js renders it, for an archived page whose address has a
+    // theme=default pair and markup in it.
+    const renderReplay = (locals = {}) => ejs.renderFile(path.join(VIEWS, 'pages', 'replay.ejs'), {
+        ...app.locals,
+        t: (key) => key,
+        getLanguage: () => 'en',
+        utils: { timestampToText },
+        requestedPage: { url: `http://www.fccn.pt/?theme=default&q=${HOSTILE}`, timestamp: '20150615120000', fullUrl: `20150615120000/http://www.fccn.pt/?theme=default&q=${HOSTILE}` },
+        ...locals,
+    }, { views: [VIEWS] });
+
+    it('runs its early theme script first, before every stylesheet and script', async () => {
+        const html = await renderReplay();
+
+        expect(scriptsAndStylesheets(html)[0]).toBe('<script>');
+        expect(inlineScripts(html)[0]).toBe(ui.replayThemeScript());
+        expect(html.indexOf('<script>')).toBeLessThan(html.search(/<link[^>]*stylesheet|<style|<script src/));
+    });
+
+    it('sends the same early theme script whatever the request', async () => {
+        const hostile = hostileLocals();
+        const html = await renderReplay({ query: hostile.query, originalUrl: hostile.originalUrl, theme: HOSTILE, session: hostile.session });
+
+        expect(inlineScripts(html)[0]).toBe(ui.replayThemeScript());
+    });
+
+    it('includes it through views/templates/theme-script.ejs', () => {
+        const page = readView(path.join('pages', 'replay.ejs'));
+
+        expect(page).toContain('include("../templates/theme-script", { themeScript: replayThemeScript })');
+        expect(page.indexOf('include("../templates/theme-script"')).toBeLessThan(page.indexOf('<link rel="stylesheet"'));
     });
 });

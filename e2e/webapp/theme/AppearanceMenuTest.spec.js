@@ -2,6 +2,7 @@
 
 const { test, expect } = require('../../fixtures');
 const { THEME_IDS } = require('../../../src/ui/theme');
+const { THEME_KEY, themeState } = require('../../theme');
 
 // The Aparência entry of the site header's main menu (views/partials/site-header.ejs,
 // src/ui/header.js; docs/site-header.md): a radio group of the themes, checked for the
@@ -9,16 +10,8 @@ const { THEME_IDS } = require('../../../src/ui/theme');
 // and keeps it for the next pages. The Jest tests in src/__tests__/site-header.test.js
 // cover each case; these check them on real pages, with the mouse and the keyboard.
 
-const THEME_KEY = 'arquivo.theme';
 // Pages with the site header, of each kind: home, a form, a service and search results.
 const PAGES = ['/', '/page/advanced/search', '/services/archivepagenow', '/page/search?q=fccn'];
-
-// The attributes of <html> and the stored choice.
-const themeState = (page) => page.evaluate((key) => ({
-    theme: document.documentElement.getAttribute('data-theme'),
-    preference: document.documentElement.getAttribute('data-theme-pref'),
-    stored: localStorage.getItem(key),
-}), THEME_KEY);
 
 // Marks the open document, so that a test can tell it was not reloaded.
 const markDocument = (page) => page.evaluate(() => { window.notReloaded = true; });
@@ -71,13 +64,14 @@ test.describe('the Aparência entry', () => {
         await expect(menuPage.theme('Predefinido')).toBeChecked();
     });
 
-    test('is hidden in the replay UI, which has no theme manager', async ({ replayUi }) => {
-        await replayUi.goto('/wayback/19961013145650/http://www.fccn.pt/');
-        await replayUi.openMenu();
+    test('is in the main menu of the replay UI, with the current one checked', async ({ replayUi, menuPage }) => {
+        await replayUi.goto('/wayback/19961013145650/http://www.fccn.pt/', { language: 'pt' });
+        await menuPage.openAppearance();
 
-        await expect(replayUi.menuEntry('English')).toHaveCount(0);
-        await expect(replayUi.menuEntry('Português')).toBeVisible();
-        await expect(replayUi.page.locator('#menu-appearance')).toBeHidden();
+        await expect(menuPage.themes).toBeVisible();
+        await expect(menuPage.themes).toHaveAccessibleName('Aparência');
+        await expect(menuPage.themes.getByRole('radio')).toHaveCount(THEME_IDS.length);
+        await expect(menuPage.theme('Predefinido')).toBeChecked();
     });
 });
 
