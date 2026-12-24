@@ -308,10 +308,11 @@ sits on, in every state. These are the main pairs:
   secondary buttons of the replay UI dialogs, buttons on hover), 3:1 where it is only a
   boundary (buttons and controls, such as the slider handles, also on hover and while
   dragged in `--aru-color-accent-strong`);
-- graphical objects at 3:1 where they convey information. The slider's track
-  (`--aru-color-track`) doesn't: the handles and the date boxes identify the slider and
-  its range. The bars of the search impact graph are `aria-hidden` and the results
-  don't depend on them, so they are decorative;
+- graphical objects at 3:1 where they are needed to understand the content, and the
+  parts of a control needed to identify it and its state. The slider's track
+  (`--aru-color-track`) isn't: the handles identify the slider and the date boxes give
+  its range as text. Nor are the bars of the search impact graph: they summarise the
+  results by year, and nothing on the page depends on them;
 - header text on the header, and a menu entry on hover (`--aru-color-menu-hover-text` on
   `--aru-color-menu-hover-bg`);
 - the copy-link message (`--aru-color-header-text` on `--aru-color-toast-bg`);
