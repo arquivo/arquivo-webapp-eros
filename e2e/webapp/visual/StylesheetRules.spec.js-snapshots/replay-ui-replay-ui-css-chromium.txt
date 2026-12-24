@@ -253,6 +253,7 @@ html.aru, html.aru body {
     border: 1px solid rgb(28, 117, 192);
     border-radius: 4px;
     background: rgb(28, 117, 192);
+    color: rgb(255, 255, 255);
     white-space: nowrap;
 }
 .aru-notice button:hover {
@@ -357,7 +358,7 @@ html.aru, html.aru body {
     color: rgb(34, 34, 34);
 }
 .aru-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.65);
+    background: var(--aru-color-overlay, rgba(0, 0, 0, 0.65));
 }
 .aru-dialog h2 {
     margin: 0px 0px 12px;
