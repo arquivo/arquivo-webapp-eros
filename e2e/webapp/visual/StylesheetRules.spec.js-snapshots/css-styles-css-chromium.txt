@@ -1131,7 +1131,7 @@ form#search-form input#submit-search-input {
 form#search-form input#submit-search-input:hover {
     box-shadow: rgba(0, 0, 0, 0.25) 0px 4px 5px -2px !important;
 }
-:root[data-theme="retro-1995"] form#search-form input#submit-search-input {
+:root[data-theme="retro-1995"] form#search-form input#submit-search-input, :root[data-theme="retro-2000"] form#search-form input#submit-search-input {
     box-shadow: none !important;
 }
 section#home-content, section#body-content {

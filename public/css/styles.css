@@ -1151,11 +1151,13 @@ div.jquery-modal div#modal {
 
 /* The bevel of the windows, in the themes that draw one, over the modals' own shadows
    (docs/themes.md, "What is a token"). */
-:root[data-theme="retro-1995"] section.modal {
+:root[data-theme="retro-1995"] section.modal,
+:root[data-theme="retro-2000"] section.modal {
   box-shadow: var(--aru-shadow-raised), 0 0 10px var(--aru-color-shadow-modal) !important;
 }
 
-:root[data-theme="retro-1995"] div.jquery-modal div#modal {
+:root[data-theme="retro-1995"] div.jquery-modal div#modal,
+:root[data-theme="retro-2000"] div.jquery-modal div#modal {
   box-shadow: var(--aru-shadow-raised), 0 0 100px var(--aru-color-shadow-modal);
 }
 
@@ -1564,11 +1566,13 @@ form#search-form input#submit-search-input:hover {
 /* The bevel of the search field, in the themes that draw one, with its own shadows
    (docs/themes.md, "What is a token"). The rest state is !important because
    public/js/functions.js sets an inline shadow once the pointer leaves the field. */
-:root[data-theme="retro-1995"] form#search-form input#submit-search-input {
+:root[data-theme="retro-1995"] form#search-form input#submit-search-input,
+:root[data-theme="retro-2000"] form#search-form input#submit-search-input {
   box-shadow: var(--aru-shadow-sunken) !important;
 }
 
-:root[data-theme="retro-1995"] form#search-form input#submit-search-input:hover {
+:root[data-theme="retro-1995"] form#search-form input#submit-search-input:hover,
+:root[data-theme="retro-2000"] form#search-form input#submit-search-input:hover {
   box-shadow: var(--aru-shadow-sunken), 0px 4px 5px -2px var(--aru-color-shadow-raised-hover) !important;
 }
 /* Slider */

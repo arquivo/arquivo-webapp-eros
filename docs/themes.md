@@ -219,7 +219,9 @@ in groups:
   the tool pages and its status, and the message shown after copying a link
   (`--aru-color-header-bg`, `--aru-color-footer-bg`, `--aru-color-status-bg`,
   `--aru-color-toast-bg`). They stay dark in every theme: several of the colours drawn
-  on them are translucent whites, which only work on a dark colour;
+  on them are translucent whites, which only work on a dark colour. The header bar may
+  also carry a gradient (`--aru-gradient-header`): what is drawn on it has to pass at
+  every colour of the gradient;
 - **accent**: the accent colours (`--aru-color-accent`, `--aru-color-accent-strong`,
   `--aru-color-accent-pressed`): buttons and selected or pressed controls, drawn on the
   light backgrounds;
@@ -361,6 +363,7 @@ its page. The shadows draw a bevel inside the border, and change no size (see
 
 | Token | Default | On | For |
 |---|---|---|---|
+| `--aru-gradient-header` | `none` | (dark) | A gradient drawn over `--aru-color-header-bg` on the site header's bar, which holds the replay UI's cookie notice too; its menus and the versions lists stay `--aru-color-header-bg` (see [What is a token](#what-is-a-token) for gradients) |
 | `--aru-color-header-focus` | `var(--aru-color-header-text)` | dark | The focus outline on the dark backgrounds: the header and its menus, the versions lists, the footer except its institutional strip, and the arrows of the image details on the overlay |
 | `--aru-color-header-line` | `rgba(227, 227, 227, 0.18)` | dark | Dividers in the menus and the replay versions list |
 | `--aru-color-header-notice-line` | `#3b668b` | dark | The line above the replay cookie notice |
@@ -369,6 +372,7 @@ its page. The shadows draw a bevel inside the border, and change no size (see
 | `--aru-color-toast-bg` | `#011b31` | (dark) | The message shown after copying a link |
 | `--aru-color-dialog-text` | `#222` | light | Text of the replay UI dialogs |
 | `--aru-color-dialog-input-border` | `#888` | light | The search field of the replay UI dialogs |
+| `--aru-color-dialog-button-border` | `var(--aru-color-button-bg)` | light | The border of the replay UI dialogs' other buttons, which are drawn in `--aru-color-background` with `--aru-color-accent` text |
 | `--aru-font-family-ui` | `Roboto, Arial, Helvetica, sans-serif` | any | The site header and the replay UI |
 
 ### Footer
@@ -464,6 +468,7 @@ its page. The shadows draw a bevel inside the border, and change no size (see
 | `default` | Predefinido / Default | The `:root` values: the site as it always looked |
 | `dark` | Escuro / Dark | [A calm dark palette](#escuro-the-dark-theme) |
 | `retro-1995` | Retro 1995 | [The Web of 1995](#retro-1995): a grey page, Times type, blue links and bevelled buttons |
+| `retro-2000` | Retro 2000 | [The Web of 2000](#retro-2000): Verdana type, blue links, orange buttons and a gradient header |
 | `system` | Sistema / System | Shows `dark` or `default`, following the operating system's setting; never another theme |
 
 ### The logos
@@ -474,8 +479,8 @@ the colour behind it in the theme, not for the theme's name:
 | Where | Behind it | Shows |
 |---|---|---|
 | The site header | `--aru-color-header-bg`, dark in every theme | `arquivo-ai2-logo-white.svg` |
-| The footer's institutional strip | `--aru-color-surface-muted`: light in Default and Retro 1995, dark in Escuro | `ai2-logo.svg` on a light strip, `ai2-logo-white.svg` on a dark one |
-| The 404 page | `--aru-color-background`: light in Default and Retro 1995, dark in Escuro | `arquivo-ai2-logo.svg` on a light page, `arquivo-ai2-logo-white.svg` on a dark one |
+| The footer's institutional strip | `--aru-color-surface-muted`: light in Default, Retro 1995 and Retro 2000, dark in Escuro | `ai2-logo.svg` on a light strip, `ai2-logo-white.svg` on a dark one |
+| The 404 page | `--aru-color-background`: light in Default, Retro 1995 and Retro 2000, dark in Escuro | `arquivo-ai2-logo.svg` on a light page, `arquivo-ai2-logo-white.svg` on a dark one |
 | A shared link (`og:image`) | Chosen by the social network, light or dark | `arquivo-ai2-logo.png`, the PNG of `arquivo-ai2-logo.svg`, transparent, in every theme |
 
 The version for a dark background is a second `<img>`, `hidden` in the markup and
@@ -564,9 +569,73 @@ its own:
 | | |
 |---|---|
 | Buttons | Grey (`--aru-color-button-bg`), with black text and a raised bevel (`--aru-shadow-raised`), and still grey but sunken while pressed (`--aru-color-button-pressed-bg`, `--aru-shadow-sunken`): the page's buttons, the Visitar link of the image details, the header's Menu and Opções (`src/ui/header.css`), and the replay UI's buttons (`src/replay-ui/replay-ui.css`). On hover they keep Default's rule: the page's background with accent text. The close buttons of the modals keep the bevel, as Windows 95's close box; the menus' entries and the arrows of the image details have none |
-| Fields | White (`--aru-color-field-bg`) with a sunken bevel, also the replay UI dialogs' search field. The search field's bevel, `!important` at rest because `public/js/functions.js` sets an inline shadow when the pointer leaves it, is a rule for this theme ([What is a token](#what-is-a-token)) |
-| Windows | The replay UI dialogs and the modals take the raised bevel; the modals keep their own shadow too, in a rule for this theme |
+| Fields | White (`--aru-color-field-bg`) with a sunken bevel, also the replay UI dialogs' search field. The search field's bevel, `!important` at rest because `public/js/functions.js` sets an inline shadow when the pointer leaves it, is a rule that names the themes that draw a bevel ([What is a token](#what-is-a-token)) |
+| Windows | The replay UI dialogs and the modals take the raised bevel; the modals keep their own shadow too, in a rule that names the themes that draw a bevel |
 | The date boxes | Courier New is wider than Default's field font: the day and month take 10px instead of 11px, so a two-digit day and its month fit on one line (`e2e/webapp/theme/DateBoxTest.spec.js` checks every theme) |
+| The AnyPicker date picker | `--aru-color-datepicker-bg` is white, as in Default, so its disabled rows keep the vendor's grey at Default's 2.68:1 (inactive, so exempt from SC 1.4.3) |
+
+## Retro 2000
+
+`retro-2000` (Retro 2000) is the Web around 2000 as Internet Explorer 5 showed it on
+Windows 98 and 2000, on the portals of the time: white pages (`#fff`) with black text in
+Verdana, Internet Explorer's own link blue (`#0000ff`) and visited purple (`#800080`),
+pale blue boxes (`#e6eef7`) for the cards, modals, date pickers and messages, as the
+portals tinted their table cells, green result URLs, square corners, and orange buttons
+(`#ff9900`) with a one-line outset edge. The header is a Windows 2000 title bar: navy
+(`#0a246a`) with the title bar's gradient to a lighter blue; the footer, the menus and
+the versions lists are the solid navy. A selected control is web-safe steel blue
+(`#336699`) with white text, the selected day and a pressed date box web-safe navy
+(`#003366`), and today, a version in the URL table and the no-results message web-safe
+cream (`#ffffcc`). Its values are the `:root[data-theme="retro-2000"]` block of
+`tokens.css`, with `color-scheme: light`.
+
+| | |
+|---|---|
+| PT | A Web por volta de 2000, como o Internet Explorer 5 a mostrava no Windows 98 e 2000: páginas brancas em Verdana, ligações azuis, as caixas azul-claras e os botões cor de laranja dos portais da época, e um cabeçalho azul-escuro com o gradiente da barra de título do Windows. |
+| EN | The Web around 2000, as Internet Explorer 5 showed it on Windows 98 and 2000: white pages in Verdana, blue links, the pale blue boxes and orange buttons of the portals of the time, and a navy header with the title-bar gradient of Windows. |
+
+- **Colours of the era that don't meet AA** take the nearest value that does: the
+  web-safe hover orange-red `#cc3300` (4.44:1 on the boxes) is `#b82e00` (5.23:1), for
+  links on hover and pressed; the green `#008000` (4.39:1 on the boxes) is the web-safe
+  `#006600` (6.18:1), for result URLs; the title bar's light blue `#a6caf0`, which white
+  text doesn't read on (1.70:1), ends the header's gradient as `#2a5a96` (7.00:1).
+  `#99b3cc`, a light steel blue below 3:1, is used only where no 3:1 is needed (card
+  lines, dividers, table lines, the slider's track, scrollbars).
+- **Fonts** are the system's, with no web font: Verdana for the page and the homepage
+  cards, Tahoma (Windows 2000's interface font) for the header, the replay UI, the
+  preloader and the date boxes and search-tools fields. Where they aren't installed,
+  each stack names a font of the same proportions before its generic family: DejaVu
+  Sans, the family of Bitstream Vera, drawn like Verdana, and DejaVu Sans Condensed for
+  Tahoma; the fields' stack has Arial, Default's field font, after them and not Verdana,
+  which is too wide for the date boxes.
+- **What keeps its Default value:** the colours drawn on the navy (the menus' hover, the
+  footer's links and headings, the versions lists), the status of the tool pages, the
+  copy-link message, the overlays and shadows, the homepage cards' text and pictures,
+  and AnyPicker's white background.
+- **The logos:** the header is navy, and the footer's strip (`#e6eef7`) and the 404 page
+  light, so they show the same logos as Default ([The logos](#the-logos)).
+- **Contrast:** every text pair is at least 5.89:1 on the page and 5.03:1 on the boxes,
+  except the status alert of the tool pages, a dark-group token that keeps Default's
+  4.51:1. Text on the header is at least 7.00:1 along its gradient (the replay date, at
+  opacity 0.85, 5.58:1), and the bar buttons' orange stands out from it by 6.66:1 to
+  3.27:1. Placeholders are `--aru-color-text-muted`, 7.46:1 on the white fields. Borders
+  of fields are 6.00:1 on the page and 5.12:1 on the boxes; the focus outline is black,
+  21:1 on the page and 9.81:1 inside an orange button (7.15:1 pressed), and white inside
+  a steel-blue or navy control (6.00:1 or more). An orange button's face is 2.14:1
+  against the white page: its label identifies it.
+
+What it changes besides the tokens, all in `public/css` unless noted. It shares those of
+Escuro that apply to every theme other than Default (selects, placeholders, checkboxes,
+the ring on the selected day, a pressed button's focus, iframes), and Retro 1995's bevel
+rules; these are its own:
+
+| | |
+|---|---|
+| The header bar | The title bar's gradient, `--aru-gradient-header`, over `--aru-color-header-bg` (`src/ui/header.css`). Forced colours drop it |
+| Buttons | Orange (`--aru-color-button-bg`) with black text and a one-line raised edge (`--aru-shadow-raised`, translucent shades of the face), and a deeper orange, sunken, while pressed (`--aru-color-button-pressed-bg`, `--aru-shadow-sunken`): the page's buttons, the Visitar link, the header's Menu and Opções and the replay UI's buttons. On hover they keep Default's rule: the page's background with accent text |
+| The replay UI dialogs' other buttons | White with steel-blue text, framed in the steel blue (`--aru-color-dialog-button-border`, 6.00:1 on the page), not in the orange, which is 2.14:1 there (`src/replay-ui/replay-ui.css`) |
+| Fields and windows | White fields with a one-line sunken edge, and modals and the replay UI dialogs with the raised edge: the search field's and the modals' bevel rules name this theme too ([What is a token](#what-is-a-token)) |
+| The date boxes | No rule: the day and month keep 11px. DejaVu Sans Condensed and Arial fit a two-digit day and its month on one line (`e2e/webapp/theme/DateBoxTest.spec.js`), and Tahoma's digits and letters are about as wide as Arial's |
 | The AnyPicker date picker | `--aru-color-datepicker-bg` is white, as in Default, so its disabled rows keep the vendor's grey at Default's 2.68:1 (inactive, so exempt from SC 1.4.3) |
 
 ## Archived pages
@@ -640,6 +709,11 @@ and its pixels are those of Default.
   search field, the modals) takes the bevel in a rule for the themes that draw one,
   which lists the bevel with that shadow: `none` can't be one of the shadows of a list.
   Shadow tokens are not Core: a personalised theme doesn't edit them.
+- A gradient token (`--aru-gradient-*`) holds a whole `background-image` value, drawn
+  over the colour token of the same element (`--aru-gradient-header` over
+  `--aru-color-header-bg`). Its Default is `none`, the initial value of
+  `background-image`, so Default draws the colour alone. What is drawn on a gradient has
+  to pass at every colour it goes through. Gradient tokens are not Core either.
 - These are not tokens, and every theme keeps them as they are, except a size a theme
   changes in a rule of its own (Retro 1995's date boxes):
   - spacing, sizes, font sizes and layout;
@@ -742,10 +816,12 @@ sits on, in every state. These are the main pairs:
 
 `e2e/webapp/accessibility/ColorContrastTest.spec.js` runs axe on the audited pages and
 the 404 page as they load. Where axe can't tell what is behind a text (its `incomplete`
-results: text over a background image or under another element), the spec measures the
-colours drawn there itself, and fails on a node it can't measure; the date slider's text
-is measured on the date box's colour (`e2e/contrast.js` reads it from the box's
-`::before`), and only the homepage cards' text, on their pictures, is left out. It also
+results: text over a background image or gradient, or under another element), the spec
+measures the colours drawn there itself, and fails on a node it can't measure; the date
+slider's text is measured on the date box's colour (`e2e/contrast.js` reads it from the
+box's `::before`), text over a gradient on the colour of the gradient it reads least on
+(each colour stop and eight steps between each two, since a mix of two light colours can
+be darker than both), and only the homepage cards' text, on their pictures, is left out. It also
 measures the placeholders of the empty fields, which axe doesn't check, except WebKit's
 own grey in Default (2.35:1 on white), which Default keeps. What opens over the pages
 (`e2e/opened.js`: the date pickers, the main menu, the image details, the confirmations
@@ -773,7 +849,8 @@ image details, the Narrativa and ArchivePageNow confirmations and the replay UI'
 dialogs; and it holds Space down on two of the search buttons, which presses them. At
 every Tab stop, as it is and with the pointer over it, the outline must have 3:1 against
 what is drawn along at least three quarters of it (it may cross a thin line, such as the
-date slider's range), and no part of it may be cut off by an ancestor that clips its
+date slider's range; over a gradient, against the colour of it the outline reads least
+on), and no part of it may be cut off by an ancestor that clips its
 overflow. Each page's walk must reach its last control, so nothing traps the focus; the
 walk of a modal dialog or an open menu goes round it without leaving it
 ([accessibility.md](accessibility.md)).
@@ -788,7 +865,10 @@ them loses a side. Two ways keep it whole:
   background of its own to draw it on: fields and selects (over their border), buttons
   (in `--aru-color-button-text`) and date picker days (in `--aru-color-on-accent`), the
   entries of the menus and versions lists and the cells of the URL search table, which
-  fill their width, and the scrolling table and image description.
+  fill their width, and the scrolling table and image description. The links of the
+  image description, its titles, take it too, in every theme, with 2px of padding on
+  their right that keeps their last letter clear of it: a title's line can reach the
+  edge of the description, which scrolls.
 - **`overflow: visible` on the section**, for links and pictures, which an outline
   inside would cover: a section whose content fits it, so only the outline goes past
   it. A block section also takes `display: flow-root`, which contains its children's

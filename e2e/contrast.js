@@ -54,13 +54,22 @@ const hex = ({ r, g, b }) => `#${[r, g, b].map((c) => Math.round(c).toString(16)
 
 /**
  * Runs in the page. What is drawn at each point, from the top down to the first opaque
- * background colour: each element's background colour, and the file name and position
- * of its background image, if it has one. A ::before drawn through a mask image, behind
- * the element's content (the date slider's boxes), comes before the element's own
- * background, with its colour and the file name and position of the mask.
+ * background colour: each element's background colour, the file name and position of
+ * its background image, if it has one, and the colour stops of its gradients, if it has
+ * any. A ::before drawn through a mask image, behind the element's content (the date
+ * slider's boxes), comes before the element's own background, with its colour and the
+ * file name and position of the mask.
  */
 function layersAt(points) {
     const FILE = /url\(["']?[^"')]*?([^/"')]+)["']?\)/;
+    // The colours of a computed gradient, which browsers write as rgb(), rgba() or
+    // color(srgb …), or null if it has another one (currentcolor).
+    const stops = (image) => {
+        if (!/gradient\(/.test(image)) {
+            return undefined;
+        }
+        return /currentcolor/i.test(image) ? null : image.match(/rgba?\([^)]*\)|color\(srgb [^)]*\)/g);
+    };
     return points.map(({ x, y }) => {
         const layers = [];
         for (const element of document.elementsFromPoint(x, y)) {
@@ -74,7 +83,12 @@ function layersAt(points) {
                 layers.push({ colour: before.backgroundColor, mask: mask[1], position: before.maskPosition || before.webkitMaskPosition });
             }
             const image = FILE.exec(style.backgroundImage);
-            layers.push({ colour: style.backgroundColor, image: image?.[1], position: style.backgroundPosition });
+            layers.push({
+                colour: style.backgroundColor,
+                image: image?.[1],
+                position: style.backgroundPosition,
+                gradient: stops(style.backgroundImage),
+            });
             if (/^rgb\(/.test(style.backgroundColor)) {
                 break;
             }
@@ -110,26 +124,70 @@ function layerColour({ colour, image, mask, position }) {
     return colour;
 }
 
+// Between two stops a gradient goes through other colours, and a colour between two
+// light ones can be darker than both: it is measured at this many steps between them.
+const GRADIENT_STEPS = 8;
+
+// A colour on the way from one stop to the next, as browsers mix them: premultiplied by
+// their alpha, in sRGB.
+function mix(from, to, t) {
+    const a = from.a + (to.a - from.a) * t;
+    if (a === 0) {
+        return { r: 0, g: 0, b: 0, a: 0 };
+    }
+    const channel = (c) => (from[c] * from.a + (to[c] * to.a - from[c] * from.a) * t) / a;
+    return { r: channel('r'), g: channel('g'), b: channel('b'), a };
+}
+
+// The colours a gradient goes through: each of its stops and the steps between them.
+function gradientColours(stops) {
+    const colours = stops.map(parseColour);
+    return colours.flatMap((colour, index) => (index === 0
+        ? [colour]
+        : Array.from({ length: GRADIENT_STEPS }, (_, step) => mix(colours[index - 1], colour, (step + 1) / GRADIENT_STEPS))));
+}
+
 /**
- * The opaque colour the layers make, or undefined if they can't tell: no layers (the
- * point is off screen), or an image or mask that BACKGROUND_IMAGES or MASKS doesn't
- * know.
+ * The opaque colours the layers make: one, or, under a gradient, one for each colour it
+ * goes through, since the point measured may be anywhere along it. Undefined if they
+ * can't tell: no layers (the point is off screen), an image or mask that
+ * BACKGROUND_IMAGES or MASKS doesn't know, or a gradient with a colour it can't read.
  */
-function backdrop(layers) {
+function backdrops(layers) {
     if (layers.length === 0) {
         return undefined;
     }
-    const colours = [];
+    // Each list of colours, from the top down, that the layers can draw.
+    let stacks = [[]];
     for (const layer of layers) {
         const drawn = layerColour(layer);
-        if (drawn === undefined) {
+        if (drawn === undefined || layer.gradient === null) {
             return undefined;
         }
+        if (layer.gradient) {
+            const colours = gradientColours(layer.gradient);
+            stacks = stacks.flatMap((stack) => colours.map((colour) => [...stack, colour]));
+        }
         if (drawn !== null) {
-            colours.push(parseColour(drawn));
+            stacks = stacks.map((stack) => [...stack, parseColour(drawn)]);
         }
     }
-    return flatten(colours);
+    return stacks.map(flatten);
 }
 
-module.exports = { parseColour, contrastRatio, hex, layersAt, backdrop };
+/**
+ * The lowest contrast of a colour drawn over the layers, and the background it has
+ * there, as { ratio, background }: under a gradient, where it reads least. Undefined if
+ * backdrops(layers) can't tell what is drawn.
+ */
+function lowestContrast(foreground, layers) {
+    const backgrounds = backdrops(layers);
+    if (!backgrounds) {
+        return undefined;
+    }
+    return backgrounds
+        .map((background) => ({ ratio: contrastRatio(foreground, background), background }))
+        .reduce((lowest, candidate) => (candidate.ratio < lowest.ratio ? candidate : lowest));
+}
+
+module.exports = { parseColour, contrastRatio, hex, layersAt, lowestContrast };

@@ -3,7 +3,7 @@
 const { test, expect } = require('../../fixtures');
 const { AUDITED_PAGES, audited, openAuditedPage, focusedName } = require('../../audited-pages');
 const { OPENED } = require('../../opened');
-const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../contrast');
+const { parseColour, hex, layersAt, lowestContrast } = require('../../contrast');
 const { THEMES } = require('../../theme');
 
 // Every Tab stop shows a focus indicator (SC 2.4.7): an outline, with at least 3:1
@@ -153,13 +153,12 @@ async function indicatorProblem(page, stop) {
     const low = [];
     const layers = await page.evaluate(layersAt, points);
     for (const [index, point] of points.entries()) {
-        const behind = backdrop(layers[index]);
-        if (!behind) {
+        const lowest = lowestContrast(outline, layers[index]);
+        if (!lowest) {
             return `has an outline over a background image at ${point.x},${point.y}`;
         }
-        const ratio = contrastRatio(outline, behind);
-        if (ratio < 3) {
-            low.push(`${hex(outline)} on ${hex(behind)} = ${ratio.toFixed(2)}:1`);
+        if (lowest.ratio < 3) {
+            low.push(`${hex(outline)} on ${hex(lowest.background)} = ${lowest.ratio.toFixed(2)}:1`);
         }
     }
     return low.length * 4 > points.length
