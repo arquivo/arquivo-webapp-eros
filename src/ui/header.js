@@ -68,7 +68,7 @@ function initHeader(root, { copyLink = () => window.location.href, themes } = {}
         const entries = [...openMenu.querySelectorAll('a[href], button, input')]
             .filter((entry) => !entry.closest('[hidden]'));
         const after = openMenu.compareDocumentPosition(e.target) & Node.DOCUMENT_POSITION_FOLLOWING;
-        (after ? entries[0] : entries[entries.length - 1])?.focus();
+        (after ? entries[0] : entries.at(-1))?.focus();
     });
 
     root.querySelectorAll('.aru-submenu').forEach((button) => {

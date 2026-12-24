@@ -35,7 +35,9 @@ modal dialog:
 
 In a browser without `inert` (before Chrome 102, Firefox 112, Safari 15.5) the overlay
 still stops the pointer and the guards still keep Tab in the modal, but the browser's
-interface and a screen reader's reading cursor can reach the page behind it.
+interface and a screen reader's reading cursor can reach the page behind it. The site
+header's script and stylesheet (`src/ui/`) need the same engines as `:has()` (Chrome 105,
+Firefox 121, Safari 15.4); `public/js` stays within ES2020.
 
 ## The date picker
 
