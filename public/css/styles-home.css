@@ -122,6 +122,13 @@ article.home-card figure a {
     display: block;
 }
 
+/* Behind the picture, with its corners, so that the card text, drawn for the
+   pictures, stays readable while one loads or if it fails to. */
+article.home-card figure {
+    border-radius: var(--aru-radius-large);
+    background-color: var(--aru-color-card-image-bg);
+}
+
 article figure img {
     height: 100%;
     filter: saturate(1) sepia(0.1);

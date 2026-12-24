@@ -12,6 +12,7 @@
 
 .modal {
     max-width: 460px;
+    background-color: var(--aru-color-background);
 }
 
 /* The date picker keeps its full height, as nothing in it scrolls: in a window too small

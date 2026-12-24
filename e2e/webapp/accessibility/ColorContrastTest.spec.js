@@ -3,7 +3,9 @@
 const { test, expect } = require('../../fixtures');
 const { default: AxeBuilder } = require('@axe-core/playwright');
 const { AUDITED_PAGES, openAuditedPage } = require('../../audited-pages');
+const { OPENED } = require('../../opened');
 const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../contrast');
+const { THEME_IDS } = require('../../../src/ui/theme');
 
 // WCAG 2.1 AA colour contrast (axe rule `color-contrast`, SC 1.4.3), checked in
 // a real browser. The jest-axe suite (src/__tests__/accessibility.test.js) runs
@@ -14,16 +16,31 @@ const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../c
 // side, so the colours of the actual result cards are checked, not just the
 // page shell. The pages are listed in e2e/audited-pages.js.
 //
+// axe doesn't check placeholders, the only visible label of the search fields: the spec
+// measures them as it measures what axe leaves undecided.
+//
 // axe leaves a node `incomplete` when it can't tell what is drawn behind its text: a
 // background image, or another element over the text (such as the link that covers a
 // page result's card). This spec decides those nodes itself, from the colours drawn at
 // the middle of the node (e2e/contrast.js), and fails on any it can't decide.
+//
+// What opens over the pages (e2e/opened.js: the date pickers, the menu, the image
+// details, a replay UI dialog) is audited too, open, within itself.
+//
+// Every page is audited in every theme, chosen as a visitor would before it loads.
+// "system" shows one of the others, so it is left out. The replay page shows Default
+// in every theme.
+const THEMES = THEME_IDS.filter((id) => id !== 'system');
 
 // Nodes no colour can be computed for, and why.
 const UNDECIDABLE = [
     {
         selector: '.card-text, .card-text *',
         reason: 'the homepage cards\' text is drawn on their pictures, light images chosen for it (docs/themes.md: `--aru-color-card-text`)',
+    },
+    {
+        selector: '.ui-state-disabled, .ui-state-disabled *',
+        reason: 'the date picker\'s days out of range are disabled, drawn faded, and exempt (SC 1.4.3: inactive components)',
     },
 ];
 
@@ -90,20 +107,101 @@ async function describeIncomplete(page, incomplete) {
     return { lines, measured, undecidable };
 }
 
-for (const audited of AUDITED_PAGES) {
-    test(`${audited.name} (${audited.path}) meets WCAG 2.1 AA colour contrast`, async ({ page }) => {
-        await openAuditedPage(page, audited);
+/**
+ * Runs in the page. The `index`-th visible placeholder of the empty fields, which axe
+ * doesn't check, scrolled into view: its colour (with the opacity browsers give it),
+ * size and the middle of the field; or null when there are no more.
+ */
+function placeholderAt(index) {
+    const field = [...document.querySelectorAll('input[placeholder], textarea[placeholder]')]
+        .filter((candidate) => !candidate.value && candidate.placeholder.trim() && candidate.getClientRects().length > 0
+            && getComputedStyle(candidate).visibility === 'visible')[index];
+    if (!field) {
+        return null;
+    }
+    field.scrollIntoView({ block: 'center' });
+    const style = getComputedStyle(field, '::placeholder');
+    const fontSize = Number.parseFloat(style.fontSize);
+    const { left, top, width, height } = field.getBoundingClientRect();
+    return {
+        name: `${field.tagName.toLowerCase()}${field.id ? `#${field.id}` : ''} "${field.placeholder.slice(0, 30)}"`,
+        colour: style.color,
+        opacity: Number(style.opacity),
+        large: fontSize >= 24 || (fontSize >= 18.66 && Number(style.fontWeight) >= 700),
+        point: { x: left + width / 2, y: top + height / 2 },
+    };
+}
 
-        const results = await new AxeBuilder({ page })
-            .withRules(['color-contrast'])
-            .analyze();
+// One line per placeholder below AA, or that can't be measured, and how many there are.
+// Each is measured where it is right after it is scrolled into view.
+async function describePlaceholders(page) {
+    const lines = [];
+    let count = 0;
+    for (let placeholder = await page.evaluate(placeholderAt, 0); placeholder;
+        placeholder = await page.evaluate(placeholderAt, ++count)) {
+        const [layers] = await page.evaluate(layersAt, [placeholder.point]);
+        const behind = backdrop(layers);
+        if (!behind) {
+            lines.push(`${placeholder.name} — over a background image, can't be decided`);
+            continue;
+        }
+        const parsed = parseColour(placeholder.colour);
+        const colour = { ...parsed, a: parsed.a * placeholder.opacity };
+        const ratio = contrastRatio(colour, behind);
+        const needed = placeholder.large ? 3 : 4.5;
+        if (ratio < needed) {
+            lines.push(`${placeholder.name} — placeholder ${placeholder.colour} (opacity ${placeholder.opacity}) on ${hex(behind)} = ${ratio.toFixed(2)}:1 (needs ${needed}:1)`);
+        }
+    }
+    return { lines, count };
+}
 
-        expect(describeViolations(results.violations)).toEqual([]);
-        const { lines, measured, undecidable } = await describeIncomplete(page, results.incomplete);
-        test.info().annotations.push({
-            type: 'incomplete',
-            description: `${measured} measured, ${undecidable} undecidable (listed)`,
-        });
-        expect(lines).toEqual([]);
+for (const theme of THEMES) {
+    test.describe(`the ${theme} theme`, () => {
+        test.use({ theme });
+
+        for (const audited of AUDITED_PAGES) {
+            test(`${audited.name} (${audited.path}) meets WCAG 2.1 AA colour contrast`, async ({ page, browserName }) => {
+                await openAuditedPage(page, audited);
+
+                const results = await new AxeBuilder({ page })
+                    .withRules(['color-contrast'])
+                    .analyze();
+
+                expect(describeViolations(results.violations)).toEqual([]);
+                const { lines, measured, undecidable } = await describeIncomplete(page, results.incomplete);
+                test.info().annotations.push({
+                    type: 'incomplete',
+                    description: `${measured} measured, ${undecidable} undecidable (listed)`,
+                });
+                expect(lines).toEqual([]);
+
+                // WebKit's own placeholder grey (#a9a9a9) is 2.35:1 on Default's white
+                // fields; Default keeps each browser's placeholder.
+                if (theme === 'default' && browserName === 'webkit') {
+                    return;
+                }
+                const placeholderCheck = await describePlaceholders(page);
+                test.info().annotations.push({ type: 'placeholders', description: `${placeholderCheck.count} measured` });
+                expect(placeholderCheck.lines).toEqual([]);
+            });
+        }
+
+        for (const { name, within, open, desktopOnly } of OPENED) {
+            test(`${name}, open, meets WCAG 2.1 AA colour contrast`, async ({ page, replayUi, isMobile }) => {
+                test.skip(desktopOnly && isMobile, 'opens a touch widget on mobile');
+                await open({ page, replayUi });
+                await page.locator(within).first().waitFor();
+
+                const results = await new AxeBuilder({ page })
+                    .include(within)
+                    .withRules(['color-contrast'])
+                    .analyze();
+
+                expect(describeViolations(results.violations)).toEqual([]);
+                const { lines } = await describeIncomplete(page, results.incomplete);
+                expect(lines).toEqual([]);
+            });
+        }
     });
 }

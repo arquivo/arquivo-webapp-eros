@@ -21,6 +21,13 @@ html.aru body {
   border: 0;
 }
 
+/* The archived page is never themed (docs/themes.md, "Archived pages"): under a theme
+   other than Default, the iframe keeps Default's color-scheme and light canvas. */
+:root[data-theme]:not([data-theme="default"]) .aru-frame {
+  color-scheme: normal;
+  background-color: Canvas;
+}
+
 .aru-notice {
   display: flex;
   align-items: center;

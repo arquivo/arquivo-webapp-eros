@@ -94,14 +94,41 @@ test.describe('the early theme script', () => {
     }
 
     test('shows Default for a stored value that could be a theme ID of another version, and keeps it', async ({ page }) => {
-        await storeChoice(page, 'dark');
+        await storeChoice(page, 'retro-1995');
         const errors = collectErrors(page);
 
         for (const path of PAGES) {
             await page.goto(path);
-            expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: 'dark' });
+            expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: 'retro-1995' });
         }
         expect(errors).toEqual([]);
+    });
+
+    for (const [choice, system, theme] of [['dark', 'light', 'dark'], ['system', 'dark', 'dark'], ['system', 'light', 'default']]) {
+        test(`shows ${theme} for the choice "${choice}" with a ${system} system setting, from the first frame`, async ({ page }) => {
+            await page.emulateMedia({ colorScheme: system });
+            await storeChoice(page, choice);
+            await page.addInitScript(() => {
+                window.themeSeen = {};
+                requestAnimationFrame(() => { window.themeSeen.firstFrame = document.documentElement.getAttribute('data-theme'); });
+            });
+            const errors = collectErrors(page);
+
+            for (const path of PAGES) {
+                await page.goto(path);
+                await expect.poll(() => page.evaluate(() => window.themeSeen.firstFrame)).toBe(theme);
+                expect(await themeState(page)).toEqual({ theme, preference: choice, stored: choice });
+            }
+            expect(errors).toEqual([]);
+        });
+    }
+
+    test('?theme=default resets a stored dark choice to Default', async ({ page }) => {
+        await storeChoice(page, 'dark');
+
+        await page.goto('/?theme=default');
+
+        expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: null });
     });
 
     test('shows Default, without errors, when storage is blocked', async ({ page }) => {

@@ -39,6 +39,13 @@ iframe#replay_iframe {
   border: 0;
 }
 
+/* The page in the iframe is never themed (docs/themes.md, "Archived pages"): under a
+   theme other than Default, the iframe keeps Default's light canvas (and, from
+   styles.css, its color-scheme). */
+:root[data-theme]:not([data-theme="default"]) iframe#replay_iframe {
+  background-color: Canvas;
+}
+
 .aru-status {
   display: flex;
   flex: none;

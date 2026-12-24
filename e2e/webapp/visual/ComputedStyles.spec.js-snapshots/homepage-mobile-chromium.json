@@ -1,5 +1,7 @@
 {
- "html": {},
+ "html": {
+  "background-color": "rgb(255, 255, 255)"
+ },
  "html > body#homepage.homepage-cl": {
   "font-family": "Arial, sans-serif, Helvetica",
   "line-height": "16px",
@@ -218,7 +220,6 @@
  },
  "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container > ul#date-container-start:nth-of-type(1)": {
   "color": "rgb(255, 255, 255)",
-  "background-image": "url(\"/img/calendar.svg\")",
   "font-size": "13.5px",
   "line-height": "13.5px",
   "margin-top": "0px",
@@ -227,6 +228,10 @@
   "padding-right": "8px",
   "padding-left": "6.9px",
   "display": "flex"
+ },
+ "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container > ul#date-container-start:nth-of-type(1)::before": {
+  "background-color": "rgb(28, 115, 186)",
+  "display": "block"
  },
  "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container > ul#date-container-start:nth-of-type(1) > li.search-calendar-year:nth-of-type(1)": {
   "font-size": "10px",
@@ -353,7 +358,6 @@
  },
  "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container > ul#date-container-end:nth-of-type(2)": {
   "color": "rgb(255, 255, 255)",
-  "background-image": "url(\"/img/calendar.svg\")",
   "font-size": "13.5px",
   "line-height": "13.5px",
   "margin-top": "0px",
@@ -362,6 +366,10 @@
   "padding-right": "8px",
   "padding-left": "6.9px",
   "display": "flex"
+ },
+ "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container > ul#date-container-end:nth-of-type(2)::before": {
+  "background-color": "rgb(28, 115, 186)",
+  "display": "block"
  },
  "html > body#homepage.homepage-cl > section.header-content-container > section#search-tools > form#search-form > section#search-tools-date-slider > section#slider-range-container > ul#date-container-end:nth-of-type(2) > li.search-calendar-year:nth-of-type(1)": {
   "font-size": "10px",
@@ -678,10 +686,11 @@
   "margin-top": "10px"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-suggest:nth-of-type(4) > figure": {
-  "border-top-left-radius": "3px",
-  "border-top-right-radius": "3px",
-  "border-bottom-right-radius": "3px",
-  "border-bottom-left-radius": "3px",
+  "background-color": "rgb(240, 240, 240)",
+  "border-top-left-radius": "5px",
+  "border-top-right-radius": "5px",
+  "border-bottom-right-radius": "5px",
+  "border-bottom-left-radius": "5px",
   "margin-top": "0px",
   "margin-right": "0px",
   "margin-bottom": "0px",
@@ -741,10 +750,11 @@
   "margin-top": "10px"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-archivepagenow:nth-of-type(5) > figure": {
-  "border-top-left-radius": "3px",
-  "border-top-right-radius": "3px",
-  "border-bottom-right-radius": "3px",
-  "border-bottom-left-radius": "3px",
+  "background-color": "rgb(240, 240, 240)",
+  "border-top-left-radius": "5px",
+  "border-top-right-radius": "5px",
+  "border-bottom-right-radius": "5px",
+  "border-bottom-left-radius": "5px",
   "margin-top": "0px",
   "margin-right": "0px",
   "margin-bottom": "0px",
@@ -804,10 +814,11 @@
   "margin-top": "10px"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-news:nth-of-type(6) > figure": {
-  "border-top-left-radius": "3px",
-  "border-top-right-radius": "3px",
-  "border-bottom-right-radius": "3px",
-  "border-bottom-left-radius": "3px",
+  "background-color": "rgb(240, 240, 240)",
+  "border-top-left-radius": "5px",
+  "border-top-right-radius": "5px",
+  "border-bottom-right-radius": "5px",
+  "border-bottom-left-radius": "5px",
   "margin-top": "0px",
   "margin-right": "0px",
   "margin-bottom": "0px",
@@ -867,10 +878,11 @@
   "margin-top": "10px"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-training:nth-of-type(7) > figure": {
-  "border-top-left-radius": "3px",
-  "border-top-right-radius": "3px",
-  "border-bottom-right-radius": "3px",
-  "border-bottom-left-radius": "3px",
+  "background-color": "rgb(240, 240, 240)",
+  "border-top-left-radius": "5px",
+  "border-top-right-radius": "5px",
+  "border-bottom-right-radius": "5px",
+  "border-bottom-left-radius": "5px",
   "margin-top": "0px",
   "margin-right": "0px",
   "margin-bottom": "0px",
@@ -930,10 +942,11 @@
   "margin-top": "10px"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-example-preserved-pages:nth-of-type(8) > figure": {
-  "border-top-left-radius": "3px",
-  "border-top-right-radius": "3px",
-  "border-bottom-right-radius": "3px",
-  "border-bottom-left-radius": "3px",
+  "background-color": "rgb(240, 240, 240)",
+  "border-top-left-radius": "5px",
+  "border-top-right-radius": "5px",
+  "border-bottom-right-radius": "5px",
+  "border-bottom-left-radius": "5px",
   "margin-top": "0px",
   "margin-right": "0px",
   "margin-bottom": "0px",
@@ -993,10 +1006,11 @@
   "margin-top": "10px"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-themed-exhibitions:nth-of-type(9) > figure": {
-  "border-top-left-radius": "3px",
-  "border-top-right-radius": "3px",
-  "border-bottom-right-radius": "3px",
-  "border-bottom-left-radius": "3px",
+  "background-color": "rgb(240, 240, 240)",
+  "border-top-left-radius": "5px",
+  "border-top-right-radius": "5px",
+  "border-bottom-right-radius": "5px",
+  "border-bottom-left-radius": "5px",
   "margin-top": "0px",
   "margin-right": "0px",
   "margin-bottom": "0px",
@@ -1056,10 +1070,11 @@
   "margin-top": "10px"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-arquivo404:nth-of-type(10) > figure": {
-  "border-top-left-radius": "3px",
-  "border-top-right-radius": "3px",
-  "border-bottom-right-radius": "3px",
-  "border-bottom-left-radius": "3px",
+  "background-color": "rgb(240, 240, 240)",
+  "border-top-left-radius": "5px",
+  "border-top-right-radius": "5px",
+  "border-bottom-right-radius": "5px",
+  "border-bottom-left-radius": "5px",
   "margin-top": "0px",
   "margin-right": "0px",
   "margin-bottom": "0px",
@@ -1119,10 +1134,11 @@
   "margin-top": "10px"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-memorial:nth-of-type(11) > figure": {
-  "border-top-left-radius": "3px",
-  "border-top-right-radius": "3px",
-  "border-bottom-right-radius": "3px",
-  "border-bottom-left-radius": "3px",
+  "background-color": "rgb(240, 240, 240)",
+  "border-top-left-radius": "5px",
+  "border-top-right-radius": "5px",
+  "border-bottom-right-radius": "5px",
+  "border-bottom-left-radius": "5px",
   "margin-top": "0px",
   "margin-right": "0px",
   "margin-bottom": "0px",
@@ -1182,10 +1198,11 @@
   "margin-top": "10px"
  },
  "html > body#homepage.homepage-cl > main#main-content > section#home-content.home-content-cl > article.short.home-card.card-publications:nth-of-type(12) > figure": {
-  "border-top-left-radius": "3px",
-  "border-top-right-radius": "3px",
-  "border-bottom-right-radius": "3px",
-  "border-bottom-left-radius": "3px",
+  "background-color": "rgb(240, 240, 240)",
+  "border-top-left-radius": "5px",
+  "border-top-right-radius": "5px",
+  "border-bottom-right-radius": "5px",
+  "border-bottom-left-radius": "5px",
   "margin-top": "0px",
   "margin-right": "0px",
   "margin-bottom": "0px",
@@ -1476,7 +1493,7 @@
   "font-size": "12px",
   "line-height": "12px"
  },
- "html > body#homepage.homepage-cl > footer > section#institutional:nth-of-type(2) > a > img": {
+ "html > body#homepage.homepage-cl > footer > section#institutional:nth-of-type(2) > a > img:nth-of-type(1)": {
   "margin-top": "10px",
   "margin-right": "5%",
   "margin-bottom": "10px",
