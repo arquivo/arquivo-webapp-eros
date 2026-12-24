@@ -125,14 +125,14 @@ footer section#institutional img {
     display: inline;
 }
 
-/* Forced colours paint the strip in the system's background, black or white, where one
-   of the two logos can't be seen: every theme shows the logo for a light background,
-   on a white plate. */
+/* Forced colours paint the strip in the system's background colour, where one of the
+   two logos can't be seen: every theme shows the logo for a light background, on a
+   white plate. */
 @media (forced-colors: active) {
     footer section#institutional a img:not(.ai2-logo-white) {
         forced-color-adjust: none;
         background-color: #fff;
-        box-shadow: 0 0 0 8px #fff;
+        box-shadow: 0 0 0 4px #fff;
     }
 
     :root[data-theme="dark"] footer section#institutional a img:not(.ai2-logo-white) {

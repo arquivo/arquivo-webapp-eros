@@ -2,7 +2,7 @@
 
 const { test, expect } = require('../../fixtures');
 const { default: AxeBuilder } = require('@axe-core/playwright');
-const { AUDITED_PAGES, SNAPSHOT_PAGES, openAuditedPage } = require('../../audited-pages');
+const { AUDITED_PAGES, NOT_FOUND_PAGE, openAuditedPage } = require('../../audited-pages');
 const { OPENED } = require('../../opened');
 const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../contrast');
 const { THEME_IDS } = require('../../../src/ui/theme');
@@ -31,7 +31,7 @@ const { THEME_IDS } = require('../../../src/ui/theme');
 // "system" shows one of the others, so it is left out.
 const THEMES = THEME_IDS.filter((id) => id !== 'system');
 
-const PAGES = [...AUDITED_PAGES, SNAPSHOT_PAGES.find((snapshotPage) => snapshotPage.name === 'not found')];
+const PAGES = [...AUDITED_PAGES, NOT_FOUND_PAGE];
 
 // Nodes no colour can be computed for, and why.
 const UNDECIDABLE = [
