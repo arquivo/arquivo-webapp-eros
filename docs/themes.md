@@ -83,16 +83,17 @@ footer {
 
 The themes apply to the screen only: a page prints as it does in Default, whatever the
 theme. The webapp's own page stylesheets, in `public/css/`, are linked with
-`media="screen"`, so a printed page is drawn in the browser's own colours, black text
-and its link colours on white paper, and the rules in them that name a theme don't
-print. Some vendor stylesheets (`public/vendor/`) also print, but none of them names a
-theme. The tokens and the site header's stylesheet also print (`/ui/tokens.css` and
-`/ui/header.css`, and `replay-ui.css`, which starts with the tokens) and keep Default
-there: the themes' blocks of `tokens.css` are inside `@media screen`, so in print the
-Default values apply and `color-scheme` is the browser's. A dark `color-scheme` in
-print would draw the text in its light colour on the paper. The replay page prints only
-the screenshot of the Print option (`@media print` in `replay-ui.css`), so its rules
-that name a theme don't print either.
+`media="screen"`, except `jquery.modal.override.css`, which uses only tokens. So a
+printed page is drawn in the browser's own colours, black text and its link colours on
+white paper, and the rules that name a theme don't print. The stylesheets that also
+print keep Default there: `jquery.modal.override.css`, some vendor stylesheets
+(`public/vendor/`), which name no theme, and the tokens and the site header's
+stylesheet (`/ui/tokens.css` and `/ui/header.css`, and `replay-ui.css`, which starts
+with the tokens). The themes' blocks of `tokens.css` are inside `@media screen`, so in
+print the Default values apply and `color-scheme` is the browser's. A dark
+`color-scheme` in print would draw the text in its light colour on the paper. The
+replay page prints only the screenshot of the Print option (`@media print` in
+`replay-ui.css`), so its rules that name a theme don't print either.
 
 `e2e/webapp/theme/ThemePrintTest.spec.js` prints pages in every theme (emulated print
 media): their text and links have the colours they have in Default, at least 4.5:1 on

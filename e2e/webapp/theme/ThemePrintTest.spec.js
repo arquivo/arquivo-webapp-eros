@@ -42,7 +42,8 @@ async function printed(page, shown, theme) {
 for (const theme of THEMES) {
     test.describe(`the ${theme} theme, printed`, () => {
         for (const shown of PAGES) {
-            test(`prints the ${shown.name} (${shown.path}) as Default does, with text and links that read on white`, async ({ page }) => {
+            const title = theme === 'default' ? 'with text and links' : 'as Default does, with text and links';
+            test(`prints the ${shown.name} (${shown.path}) ${title} that read on white`, async ({ page }) => {
                 const inTheme = await printed(page, shown, theme);
 
                 if (theme !== 'default') {
