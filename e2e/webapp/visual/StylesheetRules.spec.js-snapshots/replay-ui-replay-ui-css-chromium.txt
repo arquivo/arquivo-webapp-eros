@@ -25,6 +25,7 @@
     outline: none;
     font: inherit;
     color: inherit;
+    box-shadow: none;
     cursor: pointer;
 }
 .aru-root :focus-visible {
@@ -69,7 +70,11 @@
     border-radius: 4px;
     background: rgb(28, 117, 192);
     color: rgb(255, 255, 255);
+    box-shadow: none;
     font-size: 0.8em;
+}
+.aru-root .aru-bar-button:active {
+    box-shadow: none;
 }
 .aru-root .aru-bar-button:hover {
     background: rgb(255, 255, 255);
@@ -305,6 +310,7 @@ html.aru, html.aru body {
     border-radius: 4px;
     background: rgb(28, 117, 192);
     color: rgb(255, 255, 255);
+    box-shadow: none;
     white-space: nowrap;
 }
 .aru-notice button:hover {
@@ -358,6 +364,7 @@ html.aru, html.aru body {
     border-radius: 4px;
     background: rgb(28, 117, 192);
     color: rgb(255, 255, 255);
+    box-shadow: none;
     font-size: 0.8em;
 }
 .aru-root .aru-versions .aru-versions-table a:hover {
@@ -442,10 +449,15 @@ html.aru, html.aru body {
     border-radius: 4px;
     background: rgb(255, 255, 255);
     color: rgb(28, 117, 192);
+    box-shadow: none;
 }
 .aru-dialog-buttons button:first-child {
+    border-color: rgb(28, 117, 192);
     background: rgb(28, 117, 192);
     color: rgb(255, 255, 255);
+}
+.aru-dialog-buttons button:active {
+    box-shadow: none;
 }
 .aru-dialog-buttons button:disabled {
     opacity: 0.5;
@@ -464,6 +476,7 @@ html.aru, html.aru body {
     padding: 7px 10px;
     border: 1px solid rgb(136, 136, 136);
     border-radius: 4px;
+    box-shadow: none;
     font: inherit;
 }
 .aru-site-subdomains {

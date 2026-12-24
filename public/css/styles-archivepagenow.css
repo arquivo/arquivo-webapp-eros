@@ -153,6 +153,14 @@ body#archivepagenow form#search-form {
 
 /* Modal: ArchivePageNow Notification pop-up*/
 
+/* Its content fits it: only the focus outline of the recording link at its edge goes
+   past it. flow-root keeps it containing its children's margins, as overflow: hidden
+   did. */
+section#archivepagenow-modal {
+    display: flow-root;
+    overflow: visible;
+}
+
 section#archivepagenow-modal img {
     position: relative;
     top: 0px;

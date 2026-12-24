@@ -94,12 +94,12 @@ test.describe('the early theme script', () => {
     }
 
     test('shows Default for a stored value that could be a theme ID of another version, and keeps it', async ({ page }) => {
-        await storeChoice(page, 'retro-1995');
+        await storeChoice(page, 'retro-2000');
         const errors = collectErrors(page);
 
         for (const path of PAGES) {
             await page.goto(path);
-            expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: 'retro-1995' });
+            expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: 'retro-2000' });
         }
         expect(errors).toEqual([]);
     });

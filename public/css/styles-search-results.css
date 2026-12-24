@@ -96,11 +96,11 @@ body#table-list-results section.table-results-buttons :focus-visible {
     outline-color: var(--aru-color-header-focus);
 }
 
-/* Except inside the accent buttons that switch between the list and the table and go
-   through the table, where it is in their text colour. */
+/* Except inside the buttons that switch between the list and the table and go through
+   the table, where it is in their text colour. */
 body#table-list-results section#list-results-container .list-results-buttons button:focus-visible,
 body#table-list-results section.table-results-buttons button:focus-visible {
-    outline-color: var(--aru-color-on-accent);
+    outline-color: var(--aru-color-button-text);
 }
 
 body#table-list-results section#list-results-container button:hover:focus-visible,

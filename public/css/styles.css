@@ -13,26 +13,27 @@ html {
   background-color: var(--aru-color-background);
 }
 
-/* Text fields take the theme's background and text, the browser's own white and black
-   in Default. Without them they follow color-scheme, which in a dark theme gives the
-   browser's grey fields. Any rule of the stylesheets wins over this one. */
+/* Text fields take the theme's field background and text, the browser's own white and
+   black in Default. Without them they follow color-scheme, which in a dark theme gives
+   the browser's grey fields. Any rule of the stylesheets wins over this one. */
 :where(input:not([type]), input[type="text"], input[type="search"], input[type="url"], textarea) {
-  background-color: var(--aru-color-background);
+  background-color: var(--aru-color-field-bg);
   color: var(--aru-color-text);
 }
 
 /* Selects keep the browser's own background in Default (a light grey in Chromium once
-   a border is set, which no single value gives in every browser). Under the dark
+   a border is set, which no single value gives in every browser). Under another
    theme's color-scheme it would be a neutral grey: the theme gives them its colours.
    No other rule sets a select's colours. */
-:root[data-theme="dark"] select {
-  background-color: var(--aru-color-background);
+:root[data-theme]:not([data-theme="default"]) select {
+  background-color: var(--aru-color-field-bg);
   color: var(--aru-color-text);
 }
 
-/* The placeholders: Chromium's grey (#757575) reads on Default's white fields (4.61:1),
-   not on the dark theme's (3.81:1). Firefox's and WebKit's greys already read there. */
-:root[data-theme="dark"] ::placeholder {
+/* The placeholders, in the other themes: Chromium's grey (#757575) reads on Default's
+   white fields (4.61:1), not on the dark theme's (3.81:1), and WebKit's (#a9a9a9) on
+   no white field (2.35:1). Default keeps each browser's own. */
+:root[data-theme]:not([data-theme="default"]) ::placeholder {
   color: var(--aru-color-text-muted);
   opacity: 1;
 }
@@ -85,7 +86,7 @@ select:focus-visible {
 }
 
 button:focus-visible {
-  outline-color: var(--aru-color-on-accent);
+  outline-color: var(--aru-color-button-text);
   outline-offset: -4px;
 }
 
@@ -148,12 +149,13 @@ button {
   position: relative;
   z-index: 0;
   padding: 6px 8.65px 6.5px 8.65px;
-  color: var(--aru-color-on-accent);
-  background-color: var(--aru-color-accent);
+  color: var(--aru-color-button-text);
+  background-color: var(--aru-color-button-bg);
   font-family: inherit;
   font-size: 0.7em;
   border-radius: var(--aru-radius);
-  border: 1px solid var(--aru-color-accent);
+  border: 1px solid var(--aru-color-button-bg);
+  box-shadow: var(--aru-shadow-raised);
 }
 
 button:hover {
@@ -167,6 +169,7 @@ button:active {
   color: var(--aru-color-on-accent-pressed);
   background-color: var(--aru-color-accent-pressed);
   border: 1px solid var(--aru-color-accent-pressed);
+  box-shadow: var(--aru-shadow-sunken);
   cursor: pointer;
 }
 
@@ -994,6 +997,7 @@ input[type="text"]#modal-datepicker-input {
   border-radius: var(--aru-radius);
   text-align: center;
   border: 1px solid var(--aru-color-border);
+  box-shadow: var(--aru-shadow-sunken);
   transition: 0.5s;
   width: 99%;
 }
@@ -1160,9 +1164,10 @@ div.jquery-modal div#modal {
   background-color: var(--aru-color-accent-strong) !important;
 }
 
-/* The selected day is a lighter blue than the other days in the dark theme, close to
-   them: a ring in the colour of its text marks it too. */
-:root[data-theme="dark"] #modal-datepicker-datepicker .ui-state-active {
+/* In the other themes the selected day is close to the other days (a lighter blue in
+   the dark theme, purple beside navy in Retro 1995): a ring in the colour of its text
+   marks it too. */
+:root[data-theme]:not([data-theme="default"]) #modal-datepicker-datepicker .ui-state-active {
   box-shadow: inset 0 0 0 2px var(--aru-color-on-accent-pressed);
 }
 
@@ -1432,6 +1437,7 @@ section.form-container select {
   transition: 0.5s;
   border-radius: var(--aru-radius-large);
   border: 1px solid var(--aru-color-border);
+  box-shadow: var(--aru-shadow-sunken);
   font-size: 14px;
 }
 
@@ -1495,7 +1501,7 @@ form#search-form input#submit-search-input {
   height: 45px;
   display: flex;
   flex-direction: row;
-  background: var(--aru-color-background) url(../img/magnifier.svg) no-repeat 16px 14px;
+  background: var(--aru-color-field-bg) url(../img/magnifier.svg) no-repeat 16px 14px;
   padding-top: 0px;
   padding-left: 42px;
   padding-right: 13px;
@@ -1519,6 +1525,18 @@ form#search-form input#submit-search-input {
 
 form#search-form input#submit-search-input:hover {
   box-shadow: 0px 4px 5px -2px var(--aru-color-shadow-raised-hover) !important;
+}
+
+/* The bevel of the fields, in the themes that draw one: the search field has shadows of
+   its own, which a shadow list can't combine with a token that is "none". The rest
+   state is !important because public/js/functions.js sets an inline shadow once the
+   pointer leaves the field. */
+:root[data-theme="retro-1995"] form#search-form input#submit-search-input {
+  box-shadow: var(--aru-shadow-sunken) !important;
+}
+
+:root[data-theme="retro-1995"] form#search-form input#submit-search-input:hover {
+  box-shadow: var(--aru-shadow-sunken), 0px 4px 5px -2px var(--aru-color-shadow-raised-hover) !important;
 }
 /* Slider */
 
