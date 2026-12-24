@@ -18,7 +18,6 @@ iframe#replay_iframe {
     border: 0px;
 }
 :root[data-theme]:not([data-theme="default"]) iframe#replay_iframe {
-    color-scheme: normal;
     background-color: rgb(255, 255, 255);
 }
 .aru-status {

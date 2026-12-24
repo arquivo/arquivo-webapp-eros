@@ -124,6 +124,16 @@ footer section#institutional a img {
     box-shadow: 0 0 0 8px var(--aru-color-logo-plate);
 }
 
+/* Forced colours paint the strip in the system's background, often black, where the
+   logo's navy can't be seen: the logo keeps a white plate there, in every theme. */
+@media (forced-colors: active) {
+    footer section#institutional a img {
+        forced-color-adjust: none;
+        background-color: #fff;
+        box-shadow: 0 0 0 8px #fff;
+    }
+}
+
 footer section#institutional p {
     max-width: 960px;
     margin: 0 auto;

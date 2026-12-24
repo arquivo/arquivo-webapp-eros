@@ -12,10 +12,10 @@ const { test, expect } = require('../../fixtures');
 const ARCHIVED = {
     // Sets no colours, as many archived pages don't: it shows the iframe's canvas.
     'a page with no colours': '<!doctype html><title>Archived</title><h1>Archived page</h1><p>Text in the browser\'s colours.</p>',
-    // Supports a dark scheme as well, with styles of its own for it: it follows the
-    // visitor's system setting, never the theme.
+    // Supports a dark scheme as well, with its text colour for each scheme set in its own
+    // styles: it follows the visitor's system setting, never the theme.
     'a page that supports a dark scheme': '<!doctype html><meta name="color-scheme" content="light dark"><title>Archived</title>'
-        + '<style>@media (prefers-color-scheme: dark) { h1 { color: lime; } }</style>'
+        + '<style>body { color: #222; } @media (prefers-color-scheme: dark) { body { color: #eee; } h1 { color: lime; } }</style>'
         + '<h1>Archived page</h1><p>Text in the browser\'s colours.</p>',
 };
 
@@ -90,9 +90,9 @@ for (const shown of PAGES) {
 }
 
 test('an archived page that supports a dark scheme follows the system setting, not the theme', async ({ page, browserName }) => {
-    // WebKit gives the page in an iframe whose color-scheme is `normal` a light
-    // preference whatever the system setting: under the dark theme the page is drawn in
-    // its dark color-scheme, as in Default, but without its own styles for it.
+    // WebKit gives the page in an iframe whose color-scheme is set a light preference
+    // whatever the system setting: under the dark theme this page is drawn on its dark
+    // canvas with its light scheme's #222 text (docs/themes.md, "Archived pages").
     test.fixme(browserName === 'webkit', 'WebKit reads prefers-color-scheme in the iframe from its color-scheme');
     await page.emulateMedia({ colorScheme: 'dark' });
     await serveArchived(page, ARCHIVED['a page that supports a dark scheme']);

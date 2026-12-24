@@ -46,14 +46,17 @@ body#arquivo-404 main {
     margin: 0;
   }
 
-  /* The logo is drawn for a light page: the dark theme shows its white version. */
-  body#arquivo-404 main img#logo-arquivo-white,
+  /* The logo is drawn for a light page: the dark theme shows the white wordmark
+     instead, which the page marks hidden for every other theme and for print. The SVG
+     has no size of its own: it takes the width of the other logo. */
   :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo {
     display: none;
   }
 
   :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo-white {
     display: inline;
+    width: 400px;
+    max-width: 100%;
   }
 
   body#arquivo-404 main a:hover {

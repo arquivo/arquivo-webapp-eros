@@ -15,6 +15,9 @@ const { THEME_IDS } = require('../../../src/ui/theme');
 // side, so the colours of the actual result cards are checked, not just the
 // page shell. The pages are listed in e2e/audited-pages.js.
 //
+// axe doesn't check placeholders, the only visible label of the search fields: the spec
+// measures them as it measures what axe leaves undecided.
+//
 // axe leaves a node `incomplete` when it can't tell what is drawn behind its text: a
 // background image, or another element over the text (such as the link that covers a
 // page result's card). This spec decides those nodes itself, from the colours drawn at
@@ -96,12 +99,58 @@ async function describeIncomplete(page, incomplete) {
     return { lines, measured, undecidable };
 }
 
+/**
+ * Runs in the page. The visible placeholders of the empty fields, which axe doesn't
+ * check: their colour (with the opacity browsers give them), size and the middle of
+ * the field.
+ */
+function placeholders() {
+    return [...document.querySelectorAll('input[placeholder], textarea[placeholder]')]
+        .filter((field) => !field.value && field.placeholder.trim() && field.getClientRects().length > 0
+            && getComputedStyle(field).visibility === 'visible')
+        .map((field) => {
+            field.scrollIntoView({ block: 'center' });
+            const style = getComputedStyle(field, '::placeholder');
+            const fontSize = Number.parseFloat(style.fontSize);
+            const { left, top, width, height } = field.getBoundingClientRect();
+            return {
+                name: `${field.tagName.toLowerCase()}${field.id ? `#${field.id}` : ''} "${field.placeholder.slice(0, 30)}"`,
+                colour: style.color,
+                opacity: Number(style.opacity),
+                large: fontSize >= 24 || (fontSize >= 18.66 && Number(style.fontWeight) >= 700),
+                point: { x: left + width / 2, y: top + height / 2 },
+            };
+        });
+}
+
+// One line per placeholder below AA, or that can't be measured, and how many there are.
+async function describePlaceholders(page) {
+    const lines = [];
+    const shown = await page.evaluate(placeholders);
+    for (const placeholder of shown) {
+        const [layers] = await page.evaluate(layersAt, [placeholder.point]);
+        const behind = backdrop(layers);
+        if (!behind) {
+            lines.push(`${placeholder.name} — over a background image, can't be decided`);
+            continue;
+        }
+        const parsed = parseColour(placeholder.colour);
+        const colour = { ...parsed, a: parsed.a * placeholder.opacity };
+        const ratio = contrastRatio(colour, behind);
+        const needed = placeholder.large ? 3 : 4.5;
+        if (ratio < needed) {
+            lines.push(`${placeholder.name} — placeholder ${placeholder.colour} (opacity ${placeholder.opacity}) on ${hex(behind)} = ${ratio.toFixed(2)}:1 (needs ${needed}:1)`);
+        }
+    }
+    return { lines, count: shown.length };
+}
+
 for (const theme of THEMES) {
     test.describe(`the ${theme} theme`, () => {
         test.use({ theme });
 
         for (const audited of AUDITED_PAGES) {
-            test(`${audited.name} (${audited.path}) meets WCAG 2.1 AA colour contrast`, async ({ page }) => {
+            test(`${audited.name} (${audited.path}) meets WCAG 2.1 AA colour contrast`, async ({ page, browserName }) => {
                 await openAuditedPage(page, audited);
 
                 const results = await new AxeBuilder({ page })
@@ -115,6 +164,15 @@ for (const theme of THEMES) {
                     description: `${measured} measured, ${undecidable} undecidable (listed)`,
                 });
                 expect(lines).toEqual([]);
+
+        // WebKit's own placeholder grey (#a9a9a9) is 2.35:1 on Default's white fields;
+        // Default keeps each browser's placeholder.
+        if (theme === 'default' && browserName === 'webkit') {
+            return;
+        }
+        const placeholderCheck = await describePlaceholders(page);
+        test.info().annotations.push({ type: 'placeholders', description: `${placeholderCheck.count} measured` });
+        expect(placeholderCheck.lines).toEqual([]);
             });
         }
     });

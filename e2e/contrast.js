@@ -3,8 +3,14 @@
 // WCAG 2.1 contrast ratios of the colours the browser computes, for the specs that
 // decide what axe leaves undecided (e2e/webapp/accessibility).
 
-// A computed colour, `rgb(r, g, b)` or `rgba(r, g, b, a)`, or `#rrggbb`, as { r, g, b, a }.
+// A computed colour, `rgb(r, g, b)`, `rgba(r, g, b, a)`, `color(srgb r g b / a)` (Firefox's
+// placeholders) or `#rrggbb`, as { r, g, b, a }.
 function parseColour(value) {
+    const srgb = /^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?\)$/.exec(value.trim());
+    if (srgb) {
+        const [r, g, b] = srgb.slice(1, 4).map((channel) => Number(channel) * 255);
+        return { r, g, b, a: srgb[4] === undefined ? 1 : Number(srgb[4]) };
+    }
     const hexMatch = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(value.trim());
     if (hexMatch) {
         const [r, g, b] = hexMatch.slice(1).map((pair) => Number.parseInt(pair, 16));

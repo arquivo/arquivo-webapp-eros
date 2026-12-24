@@ -23,10 +23,25 @@ html {
 
 /* Selects keep the browser's own background in Default (a light grey in Chromium once
    a border is set, which no single value gives in every browser). Under the dark
-   theme's color-scheme it would be a neutral grey: the theme gives them its colours. */
-:root[data-theme="dark"] :where(select) {
+   theme's color-scheme it would be a neutral grey: the theme gives them its colours.
+   No other rule sets a select's colours. */
+:root[data-theme="dark"] select {
   background-color: var(--aru-color-background);
   color: var(--aru-color-text);
+}
+
+/* The placeholders: the browser's grey reads on Default's white fields (4.61:1), not on
+   the dark theme's (3.81:1). */
+:root[data-theme="dark"] ::placeholder {
+  color: var(--aru-color-text-muted);
+  opacity: 1;
+}
+
+/* Pages of other sites in iframes (the homepage's videos, archived pages) are never
+   themed: under a theme other than Default the iframe keeps Default's color-scheme, so
+   that the browser draws it as in Default (docs/themes.md, "Archived pages"). */
+:root[data-theme]:not([data-theme="default"]) iframe {
+  color-scheme: normal;
 }
 
 body {
@@ -1131,6 +1146,12 @@ div.jquery-modal div#modal {
   background-color: var(--aru-color-accent-strong) !important;
 }
 
+/* The selected day is a lighter blue than the other days in the dark theme, close to
+   them: a ring in the colour of its text marks it too. */
+:root[data-theme="dark"] #modal-datepicker-datepicker .ui-state-active {
+  box-shadow: inset 0 0 0 2px var(--aru-color-on-accent-pressed);
+}
+
 .ui-datepicker .ui-datepicker-title {
   margin: 0 !important;
 }
@@ -1143,7 +1164,7 @@ div.jquery-modal div#modal {
 .ap-theme-ios .ap-button,
 .ap-component-plus,
 .ap-component-minus {
-  background-color: var(--aru-color-background) !important;
+  background-color: var(--aru-color-datepicker-bg) !important;
 }
 
 /* Disabled rows keep the vendor's grey, which reads on either background. */

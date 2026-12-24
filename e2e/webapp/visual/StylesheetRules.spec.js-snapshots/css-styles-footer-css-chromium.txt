@@ -95,6 +95,13 @@ footer section#institutional a img {
     background-color: rgba(0, 0, 0, 0);
     box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 8px;
 }
+@media (forced-colors: active) {
+    footer section#institutional a img {
+        forced-color-adjust: none;
+        background-color: rgb(255, 255, 255);
+        box-shadow: rgb(255, 255, 255) 0px 0px 0px 8px;
+    }
+}
 footer section#institutional p {
     max-width: 960px;
     margin: 0px auto;

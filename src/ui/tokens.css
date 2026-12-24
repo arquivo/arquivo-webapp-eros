@@ -102,6 +102,7 @@
   --aru-color-datepicker-today-text: #3f3f3f;
   --aru-color-datepicker-prompt: #707070;
   --aru-color-datepicker-border: #d7d7d7;
+  --aru-color-datepicker-bg: #fff;
   --aru-color-datepicker-fade: rgba(255, 255, 255, 0.7);
 
   /* Search results */
@@ -227,7 +228,8 @@
   --aru-color-datepicker-today-text: #e4f1fc;
   --aru-color-datepicker-prompt: #9eaab6;
   --aru-color-datepicker-border: #3b4754;
-  --aru-color-datepicker-fade: rgba(18, 26, 34, 0.7);
+  --aru-color-datepicker-bg: #1a232d;
+  --aru-color-datepicker-fade: rgba(26, 35, 45, 0.7);
 
   /* Search results */
   --aru-color-result-title: #a6c8fa;

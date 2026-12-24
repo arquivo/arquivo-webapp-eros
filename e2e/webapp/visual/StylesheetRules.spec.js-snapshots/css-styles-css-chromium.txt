@@ -8,9 +8,16 @@ html {
     background-color: rgb(255, 255, 255);
     color: rgb(0, 0, 0);
 }
-:root[data-theme="dark"] :where(select) {
+:root[data-theme="dark"] select {
     background-color: rgb(255, 255, 255);
     color: rgb(0, 0, 0);
+}
+:root[data-theme="dark"] ::placeholder {
+    color: rgb(89, 89, 89);
+    opacity: 1;
+}
+:root[data-theme]:not([data-theme="default"]) iframe {
+    color-scheme: normal;
 }
 body {
     font-family: Arial, sans-serif, Helvetica;
@@ -810,6 +817,9 @@ div.jquery-modal div#modal {
 #modal-datepicker-datepicker .ui-state-active {
     color: rgb(249, 252, 255) !important;
     background-color: rgb(3, 63, 114) !important;
+}
+:root[data-theme="dark"] #modal-datepicker-datepicker .ui-state-active {
+    box-shadow: rgb(249, 252, 255) 0px 0px 0px 2px inset;
 }
 .ui-datepicker .ui-datepicker-title {
     margin: 0px !important;
