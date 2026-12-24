@@ -91,8 +91,8 @@ it is written. `isThemeId(value)` accepts a string that is exactly one of the ID
 Default. When storage is blocked or missing, or reading it throws, the page shows
 Default; the theme manager then applies a choice to the open page only.
 
-**The attributes.** The choice is applied to `<html>` with `setAttribute`, never written
-into markup, CSS or a selector:
+**The attributes.** The choice is applied to `<html>` through its `dataset`, never
+written into markup, CSS or a selector:
 
 | Attribute | |
 |---|---|

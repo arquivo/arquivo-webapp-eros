@@ -84,15 +84,15 @@ function createThemeManager(win, { ids = THEME_IDS } = {}) {
     // Shows the theme of preference, a theme ID. Returns whether the page changed.
     function apply(preference) {
         const theme = resolve(preference);
-        const changed = root.getAttribute('data-theme') !== theme || root.getAttribute('data-theme-pref') !== preference;
-        root.setAttribute('data-theme', theme);
-        root.setAttribute('data-theme-pref', preference);
+        const changed = root.dataset.theme !== theme || root.dataset.themePref !== preference;
+        root.dataset.theme = theme;
+        root.dataset.themePref = preference;
         if (preference === SYSTEM_THEME) follow();
         return changed;
     }
 
     function notify() {
-        const detail = { preference: root.getAttribute('data-theme-pref'), theme: root.getAttribute('data-theme') };
+        const detail = { preference: root.dataset.themePref, theme: root.dataset.theme };
         root.dispatchEvent(new win.CustomEvent(THEME_EVENT, { detail }));
     }
 
@@ -104,7 +104,7 @@ function createThemeManager(win, { ids = THEME_IDS } = {}) {
         following = true;
         try {
             query.addEventListener('change', () => {
-                if (root.getAttribute('data-theme-pref') === SYSTEM_THEME && apply(SYSTEM_THEME)) notify();
+                if (root.dataset.themePref === SYSTEM_THEME && apply(SYSTEM_THEME)) notify();
             });
         } catch {
             // Without change events the theme follows the system setting on the next load.
