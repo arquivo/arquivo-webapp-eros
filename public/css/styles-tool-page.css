@@ -47,7 +47,7 @@ iframe#replay_iframe {
   height: 21px;
   border: 2px solid var(--aru-color-header-text);
   border-radius: 50%;
-  background: var(--aru-color-danger);
+  background: var(--aru-color-status-alert);
   animation: aru-pulse 1s infinite;
 }
 
@@ -75,7 +75,7 @@ iframe#replay_iframe {
 @keyframes aru-status-text {
   0%,
   100% {
-    color: var(--aru-color-danger);
+    color: var(--aru-color-status-alert);
   }
 
   70% {

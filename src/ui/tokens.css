@@ -106,9 +106,6 @@
   --aru-color-result-text: #4d5156;
   --aru-color-result-count: #535353;
   --aru-color-image-link: #007d7d;
-  --aru-color-image-button-bg: #009687d0;
-  --aru-color-image-button-bg-card-hover: #009687c5;
-  --aru-color-image-button-bg-hover: #026157c0;
   --aru-color-image-details-label: gray;
   --aru-color-image-details-value: #646464;
   --aru-color-image-details-caption: #777;
@@ -133,6 +130,8 @@
   --aru-color-status-bg: #04252f;
   --aru-color-status-text: bisque;
   --aru-color-pulse: rgba(255, 255, 255, 0.5);
+  --aru-color-card-text: #000;
+  --aru-color-status-alert: #f00;
 
   /* Corner radii */
   --aru-radius-picker: 2px;

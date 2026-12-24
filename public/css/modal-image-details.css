@@ -232,12 +232,6 @@ section.image-details-description p.image-original-address {
     line-height: 1.68em;
 }
 
-section.image-details-description p.image-description-name {
-    border-top: 1px solid var(--aru-color-divider);
-    margin-top: 10px;
-    padding-top: 12px;
-}
-
 section.image-details-description p.image-details-padding-right {
     padding-right: 5px;
     display: block;

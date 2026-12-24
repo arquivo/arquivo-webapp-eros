@@ -91,17 +91,6 @@ body#table-list-results section#list-results-container {
     margin-bottom: 100px;
 }
 
-body#list-results main {
-    width: 100%;
-    max-width: 958px;
-    padding: 0px 1px 40px 1px;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    background-color: var(--aru-color-background);
-    border-radius: var(--aru-radius-small);
-}
-
 body#table-list-results #replay-list-results-nav {
     width: 100%;
 }
@@ -274,7 +263,6 @@ body#images-search-results div#ui-datepicker-div div.jquery-modal div#modal {
 }
 
 body#table-list-results p#estimated-results,
-body#list-results p#estimated-results,
 body#pages-search-results p#estimated-results,
 body#images-search-results p#estimated-results {
     overflow: hidden;
@@ -290,7 +278,6 @@ body#images-search-results p#estimated-results {
 }
 
 body#table-list-results p#estimated-results strong,
-body#list-results p#estimated-results strong,
 body#pages-search-results p#estimated-results strong,
 body#images-search-results p#estimated-results strong {
     font-weight: 700;
@@ -487,12 +474,6 @@ section#pages-results ul>li>a.results-title em {
     font-weight: bold;
 }
 
-section#pages-results ul>li>a.results-date {
-    color: var(--aru-color-result-title);
-    font-size: 20px;
-    font-style: italic;
-}
-
 section#pages-results ul>li>.results-summary {
     display: block;
     text-decoration: none;
@@ -557,8 +538,6 @@ section#images-results ul>li a.zoom-image {
     padding: 5px;
     font-size: small;
     display: none;
-    color: var(--aru-color-on-accent);
-    background-color: var(--aru-color-image-button-bg);
     border: none;
 
 }
@@ -566,15 +545,11 @@ section#images-results ul>li a.zoom-image {
 section#images-results ul>li:hover button.zoom-image,
 section#images-results ul>li:hover a.zoom-image {
     display: none;
-    color: var(--aru-color-on-accent);
-    background-color: var(--aru-color-image-button-bg-card-hover);
     transition: 0.5s;
 }
 
 section#images-results ul>li button.zoom-image:hover,
 section#images-results ul>li a.zoom-image:hover {
-    color: var(--aru-color-on-accent);
-    background-color: var(--aru-color-image-button-bg-hover);
     cursor: pointer;
     display: none;
 }

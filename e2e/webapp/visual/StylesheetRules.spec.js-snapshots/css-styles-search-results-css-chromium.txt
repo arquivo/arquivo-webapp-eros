@@ -70,16 +70,6 @@ body#table-list-results section#list-results-container {
     border-radius: 5px;
     margin-bottom: 100px;
 }
-body#list-results main {
-    width: 100%;
-    max-width: 958px;
-    padding: 0px 1px 40px;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    background-color: rgb(255, 255, 255);
-    border-radius: 3px;
-}
 body#table-list-results #replay-list-results-nav {
     width: 100%;
 }
@@ -203,7 +193,7 @@ body#images-search-results section.image-container {
 body#images-search-results div#ui-datepicker-div div.jquery-modal div#modal {
     width: 270px;
 }
-body#table-list-results p#estimated-results, body#list-results p#estimated-results, body#pages-search-results p#estimated-results, body#images-search-results p#estimated-results {
+body#table-list-results p#estimated-results, body#pages-search-results p#estimated-results, body#images-search-results p#estimated-results {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -215,7 +205,7 @@ body#table-list-results p#estimated-results, body#list-results p#estimated-resul
     max-width: 970px;
     margin: 0px auto;
 }
-body#table-list-results p#estimated-results strong, body#list-results p#estimated-results strong, body#pages-search-results p#estimated-results strong, body#images-search-results p#estimated-results strong {
+body#table-list-results p#estimated-results strong, body#pages-search-results p#estimated-results strong, body#images-search-results p#estimated-results strong {
     font-weight: 700;
     color: rgb(51, 51, 51);
 }
@@ -362,11 +352,6 @@ section#pages-results ul > li > a.results-title:visited {
 section#pages-results ul > li > a.results-title em {
     font-weight: bold;
 }
-section#pages-results ul > li > a.results-date {
-    color: rgb(26, 13, 171);
-    font-size: 20px;
-    font-style: italic;
-}
 section#pages-results ul > li > .results-summary {
     display: block;
     text-decoration: none;
@@ -418,8 +403,6 @@ section#images-results ul > li button.zoom-image, section#images-results ul > li
     padding: 5px;
     font-size: small;
     display: none;
-    color: rgb(255, 255, 255);
-    background-color: rgba(0, 150, 135, 0.816);
     border-width: medium;
     border-style: none;
     border-color: currentcolor;
@@ -427,13 +410,9 @@ section#images-results ul > li button.zoom-image, section#images-results ul > li
 }
 section#images-results ul > li:hover button.zoom-image, section#images-results ul > li:hover a.zoom-image {
     display: none;
-    color: rgb(255, 255, 255);
-    background-color: rgba(0, 150, 135, 0.773);
     transition: 0.5s;
 }
 section#images-results ul > li button.zoom-image:hover, section#images-results ul > li a.zoom-image:hover {
-    color: rgb(255, 255, 255);
-    background-color: rgba(2, 97, 87, 0.753);
     cursor: pointer;
     display: none;
 }

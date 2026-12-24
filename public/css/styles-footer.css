@@ -1,4 +1,4 @@
-/* "hidden" white rectangle with both left and right bottom corners curved, above footer */
+/* "hidden" rectangle in the page background colour with both left and right bottom corners curved, above footer */
 
 footer .background-bottom-curve {
     position: relative;
