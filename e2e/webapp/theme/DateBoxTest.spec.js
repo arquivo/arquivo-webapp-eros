@@ -49,9 +49,9 @@ for (const theme of THEMES) {
     test.describe(`the ${theme} theme`, () => {
         test.use({ theme });
 
-        test('fits each line of the date boxes on one line, for every month in PT and EN', async ({ page }) => {
-            const problems = [];
-            for (const language of ['pt', 'en']) {
+        for (const language of ['pt', 'en']) {
+            test(`fits each line of the date boxes on one line, for every month (${language})`, async ({ page }) => {
+                const problems = [];
                 for (const [from, to] of RANGES) {
                     for (const path of PAGES) {
                         const url = path(from, to, language);
@@ -60,8 +60,8 @@ for (const theme of THEMES) {
                         problems.push(...(await page.evaluate(linesThatDontFit)).map((problem) => `${url}: ${problem}`));
                     }
                 }
-            }
-            expect(problems).toEqual([]);
-        });
+                expect(problems).toEqual([]);
+            });
+        }
     });
 }

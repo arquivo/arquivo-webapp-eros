@@ -100,6 +100,15 @@ button:hover:focus-visible {
   outline-color: var(--aru-color-focus);
 }
 
+/* A button pressed with the keyboard while the pointer is over it: --aru-color-focus
+   may not read on a theme's pressed colour. Default keeps it (3.98:1). Of no more
+   weight than the rule above, so that the buttons whose outline is drawn on something
+   else (the header and its menus, the modals' close buttons) keep their own; the image
+   arrows, drawn on the overlay, are left out. */
+:where(:root[data-theme]:not([data-theme="default"])) button:where(:not(.image-navigation-button)):hover:active:focus-visible {
+  outline-color: var(--aru-color-button-pressed-text);
+}
+
 /* The link to the main content, the first Tab stop of the page: out of sight until it
    has the focus, then at the top left of the window, over the site header, like an
    accent button. */

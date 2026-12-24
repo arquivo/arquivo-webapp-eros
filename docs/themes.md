@@ -286,7 +286,7 @@ its page. The shadows draw a bevel inside the border, and change no size (see
 | `--aru-color-button-bg` | `var(--aru-color-accent)` | (accent) | Buttons at rest (background and border): the page's buttons, the bar buttons of the site header, the buttons of the replay cookie notice and the replay UI dialogs' first button, the link to the versions table of the replay UI, the Visitar link of the image details |
 | `--aru-color-button-text` | `var(--aru-color-on-accent)` | `--aru-color-button-bg` | Their text, and the focus outline inside them, also while pressed |
 | `--aru-color-button-pressed-bg` | `var(--aru-color-accent-pressed)` | (accent) | A page button and the Visitar link while pressed (background and border) |
-| `--aru-color-button-pressed-text` | `var(--aru-color-on-accent-pressed)` | `--aru-color-button-pressed-bg` | Their text |
+| `--aru-color-button-pressed-text` | `var(--aru-color-on-accent-pressed)` | `--aru-color-button-pressed-bg` | Their text; in the themes other than Default, their focus outline while pressed with the keyboard under the pointer |
 | `--aru-shadow-raised` | `none` | any | Those buttons at rest and on hover, the replay UI dialogs' other buttons, and the replay UI dialogs; the modals in the themes that draw a bevel |
 | `--aru-shadow-sunken` | `none` | any | A pressed button, the text fields and selects of the forms, the month and year of the date picker, the date picker input and the search field of the replay UI dialogs; the search field in the themes that draw a bevel |
 
@@ -487,7 +487,8 @@ What it changes besides the tokens, all in `public/css` unless noted:
 | Selects | The same colours, in every theme other than Default: Default keeps the browser's own select (a light grey in Chromium once a border is set, which no single value gives in every browser) |
 | Placeholders | `--aru-color-text-muted`, in every theme other than Default: Chromium's grey (`#757575`) reads on Default's white fields (4.61:1), not on the dark ones (3.81:1), and WebKit's (`#a9a9a9`) on no white field (2.35:1). Default keeps each browser's own placeholder |
 | The selected date picker day | A 2px ring inside it, in its text colour, in every theme other than Default: its lighter blue is close to the other days' |
-| Checkboxes | `accent-color: var(--aru-color-accent)`, in every theme other than Default, instead of the browser's blue. The Aparência entry's radios keep the browser's, on the header's colour |
+| Checkboxes | `accent-color: var(--aru-color-accent)`, in every theme other than Default, instead of the browser's blue, also in the replay UI dialogs (`src/replay-ui/replay-ui.css`). The Aparência entry's radios keep the browser's, on the header's colour |
+| A pressed button's focus | A button or the Visitar link pressed with the keyboard while the pointer is over it draws its outline in `--aru-color-button-pressed-text`, in every theme other than Default: `--aru-color-focus` is 1.43:1 on the dark theme's pressed colour. The rule weighs no more than `button:hover:focus-visible`, so the buttons whose outline is drawn on something else (the header and its menus, the close buttons) keep their own; the image arrows are left out |
 | The search field's magnifier | `magnifier.svg` is drawn in black: from 768px up, where the field shows it, the dark theme shows `magnifier-mobile.svg`, the same icon in white |
 | The date slider's boxes | `calendar.svg` used as a mask on a `::before`, filled with `--aru-color-date-box`, in every theme |
 | The AI² logo of the footer | `ai2-logo.svg` has a navy wordmark, for a light background: the dark theme shows AI²'s own version for a dark one, `ai2-logo-white.svg` (white, with the same teal and green squares), from the `footer.institutional.ai2-logo.src-white` translation ([The logos](#the-logos)). In forced colours, which paint the strip in the system's background, every theme shows `ai2-logo.svg` on a white plate |
@@ -532,7 +533,8 @@ tooltip yellow (`#ffffe1`). Its values are the `:root[data-theme="retro-1995"]` 
 
 What it changes besides the tokens, all in `public/css` unless noted. It shares those
 of Escuro that apply to every theme other than Default (selects, placeholders,
-checkboxes, the ring on the selected day, iframes); these are its own:
+checkboxes, the ring on the selected day, a pressed button's focus, iframes); these are
+its own:
 
 | | |
 |---|---|
@@ -733,10 +735,10 @@ of the others.
 pages, the 404 page and the URL search table, and through the date picker (also on a
 month with today), the main menu (also the replay UI's, with Aparência expanded), the
 image details, the Narrativa and ArchivePageNow confirmations and the replay UI's
-dialogs. At every Tab stop, as it is and with the pointer over it, the outline must have
-3:1 against what is drawn along at least three quarters of it (it may cross a thin line,
-such as the date slider's range), and no part of it may be cut off by an ancestor that
-clips its
+dialogs; and it holds Space down on two of the search buttons, which presses them. At
+every Tab stop, as it is and with the pointer over it, the outline must have 3:1 against
+what is drawn along at least three quarters of it (it may cross a thin line, such as the
+date slider's range), and no part of it may be cut off by an ancestor that clips its
 overflow. Each page's walk must reach its last control, so nothing traps the focus; the
 walk of a modal dialog or an open menu goes round it without leaving it
 ([accessibility.md](accessibility.md)).
@@ -755,8 +757,9 @@ them loses a side. Two ways keep it whole:
 - **`overflow: visible` on the section**, for links and pictures, which an outline
   inside would cover: a section whose content fits it, so only the outline goes past
   it. A block section also takes `display: flow-root`, which contains its children's
-  margins and floats without clipping; a flex container or item does already. Used on the footer's columns, the homepage cards, the ArchivePageNow
-  description, search tools and recording link dialog, and the image details.
+  margins and floats without clipping; a flex container or item does already. Used on
+  the footer's columns, the homepage cards, the ArchivePageNow description, search tools
+  and recording link dialog, and the image details.
 
 ## The style snapshots
 

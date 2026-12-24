@@ -181,6 +181,9 @@ a#image-website-url-button:focus-visible {
 a#image-website-url-button:hover:focus-visible {
     outline-color: rgb(28, 117, 192);
 }
+:root[data-theme]:not([data-theme="default"]) a#image-website-url-button:hover:active:focus-visible {
+    outline-color: rgb(249, 252, 255);
+}
 @media (max-width: 415px) {
     a#image-website-url-button {
         font-size: 0.625em;

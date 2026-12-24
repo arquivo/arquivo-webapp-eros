@@ -226,6 +226,11 @@ a#image-website-url-button:hover:focus-visible {
     outline-color: var(--aru-color-focus);
 }
 
+/* Pressed with the keyboard under the pointer, as a button (styles.css). */
+:root[data-theme]:not([data-theme="default"]) a#image-website-url-button:hover:active:focus-visible {
+    outline-color: var(--aru-color-button-pressed-text);
+}
+
 /* The font sizes styles.css gives buttons on narrow screens. */
 @media (max-width: 415px) {
     a#image-website-url-button {

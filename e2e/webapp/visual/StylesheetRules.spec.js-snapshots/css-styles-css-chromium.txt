@@ -53,6 +53,9 @@ button:focus-visible {
 button:hover:focus-visible {
     outline-color: rgb(28, 117, 192);
 }
+:where(:root[data-theme]:not([data-theme="default"])) button:where(:not(.image-navigation-button)):hover:active:focus-visible {
+    outline-color: rgb(249, 252, 255);
+}
 a#skip-navigation-links {
     position: absolute;
     top: -500px;

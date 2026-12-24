@@ -481,6 +481,9 @@ html.aru, html.aru body {
     box-shadow: none;
     font: inherit;
 }
+:root[data-theme]:not([data-theme="default"]) .aru-dialog input[type="checkbox"] {
+    accent-color: rgb(28, 117, 192);
+}
 .aru-site-subdomains {
     margin-top: 12px;
 }

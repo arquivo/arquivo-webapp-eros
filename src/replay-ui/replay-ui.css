@@ -261,6 +261,12 @@ html.aru body {
   font: inherit;
 }
 
+/* Checkboxes take the theme's accent, the browser's own blue in Default, as on the
+   webapp pages (public/css/styles.css). */
+:root[data-theme]:not([data-theme="default"]) .aru-dialog input[type="checkbox"] {
+  accent-color: var(--aru-color-accent);
+}
+
 .aru-site-subdomains {
   margin-top: 12px;
 }
