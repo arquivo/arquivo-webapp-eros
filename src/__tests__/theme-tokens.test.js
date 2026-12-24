@@ -30,6 +30,26 @@ const DOCS = read('docs/themes.md');
 // The tokens a personalised theme may edit: the docs' Core table.
 const CORE_TOKENS = documentedTokens(/^### Core\n([\s\S]*?)^### /m.exec(DOCS)[1]).map(([token]) => token);
 
+// The blocks of the built tokens, innermost first: each with its path, the at-rules
+// around it and its selector, and its declarations.
+function blocks(css) {
+    const open = [];
+    const found = [];
+    for (const line of css.split('\n')) {
+        if (line.endsWith(' {')) {
+            open.push({ path: [...(open.at(-1)?.path ?? []), line.slice(0, -2)], declarations: [] });
+        } else if (line === '}') {
+            found.push(open.pop());
+        } else if (line) {
+            open.at(-1).declarations.push(line);
+        }
+    }
+    return found;
+}
+const THEME_SELECTOR = /^:root\[data-theme="[a-z0-9-]+"\]$/;
+const rootBlock = (found) => found.find(({ path }) => path.length === 1 && path[0] === ':root');
+const themeBlocks = (found) => found.filter(({ path }) => THEME_SELECTOR.test(path.at(-1)));
+
 // The stylesheets a piece of markup links, in order.
 const stylesheets = (html) => [...html.matchAll(/<link rel="stylesheet"[^>]*href="([^"]+)"/g)].map((match) => match[1]);
 
@@ -60,28 +80,42 @@ describe('GET /ui/tokens.css', () => {
         expect(css.split('\n').filter((line) => /^\s|^\/\*/.test(line))).toEqual([]);
     });
 
-    it('only sets --aru- custom properties and color-scheme on :root, so it changes nothing on the pages that load it', async () => {
+    it('only sets --aru- custom properties and color-scheme, on :root and on each theme\'s :root[data-theme] for the screen', async () => {
         const { css } = await ui.buildTokens();
-        const lines = css.split('\n');
-        const selectors = lines.filter((line) => line.endsWith('{'));
-        const declarations = lines.filter((line) => !line.endsWith('{') && line !== '}');
+        const found = blocks(css);
+        const declarations = found.flatMap((block) => block.declarations);
 
-        expect(selectors).toContain(':root {');
-        expect(selectors.filter((line) => !/^:root(\[data-theme="[a-z0-9-]+"\])? \{$/.test(line))).toEqual([]);
+        expect(found.map(({ path }) => path)).toContainEqual([':root']);
+        expect(themeBlocks(found).length).toBeGreaterThan(0);
+        expect(found.filter(({ path }) => !(path.length === 1 && [':root', '@media screen'].includes(path[0]))
+            && !(path.length === 2 && path[0] === '@media screen' && THEME_SELECTOR.test(path[1])))).toEqual([]);
         expect(declarations.length).toBeGreaterThan(CORE_TOKENS.length);
         expect(declarations.filter((line) => !/^(--aru-[a-z0-9-]+: [^;]+|color-scheme: (light|dark));$/.test(line))).toEqual([]);
     });
 
     it('gives every theme but Default one color-scheme, and leaves Default the browser\'s', async () => {
         const { css } = await ui.buildTokens();
-        const schemes = [...css.matchAll(/^(:root[^{]*) \{\n([^}]*)^\}/gm)]
-            .map(([, selector, body]) => [selector, body.match(/^color-scheme: .*$/gm) ?? []]);
+        const found = blocks(css);
+        const schemes = [rootBlock(found), ...themeBlocks(found)]
+            .map(({ path, declarations }) => [path.at(-1), declarations.filter((line) => line.startsWith('color-scheme:'))]);
 
         expect(schemes.length).toBeGreaterThan(1);
         for (const [selector, lines] of schemes) {
             expect([selector, lines]).toEqual(selector === ':root'
                 ? [':root', []]
                 : [selector, [expect.stringMatching(/^color-scheme: (light|dark);$/)]]);
+        }
+    });
+
+    it('lets a theme set only the tokens that :root defines', async () => {
+        const { css } = await ui.buildTokens();
+        const found = blocks(css);
+        const names = (block) => block.declarations.filter((line) => line.startsWith('--')).map((line) => line.split(':')[0]);
+        const defined = new Set(names(rootBlock(found)));
+
+        expect(defined.size).toBeGreaterThan(CORE_TOKENS.length);
+        for (const block of themeBlocks(found)) {
+            expect([block.path.at(-1), names(block).filter((name) => !defined.has(name))]).toEqual([block.path.at(-1), []]);
         }
     });
 });

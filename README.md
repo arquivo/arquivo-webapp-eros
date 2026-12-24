@@ -140,6 +140,8 @@ The replay UI (in framed pywb and on `/wayback`) is served by this app as `/repl
 
 ## Appearance themes
 
+Users choose Predefinido, Escuro, Retro 1995 or Sistema (which follows the operating system's light or dark setting) under Aparência, in the site header's main menu; the choice is kept in the browser, with no account or cookie.
+
 Every colour, font family and corner radius of the interface is a theme token, a `--aru-*` custom property defined in `src/ui/tokens.css` and loaded on every page and in the replay UI: see [docs/themes.md](docs/themes.md).
 
 ## Health Check

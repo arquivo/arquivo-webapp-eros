@@ -35,7 +35,7 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
-      - name: Run Playwright tests (mocked mode, chromium)
+      - name: Run Playwright tests (mocked mode, chromium, without the a11y-contrast job's specs)
         run: npm run test:e2e:chromium-desktop
 
       - name: Upload Playwright report

@@ -2,10 +2,10 @@
 
 const { test, expect } = require('../../fixtures');
 const { default: AxeBuilder } = require('@axe-core/playwright');
-const { AUDITED_PAGES, NOT_FOUND_PAGE, openAuditedPage } = require('../../audited-pages');
+const { AUDITED_PAGES, NOT_FOUND_PAGE, audited, openAuditedPage } = require('../../audited-pages');
 const { OPENED } = require('../../opened');
 const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../contrast');
-const { THEME_IDS } = require('../../../src/ui/theme');
+const { THEMES } = require('../../theme');
 
 // WCAG 2.1 AA colour contrast (axe rule `color-contrast`, SC 1.4.3), checked in
 // a real browser. The jest-axe suite (src/__tests__/accessibility.test.js) runs
@@ -28,9 +28,8 @@ const { THEME_IDS } = require('../../../src/ui/theme');
 // details, the Narrativa and ArchivePageNow confirmations, the replay UI's main menu and
 // dialogs) is audited too, open, within itself.
 //
-// Every page is audited in every theme, chosen as a visitor would before it loads.
-// "system" shows one of the others, so it is left out.
-const THEMES = THEME_IDS.filter((id) => id !== 'system');
+// Every page is audited in every theme a page can show, chosen as a visitor would before
+// it loads.
 
 const PAGES = [...AUDITED_PAGES, NOT_FOUND_PAGE];
 
@@ -186,6 +185,34 @@ for (const theme of THEMES) {
                 const placeholderCheck = await describePlaceholders(page);
                 test.info().annotations.push({ type: 'placeholders', description: `${placeholderCheck.count} measured` });
                 expect(placeholderCheck.lines).toEqual([]);
+            });
+        }
+
+        // The status of the tool pages pulses its text between two colours; axe sees
+        // only the one drawn when it runs, so both are measured, on the status's
+        // background. On narrow screens the text is there for screen readers only.
+        for (const tool of ['archive page now recording', 'complete page']) {
+            test(`the status of the ${tool} meets WCAG 2.1 AA colour contrast in both its colours`, async ({ page }) => {
+                await openAuditedPage(page, audited(tool));
+
+                const colours = await page.locator('.aru-status-text').evaluate((text) => {
+                    const [animation] = text.getAnimations();
+                    animation.pause();
+                    const at = (time) => {
+                        animation.currentTime = time;
+                        return getComputedStyle(text).color;
+                    };
+                    // The keyframes at 0% and 70% of the 1s animation.
+                    return { text: [at(0), at(700)], background: getComputedStyle(text.parentElement).backgroundColor };
+                });
+
+                const background = parseColour(colours.background);
+                const below = colours.text.map(parseColour)
+                    .map((colour) => ({ colour, ratio: contrastRatio(colour, background) }))
+                    .filter(({ ratio }) => ratio < 4.5)
+                    .map(({ colour, ratio }) => `${hex(colour)} on ${hex(background)} = ${ratio.toFixed(2)}:1`);
+                expect(new Set(colours.text).size).toBe(2);
+                expect(below).toEqual([]);
             });
         }
 

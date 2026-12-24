@@ -2,7 +2,7 @@
 
 const { test, expect } = require('../../fixtures');
 const { THEME_IDS } = require('../../../src/ui/theme');
-const { THEME_KEY, themeState } = require('../../theme');
+const { storeChoice, themeState } = require('../../theme');
 
 // The Aparência entry of the site header's main menu (views/partials/site-header.ejs,
 // src/ui/header.js; docs/site-header.md): a radio group of the themes, checked for the
@@ -43,14 +43,13 @@ test.describe('the Aparência entry', () => {
     });
 
     test('checks Default for a stored choice this version does not have', async ({ page, menuPage }) => {
-        await page.goto('/no-such-page');
-        await page.evaluate((key) => localStorage.setItem(key, 'no-such-theme'), THEME_KEY);
+        await storeChoice(page, 'not-a-theme');
 
         await page.goto('/');
         await menuPage.openAppearance();
 
         await expect(menuPage.theme('Predefinido')).toBeChecked();
-        expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: 'no-such-theme' });
+        expect(await themeState(page)).toEqual({ theme: 'default', preference: 'default', stored: 'not-a-theme' });
     });
 
     test('closes the menu with Escape from a theme and gives the focus back to the menu button', async ({ page, menuPage }) => {

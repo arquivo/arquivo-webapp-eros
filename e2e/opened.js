@@ -8,9 +8,7 @@
 // opens it, and `desktopOnly` marks what mobile projects open as a touch widget
 // instead.
 
-const { AUDITED_PAGES, SNAPSHOT_PAGES, openAuditedPage } = require('./audited-pages');
-
-const audited = (name) => [...AUDITED_PAGES, ...SNAPSHOT_PAGES].find((candidate) => candidate.name === name);
+const { audited, openAuditedPage } = require('./audited-pages');
 
 // What keeps the focus (`trapped`) is checked to: a Tab walk never leaves it and ends
 // back at a stop.
@@ -169,4 +167,4 @@ const OPENED = [
     },
 ];
 
-module.exports = { OPENED, audited };
+module.exports = { OPENED };

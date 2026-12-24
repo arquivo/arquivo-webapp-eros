@@ -9,12 +9,12 @@ the replay iframe, are never themed.
 
 | File | |
 |---|---|
-| [`src/ui/tokens.css`](../src/ui/tokens.css) | The tokens, with the Default theme's values |
+| [`src/ui/tokens.css`](../src/ui/tokens.css) | The tokens: Default's values on `:root`, each theme's on `:root[data-theme=…]` |
 | [`src/ui/theme.js`](../src/ui/theme.js) | The theme IDs, and the script that reads, applies and changes the choice |
 | [`views/templates/theme-script.ejs`](../views/templates/theme-script.ejs) | The early theme script in each page's `<head>` |
 | [`e2e/webapp/visual/ComputedStyles.spec.js`](../e2e/webapp/visual/ComputedStyles.spec.js) | The computed-style snapshot |
 | [`e2e/webapp/visual/StylesheetRules.spec.js`](../e2e/webapp/visual/StylesheetRules.spec.js) | The stylesheet-rules snapshot |
-| [`e2e/audited-pages.js`](../e2e/audited-pages.js) | The pages of the colour-contrast spec and of the snapshots |
+| [`e2e/audited-pages.js`](../e2e/audited-pages.js) | The pages of the accessibility specs and of the snapshots |
 
 ## Where the tokens are loaded
 
@@ -25,20 +25,24 @@ the replay iframe, are never themed.
 
 `/ui/tokens.css` is built and served like `/ui/header.css` (`src/ui/index.js`): without
 comments or indentation, with an ETag and `Cache-Control: no-cache`. It only sets
-`--aru-*` custom properties on `:root`, so loading it changes nothing by itself, also on
-the pywb pages that load `replay-ui.css`. The archived page is a separate document in
-the iframe and does not see the tokens.
+`--aru-*` custom properties, Default's on `:root` and each theme's, with its
+`color-scheme`, on `:root[data-theme=…]`, so loading it changes nothing by itself,
+also on the pywb pages that load `replay-ui.css`. The archived page is a separate
+document in the iframe and does not see the tokens.
 
 ## How a theme sets the tokens
 
 `:root` has the Default theme's values. Another theme sets its own values on
-`:root[data-theme="<name>"]`, in `src/ui/tokens.css`:
+`:root[data-theme="<name>"]`, in `src/ui/tokens.css`, inside its `@media screen` block
+(see [Printing](#printing)):
 
 ```css
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --aru-color-background: …;
-  --aru-color-text: …;
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --aru-color-background: …;
+    --aru-color-text: …;
+  }
 }
 ```
 
@@ -74,6 +78,23 @@ footer {
   background-color: var(--aru-color-footer-bg);
 }
 ```
+
+## Printing
+
+The themes apply to the screen only: a page prints as it does in Default, whatever the
+theme. The webapp's stylesheets in `public/css/` are linked with `media="screen"`, so a
+printed page is drawn in the browser's own colours, black text and its link colours on
+white paper, and the rules in them that name a theme don't print. The stylesheets that
+also print, `/ui/tokens.css` and `/ui/header.css` (and `replay-ui.css`, which starts
+with the tokens), keep Default there: the themes' blocks of `tokens.css` are inside
+`@media screen`, so in print the Default values apply and `color-scheme` is the
+browser's. A dark `color-scheme` in print would draw the text in its light colour on
+the paper. The replay page prints only the screenshot of the Print option
+(`@media print` in `replay-ui.css`), so its rules that name a theme don't print either.
+
+`e2e/webapp/theme/ThemePrintTest.spec.js` prints pages in every theme (emulated print
+media): their text and links have the colours they have in Default, at least 4.5:1 on
+white, and the 404 page prints the logo for a light page.
 
 ## Choosing a theme
 
@@ -120,18 +141,19 @@ the new value while they run, in Chromium, Firefox and WebKit.
 **Before the first paint.** [`views/templates/theme-script.ejs`](../views/templates/theme-script.ejs),
 included by `views/templates/head.ejs` before any stylesheet or other script, inlines
 `src/ui/theme.js` and runs `startTheme(window)`, so the page is painted in the chosen
-theme from the start. The script's text is built when the app starts
-(`themeScript()` in `src/ui/index.js`, the `themeScript` app local) and has nothing from
-the request in it: it is the same on every page, so a Content-Security-Policy can allow
-it by hash or by nonce. A hash must be computed from `app.locals.themeScript` when the
-app starts, since it changes with `theme.js`; a nonce needs only
-`nonce="<%= cspNonce %>"` on the one `<script>` of the partial. Any error in the script
-leaves the page in Default. The reference replay page (`views/pages/replay.ejs`) does not
-include `head.ejs`: it includes the partial with a script of its own,
-`app.locals.replayThemeScript` (see **Replay pages** below). That page also has an
-inline `init` script, which carries values of the request, and an inline `<style>`, so a
-Content-Security-Policy allows it by nonce: its early script then takes the nonce too, or
-the hash of `app.locals.replayThemeScript`.
+theme from the start. Any error in the script leaves the page in Default. The reference
+replay page (`views/pages/replay.ejs`) does not include `head.ejs`: it includes the
+partial with a script of its own, `app.locals.replayThemeScript` (see **Replay pages**
+below).
+
+The script's text is built when the app starts (`themeScript()` and
+`replayThemeScript()` in `src/ui/index.js`, the `themeScript` and `replayThemeScript`
+app locals) and has nothing from the request in it: it is the same on every page of a
+kind, so a Content-Security-Policy can allow it by hash or by nonce. A hash is computed
+from the app local when the app starts, since it changes with `theme.js`; a nonce needs
+only `nonce="<%= cspNonce %>"` on the one `<script>` of the partial. The replay page
+also has an inline `init` script, which carries values of the request, and an inline
+`<style>`, so it needs a nonce anyway.
 
 **The theme manager.** `/ui/header.js` and `replay-ui.js` bundle `src/ui/theme.js` too.
 `createThemeManager(window)` returns:
@@ -149,9 +171,9 @@ None of them throws when storage fails. Copies of the script on the same page ag
 since each reads the current choice from `data-theme-pref`.
 
 **The Aparência entry.** Users choose a theme in the site header's main menu, under
-Aparência: a radio group with a radio for each ID of `THEME_IDS`, named in
-`translations/menu.yml`, that applies a theme through `set(id)` as soon as it is chosen
-([site-header.md](site-header.md#the-aparência-entry)).
+Aparência: a radio group with a radio for each ID of `THEME_IDS`, in its order, named
+in `translations/menu.yml`, that applies a theme through `set(id)` as soon as it is
+chosen ([site-header.md](site-header.md#the-aparência-entry)).
 
 Any script on the page can fire an `aru-themechange` event, so a listener treats its
 `detail` as a hint: it checks the values with `isThemeId`, or reads `get()`, and never
@@ -225,7 +247,7 @@ composited colour.
 ### Core
 
 The tokens a personalised theme may edit.
-([#259](https://github.com/arquivo/arquivo-webapp-eros/issues/259) decides how a
+([#282](https://github.com/arquivo/arquivo-webapp-eros/issues/282) decides how a
 personalised theme edits them and how the other tokens follow.)
 
 | Token | Default | On | For |
@@ -440,8 +462,6 @@ its page. The shadows draw a bevel inside the border, and change no size (see
 | `retro-1995` | Retro 1995 | [The Web of 1995](#retro-1995): a grey page, Times type, blue links and bevelled buttons |
 | `system` | Sistema / System | Shows `dark` or `default`, following the operating system's setting; never another theme |
 
-The Aparência entry lists them in this order, the order of `THEME_IDS`.
-
 ### The logos
 
 A logo is drawn for a light or a dark background, so each place shows the version for
@@ -492,11 +512,11 @@ What it changes besides the tokens, all in `public/css` unless noted:
 | A pressed button's focus | A button or the Visitar link pressed with the keyboard while the pointer is over it draws its outline in `--aru-color-button-pressed-text`, in every theme other than Default: `--aru-color-focus` is 1.43:1 on the dark theme's pressed colour. The theme condition is in `:where()`, so the rule weighs as much as the own rules of the buttons whose outline is drawn on something else (the header and its menus, the close buttons), which come after it (`header.css` loads after `styles.css`) or weigh more; the image arrows are left out |
 | The search field's magnifier | `magnifier.svg` is drawn in black: from 768px up, where the field shows it, the dark theme shows `magnifier-mobile.svg`, the same icon in white |
 | The date slider's boxes | `calendar.svg` used as a mask on a `::before`, filled with `--aru-color-date-box`, in every theme |
-| The AI² logo of the footer | `ai2-logo.svg` has a navy wordmark, for a light background: the dark theme shows AI²'s own version for a dark one, `ai2-logo-white.svg` (white, with the same teal and green squares), from the `footer.institutional.ai2-logo.src-white` translation ([The logos](#the-logos)). In forced colours, which paint the strip in the system's background, every theme shows `ai2-logo.svg` on a white plate |
-| The 404 page's logo | `arquivo-ai2-logo.svg`, the header's Arquivo.pt + AI² lockup with navy text, is drawn for a light page: the dark theme shows the header's own `arquivo-ai2-logo-white.svg` instead ([The logos](#the-logos)). In forced colours, which paint the page in the system's background, every theme shows `arquivo-ai2-logo.svg` on a white plate |
+| The AI² logo of the footer | The version for a dark strip, `ai2-logo-white.svg` (AI²'s own, white with the same teal and green squares), from the `footer.institutional.ai2-logo.src-white` translation ([The logos](#the-logos)). In forced colours, which paint the strip in the system's background, every theme shows `ai2-logo.svg` on a white plate |
+| The 404 page's logo | The version for a dark page, the header's own `arquivo-ai2-logo-white.svg` ([The logos](#the-logos)). In forced colours, which paint the page in the system's background, every theme shows `arquivo-ai2-logo.svg` on a white plate |
 | The homepage cards | The pictures are drawn for dark text and stay. `--aru-color-card-image-bg`, behind each, keeps the text readable while a picture loads or if it fails to |
 | Vendor colours | AnyPicker sets white backgrounds, black rows, grey lines and a white fade, and jquery.modal a white `div.modal`: each takes the token whose Default is the vendor's value (`--aru-color-datepicker-bg`, `--aru-color-text`, `--aru-color-datepicker-border`, `--aru-color-datepicker-fade`; `--aru-color-background` for the modal), in every theme. Disabled AnyPicker rows keep the vendor's grey, which reads on either background. jQuery UI's own colours never show: `styles.css` sets, with tokens, those of every part of the date picker and the slider that is drawn |
-| The Aparência entry's radios | `color-scheme: light` (`src/ui/header.css`): the menu is the same in every theme, and so are its white radios |
+| The Aparência entry's radios | `color-scheme: light` (`src/ui/header.css`): the menu is dark in every theme, so its radios stay white |
 | Iframes | Every iframe keeps Default's `color-scheme`: see [Archived pages](#archived-pages) |
 
 ## Retro 1995
@@ -549,16 +569,23 @@ its own:
 
 The archived page in an iframe (`/wayback`, ArchivePageNow's recording page and the
 complete page tool) is a document of its own: it never sees the tokens. Under a theme
-other than Default, every iframe takes `color-scheme: normal` (`styles.css`), and the
-replay iframe (`#replay_iframe`, `.aru-frame` in the replay UI) `background-color:
-Canvas` too, a white canvas:
+other than Default, every iframe takes `color-scheme: normal`, and the replay iframe
+`background-color: Canvas` too, a white canvas:
 
 ```css
+/* public/css/styles.css */
 :root[data-theme]:not([data-theme="default"]) iframe {
   color-scheme: normal;
 }
 
+/* public/css/styles-tool-page.css */
 :root[data-theme]:not([data-theme="default"]) iframe#replay_iframe {
+  background-color: Canvas;
+}
+
+/* src/replay-ui/replay-ui.css, both on /wayback and in framed pywb */
+:root[data-theme]:not([data-theme="default"]) .aru-frame {
+  color-scheme: normal;
   background-color: Canvas;
 }
 ```
@@ -609,22 +636,23 @@ and its pixels are those of Default.
   search field, the modals) takes the bevel in a rule for the themes that draw one,
   which lists the bevel with that shadow: `none` can't be one of the shadows of a list.
   Shadow tokens are not Core: a personalised theme doesn't edit them.
-- These are not tokens, and every theme keeps them as they are:
+- These are not tokens, and every theme keeps them as they are, except a size a theme
+  changes in a rule of its own (Retro 1995's date boxes):
   - spacing, sizes, font sizes and layout;
   - values that draw no colour or only give a shape: `transparent`, fully transparent
     colours (`rgba(…, 0)`: the resting shadows and the end of the recording pulse), a
     radius of `0` or `50%` (a circle) and the 1px corners of the strip above the footer;
   - `currentColor` and the CSS-wide keywords (`inherit`, `initial`, `unset`);
   - what follows `color-scheme` instead: input placeholders (`::placeholder`, which the
-    dark theme sets), selected text (`::selection`), scrollbars without a token and form
-    controls. Disabled controls are drawn with `opacity`;
+    themes other than Default set), selected text (`::selection`), scrollbars without a
+    token and form controls. Disabled controls are drawn with `opacity`;
   - the `#e8e8e8` of the image results' navigation (`border-top: 0px solid` in
     `styles-search-results.css`): the rule removes the 1px border of
     `section.navigation-tools` on that page, so the colour is never drawn, and the
     computed-style snapshot records it. Writing the rule another way
     (`border-top-width: 0`) would change that snapshot;
   - colours drawn in images (`public/img/`, the logos); see
-    [The dark theme](#escuro-the-dark-theme) for the images it swaps;
+    [The logos](#the-logos) for the images a theme swaps;
   - the stylesheets in `public/vendor/`. `styles.css` and `jquery.modal.override.css`
     give the colours of theirs that show (the date pickers' backgrounds, rows and
     lines, a plain jquery.modal) the token whose Default is the vendor's value;
@@ -719,18 +747,20 @@ own grey in Default (2.35:1 on white), which Default keeps. What opens over the 
 (`e2e/opened.js`: the date pickers, the main menu, the image details, the confirmations
 of the Narrativa button and of an ArchivePageNow recording, and the replay UI's main
 menu and dialogs) is audited open, within itself; the date picker's disabled days
-(`.ui-datepicker-unselectable`) are exempt. The spec doesn't see hover, pressed, visited
-or focus states, or the no-results message, so the ratios of those pairs are computed
-for each theme.
+(`.ui-datepicker-unselectable`) are exempt. The status of the tool pages pulses its text
+between two colours, of which axe sees one: the spec measures both on the status. The
+spec doesn't see hover, pressed, visited or focus states, or the no-results message, so
+the ratios of those pairs are computed for each theme.
 
 Several Default values meet AA with almost no margin (`--aru-color-border` at 3.01:1 on
 the surface; `--aru-color-danger`, `--aru-color-notice-text`, `--aru-color-result-url`,
 `--aru-color-image-link` and `--aru-color-status-alert` at 4.5 to 4.55:1). A theme that
 changes a background, or a personalised theme, recomputes them and keeps a margin.
 
-Both specs below run every page in every theme, chosen as a visitor would before the
-page loads (the `theme` option of `e2e/fixtures.js`), except `system`, which shows one
-of the others.
+`ColorContrastTest.spec.js` and `FocusVisibleTest.spec.js` run every page in every
+theme, chosen as a visitor would before the page loads (the `theme` option of
+`e2e/fixtures.js`), except `system`, which shows one of the others (`THEMES` in
+`e2e/theme.js`).
 
 `e2e/webapp/accessibility/FocusVisibleTest.spec.js` presses Tab through the audited
 pages, the 404 page and the URL search table, and through the date picker (also on a
@@ -794,11 +824,10 @@ stylesheet that only defines custom properties and themes' blocks, such as
 `stylesheets-chromium.txt` lists the stylesheets and the pages that load them.
 
 The snapshot pages are in `e2e/audited-pages.js`: the audited pages (`/pages` and
-`/images` once, as the homepage), the 404 page, ArchivePageNow's recording page and the
-complete page tool. Both specs run in the `chromium` project only (`playwright.config.js`
-leaves them out of the others), and the snapshot files are the same on every operating
-system, with LF line endings on every checkout (`.gitattributes`). A difference fails
-the test with a diff of the changed lines.
+`/images` once, as the homepage) and the 404 page. Both specs run in the `chromium`
+project only (`playwright.config.js` leaves them out of the others), and the snapshot
+files are the same on every operating system, with LF line endings on every checkout
+(`.gitattributes`). A difference fails the test with a diff of the changed lines.
 
 ```bash
 npm run test:visual

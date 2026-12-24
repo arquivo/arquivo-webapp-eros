@@ -109,8 +109,9 @@ Escape closes the modal.
   Tab: every stop shows its focus, and the walk goes round without leaving it.
 - `src/__tests__/accessibility.test.js` runs jest-axe on the dialogs' partials.
 
-CI runs the Playwright specs in Chromium only (the `playwright` and `a11y-contrast` jobs);
-a change to keyboard behaviour is also run in the other four projects:
+CI runs the Playwright specs in Chromium only (the `a11y-contrast` job runs
+`e2e/webapp/accessibility`, the `playwright` job the others); a change to keyboard
+behaviour is also run in the other four projects:
 `./node_modules/.bin/playwright test e2e/webapp/accessibility`.
 
 ## Known gaps

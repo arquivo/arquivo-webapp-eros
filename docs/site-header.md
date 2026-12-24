@@ -51,14 +51,15 @@ radios in a group give, with no script:
   previous entry of the menu;
 - the arrow keys move to the next or previous theme and choose it;
 - screen readers announce the group's name, each theme's name, its checked state and
-  its position ("2 of 3");
+  its position in the group;
 - the browser draws the radios, also in forced-colours modes. They keep
-  `color-scheme: light`, white on the menu's blue, which is the same in every theme.
+  `color-scheme: light`: the menu is dark in every theme, so its radios stay white.
 
 **Choosing.** `initHeader` gets a theme manager as its `themes` option
 (`createThemeManager(window)`, in `/ui/header.js`):
 - a theme applies as soon as it is chosen, by the mouse or the arrow keys, with no
-  reload (`themes.set(id)`), and is kept for the next pages; Default is always in the list;
+  reload (`themes.set(id)`), and is kept for the next pages; Default is always in the
+  list;
 - the checked radio is the choice the page shows (`data-theme-pref` on `<html>`), or the
   stored choice when that is not one of the radios; it follows every change made on the
   page (`themes.onChange`, whose event is only a hint:

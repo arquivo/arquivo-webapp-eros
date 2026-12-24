@@ -82,13 +82,16 @@ it with the webapp where both are on the same origin, as they are on `arquivo.pt
 
 `/wayback` applies the choice before its first paint: `views/pages/replay.ejs` inlines
 the early theme script (`views/templates/theme-script.ejs`, with the
-`replayThemeScript` app local) in `<head>`, before the stylesheets. A replay page without
-that script shows Default until `init` runs, and the theme from then on: framed pywb does
-so until `frame_insert_mobile.html` has the early script
-([arquivo/pwa-technologies#1706](https://github.com/arquivo/pwa-technologies/issues/1706)).
+`replayThemeScript` app local) in `<head>`, before the stylesheets. A replay page
+without that script shows Default until `init` runs, and the theme from then on. Framed
+pywb's `frame_insert_mobile.html` takes the script in
+[arquivo/pwa-technologies#1706](https://github.com/arquivo/pwa-technologies/issues/1706).
+
 That script is the webapp's: `replayThemeScript()` in `src/ui/index.js`, built from
 `src/ui/theme.js`. pywb-arquivo takes it from there and refreshes its copy whenever
-`THEME_IDS` changes, or a theme added to the webapp shows Default until `init` runs.
+`src/ui/theme.js` changes: its theme IDs, how it checks a stored value, and the hash a
+Content-Security-Policy allows it by. A stale copy shows Default until `init` runs for a
+theme it doesn't know.
 
 ## Framed pywb
 

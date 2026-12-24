@@ -20,7 +20,7 @@ const ui = require('../ui');
 const replayUi = require('../replay-ui');
 
 // A value that looks like a theme ID but isn't one, as a theme of another version would.
-const OTHER_ID = 'retro-2000';
+const OTHER_ID = 'not-a-theme';
 
 const root = () => document.documentElement;
 
@@ -128,10 +128,9 @@ describe('isThemeId', () => {
         expect(isThemeId(value)).toBe(false);
     });
 
-    it('checks against the list it is given', () => {
-        expect(isThemeId(OTHER_ID, ['default', OTHER_ID])).toBe(true);
-        expect(isThemeId('dark', ['default'])).toBe(false);
-        expect(isThemeId('__proto__', ['default', OTHER_ID])).toBe(false);
+    it('ignores a list given as an argument', () => {
+        expect(isThemeId(OTHER_ID, ['default', OTHER_ID])).toBe(false);
+        expect(isThemeId('dark', ['default'])).toBe(true);
     });
 
     it('does not depend on Array.prototype methods', () => {
@@ -195,11 +194,16 @@ describe('createThemeManager', () => {
             }
         });
 
-        it('ignores a list of theme IDs added to Object.prototype', () => {
+        it('ignores theme IDs given as options or added to Object.prototype', () => {
             const storage = memoryStorage({ [THEME_KEY]: OTHER_ID });
-            Object.prototype.ids = [...THEME_IDS, OTHER_ID];
+            const ids = [...THEME_IDS, OTHER_ID];
+            Object.prototype.ids = ids;
             try {
-                for (const themes of [createThemeManager(fakeWindow({ storage })), createThemeManager(fakeWindow({ storage }), {})]) {
+                for (const themes of [
+                    createThemeManager(fakeWindow({ storage })),
+                    createThemeManager(fakeWindow({ storage }), {}),
+                    createThemeManager(fakeWindow({ storage }), { ids }),
+                ]) {
                     expect(themes.get()).toBe('default');
                     expect(themes.set(OTHER_ID)).toBe(false);
                     expect(themes.available()).toEqual(THEME_IDS);
@@ -340,17 +344,6 @@ describe('createThemeManager', () => {
     });
 
     describe('the "system" choice', () => {
-        it('is not a theme ID without the dark theme', () => {
-            const storage = memoryStorage({ [THEME_KEY]: 'system' });
-            const themes = createThemeManager(fakeWindow({ storage, matchMedia: () => mediaQuery(true) }), { ids: ['default'] });
-
-            expect(themes.set('system')).toBe(false);
-            themes.start();
-
-            expect(root().getAttribute('data-theme')).toBe('default');
-            expect(storage.values.get(THEME_KEY)).toBe('system');
-        });
-
         it.each([[true, 'dark'], [false, 'default']])(
             'shows the theme of the system setting (dark: %s)',
             (dark, theme) => {
@@ -412,14 +405,6 @@ describe('createThemeManager', () => {
             expect(() => createThemeManager(fakeWindow({ storage, matchMedia })).start()).not.toThrow();
             expect(root().getAttribute('data-theme')).toBe(theme);
             expect(root().getAttribute('data-theme-pref')).toBe('system');
-        });
-
-        it('shows Default when the dark theme is not a theme ID', () => {
-            const storage = memoryStorage({ [THEME_KEY]: 'system' });
-
-            createThemeManager(fakeWindow({ storage, matchMedia: () => mediaQuery(true) }), { ids: ['default', 'system'] }).start();
-
-            expect(root().getAttribute('data-theme')).toBe('default');
         });
     });
 });
@@ -517,6 +502,15 @@ describe('startTheme', () => {
 
         expect(root().getAttribute('data-theme')).toBe('default');
         expect(root().getAttribute('data-theme-pref')).toBe('default');
+    });
+
+    it('ignores theme IDs given as options', () => {
+        const storage = memoryStorage({ [THEME_KEY]: OTHER_ID });
+
+        startTheme(fakeWindow({ storage }), { ids: [...THEME_IDS, OTHER_ID] });
+
+        expect(root().getAttribute('data-theme')).toBe('default');
+        expect(storage.values.get(THEME_KEY)).toBe(OTHER_ID);
     });
 
     it('never throws', () => {

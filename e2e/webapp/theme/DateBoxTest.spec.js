@@ -1,14 +1,13 @@
 'use strict';
 
 const { test, expect } = require('../../fixtures');
-const { THEME_IDS } = require('../../../src/ui/theme');
+const { THEMES } = require('../../theme');
 
 // The boxes of the date slider (views/templates/fragments/search-tools-date-slider.ejs)
 // show a year, and a day and month under it, in a box of a fixed size. A theme changes
 // their font (`--aru-font-family-field`), so in every theme each line has to fit its box:
 // with a two-digit day and every month, in PT and EN, on the search pages and the
-// advanced search. "system" shows one of the others, so it is left out.
-const THEMES = THEME_IDS.filter((id) => id !== 'system');
+// advanced search.
 
 // Start and end dates (from, to) that show every month with its longest day.
 const RANGES = [

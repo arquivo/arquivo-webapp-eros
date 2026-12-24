@@ -1,10 +1,10 @@
 'use strict';
 
 const { test, expect } = require('../../fixtures');
-const { AUDITED_PAGES, openAuditedPage } = require('../../audited-pages');
-const { OPENED, audited } = require('../../opened');
+const { AUDITED_PAGES, audited, openAuditedPage, focusedName } = require('../../audited-pages');
+const { OPENED } = require('../../opened');
 const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../contrast');
-const { THEME_IDS } = require('../../../src/ui/theme');
+const { THEMES } = require('../../theme');
 
 // Every Tab stop shows a focus indicator (SC 2.4.7): an outline, with at least 3:1
 // against what is drawn around it (SC 1.4.11), measured against the backgrounds drawn
@@ -25,10 +25,10 @@ const PAGES = [
 const MAX_TAB_STOPS = 200;
 
 /**
- * Runs in the page. The focused element's outline and box, or { end } once focus has
- * left the page or come back to an element it was on (unless `again`, to read the same
- * element once more). An element outside `within`, or the iframe of the replay page
- * while focus is in the archived page, gives { skip: true }.
+ * Runs in the page. The focused element's text, outline and box, or { end } once focus
+ * has left the page or come back to an element it was on (unless `again`, to read the
+ * same element once more). An element outside `within`, or the iframe of the replay
+ * page while focus is in the archived page, gives { skip: true }.
  */
 function focusedControl({ within, again = false }) {
     const element = document.activeElement;
@@ -51,8 +51,6 @@ function focusedControl({ within, again = false }) {
     }
     const style = getComputedStyle(element);
     const { left, top, right, bottom } = element.getBoundingClientRect();
-    const name = [element.tagName.toLowerCase(), element.id && `#${element.id}`,
-        ...[...element.classList].map((name) => `.${name}`)].join('');
     const text = (element.getAttribute('aria-label') || element.textContent || element.value || '').trim().slice(0, 30);
     // The area the outline can be drawn in: the viewport, cut by every ancestor that
     // clips what overflows it and that the element's containing blocks go through. A
@@ -79,7 +77,7 @@ function focusedControl({ within, again = false }) {
         position = nodeStyle.position;
     }
     return {
-        name: `${name}${text ? ` "${text}"` : ''}`,
+        text,
         outlineStyle: style.outlineStyle,
         outlineWidth: Number.parseFloat(style.outlineWidth),
         outlineOffset: Number.parseFloat(style.outlineOffset),
@@ -88,6 +86,16 @@ function focusedControl({ within, again = false }) {
         viewport: { width: innerWidth, height: innerHeight },
         shown,
     };
+}
+
+// The focused control (focusedControl), named by focusedName and its text.
+async function readFocused(page, options) {
+    const control = await page.evaluate(focusedControl, options);
+    if (control.end || control.skip) {
+        return control;
+    }
+    const name = await page.evaluate(focusedName);
+    return { ...control, name: control.text ? `${name} "${control.text}"` : name };
 }
 
 /**
@@ -167,7 +175,7 @@ async function tabThrough(page, within = null) {
     let stops = 0;
     let outside = 0;
     // The element focused before the first Tab, such as a field a dialog focuses.
-    let stop = await page.evaluate(focusedControl, { within });
+    let stop = await readFocused(page, { within });
     if (stop.end) {
         stop = { skip: true };
     }
@@ -179,7 +187,7 @@ async function tabThrough(page, within = null) {
                 problems.push(`${stop.name} ${problem}`);
             }
             await page.mouse.move((stop.box.left + stop.box.right) / 2, (stop.box.top + stop.box.bottom) / 2);
-            const hovered = await page.evaluate(focusedControl, { within, again: true });
+            const hovered = await readFocused(page, { within, again: true });
             const hoverProblem = !hovered.skip && !hovered.end && await indicatorProblem(page, hovered);
             if (hoverProblem) {
                 problems.push(`${stop.name} while hovered ${hoverProblem}`);
@@ -187,7 +195,7 @@ async function tabThrough(page, within = null) {
             await page.mouse.move(0, 0);
         }
         await page.keyboard.press('Tab');
-        stop = await page.evaluate(focusedControl, { within });
+        stop = await readFocused(page, { within });
         if (stop.skip) {
             outside++;
         }
@@ -195,9 +203,8 @@ async function tabThrough(page, within = null) {
     return { stops, problems, outside, end: stop.end };
 }
 
-// Every theme, chosen as a visitor would before the page loads; "system" shows one of
-// the others.
-for (const theme of THEME_IDS.filter((id) => id !== 'system')) {
+// Every theme a page can show, chosen as a visitor would before the page loads.
+for (const theme of THEMES) {
     test.describe(`the ${theme} theme`, () => {
         test.use({ theme });
 
@@ -224,12 +231,12 @@ for (const theme of THEME_IDS.filter((id) => id !== 'system')) {
                 await page.keyboard.press('Tab');
                 await page.keyboard.down('Space');
 
-                const pressed = await page.evaluate(focusedControl, { again: true });
+                const pressed = await readFocused(page, { again: true });
                 const pressedProblem = await indicatorProblem(page, pressed);
                 await page.mouse.move((pressed.box.left + pressed.box.right) / 2, (pressed.box.top + pressed.box.bottom) / 2);
                 // Firefox matches :hover on the next frame.
                 await expect.poll(() => page.locator(button).evaluate((element) => element.matches(':hover'))).toBe(true);
-                const hovered = await page.evaluate(focusedControl, { again: true });
+                const hovered = await readFocused(page, { again: true });
 
                 expect(pressed.name).toContain(button);
                 expect([pressedProblem, await indicatorProblem(page, hovered)]).toEqual([null, null]);

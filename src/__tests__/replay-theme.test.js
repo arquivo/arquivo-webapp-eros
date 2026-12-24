@@ -7,11 +7,11 @@
 // early script of views/pages/replay.ejs; docs/themes.md "Replay pages"): the stored
 // choice, checked, and nothing from the address, which is the archived page's.
 
-const { THEME_KEY, startReplayTheme } = require('../ui/theme');
+const { THEME_IDS, THEME_KEY, startReplayTheme } = require('../ui/theme');
 const ui = require('../ui');
 
-// A list of theme IDs with a second theme, to check that a stored one is applied.
-const IDS = ['default', 'dark'];
+// A value that looks like a theme ID but isn't one, as a theme of another version would.
+const OTHER_ID = 'not-a-theme';
 
 const root = () => document.documentElement;
 const address = () => window.location.pathname + window.location.search + window.location.hash;
@@ -24,17 +24,17 @@ beforeEach(() => {
 });
 
 describe('startReplayTheme', () => {
-    it('applies the stored choice', () => {
-        window.localStorage.setItem(THEME_KEY, 'dark');
+    it.each(THEME_IDS.filter((id) => id !== 'system'))('applies the stored choice %s', (id) => {
+        window.localStorage.setItem(THEME_KEY, id);
 
-        startReplayTheme(window, { ids: IDS });
+        startReplayTheme(window);
 
-        expect(root().getAttribute('data-theme')).toBe('dark');
-        expect(root().getAttribute('data-theme-pref')).toBe('dark');
+        expect(root().getAttribute('data-theme')).toBe(id);
+        expect(root().getAttribute('data-theme-pref')).toBe(id);
     });
 
     it('applies Default when nothing is stored, and stores nothing', () => {
-        startReplayTheme(window, { ids: IDS });
+        startReplayTheme(window);
 
         expect(root().getAttribute('data-theme')).toBe('default');
         expect(window.localStorage.getItem(THEME_KEY)).toBeNull();
@@ -47,7 +47,7 @@ describe('startReplayTheme', () => {
             const path = `/wayback/20150615120000/http://www.fccn.pt/?${query}#top`;
             window.history.replaceState(null, '', path);
 
-            startReplayTheme(window, { ids: IDS });
+            startReplayTheme(window);
 
             expect(address()).toBe(path);
             expect(window.localStorage.getItem(THEME_KEY)).toBe('dark');
@@ -60,7 +60,7 @@ describe('startReplayTheme', () => {
         (value) => {
             window.localStorage.setItem(THEME_KEY, value);
 
-            startReplayTheme(window, { ids: IDS });
+            startReplayTheme(window);
 
             expect(root().getAttribute('data-theme')).toBe('default');
             expect(window.localStorage.getItem(THEME_KEY)).toBeNull();
@@ -68,12 +68,20 @@ describe('startReplayTheme', () => {
     );
 
     it('shows Default for a stored value that could be a theme ID of another version, and keeps it', () => {
-        window.localStorage.setItem(THEME_KEY, 'retro-2000');
+        window.localStorage.setItem(THEME_KEY, OTHER_ID);
 
-        startReplayTheme(window, { ids: IDS });
+        startReplayTheme(window);
 
         expect(root().getAttribute('data-theme')).toBe('default');
-        expect(window.localStorage.getItem(THEME_KEY)).toBe('retro-2000');
+        expect(window.localStorage.getItem(THEME_KEY)).toBe(OTHER_ID);
+    });
+
+    it('ignores theme IDs given as options', () => {
+        window.localStorage.setItem(THEME_KEY, OTHER_ID);
+
+        startReplayTheme(window, { ids: [...THEME_IDS, OTHER_ID] });
+
+        expect(root().getAttribute('data-theme')).toBe('default');
     });
 
     it('shows Default, without throwing, when storage is blocked', () => {
@@ -83,7 +91,7 @@ describe('startReplayTheme', () => {
             get localStorage() { throw new Error('SecurityError'); },
         };
 
-        expect(() => startReplayTheme(blocked, { ids: IDS })).not.toThrow();
+        expect(() => startReplayTheme(blocked)).not.toThrow();
         expect(root().getAttribute('data-theme')).toBe('default');
     });
 

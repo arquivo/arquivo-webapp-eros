@@ -1,7 +1,7 @@
 'use strict';
 
 const { test, expect } = require('../../fixtures');
-const { THEME_KEY } = require('../../../src/ui/theme');
+const { storeChoice } = require('../../theme');
 
 // Archived pages are never themed (docs/themes.md, "Archived pages"): under the dark
 // theme, the iframe that shows one keeps the color-scheme and the light canvas it has in
@@ -40,8 +40,7 @@ const below = ({ x, y, width, height }, top) => ({ x: x + 1, y: y + top, width: 
  * screenshot of it.
  */
 async function openArchived(page, { path }, theme) {
-    await page.goto('/no-such-page');
-    await page.evaluate(([key, id]) => localStorage.setItem(key, id), [THEME_KEY, theme]);
+    await storeChoice(page, theme);
     await page.goto(path);
     const iframe = page.locator('#replay_iframe');
     const frame = page.frameLocator('#replay_iframe');
