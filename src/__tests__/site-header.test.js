@@ -208,6 +208,28 @@ describe('header.js', () => {
         expect(document.activeElement).toBe(menuButton);
     });
 
+    it('keeps the focus in the open menu, going round from its last entry to its first', async () => {
+        const root = await page({ optionsMenu: 'site-header-export' });
+        root.insertAdjacentHTML('beforebegin', '<a id="before" href="#">before</a>');
+        root.insertAdjacentHTML('afterend', '<a id="after" href="#">after</a>');
+        initHeader(root);
+        $('.aru-menu-button').click();
+
+        // Tab from the last entry (About) reaches the page after the menu.
+        $('#after').focus();
+        expect(document.activeElement).toBe($('#aru-main-menu .aru-close'));
+        // Shift+Tab from the first entry reaches the bar or the page before the menu.
+        $('.aru-menu-button').focus();
+        expect(document.activeElement).toBe($('#menu-about a'));
+        $('#before').focus();
+        expect(document.activeElement).toBe($('#menu-about a'));
+
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+        expect(document.activeElement).toBe($('.aru-menu-button'));
+        $('#after').focus();
+        expect(document.activeElement).toBe($('#after'));
+    });
+
     it('works without an options menu', async () => {
         const root = await page();
         const header = initHeader(root);

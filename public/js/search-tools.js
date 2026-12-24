@@ -15,7 +15,8 @@ $(function(){
             "event_category": 'Pressed',
             "event_label": $('#submit-search-input').val() || '<empty>'
         });
-        $('#confirm-narrative-modal').modal();
+        // Without jquery-modal's own close link: the template has its own.
+        $('#confirm-narrative-modal').modal({ showClose: false });
     });
     $('#search-form-narrative').submit(function () {
         if($('#search-form-narrative input[name=query]').val() == ''){

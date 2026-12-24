@@ -506,7 +506,9 @@ month with today), the main menu, the image details and a replay UI dialog. At e
 Tab stop, as it is and with the pointer over it, the outline must have 3:1 against
 what is drawn along at least three quarters of it (it may cross a thin line, such as
 the date slider's range), and no part of it may be cut off by an ancestor that clips its
-overflow. Each page's walk must reach its last control, so nothing traps the focus.
+overflow. Each page's walk must reach its last control, so nothing traps the focus; the
+walk of a modal dialog or an open menu goes round it without leaving it
+([accessibility.md](accessibility.md)).
 
 ### Where an outline would be cut
 

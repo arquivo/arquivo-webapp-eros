@@ -16,7 +16,7 @@ const PAGE = `
 <div id="replay-menu-list" style="color: red"></div>
 <input id="submit-search-input" type="search" style="color: red">
 <section id="modal-window-image-technical-details" style="color: red"></section>
-<a id="close-modal-tecnhical" style="color: red"></a>
+<button id="close-modal-tecnhical" style="color: red"></button>
 <div id="accordion" style="display: none"></div>
 <a id="closeAdvancedSearch" style="display: none"></a>`;
 
@@ -149,6 +149,31 @@ describeScript('js/functions.js', { html: PAGE, globals: GLOBALS }, ({ setup }) 
         const [first, second] = document.querySelectorAll('input');
         expect(first.style.color).toBe('');
         expect(second.getAttribute('style')).toBe('color: red');
+    });
+
+    // views/partials/modal-image-details.ejs, reduced to what the technical details cover.
+    const IMAGE_DETAILS = `
+<section class="modal-image-details-container">
+  <button class="close cancel">close</button>
+  <button id="close-modal-tecnhical" class="close cancel">close the technical details</button>
+  <button class="image-navigation-button">next</button>
+  <section class="image-container"></section>
+  <section class="image-details-navigation"><button id="image-details-button">Details</button></section>
+  <section class="image-details-description"></section>
+  <section id="modal-window-image-technical-details" tabindex="-1"></section>
+</section>`;
+
+    it('moves the focus to the technical details, and makes what they cover inert until they close', () => {
+        setup(IMAGE_DETAILS);
+        const inert = () => [...document.querySelectorAll('[inert]')].map((element) => element.className || element.id);
+
+        window.openImageDetailsModalWindow();
+        expect(document.activeElement.id).toBe('modal-window-image-technical-details');
+        expect(inert()).toEqual(['close cancel', 'image-container', 'image-details-navigation', 'image-details-description']);
+
+        window.closeImageDetailsModalWindow();
+        expect(document.activeElement.id).toBe('image-details-button');
+        expect(inert()).toEqual([]);
     });
 
     describe('showTable and showList', () => {

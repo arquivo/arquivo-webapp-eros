@@ -11,8 +11,7 @@
  "html > body#homepage.homepage-cl > a#skip-navigation-links.button": {
   "color": "rgb(255, 255, 255)",
   "text-decoration-line": "underline",
-  "display": "block",
-  "visibility": "hidden"
+  "display": "block"
  },
  "html > body#homepage.homepage-cl > h1": {
   "margin-top": "0px",

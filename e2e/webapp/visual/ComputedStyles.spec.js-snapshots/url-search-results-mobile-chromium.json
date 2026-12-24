@@ -11,8 +11,7 @@
  "html > body#table-list-results.list-results-cl > a#skip-navigation-links.button": {
   "color": "rgb(255, 255, 255)",
   "text-decoration-line": "underline",
-  "display": "block",
-  "visibility": "hidden"
+  "display": "block"
  },
  "html > body#table-list-results.list-results-cl > h1": {
   "margin-top": "0px",
@@ -749,14 +748,14 @@
   "padding-left": "5px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2015.menu-pages-replay-year:nth-of-type(1) > ul.panel": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2015.menu-pages-replay-year:nth-of-type(1) > ul#list-results-year-2015-panel.panel": {
   "margin-top": "0px",
   "margin-bottom": "0px",
   "padding-left": "0px",
   "visibility": "hidden"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2015.menu-pages-replay-year:nth-of-type(1) > ul.panel > li#list-results-month-2015-06.menu-pages-replay-month": {},
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2015.menu-pages-replay-year:nth-of-type(1) > ul.panel > li#list-results-month-2015-06.menu-pages-replay-month > a.accordion-replay-list": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2015.menu-pages-replay-year:nth-of-type(1) > ul#list-results-year-2015-panel.panel > li#list-results-month-2015-06.menu-pages-replay-month": {},
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2015.menu-pages-replay-year:nth-of-type(1) > ul#list-results-year-2015-panel.panel > li#list-results-month-2015-06.menu-pages-replay-month > a.accordion-replay-list": {
   "color": "rgb(255, 255, 255)",
   "border-top-color": "rgba(255, 255, 255, 0.17)",
   "border-top-style": "solid",
@@ -769,12 +768,12 @@
   "padding-left": "55px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2015.menu-pages-replay-year:nth-of-type(1) > ul.panel > li#list-results-month-2015-06.menu-pages-replay-month > a.accordion-replay-list::after": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2015.menu-pages-replay-year:nth-of-type(1) > ul#list-results-year-2015-panel.panel > li#list-results-month-2015-06.menu-pages-replay-month > a.accordion-replay-list::after": {
   "font-size": "12.96px",
   "line-height": "12.96px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2015.menu-pages-replay-year:nth-of-type(1) > ul.panel > li#list-results-month-2015-06.menu-pages-replay-month > a.accordion-replay-list > span.number-of-versions": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2015.menu-pages-replay-year:nth-of-type(1) > ul#list-results-year-2015-panel.panel > li#list-results-month-2015-06.menu-pages-replay-month > a.accordion-replay-list > span.number-of-versions": {
   "border-top-color": "rgba(255, 255, 255, 0.49)",
   "border-top-style": "solid",
   "border-top-width": "1px",
@@ -801,13 +800,13 @@
   "padding-left": "5px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2015.menu-pages-replay-year:nth-of-type(1) > ul.panel > li#list-results-month-2015-06.menu-pages-replay-month > ul.panel": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2015.menu-pages-replay-year:nth-of-type(1) > ul#list-results-year-2015-panel.panel > li#list-results-month-2015-06.menu-pages-replay-month > ul#list-results-month-2015-06-panel.panel": {
   "margin-top": "0px",
   "margin-bottom": "0px",
   "padding-left": "0px"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2015.menu-pages-replay-year:nth-of-type(1) > ul.panel > li#list-results-month-2015-06.menu-pages-replay-month > ul.panel > li#list-results-timestamp-20150615120000.menu-pages-replay-date-hour": {},
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2015.menu-pages-replay-year:nth-of-type(1) > ul.panel > li#list-results-month-2015-06.menu-pages-replay-month > ul.panel > li#list-results-timestamp-20150615120000.menu-pages-replay-date-hour > a": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2015.menu-pages-replay-year:nth-of-type(1) > ul#list-results-year-2015-panel.panel > li#list-results-month-2015-06.menu-pages-replay-month > ul#list-results-month-2015-06-panel.panel > li#list-results-timestamp-20150615120000.menu-pages-replay-date-hour": {},
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2015.menu-pages-replay-year:nth-of-type(1) > ul#list-results-year-2015-panel.panel > li#list-results-month-2015-06.menu-pages-replay-month > ul#list-results-month-2015-06-panel.panel > li#list-results-timestamp-20150615120000.menu-pages-replay-date-hour > a": {
   "color": "rgb(255, 255, 255)",
   "border-top-color": "rgba(255, 255, 255, 0.17)",
   "border-top-style": "solid",
@@ -868,14 +867,14 @@
   "padding-left": "5px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2016.menu-pages-replay-year:nth-of-type(2) > ul.panel": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2016.menu-pages-replay-year:nth-of-type(2) > ul#list-results-year-2016-panel.panel": {
   "margin-top": "0px",
   "margin-bottom": "0px",
   "padding-left": "0px",
   "visibility": "hidden"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2016.menu-pages-replay-year:nth-of-type(2) > ul.panel > li#list-results-month-2016-08.menu-pages-replay-month": {},
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2016.menu-pages-replay-year:nth-of-type(2) > ul.panel > li#list-results-month-2016-08.menu-pages-replay-month > a.accordion-replay-list": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2016.menu-pages-replay-year:nth-of-type(2) > ul#list-results-year-2016-panel.panel > li#list-results-month-2016-08.menu-pages-replay-month": {},
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2016.menu-pages-replay-year:nth-of-type(2) > ul#list-results-year-2016-panel.panel > li#list-results-month-2016-08.menu-pages-replay-month > a.accordion-replay-list": {
   "color": "rgb(255, 255, 255)",
   "border-top-color": "rgba(255, 255, 255, 0.17)",
   "border-top-style": "solid",
@@ -888,12 +887,12 @@
   "padding-left": "55px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2016.menu-pages-replay-year:nth-of-type(2) > ul.panel > li#list-results-month-2016-08.menu-pages-replay-month > a.accordion-replay-list::after": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2016.menu-pages-replay-year:nth-of-type(2) > ul#list-results-year-2016-panel.panel > li#list-results-month-2016-08.menu-pages-replay-month > a.accordion-replay-list::after": {
   "font-size": "12.96px",
   "line-height": "12.96px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2016.menu-pages-replay-year:nth-of-type(2) > ul.panel > li#list-results-month-2016-08.menu-pages-replay-month > a.accordion-replay-list > span.number-of-versions": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2016.menu-pages-replay-year:nth-of-type(2) > ul#list-results-year-2016-panel.panel > li#list-results-month-2016-08.menu-pages-replay-month > a.accordion-replay-list > span.number-of-versions": {
   "border-top-color": "rgba(255, 255, 255, 0.49)",
   "border-top-style": "solid",
   "border-top-width": "1px",
@@ -920,13 +919,13 @@
   "padding-left": "5px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2016.menu-pages-replay-year:nth-of-type(2) > ul.panel > li#list-results-month-2016-08.menu-pages-replay-month > ul.panel": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2016.menu-pages-replay-year:nth-of-type(2) > ul#list-results-year-2016-panel.panel > li#list-results-month-2016-08.menu-pages-replay-month > ul#list-results-month-2016-08-panel.panel": {
   "margin-top": "0px",
   "margin-bottom": "0px",
   "padding-left": "0px"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2016.menu-pages-replay-year:nth-of-type(2) > ul.panel > li#list-results-month-2016-08.menu-pages-replay-month > ul.panel > li#list-results-timestamp-20160820130000.menu-pages-replay-date-hour": {},
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2016.menu-pages-replay-year:nth-of-type(2) > ul.panel > li#list-results-month-2016-08.menu-pages-replay-month > ul.panel > li#list-results-timestamp-20160820130000.menu-pages-replay-date-hour > a": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2016.menu-pages-replay-year:nth-of-type(2) > ul#list-results-year-2016-panel.panel > li#list-results-month-2016-08.menu-pages-replay-month > ul#list-results-month-2016-08-panel.panel > li#list-results-timestamp-20160820130000.menu-pages-replay-date-hour": {},
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2016.menu-pages-replay-year:nth-of-type(2) > ul#list-results-year-2016-panel.panel > li#list-results-month-2016-08.menu-pages-replay-month > ul#list-results-month-2016-08-panel.panel > li#list-results-timestamp-20160820130000.menu-pages-replay-date-hour > a": {
   "color": "rgb(255, 255, 255)",
   "border-top-color": "rgba(255, 255, 255, 0.17)",
   "border-top-style": "solid",
@@ -987,14 +986,14 @@
   "padding-left": "5px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2017.menu-pages-replay-year:nth-of-type(3) > ul.panel": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2017.menu-pages-replay-year:nth-of-type(3) > ul#list-results-year-2017-panel.panel": {
   "margin-top": "0px",
   "margin-bottom": "0px",
   "padding-left": "0px",
   "visibility": "hidden"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2017.menu-pages-replay-year:nth-of-type(3) > ul.panel > li#list-results-month-2017-09.menu-pages-replay-month": {},
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2017.menu-pages-replay-year:nth-of-type(3) > ul.panel > li#list-results-month-2017-09.menu-pages-replay-month > a.accordion-replay-list": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2017.menu-pages-replay-year:nth-of-type(3) > ul#list-results-year-2017-panel.panel > li#list-results-month-2017-09.menu-pages-replay-month": {},
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2017.menu-pages-replay-year:nth-of-type(3) > ul#list-results-year-2017-panel.panel > li#list-results-month-2017-09.menu-pages-replay-month > a.accordion-replay-list": {
   "color": "rgb(255, 255, 255)",
   "border-top-color": "rgba(255, 255, 255, 0.17)",
   "border-top-style": "solid",
@@ -1007,12 +1006,12 @@
   "padding-left": "55px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2017.menu-pages-replay-year:nth-of-type(3) > ul.panel > li#list-results-month-2017-09.menu-pages-replay-month > a.accordion-replay-list::after": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2017.menu-pages-replay-year:nth-of-type(3) > ul#list-results-year-2017-panel.panel > li#list-results-month-2017-09.menu-pages-replay-month > a.accordion-replay-list::after": {
   "font-size": "12.96px",
   "line-height": "12.96px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2017.menu-pages-replay-year:nth-of-type(3) > ul.panel > li#list-results-month-2017-09.menu-pages-replay-month > a.accordion-replay-list > span.number-of-versions": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2017.menu-pages-replay-year:nth-of-type(3) > ul#list-results-year-2017-panel.panel > li#list-results-month-2017-09.menu-pages-replay-month > a.accordion-replay-list > span.number-of-versions": {
   "border-top-color": "rgba(255, 255, 255, 0.49)",
   "border-top-style": "solid",
   "border-top-width": "1px",
@@ -1039,13 +1038,13 @@
   "padding-left": "5px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2017.menu-pages-replay-year:nth-of-type(3) > ul.panel > li#list-results-month-2017-09.menu-pages-replay-month > ul.panel": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2017.menu-pages-replay-year:nth-of-type(3) > ul#list-results-year-2017-panel.panel > li#list-results-month-2017-09.menu-pages-replay-month > ul#list-results-month-2017-09-panel.panel": {
   "margin-top": "0px",
   "margin-bottom": "0px",
   "padding-left": "0px"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2017.menu-pages-replay-year:nth-of-type(3) > ul.panel > li#list-results-month-2017-09.menu-pages-replay-month > ul.panel > li#list-results-timestamp-20170910140000.menu-pages-replay-date-hour": {},
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2017.menu-pages-replay-year:nth-of-type(3) > ul.panel > li#list-results-month-2017-09.menu-pages-replay-month > ul.panel > li#list-results-timestamp-20170910140000.menu-pages-replay-date-hour > a": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2017.menu-pages-replay-year:nth-of-type(3) > ul#list-results-year-2017-panel.panel > li#list-results-month-2017-09.menu-pages-replay-month > ul#list-results-month-2017-09-panel.panel > li#list-results-timestamp-20170910140000.menu-pages-replay-date-hour": {},
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2017.menu-pages-replay-year:nth-of-type(3) > ul#list-results-year-2017-panel.panel > li#list-results-month-2017-09.menu-pages-replay-month > ul#list-results-month-2017-09-panel.panel > li#list-results-timestamp-20170910140000.menu-pages-replay-date-hour > a": {
   "color": "rgb(255, 255, 255)",
   "border-top-color": "rgba(255, 255, 255, 0.17)",
   "border-top-style": "solid",
@@ -1106,14 +1105,14 @@
   "padding-left": "5px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2018.menu-pages-replay-year:nth-of-type(4) > ul.panel": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2018.menu-pages-replay-year:nth-of-type(4) > ul#list-results-year-2018-panel.panel": {
   "margin-top": "0px",
   "margin-bottom": "0px",
   "padding-left": "0px",
   "visibility": "hidden"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2018.menu-pages-replay-year:nth-of-type(4) > ul.panel > li#list-results-month-2018-07.menu-pages-replay-month": {},
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2018.menu-pages-replay-year:nth-of-type(4) > ul.panel > li#list-results-month-2018-07.menu-pages-replay-month > a.accordion-replay-list": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2018.menu-pages-replay-year:nth-of-type(4) > ul#list-results-year-2018-panel.panel > li#list-results-month-2018-07.menu-pages-replay-month": {},
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2018.menu-pages-replay-year:nth-of-type(4) > ul#list-results-year-2018-panel.panel > li#list-results-month-2018-07.menu-pages-replay-month > a.accordion-replay-list": {
   "color": "rgb(255, 255, 255)",
   "border-top-color": "rgba(255, 255, 255, 0.17)",
   "border-top-style": "solid",
@@ -1126,12 +1125,12 @@
   "padding-left": "55px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2018.menu-pages-replay-year:nth-of-type(4) > ul.panel > li#list-results-month-2018-07.menu-pages-replay-month > a.accordion-replay-list::after": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2018.menu-pages-replay-year:nth-of-type(4) > ul#list-results-year-2018-panel.panel > li#list-results-month-2018-07.menu-pages-replay-month > a.accordion-replay-list::after": {
   "font-size": "12.96px",
   "line-height": "12.96px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2018.menu-pages-replay-year:nth-of-type(4) > ul.panel > li#list-results-month-2018-07.menu-pages-replay-month > a.accordion-replay-list > span.number-of-versions": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2018.menu-pages-replay-year:nth-of-type(4) > ul#list-results-year-2018-panel.panel > li#list-results-month-2018-07.menu-pages-replay-month > a.accordion-replay-list > span.number-of-versions": {
   "border-top-color": "rgba(255, 255, 255, 0.49)",
   "border-top-style": "solid",
   "border-top-width": "1px",
@@ -1158,13 +1157,13 @@
   "padding-left": "5px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2018.menu-pages-replay-year:nth-of-type(4) > ul.panel > li#list-results-month-2018-07.menu-pages-replay-month > ul.panel": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2018.menu-pages-replay-year:nth-of-type(4) > ul#list-results-year-2018-panel.panel > li#list-results-month-2018-07.menu-pages-replay-month > ul#list-results-month-2018-07-panel.panel": {
   "margin-top": "0px",
   "margin-bottom": "0px",
   "padding-left": "0px"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2018.menu-pages-replay-year:nth-of-type(4) > ul.panel > li#list-results-month-2018-07.menu-pages-replay-month > ul.panel > li#list-results-timestamp-20180705150000.menu-pages-replay-date-hour": {},
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2018.menu-pages-replay-year:nth-of-type(4) > ul.panel > li#list-results-month-2018-07.menu-pages-replay-month > ul.panel > li#list-results-timestamp-20180705150000.menu-pages-replay-date-hour > a": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2018.menu-pages-replay-year:nth-of-type(4) > ul#list-results-year-2018-panel.panel > li#list-results-month-2018-07.menu-pages-replay-month > ul#list-results-month-2018-07-panel.panel > li#list-results-timestamp-20180705150000.menu-pages-replay-date-hour": {},
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2018.menu-pages-replay-year:nth-of-type(4) > ul#list-results-year-2018-panel.panel > li#list-results-month-2018-07.menu-pages-replay-month > ul#list-results-month-2018-07-panel.panel > li#list-results-timestamp-20180705150000.menu-pages-replay-date-hour > a": {
   "color": "rgb(255, 255, 255)",
   "border-top-color": "rgba(255, 255, 255, 0.17)",
   "border-top-style": "solid",
@@ -1225,14 +1224,14 @@
   "padding-left": "5px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2019.menu-pages-replay-year:nth-of-type(5) > ul.panel": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2019.menu-pages-replay-year:nth-of-type(5) > ul#list-results-year-2019-panel.panel": {
   "margin-top": "0px",
   "margin-bottom": "0px",
   "padding-left": "0px",
   "visibility": "hidden"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2019.menu-pages-replay-year:nth-of-type(5) > ul.panel > li#list-results-month-2019-03.menu-pages-replay-month": {},
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2019.menu-pages-replay-year:nth-of-type(5) > ul.panel > li#list-results-month-2019-03.menu-pages-replay-month > a.accordion-replay-list": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2019.menu-pages-replay-year:nth-of-type(5) > ul#list-results-year-2019-panel.panel > li#list-results-month-2019-03.menu-pages-replay-month": {},
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2019.menu-pages-replay-year:nth-of-type(5) > ul#list-results-year-2019-panel.panel > li#list-results-month-2019-03.menu-pages-replay-month > a.accordion-replay-list": {
   "color": "rgb(255, 255, 255)",
   "border-top-color": "rgba(255, 255, 255, 0.17)",
   "border-top-style": "solid",
@@ -1245,12 +1244,12 @@
   "padding-left": "55px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2019.menu-pages-replay-year:nth-of-type(5) > ul.panel > li#list-results-month-2019-03.menu-pages-replay-month > a.accordion-replay-list::after": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2019.menu-pages-replay-year:nth-of-type(5) > ul#list-results-year-2019-panel.panel > li#list-results-month-2019-03.menu-pages-replay-month > a.accordion-replay-list::after": {
   "font-size": "12.96px",
   "line-height": "12.96px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2019.menu-pages-replay-year:nth-of-type(5) > ul.panel > li#list-results-month-2019-03.menu-pages-replay-month > a.accordion-replay-list > span.number-of-versions": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2019.menu-pages-replay-year:nth-of-type(5) > ul#list-results-year-2019-panel.panel > li#list-results-month-2019-03.menu-pages-replay-month > a.accordion-replay-list > span.number-of-versions": {
   "border-top-color": "rgba(255, 255, 255, 0.49)",
   "border-top-style": "solid",
   "border-top-width": "1px",
@@ -1277,13 +1276,13 @@
   "padding-left": "5px",
   "display": "block"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2019.menu-pages-replay-year:nth-of-type(5) > ul.panel > li#list-results-month-2019-03.menu-pages-replay-month > ul.panel": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2019.menu-pages-replay-year:nth-of-type(5) > ul#list-results-year-2019-panel.panel > li#list-results-month-2019-03.menu-pages-replay-month > ul#list-results-month-2019-03-panel.panel": {
   "margin-top": "0px",
   "margin-bottom": "0px",
   "padding-left": "0px"
  },
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2019.menu-pages-replay-year:nth-of-type(5) > ul.panel > li#list-results-month-2019-03.menu-pages-replay-month > ul.panel > li#list-results-timestamp-20190312160000.menu-pages-replay-date-hour": {},
- "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2019.menu-pages-replay-year:nth-of-type(5) > ul.panel > li#list-results-month-2019-03.menu-pages-replay-month > ul.panel > li#list-results-timestamp-20190312160000.menu-pages-replay-date-hour > a": {
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2019.menu-pages-replay-year:nth-of-type(5) > ul#list-results-year-2019-panel.panel > li#list-results-month-2019-03.menu-pages-replay-month > ul#list-results-month-2019-03-panel.panel > li#list-results-timestamp-20190312160000.menu-pages-replay-date-hour": {},
+ "html > body#table-list-results.list-results-cl > main#main-content > section#url-results.url-results-cl > section#list-results-container > section#replay-menu-list > ul > li#list-results-year-2019.menu-pages-replay-year:nth-of-type(5) > ul#list-results-year-2019-panel.panel > li#list-results-month-2019-03.menu-pages-replay-month > ul#list-results-month-2019-03-panel.panel > li#list-results-timestamp-20190312160000.menu-pages-replay-date-hour > a": {
   "color": "rgb(255, 255, 255)",
   "border-top-color": "rgba(255, 255, 255, 0.17)",
   "border-top-style": "solid",

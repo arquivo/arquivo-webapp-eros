@@ -18,6 +18,15 @@ buttons:
   close:
     en: Close
     pt: Fechar
+  close-technical-details:
+    en: Close the technical details
+    pt: Fechar os detalhes técnicos
+  previous:
+    en: Previous image
+    pt: Imagem anterior
+  next:
+    en: Next image
+    pt: Imagem seguinte
 titles:
   image:
     en: Image

@@ -7,6 +7,14 @@ body {
 .aru-root .aru-top {
     position: static;
 }
+main.tool-page-main {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-height: 0px;
+    max-width: none;
+    margin: 0px;
+}
 div#iframe_div {
     flex: 1 1 0%;
     min-height: 0px;

@@ -58,6 +58,19 @@ function initHeader(root, { copyLink = () => window.location.href, themes } = {}
         if (e.key === 'Escape' && openMenu) closeMenu();
     });
 
+    // While a menu is open the overlay covers the page, and the focus stays in the menu:
+    // focus that lands outside it (Tab from its last entry, Shift+Tab from its first)
+    // goes on to its first entry when it landed after the menu, to its last before it.
+    // Moving it back from wherever it lands, rather than handling Tab, also covers the
+    // browsers that skip links with Tab.
+    document.addEventListener('focusin', (e) => {
+        if (!openMenu || openMenu.contains(e.target)) return;
+        const entries = [...openMenu.querySelectorAll('a[href], button, input')]
+            .filter((entry) => !entry.closest('[hidden]'));
+        const after = openMenu.compareDocumentPosition(e.target) & Node.DOCUMENT_POSITION_FOLLOWING;
+        (after ? entries[0] : entries.at(-1))?.focus();
+    });
+
     root.querySelectorAll('.aru-submenu').forEach((button) => {
         const list = button.nextElementSibling;
         button.addEventListener('click', () => {

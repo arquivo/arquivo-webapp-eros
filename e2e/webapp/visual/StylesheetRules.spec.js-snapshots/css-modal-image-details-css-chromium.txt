@@ -30,12 +30,11 @@ section#modal-window-image-technical-details h3 {
     padding-bottom: 20px;
     font-size: 16px;
 }
-a#close-modal-tecnhical {
+button#close-modal-tecnhical {
     display: none;
-    position: absolute;
     z-index: 4;
-    top: 0px;
-    right: 5px;
+    top: 5px;
+    right: 10px;
 }
 section#modal-window-image-technical-details h4 {
     visibility: hidden;
@@ -145,8 +144,55 @@ section.image-details-navigation {
     flex-flow: wrap;
     justify-content: space-between;
 }
-section.image-details-navigation button span {
+section.image-details-navigation button span, section.image-details-navigation a#image-website-url-button span {
     margin-right: 4px;
+}
+a#image-website-url-button {
+    display: inline-block;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 0;
+    padding: 6px 8.65px 6.5px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(28, 117, 192);
+    font-size: 0.7em;
+    font-weight: normal;
+    line-height: normal;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 4px;
+    border: 1px solid rgb(28, 117, 192);
+}
+a#image-website-url-button:hover {
+    color: rgb(28, 117, 192);
+    background-color: rgb(255, 255, 255);
+}
+a#image-website-url-button:active {
+    color: rgb(249, 252, 255);
+    background-color: rgb(0, 16, 30);
+    border-color: rgb(0, 16, 30);
+}
+a#image-website-url-button:focus-visible {
+    outline-color: rgb(255, 255, 255);
+    outline-offset: -4px;
+}
+a#image-website-url-button:hover:focus-visible {
+    outline-color: rgb(28, 117, 192);
+}
+@media (max-width: 415px) {
+    a#image-website-url-button {
+        font-size: 0.625em;
+    }
+}
+@media (min-width: 321px) and (max-width: 415px) {
+    a#image-website-url-button {
+        font-size: 0.628em;
+    }
+}
+@media (min-width: 344px) and (max-width: 415px) {
+    a#image-website-url-button {
+        font-size: 0.718em;
+    }
 }
 section.image-details-navigation h4, section.image-details-description h4 {
     visibility: hidden;
@@ -232,7 +278,7 @@ button.image-navigation-button {
     border-color: currentcolor;
     border-image: none;
 }
-section.image-details-description:focus-visible {
+section.image-details-description:focus-visible, section#modal-window-image-technical-details:focus-visible {
     outline-offset: -2px;
 }
 button.image-navigation-button:focus-visible {
@@ -257,4 +303,10 @@ section.image-details-description p span {
 }
 #modal-window-image-technical-details .raw-api-data-title a, #modal-window-image-technical-details .raw-api-data-title a:hover {
     color: rgb(28, 115, 189);
+}
+@media (width: 280px) and (height: 653px) {
+    a#image-website-url-button {
+        padding: 6px 5.1px 6.5px;
+        font-size: 0.5855em;
+    }
 }

@@ -11,8 +11,7 @@
  "html > body#pages-advanced-search.pages-advanced-search-cl > a#skip-navigation-links.button": {
   "color": "rgb(255, 255, 255)",
   "text-decoration-line": "underline",
-  "display": "block",
-  "visibility": "hidden"
+  "display": "block"
  },
  "html > body#pages-advanced-search.pages-advanced-search-cl > h1:nth-of-type(1)": {
   "margin-top": "0px",
@@ -343,10 +342,6 @@
   "border-bottom-width": "0px",
   "border-left-style": "none",
   "border-left-width": "0px",
-  "border-top-left-radius": "5px",
-  "border-top-right-radius": "5px",
-  "border-bottom-right-radius": "5px",
-  "border-bottom-left-radius": "5px",
   "font-family": "Arial, sans-serif",
   "font-size": "16px",
   "line-height": "normal",
@@ -482,10 +477,6 @@
   "border-bottom-width": "0px",
   "border-left-style": "none",
   "border-left-width": "0px",
-  "border-top-left-radius": "5px",
-  "border-top-right-radius": "5px",
-  "border-bottom-right-radius": "5px",
-  "border-bottom-left-radius": "5px",
   "font-family": "Arial, sans-serif",
   "font-size": "16px",
   "line-height": "normal",
