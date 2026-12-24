@@ -40,14 +40,16 @@ body#archivepagenow p#save-page-url-message-error {
     font-size: 12px;
     font-style: normal;
     line-height: 1.4em;
-    color: rgb(255, 0, 0);
+    color: rgb(238, 0, 0);
 }
 section#archivepagenow-description {
     margin: 0px 0px 16px;
     line-height: 27px;
+    display: flow-root;
+    overflow: visible;
 }
 section#archivepagenow-description a {
-    color: rgb(28, 117, 192);
+    color: rgb(28, 115, 189);
 }
 section#archivepagenow-description p {
     margin-bottom: 8px;
@@ -55,6 +57,9 @@ section#archivepagenow-description p {
 .archivepagenow-notice {
     max-width: 900px;
     font-family: Roboto, sans-serif;
+}
+body#archivepagenow section#search-tools {
+    overflow: visible;
 }
 .archivepagenow-notice p {
     margin-bottom: 16px;
@@ -65,7 +70,7 @@ section#archivepagenow-description p {
     font-weight: bold;
 }
 .archivepagenow-notice a.learn-more {
-    color: rgb(28, 117, 192);
+    color: rgb(28, 115, 189);
 }
 body#archivepagenow li#menu-copy-link {
     display: none;
@@ -118,14 +123,14 @@ section#archivepagenow-modal h4 {
     margin-bottom: 18px;
 }
 section#archivepagenow-modal #recording-url {
-    color: rgb(28, 117, 192);
+    color: rgb(28, 115, 189);
     cursor: pointer;
 }
 section#archivepagenow-modal #recording-url:hover {
     color: rgb(0, 0, 0);
 }
 section#archivepagenow-modal #recording-url:active {
-    color: rgb(130, 189, 237);
+    color: rgb(26, 110, 181);
 }
 :lang(pt) section#archivepagenow-modal h4 {
     font-size: 13.7px;

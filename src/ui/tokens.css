@@ -10,11 +10,11 @@
   --aru-color-surface: #f5f5f5;
   --aru-color-text: #000;
   --aru-color-text-muted: #595959;
-  --aru-color-link: #1c75c0;
+  --aru-color-link: #1c73bd;
   --aru-color-link-visited: #83077d;
   --aru-color-accent: #1c75c0;
   --aru-color-on-accent: #fff;
-  --aru-color-border: #ccc;
+  --aru-color-border: #8e8e8e;
   --aru-color-focus: #1c75c0;
   --aru-color-header-bg: #033f72;
   --aru-color-header-text: #fff;
@@ -33,7 +33,7 @@
   --aru-color-text-emphasis: #333;
   --aru-color-text-hint: #555;
   --aru-color-link-hover: #00294c;
-  --aru-color-link-pressed: hsl(207deg 75% 72%);
+  --aru-color-link-pressed: #1a6eb5;
 
   /* Accent states: pressed buttons, the slider handle, selected days */
   --aru-color-accent-strong: #033f72;
@@ -41,8 +41,9 @@
   --aru-color-on-accent-pressed: #f9fcff;
 
   /* Borders */
-  --aru-color-border-input: rgb(184, 184, 184);
+  --aru-color-border-input: #949494;
   --aru-color-border-card: #e7e7e7;
+  --aru-color-line: #ccc;
 
   /* Tables */
   --aru-color-table-border: #b3b3b34d;
@@ -51,8 +52,8 @@
   --aru-color-table-link-outline: #cccccc8a;
 
   /* Messages and states */
-  --aru-color-danger: #f00;
-  --aru-color-notice-text: #d05289;
+  --aru-color-danger: #ee0000;
+  --aru-color-notice-text: #c73676;
   --aru-color-notice-bg: #fbf2f2;
   --aru-color-success-bg: #f2fbf6;
   --aru-color-message-text: #70757a;
@@ -96,18 +97,18 @@
   /* Date pickers (jQuery UI and AnyPicker) */
   --aru-color-datepicker-today-bg: #c9e9ff;
   --aru-color-datepicker-today-text: #3f3f3f;
-  --aru-color-datepicker-prompt: #999;
+  --aru-color-datepicker-prompt: #707070;
   --aru-color-datepicker-border: #d7d7d7;
 
   /* Search results */
   --aru-color-result-title: #1a0dab;
-  --aru-color-result-url: #009688;
+  --aru-color-result-url: #008579;
   --aru-color-result-text: #4d5156;
   --aru-color-result-count: #535353;
-  --aru-color-image-link: #007d7d;
-  --aru-color-image-details-label: gray;
+  --aru-color-image-link: #007878;
+  --aru-color-image-details-label: #707070;
   --aru-color-image-details-value: #646464;
-  --aru-color-image-details-caption: #777;
+  --aru-color-image-details-caption: #707070;
   --aru-color-image-details-line: #cccccc69;
   --aru-color-image-details-scrollbar: #bdbdbd;
   --aru-color-modal-scrollbar: #d6d6d6;
@@ -128,7 +129,7 @@
   --aru-color-status-text: bisque;
   --aru-color-pulse: rgba(255, 255, 255, 0.5);
   --aru-color-card-text: #000;
-  --aru-color-status-alert: #f00;
+  --aru-color-status-alert: #ff3a3a;
 
   /* Corner radii */
   --aru-radius-small: 3px;

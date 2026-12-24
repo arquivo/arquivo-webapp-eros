@@ -99,7 +99,7 @@
   "display": "flex"
  },
  "html > body#complete-page > div.aru-root.aru-site:nth-of-type(1) > div.aru-top:nth-of-type(1) > header.aru-header > p.aru-status:nth-of-type(2) > span.aru-pulse:nth-of-type(1)": {
-  "background-color": "rgb(255, 0, 0)",
+  "background-color": "rgb(255, 58, 58)",
   "background-image": "url(\"/img/complete-page-icon.svg\")",
   "border-top-left-radius": "50%",
   "border-top-right-radius": "50%",

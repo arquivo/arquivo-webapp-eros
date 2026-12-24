@@ -10,6 +10,10 @@ div.modal-image-details-container section.modal-window-image-technical-details {
 .modal-image-details-container {
     top: 0px;
     max-width: calc(100vw - 150px);
+    /* Its content fits it: only the focus outline of the image link at its top goes past
+       it. flow-root keeps it containing its children's margins, as overflow: hidden did. */
+    display: flow-root;
+    overflow: visible;
 }
 
 section#modal-window-image-technical-details {
@@ -279,6 +283,19 @@ button.image-navigation-button {
     height: calc(100%);
     background: transparent;
     border: none;
+}
+
+/* The description scrolls, and some browsers stop on it with Tab: its outline is drawn
+   inside it, where the modal doesn't cut it. */
+section.image-details-description:focus-visible {
+    outline-offset: -2px;
+}
+
+/* The arrows are drawn on the overlay, beside the modal: their outline is drawn inside
+   them, on the overlay too. */
+button.image-navigation-button:focus-visible {
+    outline-color: var(--aru-color-header-focus);
+    outline-offset: -4px;
 }
 
 button.image-navigation-button span {
