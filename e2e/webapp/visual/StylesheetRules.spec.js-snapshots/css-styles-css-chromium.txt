@@ -364,14 +364,6 @@ section#search-tools #submit-search {
     margin: 0px;
     padding: 0%;
 }
-section#search-tools #submit-search-mobile {
-    border-radius: 3px 4px 4px 3px;
-    width: 100%;
-    max-width: 53.8px;
-    height: 45px;
-    position: absolute;
-    right: 0px;
-}
 :lang(en) section#search-tools #submit-search {
     max-width: 123.5px;
 }
@@ -1207,31 +1199,6 @@ section#home-content h3, section#body-content h3 {
 #submit-search::before {
     display: none;
 }
-@media (min-width: 1281px) {
-    section#search-tools #submit-search-mobile {
-        display: none;
-    }
-}
-@media (min-width: 1025px) and (max-width: 1280px) {
-    section#search-tools #submit-search-mobile {
-        display: none;
-    }
-}
-@media (min-width: 768px) and (max-width: 1024px) {
-    section#search-tools #submit-search-mobile {
-        display: none;
-    }
-}
-@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
-    section#search-tools #submit-search-mobile {
-        display: none;
-    }
-}
-@media (min-width: 482px) and (max-width: 900px) {
-    section#search-tools #submit-search-mobile {
-        display: none;
-    }
-}
 @media (min-width: 0px) and (max-width: 767px) {
     .fa-ellipsis-h::before {
         display: block;
@@ -1379,9 +1346,6 @@ section#home-content h3, section#body-content h3 {
         }
         section#search-tools #submit-search {
             display: none;
-        }
-        section#search-tools #submit-search-mobile {
-            display: block;
         }
         article {
             width: 100%;

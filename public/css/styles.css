@@ -531,20 +531,6 @@ section#search-tools #submit-search {
   padding: 0%;
 }
 
-/* Datepicker portuguese mobile version */
-
-section#search-tools #submit-search-mobile {
-  border-top-right-radius: var(--aru-radius);
-  border-bottom-right-radius: var(--aru-radius);
-  border-top-left-radius: var(--aru-radius-small);
-  border-bottom-left-radius: var(--aru-radius-small);
-  width: 100%;
-  max-width: 53.8px;
-  height: 45px;
-  position: absolute;
-  right: 0;
-}
-
 /* Portuguese version: search button width */
 :lang(en) section#search-tools #submit-search {
   max-width: 123.5px;
@@ -1298,7 +1284,7 @@ section.form-container select:focus {
 section.form-container small {
   margin-bottom: 30px;
   font-size: small;
-  color: var(--aru-color-form-hint); /* WCAG AA 4.5:1 on white */
+  color: var(--aru-color-form-hint); /* WCAG AA 4.5:1 on the page background */
 }
 
 form {
@@ -1647,47 +1633,6 @@ section#body-content h3 {
 /*********************************/
 /********* MEDIA QUERIES *********/
 /*********************************/
-/* 
-  ##Device = Desktops
-  ##Screen = 1281px to higher resolution desktops
-*/
-@media (min-width: 1281px) {
-  section#search-tools #submit-search-mobile {
-    display: none;
-  }
-}
-
-/* 
-  Device = Laptops, Desktops Screen = B/w 1025px to 1280px */
-@media (min-width: 1025px) and (max-width: 1280px) {
-  section#search-tools #submit-search-mobile {
-    display: none;
-  }
-}
-
-/* Device = Tablets, Ipads (portrait) Screen = B/w 768px to 1024px */
-@media (min-width: 768px) and (max-width: 1024px) {
-  section#search-tools #submit-search-mobile {
-    display: none;
-  }
-}
-
-/* 
-  ##Device = Tablets, Ipads (landscape)
-  ##Screen = B/w 768px to 1024px
-*/
-@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
-  section#search-tools #submit-search-mobile {
-    display: none;
-  }
-}
-
-@media (min-width: 482px) and (max-width: 900px) {
-  section#search-tools #submit-search-mobile {
-    display: none;
-  }
-}
-
 /* Device = Tablets and Mobiles */
 @media (min-width: 0px) and (max-width: 767px) {
 
@@ -1890,10 +1835,6 @@ section#body-content h3 {
 
     section#search-tools #submit-search {
       display: none;
-    }
-
-    section#search-tools #submit-search-mobile {
-      display: block;
     }
 
     article {

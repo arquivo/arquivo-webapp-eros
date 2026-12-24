@@ -188,7 +188,7 @@ the other tokens follow them).
 | Token | Default | On | For |
 |---|---|---|---|
 | `--aru-color-footer-bg` | `var(--aru-color-header-bg)` | (dark) | The footer |
-| `--aru-color-footer-text` | `#444` | dark | The footer's text that isn't a link or a heading: only its visually hidden headings |
+| `--aru-color-footer-text` | `#444` | dark | The footer's base text colour, inherited only by its hidden headings |
 | `--aru-color-footer-heading` | `#ffffffeb` | dark | The footer's headings |
 | `--aru-color-footer-link` | `#ffffffc4` | dark | The footer's links |
 | `--aru-color-footer-link-hover` | `var(--aru-color-header-text)` | dark | The footer's links on hover and pressed |
@@ -199,7 +199,7 @@ the other tokens follow them).
 |---|---|---|---|
 | `--aru-font-family-field` | `Arial, sans-serif` | any | The search fields and the date slider's inputs |
 | `--aru-color-date-day-line` | `#ffffff6b` | accent | The line above the day and month of the date slider |
-| `--aru-color-slider-handle-ring` | `#eef9ffed` | accent | The ring of the slider handle while dragged |
+| `--aru-color-slider-handle-ring` | `#eef9ffed` | `--aru-color-accent-strong` | The ring of the slider handle while dragged |
 | `--aru-color-slider-handle-glow` | `rgb(255 255 255 / 30%)` | any | The shadow of the slider handle while dragged |
 | `--aru-color-form-hint` | `#777676` | light | Hints of the advanced search forms |
 
@@ -256,7 +256,7 @@ the other tokens follow them).
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-radius-small` | `3px` | any | Messages, tags, homepage card corners, image results and the image in their details, the tooltip of the search impact graph, the left corners of the mobile search button, the date picker input when focused |
+| `--aru-radius-small` | `3px` | any | Messages, tags, homepage card corners, image results and the image in their details, the tooltip of the search impact graph, the date picker input when focused |
 | `--aru-radius-large` | `5px` | any | Cards, modals and their close button, the search field, the fields of the advanced searches, the preloader |
 | `--aru-radius-dialog` | `6px` | any | The replay UI dialogs |
 | `--aru-radius-round` | `10px` | any | The slider handle, the preloader's dots |
@@ -281,7 +281,7 @@ Spacing, sizes, font sizes and layout are not tokens: every theme keeps them.
   so the tokens, can't be loaded; and archived content.
 - Nor are these values, which no theme changes: a radius of `0` or `50%` (a circle), the
   1px corners of the strip above the footer, fully transparent colours (`rgba(…, 0)`,
-  the start and end of shadows and of the recording pulse), `currentColor` and
+  the resting shadows and the end of the recording pulse), `currentColor` and
   `inherit`. The `#e8e8e8` of the image results' navigation (`border-top: 0px solid`
   in `styles-search-results.css`) also stays as written: the rule removes the 1px
   border of `section.navigation-tools` on that page, its colour is never drawn, and
@@ -306,7 +306,12 @@ sits on, in every state. These are the main pairs:
   `--aru-color-on-accent-pressed` on `--aru-color-accent`, `--aru-color-accent-pressed`);
 - the accent colour against the background: 4.5:1 where it is drawn as text (the
   secondary buttons of the replay UI dialogs, buttons on hover), 3:1 where it is only a
-  boundary (buttons and controls);
+  boundary (buttons and controls, such as the slider handles, also on hover and while
+  dragged in `--aru-color-accent-strong`);
+- graphical objects at 3:1 where they convey information. The slider's track
+  (`--aru-color-track`) doesn't: the handles and the date boxes identify the slider and
+  its range. The bars of the search impact graph are `aria-hidden` and the results
+  don't depend on them, so they are decorative;
 - header text on the header, and a menu entry on hover (`--aru-color-menu-hover-text` on
   `--aru-color-menu-hover-bg`);
 - the copy-link message (`--aru-color-header-text` on `--aru-color-toast-bg`);
@@ -316,6 +321,7 @@ sits on, in every state. These are the main pairs:
   `--aru-color-header-focus` against the header;
 - input borders against the background;
 - the date picker prompt, danger and notice text on their backgrounds;
+- the hints of the advanced search forms (`--aru-color-form-hint`) on the background;
 - the date picker's selected day and today (`--aru-color-on-accent-pressed` on
   `--aru-color-accent-strong`, `--aru-color-calendar-today-text` on `--aru-color-highlight`);
 - a year or month of the versions list on hover (`--aru-color-versions-hover-text` on
@@ -385,9 +391,11 @@ change that:
 
 - means to change how the Default theme looks;
 - changes what the specs record;
-- deletes rules or `!important`s that never apply. This updates the rules snapshot
-  only: its diff shows only removed lines or removed `!important`s, and the
-  computed-style snapshot stays unchanged;
+- deletes rules or `!important`s that never apply, or selectors that match nothing or
+  are repeated in a selector list. This updates the rules snapshot only: its diff shows
+  only removed lines, removed `!important`s, or a selector line that loses those
+  selectors and keeps the same declarations, and the computed-style snapshot stays
+  unchanged;
 - sets a property to the token of its role where the element inherited an equal
   value. This updates the rules snapshot only: its diff shows only the added
   declaration, the computed-style snapshot stays unchanged, and the change names the
