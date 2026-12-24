@@ -21,7 +21,7 @@ const readView = (file) => read(path.join('views', file));
 
 // Each token and its Default value, in order: the declarations of the :root block of
 // tokens.css, and the rows of the tables of docs/themes.md.
-const definedTokens = (css) => [.../^:root \{\n([^}]*)^\}/m.exec(css)[1].matchAll(/^ {2}(--aru-[a-z0-9-]+): ([^;]+);$/gm)]
+const definedTokens = (css) => [.../^:root \{\n([^}]*)^\}/m.exec(css)[1].matchAll(/^\s*(--aru-[a-z0-9-]+)\s*:\s*([^;]+?)\s*;/gm)]
     .map((match) => [match[1], match[2]]);
 const documentedTokens = (markdown) => [...markdown.matchAll(/^\| `(--aru-[a-z0-9-]+)` \| `([^`]+)` \|/gm)]
     .map((match) => [match[1], match[2]]);

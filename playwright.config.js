@@ -30,7 +30,7 @@ const mockedBackendEnv = {
 
 // The style snapshots (e2e/webapp/visual) run in the chromium project only: one set of
 // snapshots.
-const STYLE_SNAPSHOTS = /[\\/]visual[\\/]/;
+const STYLE_SNAPSHOTS = /e2e[\\/]webapp[\\/]visual[\\/]/;
 
 const webServer = mode === 'mocked'
     ? [

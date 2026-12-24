@@ -167,7 +167,7 @@ td {
   padding: 10px;
   width: auto;
   color: var(--aru-color-table-text);
-  border-left: 0.5px solid var(--aru-color-border-table);
+  border-left: 0.5px solid var(--aru-color-table-border);
   background-color: var(--aru-color-surface);
 }
 

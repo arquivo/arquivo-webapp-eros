@@ -47,12 +47,13 @@ Default is another token (`var(--aru-color-header-bg)`) follows that token in ev
 theme, unless the theme sets it too.
 
 A theme also sets `color-scheme`, which colours what has no token (see
-[What is a token](#what-is-a-token)), and paints the page with
-`--aru-color-background`. In the Default theme no rule paints `html` or `body`: the page
-shows the browser's canvas, white under `color-scheme: light` like
-`--aru-color-background`. Under another `color-scheme` the canvas takes the browser's
-colour for it (`#121212` in Chromium's dark scheme), not the token's. The colour-contrast
-spec relies on the page being painted: axe takes a canvas that no rule paints as white.
+[What is a token](#what-is-a-token)). Every theme other than Default also needs a
+stylesheet rule on `html` that paints the page with `--aru-color-background`. In the
+Default theme no rule paints `html` or `body`: the page shows the browser's canvas, white
+under `color-scheme: light` like `--aru-color-background`. Under another `color-scheme`
+the canvas takes the browser's colour for it (`#121212` in Chromium's dark scheme), not
+the token's. The colour-contrast spec relies on the page being painted: axe takes a
+canvas that no rule paints as white.
 
 A stylesheet uses a token with `var()` and no fallback value. `var()` is resolved when
 the browser computes the styles, so the order of the stylesheets doesn't matter; what
@@ -76,10 +77,11 @@ in groups:
 - **light**: the page background and the light surfaces (`--aru-color-background`,
   `--aru-color-surface` and the others in Surfaces). A dark theme darkens them, and
   lightens what is drawn on them;
-- **dark**: the site header and its menus, the footer, the versions lists and the bar
-  of the tool pages (`--aru-color-header-bg`, `--aru-color-footer-bg`). They stay dark in
-  every theme: several of the colours drawn on them are translucent whites, which only
-  work on a dark colour;
+- **dark**: the site header and its menus, the footer, the versions lists, the bar of
+  the tool pages and its status, and the message shown after copying a link
+  (`--aru-color-header-bg`, `--aru-color-footer-bg`, `--aru-color-status-bg`,
+  `--aru-color-toast-bg`). They stay dark in every theme: several of the colours drawn
+  on them are translucent whites, which only work on a dark colour;
 - **accent**: the accent colours (`--aru-color-accent`, `--aru-color-accent-strong`,
   `--aru-color-accent-pressed`): buttons and selected or pressed controls, drawn on the
   light backgrounds;
@@ -169,7 +171,7 @@ personalised theme edits them and how the other tokens follow.)
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-border-table` | `#b3b3b34d` | `--aru-color-surface` | The left border of every table cell: the URL search table and the days of the jQuery UI date picker |
+| `--aru-color-table-border` | `#b3b3b34d` | `--aru-color-surface` | The left border of every table cell: the URL search table and the days of the jQuery UI date picker |
 | `--aru-color-table-text` | `#00294c` | light | Text of every table: the URL search versions table, the format list of the advanced searches and the cells of the jQuery UI date picker |
 | `--aru-color-table-link-bg` | `#e3ecf3` | (light) | A link in a table cell: a version in the URL search table (the date picker's days set their own) |
 | `--aru-color-table-link-outline` | `#cccccc8a` | `--aru-color-surface` | Its outline |
@@ -182,7 +184,7 @@ personalised theme edits them and how the other tokens follow.)
 | `--aru-color-notice-text` | `#d05289` | `--aru-color-notice-bg` | The no-results message |
 | `--aru-color-notice-bg` | `#fbf2f2` | (light) | The no-results message |
 | `--aru-color-success-bg` | `#f2fbf6` | (light) | The search suggestion message |
-| `--aru-color-message-text` | `#70757a` | light | Text around the no-results and suggestion messages, and in them |
+| `--aru-color-message-text` | `#70757a` | light | Text around the no-results and suggestion messages, inherited only by their visually hidden headings, so it has no pair to check |
 
 ### Overlays and shadows
 
@@ -254,8 +256,8 @@ personalised theme edits them and how the other tokens follow.)
 | `--aru-color-image-details-value` | `#646464` | light | Values of the image technical details |
 | `--aru-color-image-details-caption` | `#777` | light | Secondary text of the image details |
 | `--aru-color-image-details-line` | `#cccccc69` | `--aru-color-surface` | Dividers in the image details |
-| `--aru-color-image-details-scrollbar` | `#bdbdbd` | light | The scrollbar of the image details |
-| `--aru-color-modal-scrollbar` | `#d6d6d6` | light | The scrollbar of the modals |
+| `--aru-color-image-details-scrollbar` | `#bdbdbd` | `--aru-color-surface` | The scrollbar of the image details |
+| `--aru-color-modal-scrollbar` | `#d6d6d6` | `--aru-color-surface` | The scrollbar of the modals |
 
 ### URL search
 
@@ -314,11 +316,16 @@ personalised theme edits them and how the other tokens follow.)
   - the `#e8e8e8` of the image results' navigation (`border-top: 0px solid` in
     `styles-search-results.css`): the rule removes the 1px border of
     `section.navigation-tools` on that page, so the colour is never drawn, and the
-    computed-style snapshot records it;
+    computed-style snapshot records it. Writing the rule another way
+    (`border-top-width: 0`) would change that snapshot;
   - colours drawn in images (`public/img/`, the logos, the date slider's
     `calendar.svg`);
-  - the stylesheets in `public/vendor/`, which `styles.css` overrides where the pages
-    show their colours;
+  - the stylesheets in `public/vendor/`. `styles.css` overrides some of their colours
+    with tokens, and [#255](https://github.com/arquivo/arquivo-webapp-eros/issues/255)
+    lists the vendor colours a dark theme overrides;
+  - the colours `public/js/annotate.js` sets from script on the result cards and the
+    buttons of the relevance annotation tool: they are set inline, outside the
+    stylesheets;
   - the fallback header of `views/pages/replay.ejs`, shown only when `replay-ui.css`,
     and so the tokens, can't be loaded;
   - archived content.
@@ -347,7 +354,9 @@ sits on, in every state. These are the main pairs:
 - the accent colour against the background: 4.5:1 where it is drawn as text (the
   secondary buttons of the replay UI dialogs, buttons on hover, the date slider's year
   and day on hover), 3:1 where it is only a boundary (buttons and controls, such as the
-  slider handles, also on hover and while dragged in `--aru-color-accent-strong`);
+  slider handles, also on hover and while dragged in `--aru-color-accent-strong`) or an
+  icon (the close button of the modals, on `--aru-color-surface-translucent` over
+  `--aru-color-surface`);
 - graphical objects at 3:1 where they are needed to understand the content, and the
   parts of a control needed to identify it and its state. The slider's track
   (`--aru-color-track`) isn't: the handles identify the slider and the date boxes give
@@ -367,16 +376,16 @@ sits on, in every state. These are the main pairs:
   `--aru-color-accent-strong`, `--aru-color-datepicker-today-text` on
   `--aru-color-datepicker-today-bg`);
 - a year or month of the versions list on hover (`--aru-color-versions-hover-text` on
-  `--aru-color-menu-hover-bg`), and a pressed year (`--aru-color-on-accent` on
-  `--aru-color-accent-strong`);
-- result titles, URLs and text, image links, the replay dialogs' text and the status
-  of the tool pages;
-- text on the light backgrounds other than the surfaces, which a dark theme darkens
-  with the rest: `--aru-color-table-text` on `--aru-color-table-link-bg`,
-  `--aru-color-text` on `--aru-color-input-hover-bg`, `--aru-color-link` on
-  `--aru-color-surface-message`, `--aru-color-image-link` on
-  `--aru-color-surface-hover`, `--aru-color-message-text` on `--aru-color-notice-bg`
-  and `--aru-color-success-bg`;
+  `--aru-color-menu-hover-bg`), a pressed year (`--aru-color-on-accent` on
+  `--aru-color-accent-strong`), and a pressed month or version link
+  (`--aru-color-header-text` on `--aru-color-versions-pressed-bg`);
+- result titles, URLs and text, image links and the replay dialogs' text;
+- text on the light backgrounds other than `--aru-color-background` and
+  `--aru-color-surface`, which a dark theme darkens with the rest:
+  `--aru-color-table-text` on `--aru-color-table-link-bg`, `--aru-color-text` on
+  `--aru-color-input-hover-bg`, `--aru-color-link` on `--aru-color-surface-message`,
+  `--aru-color-image-link` on `--aru-color-surface-hover`, `--aru-color-text` and
+  `--aru-color-link` on `--aru-color-success-bg`;
 - three that sit on something other than a theme's background: the homepage card text
   on the card images (`--aru-color-card-text`), the overlay icons on the overlay
   (`--aru-color-overlay-icon`, `-hover`), and, on the status (`--aru-color-status-bg`),
@@ -434,8 +443,8 @@ SCREENSHOTS=1 npm run test:visual
 ```
 
 Updating the snapshots (`npm run test:visual -- --update-snapshots`) needs a fresh app on
-the mock backend: outside CI, Playwright reuses an app already listening on port 3000, so
-stop any dev server first, or run with `CI=1`. It is only right in a change that:
+the mock backend ([TESTING.md](../TESTING.md#style-snapshots)). It is only right in a
+change that:
 
 - means to change how the Default theme looks;
 - changes what the specs record;

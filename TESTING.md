@@ -72,9 +72,9 @@ npm run test:visual
 SCREENSHOTS=1 npm run test:visual
 ```
 
-Updating the snapshots (`npm run test:visual -- --update-snapshots`) needs a fresh app on the mock
-backend: outside CI, Playwright reuses an app already listening on port 3000, which may point at another
-backend, so stop any dev server first, or run with `CI=1`.
+Updating the snapshots (`npm run test:visual -- --update-snapshots`) needs a fresh app and mock server:
+outside CI, Playwright reuses an app or mock server already listening on port 3000 or 4100, which may point
+at another backend, so stop any dev server first, or run with `CI=1`.
 
 What they check, and when updating the snapshots is right: [docs/themes.md](docs/themes.md#the-style-snapshots).
 
