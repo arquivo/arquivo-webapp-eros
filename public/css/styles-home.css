@@ -7,8 +7,8 @@ article {
     justify-content: space-between;
     margin: 10px 0px 0 0;
     padding: 0;
-    background-color: #f0f0f0;
-    border-radius: 5px;
+    background-color: var(--aru-color-surface-muted);
+    border-radius: var(--aru-radius-large);
     width: 49.30%
         /* Four column gridÇ 24.3%;*/
     ;
@@ -20,7 +20,7 @@ article.home-card>h4 {
 }
 
 article figure {
-    border-radius: 3px;
+    border-radius: var(--aru-radius-small);
     position: relative;
 }
 
@@ -47,8 +47,8 @@ article figure .card-text {
     z-index: 1;
     display: inline-block;
     text-align: right;
-    font-family: Roboto, sans-serif;
-    color: black;
+    font-family: var(--aru-font-family-card);
+    color: var(--aru-color-card-text);
     -webkit-touch-callout: none;
     /* iOS Safari */
     -webkit-user-select: none;
@@ -106,9 +106,9 @@ article.wide figure .card-text p.text {
 article figure p.know-more {
     display: inline-block;
     padding: 10px;
-    background-color: #1c75c0;
-    color: white;
-    border-radius: 3px;
+    background-color: var(--aru-color-accent);
+    color: var(--aru-color-on-accent);
+    border-radius: var(--aru-radius-small);
     line-height: 1;
 }
 
@@ -142,7 +142,7 @@ article:hover figure img {
 }
 
 article img {
-    border-radius: 5px;
+    border-radius: var(--aru-radius-large);
     width: 100%;
 }
 
@@ -150,7 +150,7 @@ article img {
 article iframe {
     width: 100%;
     height: 267px;
-    border-radius: 5px;
+    border-radius: var(--aru-radius-large);
 }
 
 .html5-video-player a {
@@ -164,14 +164,6 @@ article iframe {
 figure {
     margin: 0;
     padding: 0;
-}
-
-article h3 {
-    padding: 13px 14px;
-    font-size: 1.05em;
-    font-weight: normal;
-    color: black !important;
-    line-height: 0.9em !important;
 }
 
 /* Device = Tablets and Mobiles */

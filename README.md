@@ -136,6 +136,10 @@ Every page, and the replay UI around archived pages, has the same header, made f
 
 The replay UI (in framed pywb and on `/wayback`) is served by this app as `/replay-ui/replay-ui.js` and `/replay-ui/replay-ui.css`. See [docs/replay-ui.md](docs/replay-ui.md) for how a replay page loads them.
 
+## Appearance themes
+
+Every colour, font family and corner radius of the interface is a theme token, a `--aru-*` custom property defined in `src/ui/tokens.css` and loaded on every page and in the replay UI: see [docs/themes.md](docs/themes.md).
+
 ## Health Check
 
 Both Docker and production deployments include health checks that verify the application responds on port 3000. The healthcheck runs every 30 seconds with a 10-second timeout and 3 retries.

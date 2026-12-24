@@ -9,7 +9,7 @@ searches, ArchivePageNow, About); and the page's options menu. The replay UI
 |---|---|
 | [`views/partials/site-header.ejs`](../views/partials/site-header.ejs) | The markup |
 | [`src/ui/header.js`](../src/ui/header.js) | Opens and closes the menus, expands Pages and Images, copies the link |
-| [`src/ui/header.css`](../src/ui/header.css) | The styles; every rule is scoped to `aru-` classes |
+| [`src/ui/header.css`](../src/ui/header.css) | The styles; every rule is scoped to `aru-` classes, and the colours, fonts and radii come from the theme tokens ([themes.md](themes.md)) |
 | [`src/ui/icons.js`](../src/ui/icons.js) | The Font Awesome Free icons, drawn as inline SVG |
 
 ## On a webapp page
@@ -40,7 +40,8 @@ and `public/js/dynamic-header-url.js` updates the URL and date as the iframe nav
 ## In the replay UI
 
 `replay-ui.js` contains the header rendered in PT and EN (with `optionsMenu: true` and
-`capture: true`) and `src/ui/header.js`; `replay-ui.css` contains `src/ui/header.css`.
+`capture: true`) and `src/ui/header.js`; `replay-ui.css` contains `src/ui/header.css`,
+after the theme tokens ([themes.md](themes.md)).
 The replay UI makes the header's links absolute so that they lead to the webapp, fills
 in the options menu, and sends the `data-track` names of the main menu entries as
 analytics events.

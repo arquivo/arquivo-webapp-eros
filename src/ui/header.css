@@ -1,13 +1,11 @@
 /* The site header (views/partials/site-header.ejs) and its menus, on the webapp pages
    and in the replay UI. Every rule is scoped to the aru- classes; the .aru-root prefix
-   keeps the webapp's element rules (header, button, a) from changing it. */
+   keeps the webapp's element rules (header, button, a) from changing it. Colours, fonts
+   and radii come from the theme tokens (src/ui/tokens.css, docs/themes.md). */
 
 .aru-root {
-  --aru-blue: #033f72;
-  --aru-light-blue: #1c75c0;
-  --aru-line: rgba(227, 227, 227, 0.18);
-  font: 16px/1.4 Roboto, Arial, Helvetica, sans-serif;
-  color: #fff;
+  font: 16px/1.4 var(--aru-font-family-ui);
+  color: var(--aru-color-header-text);
   text-align: left;
 }
 
@@ -44,7 +42,7 @@
 }
 
 .aru-root :focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--aru-color-header-focus);
   outline-offset: 2px;
 }
 
@@ -55,8 +53,8 @@
   left: 0;
   right: 0;
   z-index: 3;
-  background: var(--aru-blue);
-  box-shadow: 0 5px 8px -2px rgba(0, 0, 0, 0.3);
+  background: var(--aru-color-header-bg);
+  box-shadow: 0 5px 8px -2px var(--aru-color-shadow-header);
 }
 
 .aru-root .aru-header {
@@ -80,16 +78,16 @@
   gap: 6px;
   height: 32px;
   padding: 0 10px;
-  border: 1px solid var(--aru-light-blue);
-  border-radius: 4px;
-  background: var(--aru-light-blue);
-  color: #fff;
+  border: 1px solid var(--aru-color-accent);
+  border-radius: var(--aru-radius);
+  background: var(--aru-color-accent);
+  color: var(--aru-color-on-accent);
   font-size: 0.8em;
 }
 
 .aru-root .aru-bar-button:hover {
-  background: #fff;
-  color: var(--aru-light-blue);
+  background: var(--aru-color-background);
+  color: var(--aru-color-accent);
 }
 
 /* The logo gets narrower when the bar has no room for it. */
@@ -169,7 +167,7 @@
   position: fixed;
   inset: 0;
   z-index: 4;
-  background: rgba(0, 0, 0, 0.65);
+  background: var(--aru-color-overlay);
 }
 
 .aru-root .aru-menu {
@@ -183,7 +181,7 @@
   overflow-y: auto;
   margin: 0;
   padding: 48px 0 0;
-  background: var(--aru-blue);
+  background: var(--aru-color-header-bg);
 }
 
 .aru-menu-left {
@@ -203,7 +201,7 @@
   padding: 4px 8px;
   border: 0;
   background: none;
-  color: #fff;
+  color: var(--aru-color-header-text);
   font-size: 1.4em;
   line-height: 1;
 }
@@ -215,7 +213,7 @@
 }
 
 .aru-menu li {
-  border-top: 1px solid var(--aru-line);
+  border-top: 1px solid var(--aru-color-header-line);
 }
 
 .aru-root .aru-menu li a,
@@ -228,7 +226,7 @@
   border: 0;
   border-radius: 0;
   background: none;
-  color: #fff;
+  color: var(--aru-color-header-text);
   font-size: 0.9em;
   line-height: 1.4;
   text-align: left;
@@ -260,8 +258,8 @@
 .aru-root .aru-menu li a:active,
 .aru-root .aru-menu li button:active {
   border: 0;
-  background: #fff;
-  color: var(--aru-blue);
+  background: var(--aru-color-menu-hover-bg);
+  color: var(--aru-color-menu-hover-text);
 }
 
 .aru-toast {
@@ -271,8 +269,8 @@
   z-index: 6;
   margin: 0;
   transform: translateX(-50%);
-  border-radius: 0 0 4px 4px;
-  background: #011b31;
+  border-radius: 0 0 var(--aru-radius) var(--aru-radius);
+  background: var(--aru-color-toast-bg);
   font-size: 0.85em;
 }
 

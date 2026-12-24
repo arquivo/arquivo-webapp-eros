@@ -37,7 +37,7 @@ body#arquivo-404 main {
     padding: 5px;
     margin: 0 5px;
     width: 100%;
-    color: #1c75c0;
+    color: var(--aru-color-link);
     text-decoration: none;
   }
   

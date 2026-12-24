@@ -2,7 +2,7 @@
 section.image-details-description,
 div.modal-image-details-container section.modal-window-image-technical-details {
     margin-top: 14px;
-    scrollbar-color: #bdbdbd #f5f5f5;
+    scrollbar-color: var(--aru-color-image-details-scrollbar) var(--aru-color-surface);
     scrollbar-width: thin;
     border-radius: 0;
 }
@@ -21,10 +21,10 @@ section#modal-window-image-technical-details {
     right: 0;
     height: 100%;
     padding: 0px 23px;
-    background: #f5f5f5;
+    background: var(--aru-color-surface);
     overflow-y: auto;
     text-align: left;
-    border-radius: 5px;
+    border-radius: var(--aru-radius-large);
 }
 
 section#modal-window-image-technical-details h3 {
@@ -73,7 +73,7 @@ section#modal-window-image-technical-details p {
     padding-bottom: 10px;
     padding-left: 0px;
     line-height: 1.4em;
-    color: gray;
+    color: var(--aru-color-image-details-label);
     word-break: break-all;
 }
 
@@ -81,12 +81,12 @@ section#modal-window-image-technical-details p span {
     position: relative;
     top: -0.80px;
     font-size: 0.85em;
-    color: #646464;
+    color: var(--aru-color-image-details-value);
     padding-right: 5px;
 }
 
 section#modal-window-image-technical-details p a {
-    color: #1c75c0;
+    color: var(--aru-color-link);
     overflow: hidden;
     text-decoration: none;
     padding-left: 0px;
@@ -107,7 +107,7 @@ section#modal-window-image-technical-details div.modal-image-field:last-child {
 }
 
 section#modal-window-image-technical-details>h5 {
-    border-bottom: 1px solid #cccccc69;
+    border-bottom: 1px solid var(--aru-color-image-details-line);
     padding-bottom: 15px;
 }
 
@@ -121,7 +121,7 @@ section#modal-window-image-technical-details>div.raw-api-data-title {
     justify-content: space-between;
     padding: 0;
     align-items: center;
-    background-color: whitesmoke;
+    background-color: var(--aru-color-surface);
 }
 
 section#modal-window-image-technical-details>div.raw-api-data-title>button {
@@ -216,7 +216,7 @@ button#copy-raw-api-data .fa-copy::before {
     font-weight: bold;
     padding: 13px 0 2px;
     font-size: 0.78em;
-    border-top: 1px solid #cccccc69;
+    border-top: 1px solid var(--aru-color-image-details-line);
     margin-top: 10px;
     min-width: 450px;
     width: 100%;
@@ -232,19 +232,13 @@ section.image-details-description p.image-original-address {
     line-height: 1.68em;
 }
 
-section.image-details-description p.image-description-name {
-    border-top: 1px solid #cccccc69;
-    margin-top: 10px;
-    padding-top: 12px;
-}
-
 section.image-details-description p.image-details-padding-right {
     padding-right: 5px;
     display: block;
 }
 
 section.image-details-description p a {
-    color: #1c75c0;
+    color: var(--aru-color-link);
     text-decoration: none;
     padding-left: 5px;
     line-height: 1.4em;
@@ -259,7 +253,7 @@ section.image-details-description p.page-description-date span {
 }
 
 section.image-details-description p a:hover {
-    color: #1c75c0;
+    color: var(--aru-color-link);
     text-decoration: underline;
 }
 
@@ -289,13 +283,13 @@ button.image-navigation-button {
 
 button.image-navigation-button span {
     font-size: 2em;
-    color: #ccc;
+    color: var(--aru-color-overlay-icon);
     transition: 0.2s;
 }
 
 button.image-navigation-button span:hover {
     font-size: 2.4em;
-    color: rgb(255, 255, 255);
+    color: var(--aru-color-overlay-icon-hover);
     transition: 0.2s;
 }
 
@@ -303,10 +297,10 @@ section.image-details-description p span {
     position: relative;
     top: 0.175px;
     font-size: 0.8em;
-    color: #777;
+    color: var(--aru-color-image-details-caption);
 }
 
 #modal-window-image-technical-details .raw-api-data-title a,
 #modal-window-image-technical-details .raw-api-data-title a:hover {
-    color: #1c75c0
+    color: var(--aru-color-link)
 }

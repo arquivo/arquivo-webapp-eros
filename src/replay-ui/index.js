@@ -19,8 +19,9 @@
  *
  * replay-ui.js is src/ui/header.js and client.js, with the site header
  * (views/partials/site-header.ejs) rendered in PT and EN, and the strings (from
- * translations/) and icons the client uses. replay-ui.css is src/ui/header.css and
- * replay-ui.css. See src/ui/index.js for how they are built and served.
+ * translations/) and icons the client uses. replay-ui.css is src/ui/tokens.css (the
+ * theme tokens), src/ui/header.css and replay-ui.css. See src/ui/index.js for how they
+ * are built and served.
  */
 const path = require('node:path');
 const ejs = require('ejs');
@@ -97,7 +98,7 @@ async function build() {
     const js = ui.banner('replay UI')
         + `(function () {\n${ui.compact(ui.read(ui.HEADER_JS))}\n${ui.compact(ui.read(CLIENT_FILE))}\n`
         + `window.ArquivoReplayUI = createReplayUI(${ui.scriptLiteral(data)}, initHeader);\n})();\n`;
-    const css = ui.compact(ui.read(ui.HEADER_CSS) + '\n' + ui.read(CSS_FILE));
+    const css = ui.compact([ui.TOKENS_CSS, ui.HEADER_CSS, CSS_FILE].map(ui.read).join('\n'));
     return { js, css };
 }
 

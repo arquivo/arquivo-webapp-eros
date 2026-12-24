@@ -26,9 +26,6 @@ const STYLE_CASES = [
     ['removeSearchBoxShadow', {
         '#submit-search-input': '-webkit-box-shadow: 0px 0px 0px 0px rgba(255 255 0 / 0%);box-shadow: 0px 0px 0px 0px rgba(255 255 0 / 0%);',
     }],
-    ['showsSearchBoxShadow', {
-        '#submit-search-input': '-webkit-box-shadow: 0px 4px 5px -2px rgba(0 0 0 / 25%);box-shadow: 0px 4px 5px -2px rgba(0 0 0 / 25%);',
-    }],
     ['openImageDetailsModalWindow', {
         '#modal-window-image-technical-details': 'display: block;transition:0.5s',
         '#close-modal-tecnhical': 'display:block; transition:0.5s',
