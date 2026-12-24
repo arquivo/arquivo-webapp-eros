@@ -187,7 +187,7 @@ test.describe('the image details', () => {
         await expect(dialog.getByRole('button', { name: 'Fechar', exact: true })).toBeFocused();
         // The first result has no previous image.
         await expect(dialog.getByRole('button', { name: 'Imagem seguinte' })).toBeVisible();
-        await expect(page.locator('#modal a button.close')).toHaveCount(0);
+        await expect(page.locator('#modal a button, #modal a a')).toHaveCount(0);
 
         const stops = await tabRound(page, '#modal', 40);
         expect(outside(stops)).toEqual([]);
@@ -245,6 +245,19 @@ test.describe('the image details', () => {
         await expect(dialog).toBeHidden();
         await expect(page.locator(`#image-card-${shown} a.results-image`)).toBeFocused();
         await expect(page.locator('[inert]')).toHaveCount(0);
+    });
+
+    test('Visit is a link to the archived page the image is in', async ({ page }) => {
+        await openAuditedPage(page, audited('image search results'));
+        await page.locator('.image-card a.results-image').first().focus();
+        await page.keyboard.press('Enter');
+
+        const visit = page.getByRole('dialog').getByRole('link', { name: 'Visitar' });
+        const href = await visit.getAttribute('href');
+        expect(href).toMatch(/\/wayback\/\d{14}\//);
+        await visit.focus();
+        await page.keyboard.press('Enter');
+        await expect.poll(() => page.url()).toBe(href);
     });
 
     for (const viewport of [{ width: 320, height: 256 }, { width: 320, height: 180 }]) {

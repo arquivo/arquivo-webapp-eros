@@ -121,13 +121,7 @@ $(function () {
         }
       }
 
-      // Visit opens the archived page the image is in.
-      setModalAttr('#image-website-url-button', 'pageLinkToArchive', 'data-href')
-      target.find('#image-website-url-button').on('click', function () {
-        if (this.dataset.href) {
-          window.location.assign(this.dataset.href);
-        }
-      });
+      setModalAttr('a#image-website-url-button', 'pageLinkToArchive', 'href')
 
       setModalAttr('a#image-container-a', 'imgLinkToArchive', 'href')
       setModalAttr('img.image-display', 'imgLinkToArchive', 'src')

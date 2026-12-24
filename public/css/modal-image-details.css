@@ -180,8 +180,67 @@ section.image-details-navigation {
     justify-content: space-between;
 }
 
-section.image-details-navigation button span {
+section.image-details-navigation button span,
+section.image-details-navigation a#image-website-url-button span {
     margin-right: 4px;
+}
+
+/* Visit is a link to the archived page the image is in, drawn as the button beside it
+   (styles.css: button). */
+a#image-website-url-button {
+    display: inline-block;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 0;
+    padding: 6px 8.65px 6.5px 8.65px;
+    color: var(--aru-color-on-accent);
+    background-color: var(--aru-color-accent);
+    font-size: 0.7em;
+    font-weight: normal;
+    line-height: normal;
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--aru-radius);
+    border: 1px solid var(--aru-color-accent);
+}
+
+a#image-website-url-button:hover {
+    color: var(--aru-color-accent);
+    background-color: var(--aru-color-background);
+}
+
+a#image-website-url-button:active {
+    color: var(--aru-color-on-accent-pressed);
+    background-color: var(--aru-color-accent-pressed);
+    border-color: var(--aru-color-accent-pressed);
+}
+
+a#image-website-url-button:focus-visible {
+    outline-color: var(--aru-color-on-accent);
+    outline-offset: -4px;
+}
+
+a#image-website-url-button:hover:focus-visible {
+    outline-color: var(--aru-color-focus);
+}
+
+/* The font sizes styles.css gives buttons on narrow screens. */
+@media (max-width: 415px) {
+    a#image-website-url-button {
+        font-size: 0.625em;
+    }
+}
+
+@media (min-width: 321px) and (max-width: 415px) {
+    a#image-website-url-button {
+        font-size: 0.628em;
+    }
+}
+
+@media (min-width: 344px) and (max-width: 415px) {
+    a#image-website-url-button {
+        font-size: 0.718em;
+    }
 }
 
 section.image-details-navigation h4,
@@ -323,4 +382,10 @@ section.image-details-description p span {
 #modal-window-image-technical-details .raw-api-data-title a,
 #modal-window-image-technical-details .raw-api-data-title a:hover {
     color: var(--aru-color-link)
+}
+@media (width: 280px) and (height: 653px) {
+    a#image-website-url-button {
+        padding: 6px 5.1px 6.5px 5.1px;
+        font-size: 0.5855em;
+    }
 }

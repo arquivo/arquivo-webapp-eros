@@ -75,7 +75,7 @@ close button, the arrows (to the previous and next image) and the close button o
 technical details have names in PT and EN (`translations/modal-image-details.yml`). An
 arrow keeps the focus as the image changes, or gives it to the close button when there
 is no other image that way. Closing the modal gives the focus to the result shown last.
-Visit is a button that opens the archived page the image is in.
+Visit is a link to the archived page the image is in, drawn as a button.
 
 Details opens the technical details over the modal and moves the focus to them (a region
 named by their title). What they cover is `inert` while they are open, so Tab goes round
