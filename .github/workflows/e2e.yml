@@ -37,6 +37,9 @@ jobs:
 
       - name: Run Playwright tests (mocked mode, chromium, without the a11y-contrast job's specs)
         run: npm run test:e2e:chromium-desktop
+        env:
+          # The a11y-contrast job in ci.yml runs e2e/webapp/accessibility (playwright.config.js).
+          E2E_SKIP_ACCESSIBILITY: '1'
 
       - name: Upload Playwright report
         if: failure()

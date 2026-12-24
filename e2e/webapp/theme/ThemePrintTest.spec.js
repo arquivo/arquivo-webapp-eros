@@ -43,10 +43,11 @@ for (const theme of THEMES) {
     test.describe(`the ${theme} theme, printed`, () => {
         for (const shown of PAGES) {
             test(`prints the ${shown.name} (${shown.path}) as Default does, with text and links that read on white`, async ({ page }) => {
-                const inDefault = await printed(page, shown, 'default');
                 const inTheme = await printed(page, shown, theme);
 
-                expect(inTheme).toEqual(inDefault);
+                if (theme !== 'default') {
+                    expect(inTheme).toEqual(await printed(page, shown, 'default'));
+                }
                 expect(inTheme.scheme).toBe('normal');
                 expect(inTheme.colours.length).toBeGreaterThan(0);
                 const below = inTheme.colours.map(parseColour)

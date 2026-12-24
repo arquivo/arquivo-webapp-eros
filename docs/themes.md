@@ -4,8 +4,8 @@ A theme is a set of values for the theme tokens: the `--aru-*` custom properties
 hold every colour, font family and corner radius of the interface, and the bevels a
 theme may draw on its buttons and fields. The stylesheets use the tokens instead of
 hard-coded values, so a theme changes the look of every page and of the replay UI by
-setting the tokens and nothing else. Archived pages, shown in
-the replay iframe, are never themed.
+setting the tokens and nothing else. Archived pages, shown in the replay iframe, are
+never themed.
 
 | File | |
 |---|---|
@@ -33,7 +33,7 @@ document in the iframe and does not see the tokens.
 ## How a theme sets the tokens
 
 `:root` has the Default theme's values. Another theme sets its own values on
-`:root[data-theme="<name>"]`, in `src/ui/tokens.css`, inside its `@media screen` block
+`:root[data-theme="<name>"]`, in `src/ui/tokens.css`, inside the `@media screen` block
 (see [Printing](#printing)):
 
 ```css
@@ -47,12 +47,12 @@ document in the iframe and does not see the tokens.
 ```
 
 The theme is chosen with the `data-theme` attribute of `<html>` (see
-[Choosing a theme](#choosing-a-theme)). Without the attribute,
-or with `data-theme="default"`, the page uses the Default values. A selector with the
-attribute is more specific than `:root` alone, so a theme's values win wherever its
-rules are. A token the theme does not set keeps its Default value. A token whose
-Default is another token (`var(--aru-color-header-bg)`) follows that token in every
-theme, unless the theme sets it too.
+[Choosing a theme](#choosing-a-theme)). Without the attribute, or with
+`data-theme="default"`, the page uses the Default values. A selector with the attribute
+is more specific than `:root` alone, so a theme's values win wherever its rules are. A
+token the theme does not set keeps its Default value. A token whose Default is another
+token (`var(--aru-color-header-bg)`) follows that token in every theme, unless the theme
+sets it too.
 
 A theme other than Default also sets `color-scheme` (`light` or `dark`), which colours
 what has no token (see [What is a token](#what-is-a-token)). Default sets none: an
@@ -82,15 +82,17 @@ footer {
 ## Printing
 
 The themes apply to the screen only: a page prints as it does in Default, whatever the
-theme. The webapp's stylesheets in `public/css/` are linked with `media="screen"`, so a
-printed page is drawn in the browser's own colours, black text and its link colours on
-white paper, and the rules in them that name a theme don't print. The stylesheets that
-also print, `/ui/tokens.css` and `/ui/header.css` (and `replay-ui.css`, which starts
-with the tokens), keep Default there: the themes' blocks of `tokens.css` are inside
-`@media screen`, so in print the Default values apply and `color-scheme` is the
-browser's. A dark `color-scheme` in print would draw the text in its light colour on
-the paper. The replay page prints only the screenshot of the Print option
-(`@media print` in `replay-ui.css`), so its rules that name a theme don't print either.
+theme. The webapp's own page stylesheets, in `public/css/`, are linked with
+`media="screen"`, so a printed page is drawn in the browser's own colours, black text
+and its link colours on white paper, and the rules in them that name a theme don't
+print. Some vendor stylesheets (`public/vendor/`) also print, but none of them names a
+theme. The tokens and the site header's stylesheet also print (`/ui/tokens.css` and
+`/ui/header.css`, and `replay-ui.css`, which starts with the tokens) and keep Default
+there: the themes' blocks of `tokens.css` are inside `@media screen`, so in print the
+Default values apply and `color-scheme` is the browser's. A dark `color-scheme` in
+print would draw the text in its light colour on the paper. The replay page prints only
+the screenshot of the Print option (`@media print` in `replay-ui.css`), so its rules
+that name a theme don't print either.
 
 `e2e/webapp/theme/ThemePrintTest.spec.js` prints pages in every theme (emulated print
 media): their text and links have the colours they have in Default, at least 4.5:1 on
@@ -138,7 +140,8 @@ A theme changes at once, without a reload: every value is a `var()` of a token, 
 animations whose keyframes use a token (the recording indicator of the tool pages) take
 the new value while they run, in Chromium, Firefox and WebKit.
 
-**Before the first paint.** [`views/templates/theme-script.ejs`](../views/templates/theme-script.ejs),
+**Before the first paint.**
+[`views/templates/theme-script.ejs`](../views/templates/theme-script.ejs),
 included by `views/templates/head.ejs` before any stylesheet or other script, inlines
 `src/ui/theme.js` and runs `startTheme(window)`, so the page is painted in the chosen
 theme from the start. Any error in the script leaves the page in Default. The reference

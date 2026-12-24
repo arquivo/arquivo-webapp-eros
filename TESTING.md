@@ -70,8 +70,8 @@ every appearance theme.
 `e2e/webapp/accessibility/KeyboardTest.spec.js` opens, uses and closes the date pickers, the dialogs and
 the menus by keyboard ([docs/accessibility.md](docs/accessibility.md)).
 They need the Playwright setup described below. In CI they run in the `a11y-contrast` job only: the
-`playwright` job's `test:e2e:chromium-desktop` sets `E2E_SKIP_ACCESSIBILITY=1`, which leaves
-`e2e/webapp/accessibility` out (`playwright.config.js`).
+`playwright` job (`.github/workflows/e2e.yml`) runs `test:e2e:chromium-desktop` with
+`E2E_SKIP_ACCESSIBILITY=1`, which leaves `e2e/webapp/accessibility` out (`playwright.config.js`).
 
 ## Style Snapshots
 
@@ -170,7 +170,7 @@ Each project has its own `test:e2e:<browser>-<desktop|mobile>` script:
 
 | Script                              | Project         |
 |-------------------------------------|-----------------|
-| `npm run test:e2e:chromium-desktop` | `chromium`, without `e2e/webapp/accessibility` (what the `playwright` CI job runs) |
+| `npm run test:e2e:chromium-desktop` | `chromium` (what CI runs, split between two jobs) |
 | `npm run test:e2e:firefox-desktop`  | `firefox`       |
 | `npm run test:e2e:webkit-desktop`   | `webkit`        |
 | `npm run test:e2e:chromium-mobile`  | `Mobile Chrome` |
@@ -180,8 +180,12 @@ Each project has its own `test:e2e:<browser>-<desktop|mobile>` script:
 projects. Arguments after `--` are passed through to Playwright:
 
 ```bash
-# One project (chromium, without the accessibility specs, is what the playwright CI job runs)
+# One project (chromium is what CI runs)
 npm run test:e2e:chromium-desktop
+
+# What the playwright CI job runs: chromium without e2e/webapp/accessibility, which the
+# a11y-contrast job runs (npm run test:a11y:contrast)
+E2E_SKIP_ACCESSIBILITY=1 npm run test:e2e:chromium-desktop
 
 # One spec on one project
 npm run test:e2e:firefox-desktop -- e2e/webapp/pagesearch/PageSearchTest.spec.js

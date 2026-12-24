@@ -41,7 +41,7 @@
     "test:e2e:sauce": "saucectl run",
     "test:e2e:desktop": "playwright test --project=chromium --project=firefox --project=webkit",
     "test:e2e:mobile": "playwright test --project=\"Mobile Chrome\" --project=\"Mobile Safari\"",
-    "test:e2e:chromium-desktop": "E2E_SKIP_ACCESSIBILITY=1 playwright test --project=chromium",
+    "test:e2e:chromium-desktop": "playwright test --project=chromium",
     "test:e2e:firefox-desktop": "playwright test --project=firefox",
     "test:e2e:webkit-desktop": "playwright test --project=webkit",
     "test:e2e:chromium-mobile": "playwright test --project=\"Mobile Chrome\"",

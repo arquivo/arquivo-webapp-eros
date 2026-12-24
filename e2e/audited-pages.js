@@ -30,8 +30,8 @@ const NOT_FOUND_PAGE = { name: 'not found', path: '/no-such-page' };
 // and the not-found page.
 const SNAPSHOT_PAGES = [...AUDITED_PAGES.filter((page) => !page.sameAsHomepage), NOT_FOUND_PAGE];
 
-// An audited or snapshot page, by its name.
-const audited = (name) => [...AUDITED_PAGES, ...SNAPSHOT_PAGES].find((candidate) => candidate.name === name);
+// An audited page, or the not-found page, by its name.
+const audited = (name) => [...AUDITED_PAGES, NOT_FOUND_PAGE].find((candidate) => candidate.name === name);
 
 // Opens a page and waits until it is ready.
 async function openAuditedPage(page, { path, ready, readyState = 'visible' }) {
