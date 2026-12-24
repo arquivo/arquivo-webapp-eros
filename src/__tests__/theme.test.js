@@ -109,9 +109,16 @@ describe('isThemeId', () => {
     it.each([
         'dark', 'system', '__proto__', 'constructor', 'toString', 'hasOwnProperty', 'valueOf', 'length', '0',
         ' default', 'default ', 'DEFAULT', 'Default', 'default\0', 'default\n', 'de fault', '', 'default,dark',
-        '"><img src=x onerror=alert(1)>', '"] html { display: none } [x="', 'x'.repeat(1_000_000), 'default'.repeat(10_000),
+        '"><img src=x onerror=alert(1)>', '"] html { display: none } [x="',
     ])('rejects the string %j', (value) => {
         expect(isThemeId(value)).toBe(false);
+    });
+
+    // Not in the test names, which the test report prints.
+    it('rejects very long strings', () => {
+        expect(isThemeId('x'.repeat(1_000_000))).toBe(false);
+        expect(isThemeId('default'.repeat(10_000))).toBe(false);
+        expect(isThemeId('default' + ' '.repeat(1_000_000))).toBe(false);
     });
 
     it.each([
