@@ -23,6 +23,7 @@ both start the app there.
 | `npm run ci`                    | `test:coverage`, `test:a11y`                                       |
 | `npm run ci:all`                | `ci`, `test:smoke`, `test:e2e`                                     |
 | `npm run test:a11y:contrast`    | Colour-contrast checks only, on `chromium`                         |
+| `npm run test:visual`           | Style snapshots only, on `chromium`                                |
 | `npm run test:smoke`            | Starts the app and checks that `/` responds, then stops it         |
 | `npm run test:e2e`              | E2E suite on all 5 browser projects                                |
 | `npm run test:e2e:desktop`      | E2E on `chromium`, `firefox`, `webkit`                             |
@@ -59,6 +60,19 @@ npm run test:a11y:contrast
 contrast (SC 1.4.3). `test:a11y:contrast` covers that with `@axe-core/playwright`
 (`e2e/webapp/accessibility/ColorContrastTest.spec.js`), auditing each page after its results are rendered.
 It needs the Playwright setup described below.
+
+## Style Snapshots
+
+```bash
+# Computed styles and stylesheet rules of the snapshot pages, on chromium (part of the E2E suite,
+# so the playwright job in .github/workflows/e2e.yml runs them)
+npm run test:visual
+
+# Also save full-page screenshots of every snapshot page, desktop and mobile, in test-results/screenshots/
+SCREENSHOTS=1 npm run test:visual
+```
+
+What they check, and when updating the snapshots is right: [docs/themes.md](docs/themes.md#the-style-snapshots).
 
 ## End-to-End Tests (Playwright)
 

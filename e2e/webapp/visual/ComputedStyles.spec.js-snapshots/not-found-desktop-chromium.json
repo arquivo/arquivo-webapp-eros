@@ -1,0 +1,80 @@
+{
+ "html": {},
+ "html > body#arquivo-404.arquivo-404-cl": {
+  "font-family": "Arial, sans-serif, Helvetica",
+  "line-height": "16px",
+  "margin-top": "0px",
+  "margin-right": "0px",
+  "margin-bottom": "0px",
+  "margin-left": "0px"
+ },
+ "html > body#arquivo-404.arquivo-404-cl > a#skip-navigation-links.button": {
+  "color": "rgb(255, 255, 255)",
+  "text-decoration-line": "underline",
+  "display": "block",
+  "visibility": "hidden"
+ },
+ "html > body#arquivo-404.arquivo-404-cl > main": {
+  "margin-right": "auto",
+  "margin-left": "auto",
+  "display": "flex"
+ },
+ "html > body#arquivo-404.arquivo-404-cl > main > a#logo-arquivo-link:nth-of-type(1)": {
+  "color": "rgb(28, 117, 192)",
+  "font-size": "14.4px",
+  "line-height": "14.4px",
+  "margin-right": "5px",
+  "margin-left": "5px",
+  "padding-top": "5px",
+  "padding-right": "5px",
+  "padding-bottom": "5px",
+  "padding-left": "5px",
+  "display": "block"
+ },
+ "html > body#arquivo-404.arquivo-404-cl > main > a#logo-arquivo-link:nth-of-type(1) > img#logo-arquivo": {},
+ "html > body#arquivo-404.arquivo-404-cl > main > h3": {
+  "font-size": "19.2px",
+  "line-height": "19.2px",
+  "margin-top": "0px",
+  "margin-bottom": "0px",
+  "padding-top": "10px",
+  "padding-right": "10px",
+  "padding-bottom": "10px",
+  "padding-left": "10px"
+ },
+ "html > body#arquivo-404.arquivo-404-cl > main > p": {
+  "font-size": "14.4px",
+  "line-height": "14.4px",
+  "margin-top": "0px",
+  "margin-bottom": "0px",
+  "padding-bottom": "10px"
+ },
+ "html > body#arquivo-404.arquivo-404-cl > main > a:nth-of-type(2)": {
+  "color": "rgb(28, 117, 192)",
+  "font-size": "14.4px",
+  "line-height": "14.4px",
+  "margin-right": "5px",
+  "margin-left": "5px",
+  "padding-top": "5px",
+  "padding-right": "5px",
+  "padding-bottom": "5px",
+  "padding-left": "5px",
+  "display": "block"
+ },
+ "html > body#arquivo-404.arquivo-404-cl > main > a:nth-of-type(3)": {
+  "color": "rgb(28, 117, 192)",
+  "font-size": "14.4px",
+  "line-height": "14.4px",
+  "margin-right": "5px",
+  "margin-left": "5px",
+  "padding-top": "5px",
+  "padding-right": "5px",
+  "padding-bottom": "5px",
+  "padding-left": "5px",
+  "display": "block"
+ },
+ "html > body#arquivo-404.arquivo-404-cl > main > div#arquivo404-message": {
+  "margin-top": "4px"
+ },
+ "html > body#arquivo-404.arquivo-404-cl > div#modal": {}
+}

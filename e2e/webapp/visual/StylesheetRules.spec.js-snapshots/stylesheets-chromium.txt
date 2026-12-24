@@ -1,0 +1,15 @@
+/css/jquery.modal.override.css: homepage, page search results, image search results, URL search results, advanced page search, advanced image search, archive page now, not found, archive page now recording, complete page
+/css/modal-image-details.css: image search results
+/css/reset.css: homepage, page search results, image search results, URL search results, advanced page search, advanced image search, archive page now, not found, archive page now recording, complete page
+/css/styles-advanced-search.css: advanced page search, advanced image search
+/css/styles-archivepagenow.css: archive page now, archive page now recording
+/css/styles-arquivo-404.css: not found
+/css/styles-complete-page.css: complete page
+/css/styles-footer.css: homepage, page search results, image search results, URL search results, advanced page search, advanced image search, archive page now, not found, archive page now recording, complete page
+/css/styles-header.css: homepage, page search results, image search results, URL search results, advanced page search, advanced image search, archive page now, not found, archive page now recording, complete page
+/css/styles-home.css: homepage
+/css/styles-search-results.css: page search results, image search results, URL search results
+/css/styles-tool-page.css: archive page now recording, complete page
+/css/styles.css: homepage, page search results, image search results, URL search results, advanced page search, advanced image search, archive page now, not found, archive page now recording, complete page
+/replay-ui/replay-ui.css: replay
+/ui/header.css: homepage, page search results, image search results, URL search results, advanced page search, advanced image search, archive page now, not found, archive page now recording, complete page

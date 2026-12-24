@@ -1,0 +1,462 @@
+.aru-root {
+    font: 16px / 1.4 Roboto, Arial, Helvetica, sans-serif;
+    color: rgb(255, 255, 255);
+    text-align: left;
+}
+.aru-root *, .aru-root ::before, .aru-root ::after {
+    box-sizing: border-box;
+}
+.aru-root [hidden] {
+    display: none !important;
+}
+.aru-icon {
+    width: 1em;
+    height: 1em;
+    fill: currentcolor;
+    vertical-align: -0.125em;
+    flex: 0 0 auto;
+}
+.aru-root a, .aru-root a:hover {
+    color: inherit;
+}
+.aru-root button {
+    position: static;
+    margin: 0px;
+    outline: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+.aru-root :focus-visible {
+    outline: rgb(255, 255, 255) solid 2px;
+    outline-offset: 2px;
+}
+.aru-root .aru-top {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    z-index: 3;
+    background: rgb(3, 63, 114);
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 5px 8px -2px;
+}
+.aru-root .aru-header {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: auto;
+    min-height: 48px;
+    margin: 0px;
+    padding: 6px 10px;
+    background: none;
+    box-shadow: none;
+}
+.aru-root .aru-bar-button, .aru-root .aru-bar-button:active {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0px 10px;
+    border: 1px solid rgb(28, 117, 192);
+    border-radius: 4px;
+    background: rgb(28, 117, 192);
+    color: rgb(255, 255, 255);
+    font-size: 0.8em;
+}
+.aru-root .aru-bar-button:hover {
+    background: rgb(255, 255, 255);
+    color: rgb(28, 117, 192);
+}
+.aru-logo {
+    flex: 0 1 auto;
+    min-width: 0px;
+    line-height: 0;
+}
+.aru-root .aru-header-centered {
+    position: relative;
+}
+.aru-header-centered .aru-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.aru-logo img {
+    width: 200px;
+    max-width: 100%;
+}
+.aru-spacer, .aru-capture {
+    flex: 1 1 0%;
+    min-width: 0px;
+}
+.aru-capture {
+    margin: 0px;
+    font-size: 0.8em;
+    text-align: center;
+}
+.aru-url {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-decoration: none;
+}
+.aru-url:hover {
+    text-decoration: underline;
+}
+.aru-date {
+    display: block;
+    font-size: 0.9em;
+    opacity: 0.85;
+}
+@media (max-width: 600px) {
+    .aru-root .aru-capture {
+        display: none;
+    }
+    .aru-root .aru-header {
+        justify-content: space-between;
+    }
+    .aru-bar-button span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+.aru-overlay {
+    position: fixed;
+    inset: 0px;
+    z-index: 4;
+    background: rgba(0, 0, 0, 0.65);
+}
+.aru-root .aru-menu {
+    position: fixed;
+    top: 0px;
+    bottom: 0px;
+    z-index: 5;
+    width: 260px;
+    max-width: 85%;
+    height: auto;
+    overflow-y: auto;
+    margin: 0px;
+    padding: 48px 0px 0px;
+    background: rgb(3, 63, 114);
+}
+.aru-menu-left {
+    left: 0px;
+}
+.aru-menu-right {
+    right: 0px;
+}
+.aru-root .aru-close, .aru-root .aru-close:hover, .aru-root .aru-close:active {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 4px 8px;
+    border: 0px;
+    background: none;
+    color: rgb(255, 255, 255);
+    font-size: 1.4em;
+    line-height: 1;
+}
+.aru-menu ul {
+    margin: 0px;
+    padding: 0px;
+    list-style: none;
+}
+.aru-menu li {
+    border-top: 1px solid rgba(227, 227, 227, 0.18);
+}
+.aru-root .aru-menu li a, .aru-root .aru-menu li button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 16px;
+    border: 0px;
+    border-radius: 0px;
+    background: none;
+    color: rgb(255, 255, 255);
+    font-size: 0.9em;
+    line-height: 1.4;
+    text-align: left;
+    text-decoration: none;
+}
+.aru-root .aru-menu li li a {
+    padding-left: 40px;
+}
+.aru-submenu::after {
+    content: "";
+    margin: 5px 0px 0px auto;
+    border-width: 5px;
+    border-style: solid;
+    border-color: currentcolor rgba(0, 0, 0, 0) rgba(0, 0, 0, 0);
+    border-image: none;
+}
+.aru-submenu[aria-expanded="true"]::after {
+    margin: 0px 0px 5px auto;
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: currentcolor;
+}
+.aru-root .aru-menu li a:hover, .aru-root .aru-menu li button:hover, .aru-root .aru-menu li a:active, .aru-root .aru-menu li button:active {
+    border: 0px;
+    background: rgb(255, 255, 255);
+    color: rgb(3, 63, 114);
+}
+.aru-toast {
+    position: fixed;
+    top: 0px;
+    left: 50%;
+    z-index: 6;
+    margin: 0px;
+    transform: translateX(-50%);
+    border-radius: 0px 0px 4px 4px;
+    background: rgb(1, 27, 49);
+    font-size: 0.85em;
+}
+.aru-toast:not(:empty) {
+    padding: 6px 16px;
+}
+html.aru, html.aru body {
+    height: 100%;
+    margin: 0px;
+    padding: 0px;
+    overflow: hidden;
+}
+.aru-frame {
+    position: fixed;
+    top: var(--aru-top, 48px);
+    left: 0px;
+    width: 100%;
+    height: calc(100% - var(--aru-top, 48px));
+    border: 0px;
+}
+.aru-notice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 6px 16px;
+    border-top: 1px solid rgb(59, 102, 139);
+    font-size: 0.8em;
+    text-align: center;
+}
+.aru-notice p {
+    margin: 0px;
+}
+.aru-notice button {
+    padding: 5px 12px;
+    border: 1px solid rgb(28, 117, 192);
+    border-radius: 4px;
+    background: rgb(28, 117, 192);
+    white-space: nowrap;
+}
+.aru-notice button:hover {
+    background: rgb(255, 255, 255);
+    color: rgb(28, 117, 192);
+}
+.aru-versions {
+    display: none;
+}
+@media (min-width: 960px) {
+    .aru-frame {
+        left: 200px;
+        width: calc(100% - 200px);
+    }
+    .aru-versions {
+        display: block;
+        position: fixed;
+        top: var(--aru-top, 48px);
+        bottom: 0px;
+        left: 0px;
+        width: 200px;
+        overflow-y: auto;
+        background: rgb(3, 63, 114);
+        border-top: 1px solid rgba(227, 227, 227, 0.18);
+    }
+}
+.aru-versions ul {
+    margin: 0px;
+    padding: 0px;
+    list-style: none;
+}
+.aru-versions li {
+    border-top: 1px solid rgba(227, 227, 227, 0.18);
+}
+.aru-versions a {
+    display: block;
+    padding: 6px 12px;
+    font-size: 0.85em;
+    text-decoration: none;
+}
+.aru-root .aru-versions .aru-versions-table {
+    padding: 10px 12px;
+    border-top: 0px;
+}
+.aru-root .aru-versions .aru-versions-table a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border: 1px solid rgb(28, 117, 192);
+    border-radius: 4px;
+    background: rgb(28, 117, 192);
+    color: rgb(255, 255, 255);
+    font-size: 0.8em;
+}
+.aru-root .aru-versions .aru-versions-table a:hover {
+    background: rgb(255, 255, 255);
+    color: rgb(28, 117, 192);
+}
+.aru-versions ul ul a {
+    padding-left: 24px;
+}
+.aru-versions ul ul ul a {
+    padding-left: 36px;
+}
+.aru-versions .accordion-header::after {
+    content: "";
+    float: right;
+    margin-top: 6px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: currentcolor rgba(0, 0, 0, 0) rgba(0, 0, 0, 0);
+    border-image: none;
+}
+.aru-versions .accordion-header.active::after {
+    margin-top: 1px;
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: currentcolor;
+}
+.aru-versions a:hover, .aru-versions .date-selected > a {
+    background: rgb(255, 255, 255);
+    color: rgb(3, 63, 114);
+}
+.aru-menu-capture {
+    margin: 0px;
+    padding: 0px 16px 14px;
+    font-size: 0.8em;
+}
+.aru-menu-url {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.aru-dialog {
+    width: min(480px, 100% - 32px);
+    max-height: calc(100% - 32px);
+    padding: 20px 24px;
+    border: 0px;
+    border-radius: 6px;
+    background: rgb(255, 255, 255);
+    color: rgb(34, 34, 34);
+}
+.aru-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+}
+.aru-dialog h2 {
+    margin: 0px 0px 12px;
+    font-size: 1.15em;
+    color: rgb(3, 63, 114);
+}
+.aru-dialog p {
+    margin: 0px 0px 12px;
+}
+.aru-dialog a {
+    color: rgb(28, 117, 192);
+}
+.aru-dialog-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+.aru-dialog-buttons button {
+    min-width: 80px;
+    padding: 7px 14px;
+    border: 1px solid rgb(28, 117, 192);
+    border-radius: 4px;
+    background: rgb(255, 255, 255);
+    color: rgb(28, 117, 192);
+}
+.aru-dialog-buttons button:first-child {
+    background: rgb(28, 117, 192);
+    color: rgb(255, 255, 255);
+}
+.aru-dialog-buttons button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.aru-dialog :focus-visible {
+    outline-color: rgb(28, 117, 192);
+}
+.aru-dialog label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+.aru-dialog input[type="search"] {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid rgb(136, 136, 136);
+    border-radius: 4px;
+    font: inherit;
+}
+.aru-site-subdomains {
+    margin-top: 12px;
+}
+.aru-site-subdomains label {
+    display: inline;
+    margin-left: 6px;
+    font-weight: normal;
+}
+.aru-site-subdomains p {
+    margin: 4px 0px 0px;
+    font-size: 0.85em;
+    color: rgb(85, 85, 85);
+}
+.aru-details {
+    margin: 0px;
+    padding: 0px;
+    list-style: none;
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+}
+.aru-details li {
+    padding: 3px 0px;
+}
+.aru-details strong {
+    margin-right: 6px;
+}
+.aru-details .url-ascii-host {
+    display: block;
+    overflow-wrap: anywhere;
+    font-size: 0.85em;
+    color: rgb(89, 89, 89);
+}
+.aru-print {
+    display: none;
+}
+@media print {
+    html.aru, html.aru body {
+        height: auto;
+        overflow: visible;
+    }
+    html.aru body * {
+        visibility: hidden;
+    }
+    .aru-print[src] {
+        display: block;
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        max-width: 100%;
+        visibility: visible;
+    }
+}

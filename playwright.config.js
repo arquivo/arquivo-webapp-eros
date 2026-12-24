@@ -53,6 +53,9 @@ const webServer = mode === 'mocked'
 
 module.exports = defineConfig({
     testDir: './e2e/webapp',
+    // Without the platform: the style snapshots (e2e/webapp/visual) are text, the same
+    // on every operating system.
+    snapshotPathTemplate: '{testDir}/{testFileDir}/{testFileName}-snapshots/{arg}{-projectName}{ext}',
     fullyParallel: true,
     forbidOnly: !!process.env.CI,
     retries: process.env.CI ? 2 : 0,

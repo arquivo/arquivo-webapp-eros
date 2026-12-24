@@ -1,0 +1,139 @@
+footer .background-bottom-curve {
+    position: relative;
+    z-index: 0;
+    bottom: 1px;
+    margin: 0px;
+    width: 100%;
+    height: 12px;
+    background-color: rgb(255, 255, 255);
+    border-bottom-left-radius: 1px;
+    border-bottom-right-radius: 1px;
+}
+footer {
+    background-color: rgb(3, 63, 114);
+    color: rgb(68, 68, 68);
+    margin: 0px;
+    padding: 50px 0px 0px;
+}
+footer ul {
+    line-height: 1.5em;
+}
+footer a {
+    color: rgba(255, 255, 255, 0.77);
+    font-size: 0.75em;
+    text-decoration: none;
+}
+footer a:hover {
+    color: rgb(255, 255, 255);
+    background-color: rgba(0, 0, 0, 0);
+}
+footer a:active {
+    color: rgb(255, 255, 255);
+}
+footer section {
+    padding: 0px;
+    margin: 0px 18px;
+}
+footer section#important-info {
+    display: flex;
+    flex-flow: wrap;
+    justify-content: inherit;
+    width: 100%;
+    max-width: 960px;
+    margin: 0px auto;
+    padding: 0px 28px;
+}
+footer section#important-info a:hover {
+    text-decoration: underline;
+}
+footer section section {
+    padding: 0px;
+    margin: 0px;
+    width: 25%;
+}
+footer section section h4 {
+    padding-bottom: 14px;
+    font-size: 0.95em;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.92);
+}
+footer .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0px, 0px, 0px, 0px);
+    white-space: nowrap;
+    border: 0px;
+}
+footer section#institutional {
+    max-width: 100%;
+    margin: 50px auto 0px;
+    padding: 40px 0px;
+    background: rgb(240, 240, 240);
+    text-align: center;
+}
+footer section#institutional h4 {
+    visibility: collapse;
+    height: 0px;
+}
+footer section#institutional img {
+    height: 100px;
+    margin: 10px 5%;
+}
+footer section#institutional p {
+    max-width: 960px;
+    margin: 0px auto;
+    padding: 25px 0px 0px;
+    color: rgb(0, 0, 0);
+    font-size: x-small;
+}
+@media (min-width: 0px) and (max-width: 767px) {
+    footer {
+        padding: 28px 0px 0px;
+    }
+    footer section section {
+        width: 50%;
+        padding: 20px 0px;
+    }
+    footer section section h4 {
+        font-size: 1em;
+        font-weight: bold;
+    }
+    footer section#institutional img {
+        height: 100px;
+        margin: 10px 5%;
+    }
+}
+@media (min-width: 0px) and (max-width: 480px) {
+    footer section section {
+        width: 100%;
+        padding: 12px 8px 0px 0px;
+    }
+    footer section section h4 {
+        font-size: 1em;
+        font-weight: 500;
+    }
+    footer section#institutional img {
+        height: 100px;
+        margin: 10px 5%;
+    }
+}
+@media (max-width: 415px) {
+    @media (width: 280px) and (height: 653px) {
+        footer section section {
+            width: 100%;
+            padding: 12px 8px;
+        }
+        footer section section h4 {
+            font-size: 0.9em;
+            font-weight: 700;
+        }
+        footer section#institutional img {
+            height: 100px;
+            margin: 10px 5%;
+        }
+    }
+}

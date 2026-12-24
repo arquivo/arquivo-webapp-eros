@@ -1,0 +1,4 @@
+.aru-pulse {
+    border: 0px;
+    background: url("../img/complete-page-icon.svg") center center no-repeat rgb(255, 0, 0);
+}
