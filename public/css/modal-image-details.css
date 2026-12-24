@@ -10,6 +10,10 @@ div.modal-image-details-container section.modal-window-image-technical-details {
 .modal-image-details-container {
     top: 0px;
     max-width: calc(100vw - 150px);
+    /* Its content fits it: only the focus outline of the image link at its top goes past
+       it. flow-root keeps it containing its children's margins, as overflow: hidden did. */
+    display: flow-root;
+    overflow: visible;
 }
 
 section#modal-window-image-technical-details {

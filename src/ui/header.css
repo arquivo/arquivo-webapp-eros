@@ -46,6 +46,13 @@
   outline-offset: 2px;
 }
 
+/* Over the webapp's rule for a hovered button (styles.css), which is drawn on a light
+   background. */
+.aru-header button:hover:focus-visible,
+.aru-menu button:hover:focus-visible {
+  outline-color: var(--aru-color-header-focus);
+}
+
 /* Top bar ------------------------------------------------------------------------------ */
 .aru-root .aru-top {
   position: fixed;

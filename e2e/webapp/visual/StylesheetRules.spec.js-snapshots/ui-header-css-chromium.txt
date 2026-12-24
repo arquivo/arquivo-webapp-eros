@@ -31,6 +31,9 @@
     outline: rgb(255, 255, 255) solid 2px;
     outline-offset: 2px;
 }
+.aru-header button:hover:focus-visible, .aru-menu button:hover:focus-visible {
+    outline-color: rgb(255, 255, 255);
+}
 .aru-root .aru-top {
     position: fixed;
     top: 0px;

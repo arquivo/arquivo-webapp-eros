@@ -140,7 +140,7 @@ table td a {
     padding: 10px 4px;
     color: rgb(0, 41, 76);
     background-color: rgb(227, 236, 243);
-    transition: 0.2s;
+    transition: 0.2s, outline;
     text-align: center;
     font-size: inherit;
     text-decoration: none;
@@ -149,6 +149,9 @@ table td a {
 table td a:active {
     color: rgb(255, 255, 255);
     background-color: rgb(0, 41, 76);
+}
+table td a:focus-visible {
+    outline-offset: -2px;
 }
 .strong-bold {
     font-size: 16px;
@@ -684,6 +687,9 @@ input[type="text"]#modal-datepicker-input:focus {
     outline-color: rgb(255, 255, 255);
     outline-offset: -4px;
 }
+#modal-datepicker-datepicker .ui-state-highlight:not(.ui-state-active):focus-visible {
+    outline-color: rgb(63, 63, 63);
+}
 #modal-datepicker-datepicker .ui-state-default:hover:focus-visible {
     outline-color: rgb(28, 117, 192);
 }
@@ -896,7 +902,7 @@ body#homepage #slider-range-container {
     height: 0.6em !important;
     background-color: rgb(28, 117, 192) !important;
     cursor: grab !important;
-    transition: 0.5s !important;
+    transition: 0.5s, outline !important;
     border: 1px solid rgba(0, 0, 0, 0) !important;
 }
 .ui-slider .ui-slider-handle:hover {
@@ -1050,6 +1056,7 @@ section#home-content, section#body-content {
     flex-flow: wrap;
     justify-content: space-between;
     padding: 0px 10px;
+    overflow: visible;
 }
 section#home-content h4, section#body-content h4 {
     padding: 11px 6px 11px 14px;
@@ -1300,7 +1307,7 @@ section#home-content h3, section#body-content h3 {
         height: 0.84em !important;
         background-color: rgb(28, 117, 192) !important;
         cursor: grab !important;
-        transition: 0.5s !important;
+        transition: 0.5s, outline !important;
         border: 1px solid rgba(0, 0, 0, 0) !important;
     }
     .ui-slider .ui-slider-handle:hover {

@@ -36,11 +36,16 @@ body#arquivo-404 main {
     font-size: 0.9em;
     padding: 5px;
     margin: 0 5px;
-    width: 100%;
+    width: fit-content; /* centred as before, with a focus outline around the link only */
     color: var(--aru-color-link);
     text-decoration: none;
   }
   
+  /* Without margins, the logo keeps the width it had beside the links' margins. */
+  body#arquivo-404 main a#logo-arquivo-link {
+    margin: 0;
+  }
+
   body#arquivo-404 main a:hover {
     text-decoration: underline;
   }

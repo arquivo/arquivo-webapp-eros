@@ -73,6 +73,9 @@ body#table-list-results section#list-results-container {
 body#table-list-results section#list-results-container :focus-visible, body#table-list-results section.table-results-buttons :focus-visible {
     outline-color: rgb(255, 255, 255);
 }
+body#table-list-results section#list-results-container button:hover:focus-visible, body#table-list-results section.table-results-buttons button:hover:focus-visible {
+    outline-color: rgb(28, 117, 192);
+}
 body#table-list-results section#list-results-container li a:focus-visible {
     outline-offset: -4px;
 }
@@ -182,6 +185,9 @@ body#table-list-results #tablePresentation {
 }
 body#table-list-results #tablePresentation {
     scrollbar-width: none;
+}
+body#table-list-results #tablePresentation:focus-visible {
+    outline-offset: -2px;
 }
 body#table-list-results #tablePresentation::-webkit-scrollbar {
     display: none;

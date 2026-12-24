@@ -215,7 +215,7 @@ table td a {
   padding: 10px 4px;
   color: var(--aru-color-table-text);
   background-color: var(--aru-color-table-link-bg);
-  transition: 0.2s;
+  transition: 0.2s, outline 0s;
   text-align: center;
   font-size: inherit;
   text-decoration: none;
@@ -225,6 +225,11 @@ table td a {
 table td a:active {
   color: var(--aru-color-header-text);
   background-color: var(--aru-color-versions-pressed-bg);
+}
+
+/* The table clips its overflow: a cell's outline is drawn inside it. */
+table td a:focus-visible {
+  outline-offset: -2px;
 }
 
 /* MODAL *************************************************************/
@@ -957,6 +962,10 @@ input[type="text"]#modal-datepicker-input:focus {
   outline-offset: -4px;
 }
 
+#modal-datepicker-datepicker .ui-state-highlight:not(.ui-state-active):focus-visible {
+  outline-color: var(--aru-color-datepicker-today-text);
+}
+
 #modal-datepicker-datepicker .ui-state-default:hover:focus-visible {
   outline-color: var(--aru-color-focus);
 }
@@ -1212,7 +1221,7 @@ body#homepage #slider-range-container {
   background-color: var(--aru-color-accent) !important;
   cursor: grab !important;
   box-shadow: 0px 4px 5px -2px rgb(0 0 0 / 0%);
-  transition: 0.5s !important;
+  transition: 0.5s, outline 0s !important;
   border: 1px solid transparent !important;
 }
 
@@ -1406,6 +1415,7 @@ section#body-content {
   flex-wrap: wrap;
   justify-content: space-between;
   padding: 0 10px;
+  overflow: visible; /* the cards fit it: only their focus outline goes past it */
 }
 
 section#home-content h4,
@@ -1783,7 +1793,7 @@ section#body-content h3 {
     background-color: var(--aru-color-accent) !important;
     cursor: grab !important;
     box-shadow: 0px 4px 5px -2px rgb(0 0 0 / 0%);
-    transition: 0.5s !important;
+    transition: 0.5s, outline 0s !important;
     border: 1px solid transparent !important;
   }
 

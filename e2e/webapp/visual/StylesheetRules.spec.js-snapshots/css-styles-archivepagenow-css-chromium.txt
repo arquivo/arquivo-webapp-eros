@@ -45,6 +45,8 @@ body#archivepagenow p#save-page-url-message-error {
 section#archivepagenow-description {
     margin: 0px 0px 16px;
     line-height: 27px;
+    display: flow-root;
+    overflow: visible;
 }
 section#archivepagenow-description a {
     color: rgb(28, 115, 189);
@@ -55,6 +57,9 @@ section#archivepagenow-description p {
 .archivepagenow-notice {
     max-width: 900px;
     font-family: Roboto, sans-serif;
+}
+body#archivepagenow section#search-tools {
+    overflow: visible;
 }
 .archivepagenow-notice p {
     margin-bottom: 16px;
@@ -125,7 +130,7 @@ section#archivepagenow-modal #recording-url:hover {
     color: rgb(0, 0, 0);
 }
 section#archivepagenow-modal #recording-url:active {
-    color: rgb(29, 122, 199);
+    color: rgb(26, 110, 181);
 }
 :lang(pt) section#archivepagenow-modal h4 {
     font-size: 13.7px;

@@ -19,11 +19,6 @@ const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../c
 // page result's card). This spec decides those nodes itself, from the colours drawn at
 // the middle of the node (e2e/contrast.js), and fails on any it can't decide.
 
-// Background images, by the colour drawn behind text: the date slider's boxes are
-// calendar.svg, filled with one blue; the search field's magnifier.svg is an icon at its
-// left end, beside the text, over the field's own background colour.
-const IMAGES = { 'calendar.svg': '#1c73ba', 'magnifier.svg': null };
-
 // Nodes no colour can be computed for, and why.
 const UNDECIDABLE = [
     {
@@ -50,6 +45,7 @@ function textOf({ selector, undecidable }) {
     if (listed) {
         return { undecidable: listed.reason };
     }
+    element.scrollIntoView({ block: 'center' });
     const style = getComputedStyle(element);
     const fontSize = Number.parseFloat(style.fontSize);
     const { left, top, width, height } = element.getBoundingClientRect();
@@ -60,9 +56,12 @@ function textOf({ selector, undecidable }) {
     };
 }
 
-// One line per `incomplete` node this spec finds below AA, or can't decide.
+// One line per `incomplete` node this spec finds below AA, or can't decide, and how
+// many it measured and left out.
 async function describeIncomplete(page, incomplete) {
     const lines = [];
+    let measured = 0;
+    let undecidable = 0;
     for (const node of incomplete.flatMap((result) => result.nodes)) {
         const name = node.target.join(' ');
         if (node.target.length > 1) {
@@ -71,13 +70,16 @@ async function describeIncomplete(page, incomplete) {
         }
         const text = await page.evaluate(textOf, { selector: node.target[0], undecidable: UNDECIDABLE });
         if (text.undecidable) {
+            undecidable++;
             continue;
         }
-        const behind = backdrop(await page.evaluate(layersAt, text.point), IMAGES);
+        const [layers] = await page.evaluate(layersAt, [text.point]);
+        const behind = backdrop(layers);
         if (!behind) {
-            lines.push(`${name} — over a background image, can't be decided`);
+            lines.push(`${name} — off screen or over a background image, can't be decided`);
             continue;
         }
+        measured++;
         const colour = parseColour(text.colour);
         const ratio = contrastRatio(colour, behind);
         const needed = text.large ? 3 : 4.5;
@@ -85,7 +87,7 @@ async function describeIncomplete(page, incomplete) {
             lines.push(`${name} — ${hex(colour)} on ${hex(behind)} = ${ratio.toFixed(2)}:1 (needs ${needed}:1)`);
         }
     }
-    return lines;
+    return { lines, measured, undecidable };
 }
 
 for (const audited of AUDITED_PAGES) {
@@ -97,6 +99,11 @@ for (const audited of AUDITED_PAGES) {
             .analyze();
 
         expect(describeViolations(results.violations)).toEqual([]);
-        expect(await describeIncomplete(page, results.incomplete)).toEqual([]);
+        const { lines, measured, undecidable } = await describeIncomplete(page, results.incomplete);
+        test.info().annotations.push({
+            type: 'incomplete',
+            description: `${measured} measured, ${undecidable} undecidable (listed)`,
+        });
+        expect(lines).toEqual([]);
     });
 }

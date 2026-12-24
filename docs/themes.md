@@ -230,7 +230,7 @@ personalised theme edits them and how the other tokens follow.)
 | `--aru-color-text-emphasis` | `#333` | light | The number in the estimated results |
 | `--aru-color-text-hint` | `#555` | light | Hints in the modals and the replay UI dialogs |
 | `--aru-color-link-hover` | `#00294c` | light | Links in the advanced search hints, on hover and focus |
-| `--aru-color-link-pressed` | `#1d7ac7` | light | The recording URL of ArchivePageNow, pressed |
+| `--aru-color-link-pressed` | `#1a6eb5` | `--aru-color-surface` | The recording URL of ArchivePageNow, pressed, in its modal |
 
 ### Accent states
 
@@ -285,7 +285,7 @@ personalised theme edits them and how the other tokens follow.)
 
 | Token | Default | On | For |
 |---|---|---|---|
-| `--aru-color-header-focus` | `var(--aru-color-header-text)` | dark | The focus outline on the dark backgrounds: the header and its menus, the versions lists, the footer, and the arrows of the image details on the overlay |
+| `--aru-color-header-focus` | `var(--aru-color-header-text)` | dark | The focus outline on the dark backgrounds: the header and its menus, the versions lists, the footer except its institutional strip, and the arrows of the image details on the overlay |
 | `--aru-color-header-line` | `rgba(227, 227, 227, 0.18)` | dark | Dividers in the menus and the replay versions list |
 | `--aru-color-header-notice-line` | `#3b668b` | dark | The line above the replay cookie notice |
 | `--aru-color-menu-hover-bg` | `var(--aru-color-header-text)` | (on dark) | A menu entry or version on hover, the selected version |
@@ -320,7 +320,7 @@ personalised theme edits them and how the other tokens follow.)
 | Token | Default | On | For |
 |---|---|---|---|
 | `--aru-color-datepicker-today-bg` | `#c9e9ff` | (light) | Today in the jQuery UI date picker |
-| `--aru-color-datepicker-today-text` | `#3f3f3f` | `--aru-color-datepicker-today-bg` | Its text |
+| `--aru-color-datepicker-today-text` | `#3f3f3f` | `--aru-color-datepicker-today-bg` | Its text, and its focus outline |
 | `--aru-color-datepicker-prompt` | `#707070` | light | The prompt under the date picker input (not `::placeholder`) |
 | `--aru-color-datepicker-border` | `#d7d7d7` | light | The border of the AnyPicker date picker |
 
@@ -453,7 +453,9 @@ sits on, in every state. These are the main pairs:
   `--aru-color-header-focus` on the dark backgrounds and the overlay,
   `--aru-color-on-accent` inside an accent button, a date picker day
   (`--aru-color-accent`, `--aru-color-accent-strong`) and a date slider box
-  (`calendar.svg`), `--aru-color-menu-hover-text` on a hovered menu entry or version;
+  (`calendar.svg`), `--aru-color-datepicker-today-text` inside today's day
+  (`--aru-color-datepicker-today-bg`), `--aru-color-menu-hover-text` on a hovered menu
+  entry or version;
 - input borders against the background and the surface;
 - the date picker prompt, danger and notice text on their backgrounds;
 - the hints of the advanced search forms (`--aru-color-form-hint`) on the background;
@@ -481,18 +483,42 @@ sits on, in every state. These are the main pairs:
 `e2e/webapp/accessibility/ColorContrastTest.spec.js` runs axe on the audited pages as
 they load. Where axe can't tell what is behind a text (its `incomplete` results: text
 over a background image or under another element), the spec measures the colours drawn
-there itself; the date slider's text is measured on `calendar.svg`'s `#1C73BA`, and only
-the homepage cards' text, on their pictures, is left out. The spec doesn't see hover,
+there itself, and fails on a node it can't measure; the date slider's text is measured
+on `calendar.svg`'s `#1C73BA`, and only the homepage cards' text, on their pictures, is
+left out. The spec doesn't see hover,
 pressed, visited or focus states, open menus, modals, dialogs and date pickers, or the
 no-results message, so the ratios of those pairs are computed for each theme.
 
+Several values meet AA with almost no margin (`--aru-color-border` at 3.01:1 on the
+surface; `--aru-color-danger`, `--aru-color-notice-text`, `--aru-color-result-url`,
+`--aru-color-image-link` and `--aru-color-status-alert` at 4.5 to 4.55:1). A theme that
+changes a background, or a personalised theme, recomputes them and keeps a margin.
+
 `e2e/webapp/accessibility/FocusVisibleTest.spec.js` presses Tab through the audited
-pages, the date picker, the main menu, the image details and a replay UI dialog, and
-checks that every Tab stop has an outline with 3:1 against what is drawn along at least
-three quarters of it; a part that an ancestor which clips its overflow cuts off counts
-as missing. Where a control fills a list or menu, or sits at the edge of a section
-(every `section` clips its overflow), its outline is drawn inside it, with a negative
-`outline-offset`, in a colour with 3:1 against the control's own background.
+pages, the 404 page and the URL search table, and through the date picker (also on a
+month with today), the main menu, the image details and a replay UI dialog. At every
+Tab stop, as it is and with the pointer over it, the outline must have 3:1 against
+what is drawn along at least three quarters of it (it may cross a thin line, such as
+the date slider's range), and no part of it may be cut off by an ancestor that clips its
+overflow. Each page's walk must reach its last control, so nothing traps the focus.
+
+### Where an outline would be cut
+
+Every `section` clips its overflow (`overflow: hidden` in `styles.css`), and so do the
+lists and menus that scroll. An outline drawn outside a control at the edge of one of
+them loses a side. Two ways keep it whole:
+
+- **Inside the control** (a negative `outline-offset`), for a control that has a
+  background of its own to draw it on: fields and selects (over their border), accent
+  buttons and date picker days (in `--aru-color-on-accent`), the entries of the menus
+  and versions lists and the cells of the URL search table, which fill their width, and
+  the scrolling table and image description.
+- **`overflow: visible` on the section**, for links and pictures, which an outline
+  inside would cover: a section whose content fits it, so only the outline goes past
+  it. A block section also takes `display: flow-root`, so that it still contains its
+  children's margins and floats as `overflow: hidden` did; a flex container or item
+  does already. Used on the footer's columns, the homepage cards, the ArchivePageNow
+  description and search tools, and the image details.
 
 ## The style snapshots
 

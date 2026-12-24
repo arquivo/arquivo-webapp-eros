@@ -140,7 +140,8 @@
  },
  "html > body#archivepagenow.homepage-cl > main#main-content > section#archivepagenow-content > section#archivepagenow-description:nth-of-type(1)": {
   "line-height": "27px",
-  "margin-bottom": "16px"
+  "margin-bottom": "16px",
+  "display": "flow-root"
  },
  "html > body#archivepagenow.homepage-cl > main#main-content > section#archivepagenow-content > section#archivepagenow-description:nth-of-type(1) > p:nth-of-type(1)": {
   "margin-top": "0px",

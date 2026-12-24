@@ -30,9 +30,12 @@ body#arquivo-404 main a {
     font-size: 0.9em;
     padding: 5px;
     margin: 0px 5px;
-    width: 100%;
+    width: fit-content;
     color: rgb(28, 115, 189);
     text-decoration: none;
+}
+body#arquivo-404 main a#logo-arquivo-link {
+    margin: 0px;
 }
 body#arquivo-404 main a:hover {
     text-decoration: underline;

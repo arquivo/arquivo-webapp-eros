@@ -47,42 +47,67 @@ function contrastRatio(foreground, background) {
 const hex = ({ r, g, b }) => `#${[r, g, b].map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')}`;
 
 /**
- * Runs in the page. What is drawn at a point, from the top down to the first opaque
- * background colour: each element's background colour and the file name of its
- * background image, if it has one.
+ * Runs in the page. What is drawn at each point, from the top down to the first opaque
+ * background colour: each element's background colour, and the file name and position
+ * of its background image, if it has one.
  */
-function layersAt({ x, y }) {
-    const layers = [];
-    for (const element of document.elementsFromPoint(x, y)) {
-        const style = getComputedStyle(element);
-        if (style.opacity === '0') {
-            continue;
+function layersAt(points) {
+    return points.map(({ x, y }) => {
+        const layers = [];
+        for (const element of document.elementsFromPoint(x, y)) {
+            const style = getComputedStyle(element);
+            if (style.opacity === '0') {
+                continue;
+            }
+            const image = /url\(["']?[^"')]*?([^/"')]+)["']?\)/.exec(style.backgroundImage);
+            layers.push({ colour: style.backgroundColor, image: image?.[1], position: style.backgroundPosition });
+            if (/^rgb\(/.test(style.backgroundColor)) {
+                break;
+            }
         }
-        const image = /url\(["']?[^"')]*?([^/"')]+)["']?\)/.exec(style.backgroundImage);
-        layers.push({ colour: style.backgroundColor, image: image?.[1] });
-        if (/^rgb\(/.test(style.backgroundColor)) {
-            break;
-        }
-    }
-    return layers;
+        return layers;
+    });
+}
+
+// Background images, by the colour they draw under the text and outlines the specs
+// measure, or null where they draw nothing there and the element's own background
+// colour shows:
+// - the date slider's boxes are calendar.svg, a sprite no token sets, chosen by
+//   background-position: the box filled with `#1C73BA` (centred), only its frame while
+//   hovered (`0px -124px`) and filled with `#184171` while pressed (`0px 0.5px`);
+// - the search field's magnifier.svg is an icon at its left end, beside its text and
+//   away from its outline.
+const BACKGROUND_IMAGES = {
+    'calendar.svg': { '50% 50%': '#1c73ba', '0px -124px': null, '0px 0.5px': '#184171' },
+    'magnifier.svg': null,
+};
+
+// The colour a layer's background image draws (see BACKGROUND_IMAGES): a colour, null
+// for none, or undefined if unknown.
+function imageColour({ image, position }) {
+    const known = BACKGROUND_IMAGES[image];
+    return known !== null && typeof known === 'object' ? known[position] : known;
 }
 
 /**
- * The opaque colour the layers make, or undefined if a background image is drawn
- * there. `images` gives the colour of a background image (a fill no token sets), or
- * null for one that is never drawn under what is measured.
+ * The opaque colour the layers make, or undefined if they can't tell: no layers (the
+ * point is off screen) or a background image that BACKGROUND_IMAGES doesn't name.
  */
-function backdrop(layers, images = {}) {
+function backdrop(layers) {
+    if (layers.length === 0) {
+        return undefined;
+    }
     const colours = [];
-    for (const { colour, image } of layers) {
-        if (image && images[image] === undefined) {
+    for (const layer of layers) {
+        const drawn = layer.image ? imageColour(layer) : null;
+        if (drawn === undefined) {
             return undefined;
         }
-        if (image && images[image] !== null) {
-            colours.push(parseColour(images[image]));
+        if (drawn !== null) {
+            colours.push(parseColour(drawn));
             break;
         }
-        colours.push(parseColour(colour));
+        colours.push(parseColour(layer.colour));
     }
     return flatten(colours);
 }
