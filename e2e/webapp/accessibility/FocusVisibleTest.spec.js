@@ -24,6 +24,13 @@ const PAGES = [
 // More than any of these pages has.
 const MAX_TAB_STOPS = 200;
 
+// How far outside a control's box its edge is read, in pixels. From a box that ends on a
+// whole pixel it reads the same pixels as 1.5px; from one that ends on a half pixel it
+// doesn't fall on a whole pixel, as 1.5px would, where the boxes around the control may
+// end: a point on the line where an opaque ancestor ends is outside it for the
+// browser's hit test, which then reads what is beyond it.
+const EDGE = 1.25;
+
 /**
  * Runs in the page. The focused element's text, outline and box, or { end } once focus
  * has left the page or come back to an element it was on (unless `again`, to read the
@@ -132,7 +139,7 @@ function outlinePoints({ box, outlineOffset, outlineWidth, viewport, shown }) {
 // What is wrong with a Tab stop's indicator, or null. No point of the outline may be cut
 // off by an ancestor that clips its overflow, or be drawn on the pattern a theme draws
 // behind the page (GeoCities' stars), where no contrast can be promised; nor may the
-// control's own edge, 1.5px around its box, where an outline drawn inside it meets what
+// control's own edge, EDGE (1.25px) around its box, where an outline drawn inside it meets what
 // is outside, and where a field's or button's frame has to stand out. Three quarters
 // of its points at least need 3:1: SC 1.4.11 asks for 3:1 against the adjacent colours
 // where the indicator is needed to see the focus, and an outline that crosses a thin
@@ -155,7 +162,7 @@ async function indicatorProblem(page, stop) {
         return `has ${cut} of ${points.length} points of its outline cut off by an ancestor that clips its overflow`;
     }
     const low = [];
-    const edge = outlinePoints({ ...stop, outlineOffset: 1, outlineWidth: 1 }).map(({ x, y }) => ({ x, y }));
+    const edge = outlinePoints({ ...stop, outlineOffset: EDGE, outlineWidth: 0 }).map(({ x, y }) => ({ x, y }));
     const layers = await page.evaluate(layersAt, [...points, ...edge]);
     const patterned = layers.slice(0, points.length).filter(onThePattern).length;
     if (patterned > 0) {
@@ -232,7 +239,8 @@ for (const theme of THEMES) {
         test.use({ theme });
 
         for (const shown of PAGES) {
-            test(`every Tab stop of the ${shown.name} (${shown.path}) shows a focus indicator with 3:1 contrast`, async ({ page }) => {
+            test(`every Tab stop of the ${shown.name} (${shown.path}) shows a focus indicator with 3:1 contrast`, async ({ page, browserName }) => {
+                test.slow(browserName === 'webkit', 'WebKit walks the Tab stops of a long page slowly');
                 await openAuditedPage(page, shown);
                 await page.evaluate(focusTheStart);
 

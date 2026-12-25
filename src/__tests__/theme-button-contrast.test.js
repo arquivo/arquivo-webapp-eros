@@ -5,24 +5,13 @@
 // them (docs/themes.md, "Contrast"). The colour-contrast spec sees the buttons at rest
 // only; these states are checked here, from the tokens.
 
-const fs = require('node:fs');
-const path = require('node:path');
 const { THEME_IDS } = require('../ui/theme');
 const { contrastRatio, lowestContrast, parseColour } = require('../../e2e/contrast');
+const { tokenBlocks, declarations: blockDeclarations } = require('./helpers/tokens-css.cjs');
 
-const CSS = fs.readFileSync(path.join(__dirname, '..', 'ui', 'tokens.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-
-// The custom properties the rules whose selector list has this selector set, in order.
-// A selector no rule has is an error: its theme would be checked with Default's tokens.
-const declarations = (selector) => {
-    const rules = [...CSS.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
-        .filter(([, selectors]) => selectors.split(',').map((one) => one.trim()).includes(selector));
-    if (rules.length === 0) {
-        throw new Error(`tokens.css has no rule for ${selector}`);
-    }
-    return Object.fromEntries(rules.flatMap(([, , body]) => [...body.matchAll(/(--aru-[a-z0-9-]+)\s*:\s*([^;]+);/g)])
-        .map((match) => [match[1], match[2].trim()]));
-};
+const BLOCKS = tokenBlocks();
+// The custom properties of a selector's rules in tokens.css (helpers/tokens-css.cjs).
+const declarations = (selector) => blockDeclarations(BLOCKS, selector);
 const ROOT = declarations(':root');
 
 // The tokens of a theme: Default's, with the theme's own over them, and every var()
