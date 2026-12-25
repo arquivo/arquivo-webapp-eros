@@ -438,6 +438,14 @@ html.aru, html.aru body {
     font-size: 1.15em;
     color: rgb(3, 63, 114);
 }
+:root[data-theme="geocities"] .aru-dialog h2 {
+    margin: -17px -21px 16px;
+    padding: 4px 8px;
+    background-color: rgb(3, 63, 114);
+    background-image: none;
+    color: rgb(255, 255, 255);
+    font-size: 1em;
+}
 .aru-dialog p {
     margin: 0px 0px 12px;
 }

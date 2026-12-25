@@ -575,3 +575,24 @@ section#loading-section form#loading-form button#loading-results, section#loadin
         }
     }
 }
+:root[data-theme="geocities"] body:is(#pages-search-results, #images-search-results) section.navigation-tools {
+    overflow: visible;
+}
+:root[data-theme="geocities"] section.navigation-tools form {
+    position: relative;
+}
+:root[data-theme="geocities"] section.navigation-tools form::before, :root[data-theme="geocities"] section.navigation-tools form::after {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgb(0, 0, 0);
+    font-size: small;
+}
+:root[data-theme="geocities"] section.navigation-tools form::before {
+    content: "[" / "";
+    right: calc(100% + 2px);
+}
+:root[data-theme="geocities"] section.navigation-tools form::after {
+    content: "]" / "";
+    left: calc(100% + 2px);
+}

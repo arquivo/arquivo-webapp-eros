@@ -59,6 +59,53 @@ html {
   color-scheme: normal;
 }
 
+/* GeoCities: a starry night sky around the page, a tiled background that scrolls with
+   it, as a homepage's <body background> did. It is drawn on a ::before of the root, the
+   size of the whole document (the root is its containing block), behind everything;
+   the root's own background stays --aru-color-background, so what is measured behind a
+   control over an overlay is the page's colour, never the stars. Five layers of dots in
+   the tokens' colours, tiled at prime sizes so that they don't line up; no image and no
+   animation. Forced colours drop it, and print never sees it (this stylesheet is for
+   the screen only). docs/themes.md, "GeoCities". */
+:root[data-theme="geocities"] {
+  position: relative;
+}
+
+:root[data-theme="geocities"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, var(--aru-color-header-text) 0 1px, transparent 1.6px) 0 0 / 53px 59px,
+    radial-gradient(circle, var(--aru-color-button-bg) 0 1px, transparent 1.6px) 23px 31px / 89px 97px,
+    radial-gradient(circle, var(--aru-color-header-text) 0 1.5px, transparent 2.2px) 61px 13px / 139px 127px,
+    radial-gradient(circle, var(--aru-color-button-bg) 0 1.5px, transparent 4px) 101px 83px / 211px 193px,
+    radial-gradient(circle, var(--aru-color-header-text) 0 0.6px, transparent 1px) 7px 41px / 37px 31px,
+    var(--aru-color-header-bg);
+}
+
+@media (forced-colors: active) {
+  :root[data-theme="geocities"]::before {
+    content: none;
+  }
+}
+
+/* The page's column (the search tools, main, and the page and image results, which
+   reach 55px below main with their pagination) in the page's colour over the stars, so
+   that no text, control or focus outline is ever drawn on them. In the other themes
+   these are transparent over the canvas, which is the page's colour. */
+:root[data-theme="geocities"] :is(section.header-content-container, main, section#pages-results, section#images-results) {
+  background-color: var(--aru-color-background);
+}
+
+/* Room below the last link of the column for its focus outline (2px, 2px out), which
+   would otherwise be drawn on the stars. */
+:root[data-theme="geocities"] main {
+  padding-bottom: 8px;
+}
+
 body {
   font-family: var(--aru-font-family-base);
   color: var(--aru-color-text);
@@ -1167,11 +1214,11 @@ div.jquery-modal div#modal {
 
 /* The bevel of the windows, in the themes that draw one, over the modals' own shadows
    (docs/themes.md, "What is a token"). */
-:root:is([data-theme="retro-1995"], [data-theme="retro-2000"]) section.modal {
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="geocities"]) section.modal {
   box-shadow: var(--aru-shadow-raised), 0 0 10px var(--aru-color-shadow-modal) !important;
 }
 
-:root:is([data-theme="retro-1995"], [data-theme="retro-2000"]) div.jquery-modal div#modal {
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="geocities"]) div.jquery-modal div#modal {
   box-shadow: var(--aru-shadow-raised), 0 0 100px var(--aru-color-shadow-modal);
 }
 
@@ -1605,11 +1652,11 @@ form#search-form input#submit-search-input:hover {
 /* The bevel of the search field, in the themes that draw one, with its own shadows
    (docs/themes.md, "What is a token"). The rest state is !important because
    public/js/functions.js sets an inline shadow once the pointer leaves the field. */
-:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="retro-2005"]) form#search-form input#submit-search-input {
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="retro-2005"], [data-theme="geocities"]) form#search-form input#submit-search-input {
   box-shadow: var(--aru-shadow-sunken) !important;
 }
 
-:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="retro-2005"]) form#search-form input#submit-search-input:hover {
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="retro-2005"], [data-theme="geocities"]) form#search-form input#submit-search-input:hover {
   box-shadow: var(--aru-shadow-sunken), 0px 4px 5px -2px var(--aru-color-shadow-raised-hover) !important;
 }
 /* Slider */

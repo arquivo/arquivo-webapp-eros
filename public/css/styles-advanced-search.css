@@ -67,7 +67,9 @@ form.advanced-search-form section.navigation-tools {
 
 @media (max-width: 415px) {
 
-    form#advanced-search-form-pages {
+    /* Room for the fixed site header above each form's first label. */
+    form#advanced-search-form-pages,
+    form#advanced-search-form-images {
         padding-top: 50px;
     }
 

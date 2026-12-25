@@ -25,6 +25,28 @@ html {
 :root[data-theme]:not([data-theme="default"]) iframe {
     color-scheme: normal;
 }
+:root[data-theme="geocities"] {
+    position: relative;
+}
+:root[data-theme="geocities"]::before {
+    content: "";
+    position: absolute;
+    inset: 0px;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1px, rgba(0, 0, 0, 0) 1.6px) 0px 0px / 53px 59px, radial-gradient(circle, rgb(28, 117, 192) 0px, rgb(28, 117, 192) 1px, rgba(0, 0, 0, 0) 1.6px) 23px 31px / 89px 97px, radial-gradient(circle, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1.5px, rgba(0, 0, 0, 0) 2.2px) 61px 13px / 139px 127px, radial-gradient(circle, rgb(28, 117, 192) 0px, rgb(28, 117, 192) 1.5px, rgba(0, 0, 0, 0) 4px) 101px 83px / 211px 193px, radial-gradient(circle, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 0.6px, rgba(0, 0, 0, 0) 1px) 7px 41px / 37px 31px, rgb(3, 63, 114);
+}
+@media (forced-colors: active) {
+    :root[data-theme="geocities"]::before {
+        content: none;
+    }
+}
+:root[data-theme="geocities"] :is(section.header-content-container, main, section#pages-results, section#images-results) {
+    background-color: rgb(255, 255, 255);
+}
+:root[data-theme="geocities"] main {
+    padding-bottom: 8px;
+}
 body {
     font-family: Arial, sans-serif, Helvetica;
     color: rgb(0, 0, 0);
@@ -1151,7 +1173,7 @@ form#search-form input#submit-search-input {
 form#search-form input#submit-search-input:hover {
     box-shadow: rgba(0, 0, 0, 0.25) 0px 4px 5px -2px !important;
 }
-:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="retro-2005"]) form#search-form input#submit-search-input {
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="retro-2005"], [data-theme="geocities"]) form#search-form input#submit-search-input {
     box-shadow: none !important;
 }
 section#home-content, section#body-content {

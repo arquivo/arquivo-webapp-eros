@@ -3,7 +3,7 @@
 const { test, expect } = require('../../fixtures');
 const { AUDITED_PAGES, audited, openAuditedPage, focusedName } = require('../../audited-pages');
 const { OPENED } = require('../../opened');
-const { parseColour, hex, layersAt, lowestContrast } = require('../../contrast');
+const { parseColour, hex, layersAt, lowestContrast, onThePattern } = require('../../contrast');
 const { THEMES } = require('../../theme');
 
 // Every Tab stop shows a focus indicator (SC 2.4.7): an outline, with at least 3:1
@@ -130,10 +130,12 @@ function outlinePoints({ box, outlineOffset, outlineWidth, viewport, shown }) {
 }
 
 // What is wrong with a Tab stop's indicator, or null. No point of the outline may be cut
-// off by an ancestor that clips its overflow. Three quarters of its points at least
-// need 3:1: SC 1.4.11 asks for 3:1 against the adjacent colours where the indicator is
-// needed to see the focus, and an outline that crosses a thin line (the date slider's
-// range runs through the handles) still shows all around the control.
+// off by an ancestor that clips its overflow, or be drawn on the pattern a theme draws
+// behind the page (GeoCities' stars), where no contrast can be promised. Three quarters
+// of its points at least need 3:1: SC 1.4.11 asks for 3:1 against the adjacent colours
+// where the indicator is needed to see the focus, and an outline that crosses a thin
+// line (the date slider's range runs through the handles) still shows all around the
+// control.
 async function indicatorProblem(page, stop) {
     if (stop.box.right <= stop.box.left || stop.box.bottom <= stop.box.top) {
         return 'is not rendered';
@@ -152,6 +154,10 @@ async function indicatorProblem(page, stop) {
     }
     const low = [];
     const layers = await page.evaluate(layersAt, points);
+    const patterned = layers.filter(onThePattern).length;
+    if (patterned > 0) {
+        return `has ${patterned} of ${points.length} points of its outline on the theme's pattern behind the page`;
+    }
     for (const [index, point] of points.entries()) {
         const lowest = lowestContrast(outline, layers[index]);
         if (!lowest) {

@@ -58,7 +58,13 @@ const hex = ({ r, g, b }) => `#${[r, g, b].map((c) => Math.round(c).toString(16)
  * its background image, if it has one, and the colour stops of its gradients, if it has
  * any. A ::before drawn through a mask image, behind the element's content (the date
  * slider's boxes), comes before the element's own background, with its colour and the
- * file name and position of the mask.
+ * file name and position of the mask. A pattern a theme draws behind the page, on the
+ * root's ::before (GeoCities' stars, docs/themes.md), is drawn above the root's
+ * background and below everything else: a point that reaches it with nothing drawn
+ * above it ends with { pattern: true } instead of the root's background. Under a
+ * translucent layer, such as the overlay of a modal, which makes the page under it
+ * inert and so out of elementsFromPoint's reach, the root's background stands for the
+ * page, as in every theme.
  */
 function layersAt(points) {
     const FILE = /url\(["']?[^"')]*?([^/"')]+)["']?\)/;
@@ -114,9 +120,17 @@ function layersAt(points) {
             return (at.length > 0 ? at : [undefined]).map((position) => ({ colour, at: position }));
         });
     };
+    const root = document.documentElement;
+    const rootBefore = root && getComputedStyle(root, '::before');
+    const pattern = Boolean(rootBefore) && rootBefore.content !== 'none' && rootBefore.backgroundImage !== 'none';
     return points.map(({ x, y }) => {
         const layers = [];
         for (const element of document.elementsFromPoint(x, y)) {
+            if (element === root && pattern && layers.every(({ colour, image, mask, gradient }) => !image && !mask && !gradient
+                && /^rgba\(.*, 0\)$/.test(colour))) {
+                layers.push({ pattern: true });
+                break;
+            }
             const style = getComputedStyle(element);
             if (style.opacity === '0') {
                 continue;
@@ -167,6 +181,10 @@ function layerColour({ colour, image, mask, position }) {
     }
     return colour;
 }
+
+// Whether the layers reach the pattern a theme draws behind the page, where nothing
+// with a contrast to keep may be drawn.
+const onThePattern = (layers) => layers.some((layer) => layer.pattern);
 
 // Between two stops at different places a gradient goes through other colours, and a
 // colour between two light ones can be darker than both: it is measured at this many
@@ -230,10 +248,11 @@ function gradientColours(stops) {
  * The opaque colours the layers make: one, or, under a gradient, one for each colour it
  * goes through, since the point measured may be anywhere along it. Undefined if they
  * can't tell: no layers (the point is off screen), an image or mask that
- * BACKGROUND_IMAGES or MASKS doesn't know, or a gradient layersAt can't read.
+ * BACKGROUND_IMAGES or MASKS doesn't know, a gradient layersAt can't read, or a theme's
+ * pattern (onThePattern).
  */
 function backdrops(layers) {
-    if (layers.length === 0) {
+    if (layers.length === 0 || onThePattern(layers)) {
         return undefined;
     }
     // Each list of colours, from the top down, that the layers can draw.
@@ -269,4 +288,4 @@ function lowestContrast(foreground, layers) {
         .reduce((lowest, candidate) => (candidate.ratio < lowest.ratio ? candidate : lowest));
 }
 
-module.exports = { parseColour, contrastRatio, hex, layersAt, lowestContrast };
+module.exports = { parseColour, contrastRatio, hex, layersAt, lowestContrast, onThePattern };

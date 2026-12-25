@@ -12,6 +12,14 @@ footer .background-bottom-curve {
     border-bottom-right-radius: 1px;
 }
 
+/* GeoCities: a rainbow in the empty strip before the footer, a decorative graphic with no
+   text on it. Its colours are the rainbow's in any palette, so they are written here,
+   as colours drawn in an image are (docs/themes.md, "GeoCities"). */
+:root[data-theme="geocities"] .background-bottom-curve {
+    height: 6px;
+    background-image: linear-gradient(to right, #ff0000, #ff9900, #ffff00, #00cc00, #0066ff, #9900cc);
+}
+
 /* Footer * ******************************************************/
 
 footer {
@@ -81,6 +89,17 @@ footer section section h4 {
     font-size: 0.95em;
     font-weight: bold;
     color: var(--aru-color-footer-heading);
+}
+
+/* GeoCities: the footer's headings between sparkles, with an empty alternative text, so
+   that assistive technology reads the heading alone. A browser that doesn't know the
+   alternative drops the declaration and draws no sparkles. */
+:root[data-theme="geocities"] footer section section h4::before {
+    content: "~*~ " / "";
+}
+
+:root[data-theme="geocities"] footer section section h4::after {
+    content: " ~*~" / "";
 }
 
 /* Hidden visually but still announced by screen readers */

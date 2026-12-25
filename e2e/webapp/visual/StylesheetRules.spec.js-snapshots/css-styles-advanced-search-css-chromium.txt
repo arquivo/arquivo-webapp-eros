@@ -48,7 +48,7 @@ form.advanced-search-form section.navigation-tools {
     border-image: none;
 }
 @media (max-width: 415px) {
-    form#advanced-search-form-pages {
+    form#advanced-search-form-pages, form#advanced-search-form-images {
         padding-top: 50px;
     }
     @media (width: 280px) and (height: 653px) {

@@ -36,6 +36,9 @@ appearance:
     retro-2005:
       pt: 'Retro 2005'
       en: 'Retro 2005'
+    geocities:
+      pt: 'GeoCities'
+      en: 'GeoCities'
     system:
       pt: 'Sistema'
       en: 'System'

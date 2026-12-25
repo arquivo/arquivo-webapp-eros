@@ -78,3 +78,23 @@ body#arquivo-404 main {
   body#arquivo-404 main a:hover {
     text-decoration: underline;
   }
+
+/* GeoCities: an "under construction" stripe in yellow and black along the bottom of the
+   not-found page, a decorative graphic with no text on it. It is positioned, so it takes
+   no room and moves nothing, and drawn only in a window tall enough to leave room under
+   the page's text: in a shorter one (a zoomed one), the text reaches the bottom. */
+:root[data-theme="geocities"] body#arquivo-404 main {
+    position: relative;
+}
+
+@media (min-height: 320px) {
+    :root[data-theme="geocities"] body#arquivo-404 main::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 12px;
+        background-image: repeating-linear-gradient(-45deg, #ffff00 0 10px, #000 10px 20px);
+    }
+}
