@@ -337,7 +337,8 @@
     --aru-color-success-bg: #ffffe1;
     --aru-color-message-text: #404040;
 
-    /* Site header, menus and replay UI: the copy-link message in the title bar's navy */
+    /* Site header, menus and replay UI: the copy-link message in the title bar's navy,
+       and the line above the replay cookie notice in the window grey */
     --aru-color-header-notice-line: #808080;
     --aru-color-toast-bg: #000080;
     --aru-color-dialog-text: #000;
@@ -470,11 +471,12 @@
     --aru-color-message-text: #555;
 
     /* Site header, menus and replay UI: the title-bar gradient of Windows 98 and 2000 on
-       the header bar, ending in a blue the white text reads on, and the copy-link
-       message in its navy; the replay dialogs' white buttons are framed in the accent,
+       the header bar, ending in a blue the white text reads on, the copy-link message
+       in its navy, and the line above the replay cookie notice in a mid blue that shows
+       along the gradient; the replay dialogs' white buttons are framed in the accent,
        as the orange doesn't stand out from the white page */
     --aru-gradient-header: linear-gradient(to right, #0a246a, #2a5a96);
-    --aru-color-header-notice-line: #3a6ea5;
+    --aru-color-header-notice-line: #5b8fd0;
     --aru-color-toast-bg: #0a246a;
     --aru-color-dialog-text: #000;
     --aru-color-dialog-input-border: #336699;
@@ -609,7 +611,8 @@
     --aru-color-message-text: #5c6670;
 
     /* Site header, menus and replay UI: the header bar's gloss, darker on its bottom
-       half, under the white text; the copy-link message in the footer's deeper blue */
+       half, under the white text; the copy-link message in the footer's deeper blue,
+       and the line above the replay cookie notice in a lighter blue */
     --aru-gradient-header: linear-gradient(rgb(0 0 0 / 0%), rgb(0 0 0 / 6%) 50%, rgb(0 0 0 / 25%) 50%, rgb(0 0 0 / 12%));
     --aru-color-header-notice-line: #5b8fd0;
     --aru-color-toast-bg: #173f6b;
@@ -748,9 +751,10 @@
 
     /* Site header, menus and replay UI: from the night's navy through indigo to purple,
        also the colours of the replay UI dialogs' title bars; their other buttons framed
-       in black, as the page's buttons are; the copy-link message in the indigo */
+       in black, as the page's buttons are; the copy-link message in the indigo, and the
+       line above the replay cookie notice in a lilac that shows along the gradient */
     --aru-gradient-header: linear-gradient(to right, #000040, #4b0082 60%, #800080);
-    --aru-color-header-notice-line: #800080;
+    --aru-color-header-notice-line: #9966cc;
     --aru-color-toast-bg: #4b0082;
     --aru-color-dialog-text: #000;
     --aru-color-dialog-input-border: #000080;

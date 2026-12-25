@@ -308,13 +308,13 @@ Default, so that a theme can draw them unlike the controls of its accent colour 
 page. The shadows draw a bevel inside the border, and change no size, and the gradient a
 gloss over the button's colour (see [What is a token](#what-is-a-token) for shadows and
 gradients). The windows' edge has a token too, the buttons' raised bevel unless a theme
-gives the windows an edge of their own. A button's states are drawn alike
-in its families: the page's buttons and the Visitar link of the image details
-(`public/css`), the bar buttons of the site header (`src/ui/header.css`), and the replay
-UI's buttons, which are the cookie notice's, the link to the versions table and the
-dialogs' (`src/replay-ui/replay-ui.css`). In Default, pressing a bar button or a replay
-UI button only removes its raised look, and the dialogs' buttons don't change on hover;
-in the other themes they take the hover and pressed tokens too.
+gives the windows an edge of their own. A button's states are drawn alike in its
+families: the page's buttons and the Visitar link of the image details (`public/css`),
+the bar buttons of the site header (`src/ui/header.css`), and the replay UI's buttons,
+which are the cookie notice's, the link to the versions table and the dialogs'
+(`src/replay-ui/replay-ui.css`). In Default, pressing a bar button or a replay UI button
+only removes its raised look, and the dialogs' buttons don't change on hover; in the
+other themes they take the hover and pressed tokens too.
 
 | Token | Default | On | For |
 |---|---|---|---|
@@ -550,9 +550,9 @@ darker. Its values are the `:root[data-theme="dark"]` block of `tokens.css`, wit
   6.86:1), input borders 3.67:1 on the surface and the focus outline 9.8:1. The status
   alert, a dark-group token, keeps Default's 4.51:1.
 
-What it changes besides the tokens and
-[what every theme other than Default changes](#what-every-theme-other-than-default-changes),
-all in `public/css` unless noted:
+What it changes besides the tokens and [what every theme other than Default
+changes](#what-every-theme-other-than-default-changes), all in `public/css` unless
+noted:
 
 | | |
 |---|---|
@@ -602,9 +602,9 @@ tooltip yellow (`#ffffe1`). Its values are the `:root[data-theme="retro-1995"]` 
   fields. Borders of fields are 5.70:1 on the page; the focus outline is black, 11.5:1
   on the page and inside a grey button, and white inside a navy control (16:1).
 
-What it changes besides the tokens and
-[what every theme other than Default changes](#what-every-theme-other-than-default-changes),
-all in `public/css` unless noted:
+What it changes besides the tokens and [what every theme other than Default
+changes](#what-every-theme-other-than-default-changes), all in `public/css` unless
+noted:
 
 | | |
 |---|---|
@@ -659,7 +659,7 @@ cream (`#ffffcc`). Its values are the `:root[data-theme="retro-2000"]` block of
   AnyPicker's white background. In the versions lists, a year or month on hover and a
   pressed month or version are web-safe navy (`#003366`, 12.61:1). The copy-link message
   is the title bar's navy (`#0a246a`, white on it 14.25:1), and the line above the
-  replay cookie notice a mid blue (`#3a6ea5`).
+  replay cookie notice a lighter blue (`#5b8fd0`), which shows along the gradient.
 - **The logos:** the header is navy, and the footer's strip (`#e6eef7`) and the 404 page
   light, so they show the same logos as Default ([The logos](#the-logos)).
 - **Contrast:** every text pair is at least 5.89:1 on the page and 5.03:1 on the boxes,
@@ -672,9 +672,9 @@ cream (`#ffffcc`). Its values are the `:root[data-theme="retro-2000"]` block of
   and white inside a steel-blue or navy control (6.00:1 or more). An orange button's
   face is 2.14:1 against the white page: its label identifies it.
 
-What it changes besides the tokens,
-[what every theme other than Default changes](#what-every-theme-other-than-default-changes)
-and Retro 1995's bevel and field font rules, all in `public/css` unless noted:
+What it changes besides the tokens, [what every theme other than Default
+changes](#what-every-theme-other-than-default-changes) and Retro 1995's bevel and field
+font rules, all in `public/css` unless noted:
 
 | | |
 |---|---|
@@ -736,10 +736,9 @@ what is selected, and pastel messages. Its values are the
   green edge 3.87:1; the focus outline is blue, 5.05:1 on the page, 3.93:1 inside a
   hovered button, and white inside a blue or orange control (5.23:1 or more).
 
-What it changes besides the tokens,
-[what every theme other than Default changes](#what-every-theme-other-than-default-changes),
-Retro 1995's field font rule and the search field's bevel rule, all in `public/css`
-unless noted:
+What it changes besides the tokens, [what every theme other than Default
+changes](#what-every-theme-other-than-default-changes), Retro 1995's field font rule and
+the search field's bevel rule, all in `public/css` unless noted:
 
 | | |
 |---|---|
@@ -798,7 +797,8 @@ rainbow over the footer and sparkles around its headings. Its values are the
   shadows, the homepage cards' text and pictures, and AnyPicker's white background. In
   the versions lists, a year or month on hover and a pressed month or version are the
   header's indigo (`#4b0082`, 12.95:1), as is the copy-link message (white on it
-  12.95:1); the line above the replay cookie notice is the header's purple (`#800080`).
+  12.95:1); the line above the replay cookie notice is a lilac (`#9966cc`), which shows
+  along the header's gradient.
 - **The logos:** the header is dark, and the footer's strip (`#e0f7ff`) and the 404 page
   light, so they show the same logos as Default ([The logos](#the-logos)).
 - **Contrast:** every text pair is at least 7.04:1 on the page and 5.11:1 on the grey
@@ -813,13 +813,13 @@ rainbow over the footer and sparkles around its headings. Its values are the
   18.83:1 on the page, 13.66:1 on the grey and inside a yellow button 19.56:1, and white
   inside a magenta or navy control (8.50:1 or more).
 
-What it changes besides the tokens,
-[what every theme other than Default changes](#what-every-theme-other-than-default-changes)
-and Retro 1995's bevel rule for the search field, all in `public/css` unless noted:
+What it changes besides the tokens, [what every theme other than Default
+changes](#what-every-theme-other-than-default-changes) and Retro 1995's bevel rules, all
+in `public/css` unless noted:
 
 | | |
 |---|---|
-| The starry sky | Dots (`radial-gradient`) of white (`--aru-color-header-text`) and yellow, a faint white dust and a few yellow twinkles of two crossed streaks, on the night (`--aru-color-header-bg`), on a `::before` of the root (`styles.css`). Each kind of star is a tile of a prime size (131×113 to 313×271px) with its stars scattered in it, so that they line up neither in a tile nor across the kinds. The yellow is the stars' own, `#ffff00`, written in the rule, not the buttons' token. The root is its containing block (`position: relative`), so it covers the whole document and scrolls with the page, as a tiled `<body background>` did; the root's own background stays `--aru-color-background`. A pattern is several images with their own sizes and positions, which no token holds. Drawn on the root's background, it would be under every point the specs measure behind a control over an inert page (the image details' arrows); drawn on a fixed layer, it would make WebKit repaint it under every scroll. Forced colours drop it (`@media (forced-colors: active)`), and print never draws it |
+| The starry sky | Dots (`radial-gradient`) of white (`--aru-color-header-text`) and yellow, a faint white dust and a few yellow twinkles of two crossed streaks, on the night (`--aru-color-header-bg`), on a `::before` of the root (`styles.css`). Each kind of star is a tile of a prime size (131×113 to 409×359px) with its stars scattered in it, so that they line up neither in a tile nor across the kinds. The yellow is the stars' own, `#ffff00`, written in the rule, not the buttons' token. The root is its containing block (`position: relative`), so it covers the whole document and scrolls with the page, as a tiled `<body background>` did; the root's own background stays `--aru-color-background`. A pattern is several images with their own sizes and positions, which no token holds. Drawn on the root's background, it would be under every point the specs measure behind a control over an inert page (the image details' arrows); drawn on a fixed layer, it would make WebKit repaint it under every scroll. Forced colours drop it (`@media (forced-colors: active)`), and print never draws it |
 | The page's column | `section.header-content-container`, `main`, and `section#pages-results` and `section#images-results`, which reach 55px below `main` with their pagination, take `--aru-color-background` over the stars (`styles.css`). In the other themes they are transparent over the canvas, which is the page's colour. Every text of the webapp is in the column, the header, the footer, a modal or the replay UI, which are all opaque: none is drawn on the stars (see "Nothing on the pattern" below) |
 | Room at the column's edges | 8px of the column around what sits at its edges, so that their frames and the outlines drawn over them are on the page's colour and not on the stars, where black on the night would be 1.07:1 (`styles.css`): above the search field and «Pesquisar» on wide screens, where the column starts below the site header, and below the page and image results, whose pagination buttons end them, each with a margin that gives back what the padding takes, so nothing moves; and below `main`, for the outline of its last link (the homepage's last card), drawn 2px outside it |
 | Buttons | Yellow (`--aru-color-button-bg`) with black text, framed in black (`--aru-color-button-border`, the frame Windows 98 drew around a default button), with Windows 98's raised bevel inside it (`--aru-shadow-raised`): the page's buttons, the Visitar link, the header's Menu and Opções and the replay UI's buttons. On hover a paler yellow (`#ffff99`), and while pressed a deeper one (`#ffcc00`), sunken (`--aru-shadow-sunken`) and inside the same frame (`--aru-color-button-pressed-border`). The replay UI dialogs' other buttons are the page's colour with magenta text, framed in black too (`--aru-color-dialog-button-border` follows the button border) |
@@ -1063,18 +1063,17 @@ colour space or notation, such as `in oklab` or `oklch()`) can't be measured.
 `__tests__/e2e-contrast.test.js` checks how `e2e/contrast.js` reads the layers at a
 point, the gradients and the pattern. The spec also measures the placeholders of the
 empty fields, which axe doesn't check, except WebKit's own grey in Default (2.35:1 on
-white), which Default keeps. What opens over the pages
-(`e2e/opened.js`: the date pickers, the main menu, the image details, the confirmations
-of the Narrativa button and of an ArchivePageNow recording, and the replay UI's main
-menu and dialogs) is audited open, within itself; the date picker's disabled days
-(`.ui-datepicker-unselectable`) are exempt. The status of the tool pages pulses its text
-between two colours, of which axe sees one: the spec measures both on the status. The
-spec doesn't see hover, pressed, visited or focus states, or the no-results message, so
-the ratios of those pairs are computed for each theme. The buttons' text at rest, on
-hover and pressed, on the button gradient too, is checked from the tokens of every theme
-of `THEME_IDS` by `src/__tests__/theme-button-contrast.test.js`. In a theme that draws a
-pattern behind the page, no visible text of a page may be drawn on it
-([GeoCities](#geocities)).
+white), which Default keeps. What opens over the pages (`e2e/opened.js`: the date
+pickers, the main menu, the image details, the confirmations of the Narrativa button and
+of an ArchivePageNow recording, and the replay UI's main menu and dialogs) is audited
+open, within itself; the date picker's disabled days (`.ui-datepicker-unselectable`) are
+exempt. The status of the tool pages pulses its text between two colours, of which axe
+sees one: the spec measures both on the status. The spec doesn't see hover, pressed,
+visited or focus states, or the no-results message, so the ratios of those pairs are
+computed for each theme. The buttons' text at rest, on hover and pressed, on the button
+gradient too, is checked from the tokens of every theme of `THEME_IDS` by
+`src/__tests__/theme-button-contrast.test.js`. In a theme that draws a pattern behind
+the page, no visible text of a page may be drawn on it ([GeoCities](#geocities)).
 
 Several Default values meet AA with almost no margin (`--aru-color-border` at 3.01:1 on
 the surface; `--aru-color-danger`, `--aru-color-notice-text`, `--aru-color-result-url`,
@@ -1100,7 +1099,8 @@ or be drawn on the pattern a theme draws behind the page, nor may the control's 
 ([GeoCities](#geocities)). Each page's walk must reach its last control, so nothing
 traps the focus; the walk of a modal dialog or an open menu goes round it without
 leaving it ([accessibility.md](accessibility.md)). WebKit walks a page's Tab stops more
-slowly than the other engines, so the page walks have three times the time there.
+slowly than the other engines, so the page walks have three times the time there, as
+the longest walk, GeoCities' image results, has in every browser.
 
 ### Where an outline would be cut
 

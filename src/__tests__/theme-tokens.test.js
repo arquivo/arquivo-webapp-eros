@@ -21,8 +21,12 @@ const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const readView = (file) => read(path.join('views', file));
 
 // Each token and its Default value, in order: the declarations of the :root block of
-// tokens.css, and the rows of the tables of docs/themes.md.
-const definedTokens = () => Object.entries(tokensOf(tokenBlocks(), ':root'));
+// tokens.css, each one as written, so that a token declared twice shows twice, and the
+// rows of the tables of docs/themes.md.
+const definedTokens = () => rootBlock(tokenBlocks()).declarations
+    .map((line) => /^(--aru-[a-z0-9-]+)\s*:\s*([^;]+?)\s*;$/.exec(line))
+    .filter(Boolean)
+    .map((match) => [match[1], match[2]]);
 const documentedTokens = (markdown) => [...markdown.matchAll(/^\| `(--aru-[a-z0-9-]+)` \| `([^`]+)` \|/gm)]
     .map((match) => [match[1], match[2]]);
 
