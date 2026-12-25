@@ -201,19 +201,20 @@ a#image-website-url-button {
     text-align: center;
     text-decoration: none;
     border-radius: var(--aru-radius);
-    border: 1px solid var(--aru-color-button-bg);
+    border: 1px solid var(--aru-color-button-border);
     box-shadow: var(--aru-shadow-raised);
+    background-image: var(--aru-gradient-button);
 }
 
 a#image-website-url-button:hover {
-    color: var(--aru-color-accent);
-    background-color: var(--aru-color-background);
+    color: var(--aru-color-button-hover-text);
+    background-color: var(--aru-color-button-hover-bg);
 }
 
 a#image-website-url-button:active {
     color: var(--aru-color-button-pressed-text);
     background-color: var(--aru-color-button-pressed-bg);
-    border-color: var(--aru-color-button-pressed-bg);
+    border-color: var(--aru-color-button-pressed-border);
     box-shadow: var(--aru-shadow-sunken);
 }
 

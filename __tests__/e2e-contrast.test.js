@@ -39,11 +39,23 @@ describe('layersAt', () => {
         expect(bar('url("magnifier.svg")')[0]).toMatchObject({ image: 'magnifier.svg', gradient: undefined });
     });
 
-    it('records the colour stops of a gradient', () => {
+    it('records the colour stops of a gradient, with their positions', () => {
         expect(bar('linear-gradient(to right, rgb(10, 36, 106), rgb(42, 90, 150))')[0].gradient)
-            .toEqual(['rgb(10, 36, 106)', 'rgb(42, 90, 150)']);
-        expect(bar('radial-gradient(circle, rgba(0, 0, 0, 0) 0%, color(srgb 1 1 1) calc(50% + 2px))')[0].gradient)
-            .toEqual(['rgba(0, 0, 0, 0)', 'color(srgb 1 1 1)']);
+            .toEqual([{ colour: 'rgb(10, 36, 106)', at: undefined }, { colour: 'rgb(42, 90, 150)', at: undefined }]);
+        expect(bar('linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.2))')[0].gradient)
+            .toEqual([
+                { colour: 'rgba(255, 255, 255, 0.7)', at: undefined },
+                { colour: 'rgba(255, 255, 255, 0.3)', at: 50 },
+                { colour: 'rgba(255, 255, 255, 0)', at: 50 },
+                { colour: 'rgba(255, 255, 255, 0.2)', at: undefined },
+            ]);
+    });
+
+    it('records a stop with two positions as two stops, and a position that isn\'t a percentage as null', () => {
+        expect(bar('linear-gradient(rgb(0, 0, 0) 10% 40%, rgb(1, 1, 1) 12px)')[0].gradient)
+            .toEqual([{ colour: 'rgb(0, 0, 0)', at: 10 }, { colour: 'rgb(0, 0, 0)', at: 40 }, { colour: 'rgb(1, 1, 1)', at: null }]);
+        expect(bar('radial-gradient(circle, rgba(0, 0, 0, 0) 0%, 30%, color(srgb 1 1 1) calc(50% + 2px))')[0].gradient)
+            .toEqual([{ colour: 'rgba(0, 0, 0, 0)', at: 0 }, { colour: 'color(srgb 1 1 1)', at: null }]);
     });
 
     it.each([
@@ -74,6 +86,46 @@ describe('lowestContrast', () => {
     it('measures between the stops, where a mix of two colours can be darker than both', () => {
         const ends = ['rgb(255, 0, 0)', 'rgb(0, 255, 0)'].map((stop) => contrastRatio(BLACK, parseColour(stop)));
         const lowest = lowestContrast(BLACK, bar('linear-gradient(rgb(255, 0, 0), rgb(0, 255, 0))'));
+
+        expect(lowest.ratio).toBeLessThan(Math.min(...ends));
+    });
+
+    it('mixes nothing across a hard stop, where the gradient goes from one colour to the next at once', () => {
+        // Black text on red, then green: a mix of the two, never drawn, would be darker
+        // than both.
+        const red = contrastRatio(BLACK, parseColour('rgb(255, 0, 0)'));
+
+        for (const image of [
+            'linear-gradient(rgb(255, 0, 0) 50%, rgb(0, 255, 0) 50%)',
+            'linear-gradient(rgb(255, 0, 0) 60%, rgb(0, 255, 0) 40%)',
+            'linear-gradient(rgb(255, 0, 0) 50%, rgb(0, 255, 0), rgb(0, 255, 0) 50%)',
+            'linear-gradient(rgb(255, 0, 0) 0% 50%, rgb(0, 255, 0) 50% 100%)',
+        ]) {
+            expect([image, lowestContrast(BLACK, bar(image)).ratio]).toEqual([image, red]);
+        }
+    });
+
+    it('measures the stops on each side of a hard stop', () => {
+        // A button's gloss, a white highlight on its top half over the button's colour,
+        // with the stop that starts its bottom half made dark: the text reads least there.
+        const gloss = 'linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.3) 50%, rgba(0, 0, 0, 0.5) 50%, rgba(255, 255, 255, 0.2))';
+        const lime = layersOver([{ backgroundImage: gloss, backgroundColor: 'rgb(164, 214, 94)' }]);
+        const lowest = lowestContrast(parseColour('rgb(30, 61, 0)'), lime);
+
+        expect(lowest.background).toEqual({ r: 82, g: 107, b: 47, a: 1 });
+        expect(lowest.ratio).toBeCloseTo(2.03, 2);
+    });
+
+    it('measures between the soft stops of a gradient with a hard stop', () => {
+        const ends = ['rgb(255, 0, 0)', 'rgb(0, 255, 0)'].map((stop) => contrastRatio(BLACK, parseColour(stop)));
+        const lowest = lowestContrast(BLACK, bar('linear-gradient(rgb(255, 0, 0), rgb(0, 255, 0) 50%, rgb(255, 255, 255) 50%)'));
+
+        expect(lowest.ratio).toBeLessThan(Math.min(...ends));
+    });
+
+    it('mixes every two stops when a position can\'t be placed without the element\'s size', () => {
+        const ends = ['rgb(255, 0, 0)', 'rgb(0, 255, 0)'].map((stop) => contrastRatio(BLACK, parseColour(stop)));
+        const lowest = lowestContrast(BLACK, bar('linear-gradient(rgb(255, 0, 0) 10px, rgb(0, 255, 0) 10px)'));
 
         expect(lowest.ratio).toBeLessThan(Math.min(...ends));
     });

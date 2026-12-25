@@ -41,14 +41,20 @@
   --aru-color-accent-pressed: #00101e;
   --aru-color-on-accent-pressed: #f9fcff;
 
-  /* Buttons and fields: their colours, and the bevels a theme may draw on them */
+  /* Buttons and fields: their colours, and the bevels and gloss a theme may draw on
+     them */
   --aru-color-field-bg: var(--aru-color-background);
   --aru-color-button-bg: var(--aru-color-accent);
   --aru-color-button-text: var(--aru-color-on-accent);
+  --aru-color-button-border: var(--aru-color-button-bg);
+  --aru-color-button-hover-bg: var(--aru-color-background);
+  --aru-color-button-hover-text: var(--aru-color-accent);
   --aru-color-button-pressed-bg: var(--aru-color-accent-pressed);
   --aru-color-button-pressed-text: var(--aru-color-on-accent-pressed);
+  --aru-color-button-pressed-border: var(--aru-color-button-pressed-bg);
   --aru-shadow-raised: none;
   --aru-shadow-sunken: none;
+  --aru-gradient-button: none;
 
   /* Borders */
   --aru-color-border-input: #949494;
@@ -89,7 +95,7 @@
   --aru-color-toast-bg: #011b31;
   --aru-color-dialog-text: #222;
   --aru-color-dialog-input-border: #888;
-  --aru-color-dialog-button-border: var(--aru-color-button-bg);
+  --aru-color-dialog-button-border: var(--aru-color-button-border);
   --aru-font-family-ui: Roboto, Arial, Helvetica, sans-serif;
 
   /* Footer */
@@ -361,6 +367,11 @@
     --aru-color-image-details-scrollbar: #808080;
     --aru-color-modal-scrollbar: #808080;
 
+    /* URL search: Windows 95's purple for a pressed month or version, the navy for a
+       year or month on hover */
+    --aru-color-versions-hover-text: #000080;
+    --aru-color-versions-pressed-bg: #800080;
+
     /* Homepage cards, ArchivePageNow and the tool pages */
     --aru-font-family-card: "Times New Roman", Times, serif;
     --aru-font-family-status: "Courier New", Courier, monospace;
@@ -424,12 +435,16 @@
     --aru-color-on-accent-pressed: #fff;
 
     /* Buttons and fields: the portals' orange buttons, with the one-line outset edge of a
-       styled button, and white fields with a one-line sunken edge */
+       styled button, a lighter orange on hover and a deeper one, inside the orange edge,
+       while pressed, and white fields with a one-line sunken edge */
     --aru-color-field-bg: #fff;
     --aru-color-button-bg: #ff9900;
     --aru-color-button-text: #000;
+    --aru-color-button-hover-bg: #ffcc66;
+    --aru-color-button-hover-text: #000;
     --aru-color-button-pressed-bg: #ff6600;
     --aru-color-button-pressed-text: #000;
+    --aru-color-button-pressed-border: var(--aru-color-button-border);
     --aru-shadow-raised: inset -1px -1px rgb(0 0 0 / 30%), inset 1px 1px rgb(255 255 255 / 60%);
     --aru-shadow-sunken: inset 1px 1px rgb(0 0 0 / 40%), inset -1px -1px rgb(255 255 255 / 60%);
 
@@ -486,6 +501,11 @@
     --aru-color-image-details-scrollbar: #99b3cc;
     --aru-color-modal-scrollbar: #99b3cc;
 
+    /* URL search: web-safe navy for a year or month on hover and a pressed month or
+       version */
+    --aru-color-versions-hover-text: #003366;
+    --aru-color-versions-pressed-bg: #003366;
+
     /* Homepage cards, ArchivePageNow and the tool pages */
     --aru-font-family-card: Verdana, "DejaVu Sans", Geneva, sans-serif;
     --aru-font-family-status: Tahoma, "DejaVu Sans Condensed", Verdana, sans-serif;
@@ -500,5 +520,137 @@
     --aru-radius-preloader-dot: 0;
     --aru-radius-slider-handle-dragged: 0;
     --aru-radius-pill: 0;
+  }
+
+  /* Retro 2005: the "Web 2.0" years, of the blogs, Flickr, del.icio.us, Digg and the
+     first YouTube and Gmail. A pale sky-blue page with white boxes, dark grey text in
+     Lucida Grande, round corners, a glossy blue header bar, big glossy lime buttons with
+     a darker green edge and a soft shadow, and orange for what is selected. A colour of
+     the era that doesn't meet AA takes the nearest one that does. The gradients are
+     translucent and only move away from the colour of the text drawn on them: a white
+     gloss under dark text, a dark one under white text. The overlays and the homepage
+     cards' pictures keep their Default values; a token not set here keeps its Default
+     value. docs/themes.md lists what the theme changes besides the tokens. */
+  :root[data-theme="retro-2005"] {
+    color-scheme: light;
+
+    /* Core */
+    --aru-color-background: #f0f6fc;
+    --aru-color-surface: #fff;
+    --aru-color-text: #333;
+    --aru-color-text-muted: #5c6670;
+    --aru-color-link: #0063dc;
+    --aru-color-link-visited: #7b3fa6;
+    --aru-color-accent: #0063dc;
+    --aru-color-on-accent: #fff;
+    --aru-color-border: #5f7fa0;
+    --aru-color-focus: #0063dc;
+    --aru-color-header-bg: #2565a8;
+    --aru-font-family-base: "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", Verdana, sans-serif;
+    --aru-radius: 8px;
+
+    /* Surfaces: white boxes on the pale page, pale blue panels */
+    --aru-color-surface-muted: #e3effa;
+    --aru-color-surface-hover: #e3effad1;
+    --aru-color-surface-translucent: #ffffff7a;
+    --aru-color-surface-message: #fff;
+    --aru-color-input-hover-bg: #fffbe0;
+    --aru-color-track: #a9c4de;
+
+    /* Text: the era's orange #ff6600, darkened to read on the page, for a link on hover
+       or pressed */
+    --aru-color-text-emphasis: #222;
+    --aru-color-text-hint: #555;
+    --aru-color-link-hover: #b84a00;
+    --aru-color-link-pressed: #b84a00;
+
+    /* Accent states: orange for what is selected, a deeper blue for pressed */
+    --aru-color-accent-strong: #b84a00;
+    --aru-color-accent-pressed: #003f8c;
+    --aru-color-on-accent-pressed: #fff;
+
+    /* Buttons and fields: big lime buttons with a gloss on their top half, a darker green
+       edge and a soft shadow, a lighter lime on hover and a deeper one, sunken and inside
+       the same edge, while pressed; white fields with a soft inner shadow */
+    --aru-color-field-bg: #fff;
+    --aru-color-button-bg: #a4d65e;
+    --aru-color-button-text: #1e3d00;
+    --aru-color-button-border: #4f8a1f;
+    --aru-color-button-hover-bg: #c2e68f;
+    --aru-color-button-hover-text: #1e3d00;
+    --aru-color-button-pressed-bg: #94cc47;
+    --aru-color-button-pressed-text: #1e3d00;
+    --aru-color-button-pressed-border: var(--aru-color-button-border);
+    --aru-shadow-raised: 0 1px 3px rgb(0 0 0 / 25%);
+    --aru-shadow-sunken: inset 0 1px 3px rgb(0 0 0 / 20%);
+    --aru-gradient-button: linear-gradient(rgb(255 255 255 / 70%), rgb(255 255 255 / 30%) 50%, rgb(255 255 255 / 0%) 50%, rgb(255 255 255 / 20%));
+
+    /* Borders */
+    --aru-color-border-input: #5f7fa0;
+    --aru-color-border-card: #cfe0f0;
+    --aru-color-line: #cfe0f0;
+
+    /* Tables */
+    --aru-color-table-border: #cfe0f0;
+    --aru-color-table-text: #1f3f60;
+    --aru-color-table-link-bg: #e3effa;
+    --aru-color-table-link-outline: #a9c4de;
+
+    /* Messages and states: pastel orange and lime */
+    --aru-color-danger: #c00;
+    --aru-color-notice-text: #a33d00;
+    --aru-color-notice-bg: #fff1dc;
+    --aru-color-success-bg: #eaf6dc;
+    --aru-color-message-text: #5c6670;
+
+    /* Site header, menus and replay UI: the header bar's gloss, darker on its bottom
+       half, under the white text */
+    --aru-gradient-header: linear-gradient(rgb(0 0 0 / 0%), rgb(0 0 0 / 6%) 50%, rgb(0 0 0 / 25%) 50%, rgb(0 0 0 / 12%));
+    --aru-color-dialog-text: #333;
+    --aru-color-dialog-input-border: #5f7fa0;
+    --aru-font-family-ui: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", sans-serif;
+
+    /* Footer: a deeper blue than the bar, under the footer's translucent whites */
+    --aru-color-footer-bg: #173f6b;
+
+    /* Search fields and the date slider */
+    --aru-color-date-box: var(--aru-color-accent);
+    --aru-color-date-box-pressed: var(--aru-color-accent-strong);
+    --aru-color-form-hint: #5c6670;
+
+    /* Date pickers (jQuery UI and AnyPicker) */
+    --aru-color-datepicker-today-bg: #ffe0b2;
+    --aru-color-datepicker-today-text: #333;
+    --aru-color-datepicker-prompt: #5c6670;
+    --aru-color-datepicker-border: #cfe0f0;
+
+    /* Search results: the era's blue titles, and the search engines' green URLs,
+       darkened to read on the page */
+    --aru-color-result-title: #0063dc;
+    --aru-color-result-url: #2e7d0f;
+    --aru-color-result-text: #333;
+    --aru-color-result-count: #5c6670;
+    --aru-color-image-link: #0063dc;
+    --aru-color-image-details-label: #5c6670;
+    --aru-color-image-details-value: #333;
+    --aru-color-image-details-caption: #5c6670;
+    --aru-color-image-details-line: #cfe0f0;
+    --aru-color-image-details-scrollbar: #a9c4de;
+    --aru-color-modal-scrollbar: #a9c4de;
+
+    /* URL search: the footer's deeper blue for a pressed month or version, the tool
+       pages' title blue for a year or month on hover */
+    --aru-color-versions-hover-text: #1f5a96;
+    --aru-color-versions-pressed-bg: #173f6b;
+
+    /* Homepage cards, ArchivePageNow and the tool pages */
+    --aru-font-family-card: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", sans-serif;
+    --aru-color-tool-title: #1f5a96;
+    --aru-color-example-text: #5c6670;
+
+    /* Corner radii: round, and rounder for the larger boxes */
+    --aru-radius-small: 5px;
+    --aru-radius-large: 10px;
+    --aru-radius-dialog: 12px;
   }
 }

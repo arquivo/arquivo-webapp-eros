@@ -21,6 +21,14 @@ html {
   color: var(--aru-color-text);
 }
 
+/* In the retro themes, text fields and selects are drawn in the theme's field font, as
+   the date slider's boxes are: themes whose ID doesn't start with "retro-" keep the
+   browser's own. Any rule of the stylesheets that gives a field a font wins over this
+   one. */
+:where(:root[data-theme^="retro-"]) :where(input:not([type]), input[type="text"], input[type="search"], input[type="url"], textarea, select) {
+  font-family: var(--aru-font-family-field);
+}
+
 /* Selects keep the browser's own background in Default (a light grey in Chromium once
    a border is set, which no single value gives in every browser). Under another
    theme's color-scheme it would be a neutral grey: the theme gives them its colours.
@@ -171,21 +179,22 @@ button {
   font-family: inherit;
   font-size: 0.7em;
   border-radius: var(--aru-radius);
-  border: 1px solid var(--aru-color-button-bg);
+  border: 1px solid var(--aru-color-button-border);
   box-shadow: var(--aru-shadow-raised);
+  background-image: var(--aru-gradient-button);
 }
 
 button:hover {
-  color: var(--aru-color-accent);
-  background-color: var(--aru-color-background);
-  border: 1px solid var(--aru-color-button-bg);
+  color: var(--aru-color-button-hover-text);
+  background-color: var(--aru-color-button-hover-bg);
+  border: 1px solid var(--aru-color-button-border);
   cursor: pointer;
 }
 
 button:active {
   color: var(--aru-color-button-pressed-text);
   background-color: var(--aru-color-button-pressed-bg);
-  border: 1px solid var(--aru-color-button-pressed-bg);
+  border: 1px solid var(--aru-color-button-pressed-border);
   box-shadow: var(--aru-shadow-sunken);
   cursor: pointer;
 }
@@ -629,6 +638,13 @@ section#search-tools #submit-search {
   display: block;
   position: absolute;
   right: 0;
+}
+
+/* Retro 2005's round corners would leave a notch where the search button meets the
+   field: its left side is square, and the field's round end is under it. */
+:root[data-theme="retro-2005"] section#search-tools #submit-search {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
 }
 
 .button-title {
@@ -1205,6 +1221,17 @@ div.jquery-modal div#modal {
   box-shadow: inset 0 0 0 2px var(--aru-color-on-accent-pressed);
 }
 
+/* A focused day's outline, inside it too, is dashed there, so that it doesn't look like
+   the selected day's ring. On the selected day it is drawn 6px in, so that a 1px gap of
+   the day's colour separates it from the 2px ring. */
+:root[data-theme]:not([data-theme="default"]) #modal-datepicker-datepicker .ui-state-default:focus-visible {
+  outline-style: dashed;
+}
+
+:root[data-theme]:not([data-theme="default"]) #modal-datepicker-datepicker .ui-state-active:focus-visible {
+  outline-offset: -6px;
+}
+
 .ui-datepicker .ui-datepicker-title {
   margin: 0 !important;
 }
@@ -1578,11 +1605,11 @@ form#search-form input#submit-search-input:hover {
 /* The bevel of the search field, in the themes that draw one, with its own shadows
    (docs/themes.md, "What is a token"). The rest state is !important because
    public/js/functions.js sets an inline shadow once the pointer leaves the field. */
-:root:is([data-theme="retro-1995"], [data-theme="retro-2000"]) form#search-form input#submit-search-input {
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="retro-2005"]) form#search-form input#submit-search-input {
   box-shadow: var(--aru-shadow-sunken) !important;
 }
 
-:root:is([data-theme="retro-1995"], [data-theme="retro-2000"]) form#search-form input#submit-search-input:hover {
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="retro-2005"]) form#search-form input#submit-search-input:hover {
   box-shadow: var(--aru-shadow-sunken), 0px 4px 5px -2px var(--aru-color-shadow-raised-hover) !important;
 }
 /* Slider */

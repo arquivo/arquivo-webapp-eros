@@ -62,16 +62,34 @@ const hex = ({ r, g, b }) => `#${[r, g, b].map((c) => Math.round(c).toString(16)
  */
 function layersAt(points) {
     const FILE = /url\(["']?[^"')]*?([^/"')]+)["']?\)/;
-    // The colours of a background image that is one gradient, as browsers compute them
-    // (rgb(), rgba(), color(srgb …)), mixed in sRGB; undefined for no gradient. null when
-    // it can't be read that way: several images, a gradient mixed in another colour space
-    // (`in oklab`), or a colour written otherwise (oklch(), lab(), color(display-p3 …)).
+    const COLOUR = /rgba?\([^)]*\)|color\(srgb [^)]*\)/g;
+    // The arguments of a function's text, split at the commas outside brackets.
+    const args = (text) => {
+        const found = [''];
+        let depth = 0;
+        for (const character of text) {
+            depth += { '(': 1, ')': -1 }[character] ?? 0;
+            if (character === ',' && depth === 0) {
+                found.push('');
+            } else {
+                found[found.length - 1] += character;
+            }
+        }
+        return found;
+    };
+    // The colour stops of a background image that is one gradient, as browsers compute
+    // it, mixed in sRGB: each colour (rgb(), rgba(), color(srgb …)) with its position,
+    // { colour, at }. `at` is a percentage, undefined for a stop with no position, or
+    // null for a position that isn't a percentage (a length, calc()); a stop with two
+    // positions is two stops. Undefined for no gradient. null when it can't be read that
+    // way: several images, a gradient mixed in another colour space (`in oklab`), or a
+    // colour written otherwise (oklch(), lab(), color(display-p3 …)).
     const stops = (image) => {
         const gradients = image.match(/gradient\(/g)?.length ?? 0;
         if (gradients === 0) {
             return undefined;
         }
-        const colours = image.match(/rgba?\([^)]*\)|color\(srgb [^)]*\)/g) ?? [];
+        const colours = image.match(COLOUR) ?? [];
         const rest = colours.reduce((left, colour) => left.replace(colour, ''), image);
         const functions = [...rest.matchAll(/([a-z-]+)\(/g)].map((match) => match[1]);
         const known = /^((repeating-)?(linear|radial|conic)-gradient|calc|min|max|clamp)$/;
@@ -80,7 +98,21 @@ function layersAt(points) {
             || /(^|\s)in\s/.test(interpolation)) {
             return null;
         }
-        return colours;
+        // The arguments with no colour are the direction or shape, and the
+        // interpolation hints, which only move the mix between two stops.
+        return args(/^[a-z-]*gradient\((.*)\)$/s.exec(image.trim())[1]).flatMap((argument) => {
+            const colour = argument.match(COLOUR)?.[0];
+            if (!colour) {
+                return [];
+            }
+            const positions = argument.replace(colour, '').trim();
+            if (positions.includes('(')) {
+                return [{ colour, at: null }];
+            }
+            const at = positions.split(/\s+/).filter(Boolean)
+                .map((position) => (/^-?[\d.]+%$/.test(position) ? Number.parseFloat(position) : null));
+            return (at.length > 0 ? at : [undefined]).map((position) => ({ colour, at: position }));
+        });
     };
     return points.map(({ x, y }) => {
         const layers = [];
@@ -136,9 +168,42 @@ function layerColour({ colour, image, mask, position }) {
     return colour;
 }
 
-// Between two stops a gradient goes through other colours, and a colour between two
-// light ones can be darker than both: it is measured at this many steps between them.
+// Between two stops at different places a gradient goes through other colours, and a
+// colour between two light ones can be darker than both: it is measured at this many
+// steps between them. Two stops at the same place are a hard stop: the gradient goes
+// from one colour to the other at once, and draws nothing between them.
 const GRADIENT_STEPS = 8;
+
+// Where each stop is drawn along the gradient, in percent, as browsers place them: a
+// first and last stop with no position at 0% and 100%, a position before an earlier
+// one at that one, and the other stops with no position spread evenly between their
+// neighbours. Undefined if a position isn't a percentage, which only the element's size
+// would place.
+function placed(stops) {
+    if (stops.some(({ at }) => at === null)) {
+        return undefined;
+    }
+    const at = stops.map((stop) => stop.at);
+    at[0] ??= 0;
+    at[at.length - 1] ??= 100;
+    let furthest = at[0];
+    for (const [index, position] of at.entries()) {
+        if (position !== undefined) {
+            furthest = Math.max(furthest, position);
+            at[index] = furthest;
+        }
+    }
+    for (let index = 1; index < at.length; index += 1) {
+        if (at[index] === undefined) {
+            const next = at.findIndex((position, later) => later > index && position !== undefined);
+            const step = (at[next] - at[index - 1]) / (next - index + 1);
+            for (let between = index; between < next; between += 1) {
+                at[between] = at[index - 1] + step * (between - index + 1);
+            }
+        }
+    }
+    return at;
+}
 
 // A colour on the way from one stop to the next, as browsers mix them: premultiplied by
 // their alpha, in sRGB.
@@ -151,10 +216,12 @@ function mix(from, to, t) {
     return { r: channel('r'), g: channel('g'), b: channel('b'), a };
 }
 
-// The colours a gradient goes through: each of its stops and the steps between them.
+// The colours a gradient goes through: each of its stops, and the steps between two
+// stops that aren't a hard stop. Where a stop can't be placed, every two stops are mixed.
 function gradientColours(stops) {
-    const colours = stops.map(parseColour);
-    return colours.flatMap((colour, index) => (index === 0
+    const colours = stops.map(({ colour }) => parseColour(colour));
+    const at = placed(stops);
+    return colours.flatMap((colour, index) => (index === 0 || (at && at[index] === at[index - 1])
         ? [colour]
         : Array.from({ length: GRADIENT_STEPS }, (_, step) => mix(colours[index - 1], colour, (step + 1) / GRADIENT_STEPS))));
 }

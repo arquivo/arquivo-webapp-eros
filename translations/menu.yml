@@ -33,6 +33,9 @@ appearance:
     retro-2000:
       pt: 'Retro 2000'
       en: 'Retro 2000'
+    retro-2005:
+      pt: 'Retro 2005'
+      en: 'Retro 2005'
     system:
       pt: 'Sistema'
       en: 'System'

@@ -46,17 +46,18 @@ html.aru body {
 
 .aru-notice button {
   padding: 5px 12px;
-  border: 1px solid var(--aru-color-button-bg);
+  border: 1px solid var(--aru-color-button-border);
   border-radius: var(--aru-radius);
   background: var(--aru-color-button-bg);
+  background-image: var(--aru-gradient-button);
   color: var(--aru-color-button-text);
   box-shadow: var(--aru-shadow-raised);
   white-space: nowrap;
 }
 
 .aru-notice button:hover {
-  background: var(--aru-color-background);
-  color: var(--aru-color-accent);
+  background-color: var(--aru-color-button-hover-bg);
+  color: var(--aru-color-button-hover-text);
 }
 
 /* Versions list: a column on the left of wide screens -------------------------------- */
@@ -111,17 +112,18 @@ html.aru body {
   align-items: center;
   gap: 6px;
   padding: 5px 12px;
-  border: 1px solid var(--aru-color-button-bg);
+  border: 1px solid var(--aru-color-button-border);
   border-radius: var(--aru-radius);
   background: var(--aru-color-button-bg);
+  background-image: var(--aru-gradient-button);
   color: var(--aru-color-button-text);
   box-shadow: var(--aru-shadow-raised);
   font-size: 0.8em;
 }
 
 .aru-root .aru-versions .aru-versions-table a:hover {
-  background: var(--aru-color-background);
-  color: var(--aru-color-accent);
+  background-color: var(--aru-color-button-hover-bg);
+  color: var(--aru-color-button-hover-text);
 }
 
 .aru-versions ul ul a {
@@ -222,17 +224,35 @@ html.aru body {
   border: 1px solid var(--aru-color-dialog-button-border);
   border-radius: var(--aru-radius);
   background: var(--aru-color-background);
+  background-image: var(--aru-gradient-button);
   color: var(--aru-color-accent);
   box-shadow: var(--aru-shadow-raised);
 }
 
 .aru-dialog-buttons button:first-child {
-  border-color: var(--aru-color-button-bg);
+  border-color: var(--aru-color-button-border);
   background: var(--aru-color-button-bg);
+  background-image: var(--aru-gradient-button);
   color: var(--aru-color-button-text);
 }
 
 .aru-dialog-buttons button:active {
+  box-shadow: var(--aru-shadow-sunken);
+}
+
+/* On hover and pressed, in the themes other than Default, the replay UI's buttons are
+   drawn as the webapp's (public/css/styles.css). Default keeps its own: the dialogs'
+   buttons don't change on hover, and these buttons only lose their raised look while
+   pressed, keeping their look on hover under the pointer. */
+:root[data-theme]:not([data-theme="default"]) .aru-dialog-buttons button:enabled:hover {
+  background-color: var(--aru-color-button-hover-bg);
+  color: var(--aru-color-button-hover-text);
+}
+
+:root[data-theme]:not([data-theme="default"]) :is(.aru-notice button, .aru-versions-table a, .aru-dialog-buttons button:enabled):active {
+  border-color: var(--aru-color-button-pressed-border);
+  background-color: var(--aru-color-button-pressed-bg);
+  color: var(--aru-color-button-pressed-text);
   box-shadow: var(--aru-shadow-sunken);
 }
 
