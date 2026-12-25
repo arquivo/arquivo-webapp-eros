@@ -638,8 +638,8 @@
     --aru-color-image-details-scrollbar: #a9c4de;
     --aru-color-modal-scrollbar: #a9c4de;
 
-    /* URL search: the footer's deeper blue for a pressed month or version, the bar's
-       blue for a year or month on hover */
+    /* URL search: the footer's deeper blue for a pressed month or version, the tool
+       pages' title blue for a year or month on hover */
     --aru-color-versions-hover-text: #1f5a96;
     --aru-color-versions-pressed-bg: #173f6b;
 

@@ -325,7 +325,7 @@ and pressed tokens too.
 | `--aru-color-button-hover-text` | `var(--aru-color-accent)` | `--aru-color-button-hover-bg` | Their text on hover |
 | `--aru-color-button-pressed-bg` | `var(--aru-color-accent-pressed)` | (accent) | A page button and the Visitar link while pressed; in the themes other than Default, also the bar buttons and the replay UI's buttons |
 | `--aru-color-button-pressed-text` | `var(--aru-color-on-accent-pressed)` | `--aru-color-button-pressed-bg` | Their text; in the themes other than Default, their focus outline while pressed with the keyboard under the pointer |
-| `--aru-color-button-pressed-border` | `var(--aru-color-button-pressed-bg)` | light | Their border while pressed; a theme whose pressed colour stands out little from the page keeps the button's edge (`var(--aru-color-button-border)`) |
+| `--aru-color-button-pressed-border` | `var(--aru-color-button-pressed-bg)` | light | Their border while pressed; a theme whose pressed colour doesn't frame the button on the page or the bar keeps the button's edge (`var(--aru-color-button-border)`) |
 | `--aru-shadow-raised` | `none` | any | Those buttons at rest and on hover, the replay UI dialogs' other buttons, and the replay UI dialogs; the modals in the themes that draw a bevel |
 | `--aru-shadow-sunken` | `none` | any | A pressed button, the text fields and selects of the forms, the month and year of the date picker, the date picker input and the search field of the replay UI dialogs; the search field in the themes that draw a bevel |
 | `--aru-gradient-button` | `none` | `--aru-color-button-bg` | A gradient drawn over the colour of every button that takes `--aru-shadow-raised`, at rest, on hover and pressed, and of the replay UI dialogs' other buttons; the menus' entries and the close buttons have none |
@@ -693,12 +693,12 @@ what is selected, and pastel messages. Its values are the
   Arial, Default's `--aru-font-family-field`: Lucida Grande and Verdana are too wide for
   the date boxes, and the browsers of 2005 drew form text in a font of their own.
 - **What keeps its Default value:** the colours drawn on the header's blue (the menus'
-  hover, the lines of the versions lists), the status of the tool pages, the copy-link message, the
-  overlays, the homepage cards' text and pictures, and AnyPicker's white background. The
-  footer is a deeper blue than the bar (`#173f6b`), so its translucent whites keep
-  Default's contrast (links 7.05:1); the versions lists take that blue for a pressed
-  month or version (white on it 10.72:1), and the bar's `#1f5a96` for a year or month on
-  hover (7.09:1).
+  hover, the lines of the versions lists), the status of the tool pages, the copy-link
+  message, the overlays, the homepage cards' text and pictures, and AnyPicker's white
+  background. The footer is a deeper blue than the bar (`#173f6b`), so its translucent
+  whites keep Default's contrast (links 7.05:1); the versions lists take that blue for a
+  pressed month or version (white on it 10.72:1), and the tool pages' title blue
+  `#1f5a96` for a year or month on hover (7.09:1).
 - **The logos:** the header is blue, and the footer's strip (`#e3effa`) and the 404 page
   light, so they show the same logos as Default ([The logos](#the-logos)).
 - **Contrast:** every text pair is at least 4.76:1 on the page and 5.18:1 on the white
@@ -707,10 +707,10 @@ what is selected, and pastel messages. Its values are the
   gloss (the replay date, at opacity 0.85, 4.84:1), and the lime bar buttons stand out
   from it by 3.53:1 or more. Button text is 7.17:1 on the lime and more on the gloss,
   8.71:1 on hover and 6.38:1 pressed; a pressed button keeps its green edge, and its
-  face stands out from the bar by 3.13:1. Placeholders are `--aru-color-text-muted`, 5.85:1
-  on the white fields. Borders of fields are 3.84:1 on the page, and the buttons' green
-  edge 3.87:1; the focus outline is blue, 5.05:1 on the page, 3.93:1 inside a hovered
-  button, and white inside a blue or orange control (5.23:1 or more).
+  face stands out from the bar by 3.13:1. Placeholders are `--aru-color-text-muted`,
+  5.85:1 on the white fields. Borders of fields are 3.84:1 on the page, and the buttons'
+  green edge 3.87:1; the focus outline is blue, 5.05:1 on the page, 3.93:1 inside a
+  hovered button, and white inside a blue or orange control (5.23:1 or more).
 
 What it changes besides the tokens, all in `public/css` unless noted. It shares those of
 Escuro that apply to every theme other than Default (selects, placeholders, checkboxes,

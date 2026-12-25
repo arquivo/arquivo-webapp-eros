@@ -12,10 +12,16 @@ const { contrastRatio, lowestContrast, parseColour } = require('../../e2e/contra
 
 const CSS = fs.readFileSync(path.join(__dirname, '..', 'ui', 'tokens.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-// The custom properties a block sets.
+// The custom properties the rules whose selector list has this selector set, in order.
+// A selector no rule has is an error: its theme would be checked with Default's tokens.
 const declarations = (selector) => {
-    const block = new RegExp(`^\\s*${selector.replace(/[[\]"()]/g, '\\$&')} \\{([^}]*)\\}`, 'm').exec(CSS);
-    return block ? Object.fromEntries([...block[1].matchAll(/(--aru-[a-z0-9-]+)\s*:\s*([^;]+);/g)].map((match) => [match[1], match[2].trim()])) : undefined;
+    const rules = [...CSS.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+        .filter(([, selectors]) => selectors.split(',').map((one) => one.trim()).includes(selector));
+    if (rules.length === 0) {
+        throw new Error(`tokens.css has no rule for ${selector}`);
+    }
+    return Object.fromEntries(rules.flatMap(([, , body]) => [...body.matchAll(/(--aru-[a-z0-9-]+)\s*:\s*([^;]+);/g)])
+        .map((match) => [match[1], match[2].trim()]));
 };
 const ROOT = declarations(':root');
 
@@ -79,6 +85,13 @@ describe.each(THEME_IDS.filter((id) => id !== 'system'))('the buttons of the %s 
 });
 
 describe('the token reader', () => {
+    it('reads a theme from a rule with a selector list, and fails for a theme with no rule', () => {
+        expect(() => declarations(':root[data-theme="not-a-theme"]')).toThrow('tokens.css has no rule for :root[data-theme="not-a-theme"]');
+        for (const theme of THEME_IDS.filter((id) => !['default', 'system'].includes(id))) {
+            expect(Object.keys(declarations(`:root[data-theme="${theme}"]`)).length).toBeGreaterThan(0);
+        }
+    });
+
     it('reads the notations tokens.css uses', () => {
         expect(['#fff', '#e3effad1', 'rgb(0 0 0 / 25%)', 'rgba(0, 0, 0, 0.65)', 'white'].map(computed))
             .toEqual(['rgba(255, 255, 255, 1)', 'rgba(227, 239, 250, 0.8196078431372549)', 'rgba(0, 0, 0, 0.25)', 'rgba(0, 0, 0, 0.65)', 'rgba(255, 255, 255, 1)']);

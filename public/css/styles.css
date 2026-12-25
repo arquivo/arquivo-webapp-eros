@@ -1222,13 +1222,14 @@ div.jquery-modal div#modal {
 }
 
 /* A focused day's outline, inside it too, is dashed there, so that it doesn't look like
-   the selected day's ring; on the selected day, a pixel further in, clear of the ring. */
+   the selected day's ring. On the selected day it is drawn 6px in, so that a 1px gap of
+   the day's colour separates it from the 2px ring. */
 :root[data-theme]:not([data-theme="default"]) #modal-datepicker-datepicker .ui-state-default:focus-visible {
   outline-style: dashed;
 }
 
 :root[data-theme]:not([data-theme="default"]) #modal-datepicker-datepicker .ui-state-active:focus-visible {
-  outline-offset: -5px;
+  outline-offset: -6px;
 }
 
 .ui-datepicker .ui-datepicker-title {

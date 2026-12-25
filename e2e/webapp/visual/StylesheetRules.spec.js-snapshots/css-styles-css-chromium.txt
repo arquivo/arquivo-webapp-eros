@@ -859,7 +859,7 @@ div.jquery-modal div#modal {
     outline-style: dashed;
 }
 :root[data-theme]:not([data-theme="default"]) #modal-datepicker-datepicker .ui-state-active:focus-visible {
-    outline-offset: -5px;
+    outline-offset: -6px;
 }
 .ui-datepicker .ui-datepicker-title {
     margin: 0px !important;
