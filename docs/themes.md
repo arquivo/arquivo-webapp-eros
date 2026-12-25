@@ -1099,8 +1099,8 @@ or be drawn on the pattern a theme draws behind the page, nor may the control's 
 ([GeoCities](#geocities)). Each page's walk must reach its last control, so nothing
 traps the focus; the walk of a modal dialog or an open menu goes round it without
 leaving it ([accessibility.md](accessibility.md)). WebKit walks a page's Tab stops more
-slowly than the other engines, so the page walks have three times the time there, as
-the longest walk, GeoCities' image results, has in every browser.
+slowly than the other engines, so the page walks have three times the time there; so
+does the longest walk, GeoCities' image results, in every browser.
 
 ### Where an outline would be cut
 

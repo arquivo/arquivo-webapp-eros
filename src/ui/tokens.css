@@ -338,7 +338,7 @@
     --aru-color-message-text: #404040;
 
     /* Site header, menus and replay UI: the copy-link message in the title bar's navy,
-       and the line above the replay cookie notice in the window grey */
+       and the line above the replay cookie notice in the border grey */
     --aru-color-header-notice-line: #808080;
     --aru-color-toast-bg: #000080;
     --aru-color-dialog-text: #000;
@@ -472,8 +472,8 @@
 
     /* Site header, menus and replay UI: the title-bar gradient of Windows 98 and 2000 on
        the header bar, ending in a blue the white text reads on, the copy-link message
-       in its navy, and the line above the replay cookie notice in a mid blue that shows
-       along the gradient; the replay dialogs' white buttons are framed in the accent,
+       in its navy, and the line above the replay cookie notice in a lighter blue that
+       shows along the gradient; the replay dialogs' white buttons are framed in the accent,
        as the orange doesn't stand out from the white page */
     --aru-gradient-header: linear-gradient(to right, #0a246a, #2a5a96);
     --aru-color-header-notice-line: #5b8fd0;
