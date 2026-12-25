@@ -4,7 +4,7 @@ const { test, expect } = require('../../fixtures');
 const { default: AxeBuilder } = require('@axe-core/playwright');
 const { AUDITED_PAGES, NOT_FOUND_PAGE, audited, openAuditedPage } = require('../../audited-pages');
 const { OPENED } = require('../../opened');
-const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../contrast');
+const { parseColour, contrastRatio, hex, layersAt, lowestContrast, onThePattern } = require('../../contrast');
 const { THEMES } = require('../../theme');
 
 // WCAG 2.1 AA colour contrast (axe rule `color-contrast`, SC 1.4.3), checked in
@@ -20,13 +20,19 @@ const { THEMES } = require('../../theme');
 // measures them as it measures what axe leaves undecided.
 //
 // axe leaves a node `incomplete` when it can't tell what is drawn behind its text: a
-// background image, or another element over the text (such as the link that covers a
-// page result's card). This spec decides those nodes itself, from the colours drawn at
-// the middle of the node (e2e/contrast.js), and fails on any it can't decide.
+// background image or gradient, or another element over the text (such as the link that
+// covers a page result's card). This spec decides those nodes itself from the colours
+// drawn at the middle of the node (e2e/contrast.js), and fails on any it can't decide.
+// Over a gradient it takes the gradient's colour that the text reads least on, as the
+// text may be anywhere along it.
 //
 // What opens over the pages (e2e/opened.js: the date pickers, the menu, the image
 // details, the Narrativa and ArchivePageNow confirmations, the replay UI's main menu and
 // dialogs) is audited too, open, within itself.
+//
+// A theme that draws a pattern behind the page (GeoCities' stars) paints the page's
+// column over it, and no text may be drawn on the pattern itself, where no contrast can
+// be promised: the spec checks every visible text of the page as it loads.
 //
 // Every page is audited in every theme a page can show, chosen as a visitor would before
 // it loads.
@@ -92,17 +98,20 @@ async function describeIncomplete(page, incomplete) {
             continue;
         }
         const [layers] = await page.evaluate(layersAt, [text.point]);
-        const behind = backdrop(layers);
-        if (!behind) {
-            lines.push(`${name} — off screen or over a background image, can't be decided`);
+        if (onThePattern(layers)) {
+            lines.push(`${name} — on the theme's pattern behind the page`);
+            continue;
+        }
+        const colour = parseColour(text.colour);
+        const lowest = lowestContrast(colour, layers);
+        if (!lowest) {
+            lines.push(`${name} — off screen, or over a background image or a gradient it can't read, can't be decided`);
             continue;
         }
         measured++;
-        const colour = parseColour(text.colour);
-        const ratio = contrastRatio(colour, behind);
         const needed = text.large ? 3 : 4.5;
-        if (ratio < needed) {
-            lines.push(`${name} — ${hex(colour)} on ${hex(behind)} = ${ratio.toFixed(2)}:1 (needs ${needed}:1)`);
+        if (lowest.ratio < needed) {
+            lines.push(`${name} — ${hex(colour)} on ${hex(lowest.background)} = ${lowest.ratio.toFixed(2)}:1 (needs ${needed}:1)`);
         }
     }
     return { lines, measured, undecidable };
@@ -141,20 +150,61 @@ async function describePlaceholders(page) {
     for (let placeholder = await page.evaluate(placeholderAt, 0); placeholder;
         placeholder = await page.evaluate(placeholderAt, ++count)) {
         const [layers] = await page.evaluate(layersAt, [placeholder.point]);
-        const behind = backdrop(layers);
-        if (!behind) {
-            lines.push(`${placeholder.name} — over a background image, can't be decided`);
+        const parsed = parseColour(placeholder.colour);
+        const lowest = lowestContrast({ ...parsed, a: parsed.a * placeholder.opacity }, layers);
+        if (!lowest) {
+            lines.push(`${placeholder.name} — over a background image or a gradient it can't read, can't be decided`);
             continue;
         }
-        const parsed = parseColour(placeholder.colour);
-        const colour = { ...parsed, a: parsed.a * placeholder.opacity };
-        const ratio = contrastRatio(colour, behind);
         const needed = placeholder.large ? 3 : 4.5;
-        if (ratio < needed) {
-            lines.push(`${placeholder.name} — placeholder ${placeholder.colour} (opacity ${placeholder.opacity}) on ${hex(behind)} = ${ratio.toFixed(2)}:1 (needs ${needed}:1)`);
+        if (lowest.ratio < needed) {
+            lines.push(`${placeholder.name} — placeholder ${placeholder.colour} (opacity ${placeholder.opacity}) on ${hex(lowest.background)} = ${lowest.ratio.toFixed(2)}:1 (needs ${needed}:1)`);
         }
     }
     return { lines, count };
+}
+
+/**
+ * Runs in the page, with e2e/contrast.js's layersAt and onThePattern given to it as
+ * window.contrast (patternCheck). The texts drawn on the pattern a theme draws behind the
+ * page (GeoCities' stars, on the root's ::before; docs/themes.md, "GeoCities"), where no
+ * contrast can be promised: the theme paints the page's column over it, and no text may
+ * fall through. Each visible element with text of its own is scrolled into view and read
+ * at the middle of its box. Empty for a theme with no pattern. Focus outlines and the
+ * edges of controls are checked by FocusVisibleTest.spec.js.
+ */
+function textsOnThePattern() {
+    const found = [];
+    const { scrollX, scrollY } = window;
+    for (const element of document.body.querySelectorAll('*')) {
+        if (![...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())
+            || !element.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
+            continue;
+        }
+        let box = element.getBoundingClientRect();
+        if (box.width < 2 || box.height < 2) {
+            continue;
+        }
+        if (box.top < 0 || box.bottom > innerHeight) {
+            element.scrollIntoView({ block: 'center' });
+            box = element.getBoundingClientRect();
+        }
+        const [layers] = window.contrast.layersAt([{ x: (box.left + box.right) / 2, y: (box.top + box.bottom) / 2 }]);
+        if (window.contrast.onThePattern(layers)) {
+            const name = [element.tagName.toLowerCase(), element.id && `#${element.id}`,
+                ...[...element.classList].map((className) => `.${className}`)].join('');
+            found.push(`${name} "${element.textContent.trim().slice(0, 30)}"`);
+        }
+    }
+    window.scrollTo(scrollX, scrollY);
+    return found;
+}
+
+// The texts of the page on a theme's pattern (textsOnThePattern), read with the same
+// functions as every other point the specs measure.
+async function patternCheck(page) {
+    await page.evaluate(`window.contrast = { layersAt: ${layersAt}, onThePattern: ${onThePattern} };`);
+    return page.evaluate(textsOnThePattern);
 }
 
 for (const theme of THEMES) {
@@ -176,6 +226,7 @@ for (const theme of THEMES) {
                     description: `${measured} measured, ${undecidable} undecidable (listed)`,
                 });
                 expect(lines).toEqual([]);
+                expect(await patternCheck(page)).toEqual([]);
 
                 // WebKit's own placeholder grey (#a9a9a9) is 2.35:1 on Default's white
                 // fields; Default keeps each browser's placeholder.

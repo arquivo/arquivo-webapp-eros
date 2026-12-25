@@ -3,16 +3,16 @@
 const { test, expect } = require('../../fixtures');
 const { AUDITED_PAGES, audited, openAuditedPage, focusedName } = require('../../audited-pages');
 const { OPENED } = require('../../opened');
-const { parseColour, contrastRatio, hex, layersAt, backdrop } = require('../../contrast');
+const { parseColour, hex, layersAt, lowestContrast, onThePattern } = require('../../contrast');
 const { THEMES } = require('../../theme');
 
 // Every Tab stop shows a focus indicator (SC 2.4.7): an outline, with at least 3:1
 // against what is drawn around it (SC 1.4.11), measured against the backgrounds drawn
 // along it, as it is and with the pointer over the control. The audited pages, the 404
-// page and the URL search table are Tabbed through as they load, and what opens over
-// them from where it opens; a modal dialog or menu keeps the focus while it is open, so
-// its walk goes round it without leaving it (SC 2.1.2, 2.4.3). The archived page in the
-// replay iframe is not part of it.
+// page and the URL search table are Tabbed through from their start as they load, and
+// what opens over them from where it opens; a modal dialog or menu keeps the focus while
+// it is open, so its walk goes round it without leaving it (SC 2.1.2, 2.4.3). The
+// archived page in the replay iframe is not part of it.
 
 // /pages and /images are the homepage.
 const PAGES = [
@@ -23,6 +23,11 @@ const PAGES = [
 
 // More than any of these pages has.
 const MAX_TAB_STOPS = 200;
+
+// How far outside a control's box its edge is read, in pixels. A point on the line where
+// an opaque ancestor ends hits what lies beyond it; 1.25px keeps the point off that line
+// for boxes ending on a whole or half pixel.
+const EDGE = 1.25;
 
 /**
  * Runs in the page. The focused element's text, outline and box, or { end } once focus
@@ -130,10 +135,14 @@ function outlinePoints({ box, outlineOffset, outlineWidth, viewport, shown }) {
 }
 
 // What is wrong with a Tab stop's indicator, or null. No point of the outline may be cut
-// off by an ancestor that clips its overflow. Three quarters of its points at least
-// need 3:1: SC 1.4.11 asks for 3:1 against the adjacent colours where the indicator is
-// needed to see the focus, and an outline that crosses a thin line (the date slider's
-// range runs through the handles) still shows all around the control.
+// off by an ancestor that clips its overflow, or be drawn on the pattern a theme draws
+// behind the page (GeoCities' stars), where no contrast can be promised; nor may the
+// control's own edge, EDGE around its box, where an outline drawn inside it meets what
+// is outside, and where a field's or button's frame has to stand out. Three quarters of
+// its points at least need 3:1: SC 1.4.11 asks for 3:1 against the adjacent colours
+// where the indicator is needed to see the focus, and an outline that crosses a thin
+// line (the date slider's range runs through the handles) still shows all around the
+// control.
 async function indicatorProblem(page, stop) {
     if (stop.box.right <= stop.box.left || stop.box.bottom <= stop.box.top) {
         return 'is not rendered';
@@ -151,15 +160,23 @@ async function indicatorProblem(page, stop) {
         return `has ${cut} of ${points.length} points of its outline cut off by an ancestor that clips its overflow`;
     }
     const low = [];
-    const layers = await page.evaluate(layersAt, points);
+    const edge = outlinePoints({ ...stop, outlineOffset: EDGE, outlineWidth: 0 }).map(({ x, y }) => ({ x, y }));
+    const layers = await page.evaluate(layersAt, [...points, ...edge]);
+    const patterned = layers.slice(0, points.length).filter(onThePattern).length;
+    if (patterned > 0) {
+        return `has ${patterned} of ${points.length} points of its outline on the theme's pattern behind the page`;
+    }
+    const edged = layers.slice(points.length).filter(onThePattern).length;
+    if (edged > 0) {
+        return `has ${edged} of ${edge.length} points of its edge on the theme's pattern behind the page`;
+    }
     for (const [index, point] of points.entries()) {
-        const behind = backdrop(layers[index]);
-        if (!behind) {
-            return `has an outline over a background image at ${point.x},${point.y}`;
+        const lowest = lowestContrast(outline, layers[index]);
+        if (!lowest) {
+            return `has an outline over a background image or a gradient it can't read at ${point.x},${point.y}`;
         }
-        const ratio = contrastRatio(outline, behind);
-        if (ratio < 3) {
-            low.push(`${hex(outline)} on ${hex(behind)} = ${ratio.toFixed(2)}:1`);
+        if (lowest.ratio < 3) {
+            low.push(`${hex(outline)} on ${hex(lowest.background)} = ${lowest.ratio.toFixed(2)}:1`);
         }
     }
     return low.length * 4 > points.length
@@ -203,14 +220,29 @@ async function tabThrough(page, within = null) {
     return { stops, problems, outside, end: stop.end };
 }
 
+/**
+ * Runs in the page. Moves the focus to the start of the page, so that the next Tab goes
+ * to its first control: the pages whose search field takes the focus as they load would
+ * start the walk there, after the site header.
+ */
+function focusTheStart() {
+    document.body.tabIndex = -1;
+    document.body.focus();
+    document.body.removeAttribute('tabindex');
+}
+
 // Every theme a page can show, chosen as a visitor would before the page loads.
 for (const theme of THEMES) {
     test.describe(`the ${theme} theme`, () => {
         test.use({ theme });
 
         for (const shown of PAGES) {
-            test(`every Tab stop of the ${shown.name} (${shown.path}) shows a focus indicator with 3:1 contrast`, async ({ page }) => {
+            test(`every Tab stop of the ${shown.name} (${shown.path}) shows a focus indicator with 3:1 contrast`, async ({ page, browserName }) => {
+                test.slow(browserName === 'webkit', 'WebKit walks the Tab stops of a long page slowly');
+                test.slow(theme === 'geocities' && shown.path.startsWith('/image/search'),
+                    'The walk of GeoCities\' image results is the longest in every browser');
                 await openAuditedPage(page, shown);
+                await page.evaluate(focusTheStart);
 
                 const { stops, problems } = await tabThrough(page);
 

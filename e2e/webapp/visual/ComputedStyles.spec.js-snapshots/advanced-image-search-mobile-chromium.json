@@ -129,6 +129,7 @@
   "visibility": "collapse"
  },
  "html > body#images-advanced-search.images-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-images.advanced-search-form": {
+  "padding-top": "50px",
   "display": "flex"
  },
  "html > body#images-advanced-search.images-advanced-search-cl > main#main-content > section.form-container > form#advanced-search-form-images.advanced-search-form > fieldset": {

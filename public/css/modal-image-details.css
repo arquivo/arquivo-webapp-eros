@@ -201,19 +201,20 @@ a#image-website-url-button {
     text-align: center;
     text-decoration: none;
     border-radius: var(--aru-radius);
-    border: 1px solid var(--aru-color-button-bg);
+    border: 1px solid var(--aru-color-button-border);
     box-shadow: var(--aru-shadow-raised);
+    background-image: var(--aru-gradient-button);
 }
 
 a#image-website-url-button:hover {
-    color: var(--aru-color-accent);
-    background-color: var(--aru-color-background);
+    color: var(--aru-color-button-hover-text);
+    background-color: var(--aru-color-button-hover-bg);
 }
 
 a#image-website-url-button:active {
     color: var(--aru-color-button-pressed-text);
     background-color: var(--aru-color-button-pressed-bg);
-    border-color: var(--aru-color-button-pressed-bg);
+    border-color: var(--aru-color-button-pressed-border);
     box-shadow: var(--aru-shadow-sunken);
 }
 
@@ -308,10 +309,15 @@ section.image-details-description p.image-details-padding-right {
     display: block;
 }
 
+/* The 2px around the text keep it clear of the focus outline, drawn inside the link
+   (below), on each line of a title that wraps; the padding above and below changes no
+   layout. */
 section.image-details-description p a {
     color: var(--aru-color-link);
     text-decoration: none;
-    padding-left: 5px;
+    padding: 2px 2px 2px 5px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
     line-height: 1.4em;
     word-break: break-word;
 }
@@ -358,6 +364,13 @@ button.image-navigation-button {
    modal doesn't cut it. */
 section.image-details-description:focus-visible,
 section#modal-window-image-technical-details:focus-visible {
+    outline-offset: -2px;
+}
+
+/* So are the outlines of its links, the titles, over their padding: a line of a title
+   that reaches the description's edge would lose that side of an outline drawn outside
+   it. */
+section.image-details-description a:focus-visible {
     outline-offset: -2px;
 }
 

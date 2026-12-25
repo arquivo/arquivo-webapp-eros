@@ -39,6 +39,7 @@
   font: inherit;
   color: inherit;
   box-shadow: none;
+  background-image: none;
   cursor: pointer;
 }
 
@@ -69,6 +70,8 @@
   right: 0;
   z-index: 3;
   background: var(--aru-color-header-bg);
+  /* A theme may draw a gradient over the colour (docs/themes.md, "What is a token"). */
+  background-image: var(--aru-gradient-header);
   box-shadow: 0 5px 8px -2px var(--aru-color-shadow-header);
 }
 
@@ -93,9 +96,10 @@
   gap: 6px;
   height: 32px;
   padding: 0 10px;
-  border: 1px solid var(--aru-color-button-bg);
+  border: 1px solid var(--aru-color-button-border);
   border-radius: var(--aru-radius);
   background: var(--aru-color-button-bg);
+  background-image: var(--aru-gradient-button);
   color: var(--aru-color-button-text);
   font-size: 0.8em;
 }
@@ -109,8 +113,17 @@
 }
 
 .aru-root .aru-bar-button:hover {
-  background: var(--aru-color-background);
-  color: var(--aru-color-accent);
+  background-color: var(--aru-color-button-hover-bg);
+  color: var(--aru-color-button-hover-text);
+}
+
+/* Pressed, in the themes other than Default, as the webapp's buttons are (styles.css):
+   in Default the bar's buttons only lose their raised look, and under the pointer keep
+   their look on hover. */
+:root[data-theme]:not([data-theme="default"]) .aru-root .aru-bar-button:active {
+  border-color: var(--aru-color-button-pressed-border);
+  background-color: var(--aru-color-button-pressed-bg);
+  color: var(--aru-color-button-pressed-text);
 }
 
 /* The logo gets narrower when the bar has no room for it. */

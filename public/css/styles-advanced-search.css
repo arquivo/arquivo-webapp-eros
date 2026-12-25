@@ -65,11 +65,18 @@ form.advanced-search-form section.navigation-tools {
 }
 
 
-@media (max-width: 415px) {
+/* Room for the fixed site header above each form's first label, below 768px, where the
+   page starts under the header (styles-header.css). */
+@media (max-width: 767px) {
 
-    form#advanced-search-form-pages {
+    form#advanced-search-form-pages,
+    form#advanced-search-form-images {
         padding-top: 50px;
     }
+
+}
+
+@media (max-width: 415px) {
 
     @media (width: 280px) and (height: 653px) {
 

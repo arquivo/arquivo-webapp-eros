@@ -766,3 +766,34 @@ section#loading-section h3 {
 
     }
 }
+
+/* GeoCities: the pagination as a webring's links, each between brackets drawn beside it,
+   with an empty alternative text so that assistive technology reads the button alone.
+   They are positioned, so they take no room and move nothing; the section lets them
+   show in the margin of the results beside it. */
+:root[data-theme="geocities"] body:is(#pages-search-results, #images-search-results) section.navigation-tools {
+    overflow: visible;
+}
+
+:root[data-theme="geocities"] body:is(#pages-search-results, #images-search-results) section.navigation-tools form {
+    position: relative;
+}
+
+:root[data-theme="geocities"] body:is(#pages-search-results, #images-search-results) section.navigation-tools form::before,
+:root[data-theme="geocities"] body:is(#pages-search-results, #images-search-results) section.navigation-tools form::after {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--aru-color-text);
+    font-size: small;
+}
+
+:root[data-theme="geocities"] body:is(#pages-search-results, #images-search-results) section.navigation-tools form::before {
+    content: "[" / "";
+    right: calc(100% + 2px);
+}
+
+:root[data-theme="geocities"] body:is(#pages-search-results, #images-search-results) section.navigation-tools form::after {
+    content: "]" / "";
+    left: calc(100% + 2px);
+}

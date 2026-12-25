@@ -21,6 +21,14 @@ html {
   color: var(--aru-color-text);
 }
 
+/* In the retro themes, those whose ID starts with "retro-" (not GeoCities), text fields
+   and selects are drawn in the theme's field font, as the date slider's boxes are: the
+   other themes keep the browser's own. Any rule of the stylesheets that gives a field a
+   font wins over this one. */
+:where(:root[data-theme^="retro-"]) :where(input:not([type]), input[type="text"], input[type="search"], input[type="url"], textarea, select) {
+  font-family: var(--aru-font-family-field);
+}
+
 /* Selects keep the browser's own background in Default (a light grey in Chromium once
    a border is set, which no single value gives in every browser). Under another
    theme's color-scheme it would be a neutral grey: the theme gives them its colours.
@@ -49,6 +57,86 @@ html {
    that the browser draws it as in Default (docs/themes.md, "Archived pages"). */
 :root[data-theme]:not([data-theme="default"]) iframe {
   color-scheme: normal;
+}
+
+/* GeoCities: a starry night sky around the page, a tiled background that scrolls with
+   it, as a homepage's <body background> did. It is drawn on a ::before of the root, the
+   size of the whole document (the root is its containing block), behind everything;
+   the root's own background stays --aru-color-background. Dots of white and yellow, a
+   faint dust, and a few yellow twinkles of two crossed streaks, on the night
+   (--aru-color-header-bg): each kind of star is a tile of a prime size with its stars
+   scattered in it, so that they line up neither in a tile nor across the kinds; no
+   image and no animation. The yellow is the stars', not a token's. Forced
+   colours drop it, and print never sees it (this stylesheet is for the screen only).
+   docs/themes.md, "GeoCities". */
+:root[data-theme="geocities"] {
+  position: relative;
+}
+
+:root[data-theme="geocities"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(4px 1px at 12.5px 89.5px, #ffff00, transparent) 0 0 / 313px 271px,
+    radial-gradient(1px 4px at 12.5px 89.5px, #ffff00, transparent) 0 0 / 313px 271px,
+    radial-gradient(circle at 155px 55px, var(--aru-color-header-text) 0 1px, transparent 1.6px) 0 0 / 197px 173px,
+    radial-gradient(circle at 36px 99px, var(--aru-color-header-text) 0 1px, transparent 1.6px) 0 0 / 197px 173px,
+    radial-gradient(circle at 47px 29px, var(--aru-color-header-text) 0 1px, transparent 1.6px) 0 0 / 197px 173px,
+    radial-gradient(circle at 79px 80px, var(--aru-color-header-text) 0 1px, transparent 1.6px) 0 0 / 197px 173px,
+    radial-gradient(circle at 61px 115px, var(--aru-color-header-text) 0 1px, transparent 1.6px) 0 0 / 197px 173px,
+    radial-gradient(circle at 102px 107px, #ffff00 0 1px, transparent 1.6px) 0 0 / 197px 173px,
+    radial-gradient(circle at 121px 51px, #ffff00 0 1px, transparent 1.6px) 0 0 / 197px 173px,
+    radial-gradient(circle at 115px 142px, #ffff00 0 1px, transparent 1.6px) 0 0 / 197px 173px,
+    radial-gradient(circle at 60px 55px, var(--aru-color-header-text) 0 1.5px, transparent 2.2px) 0 0 / 239px 211px,
+    radial-gradient(circle at 171px 160px, var(--aru-color-header-text) 0 1.5px, transparent 2.2px) 0 0 / 239px 211px,
+    radial-gradient(circle at 97px 151px, #ffff00 0 1.5px, transparent 4px) 0 0 / 409px 359px,
+    radial-gradient(circle at 301px 57px, #ffff00 0 1.5px, transparent 4px) 0 0 / 409px 359px,
+    radial-gradient(circle at 233px 287px, #ffff00 0 1.5px, transparent 4px) 0 0 / 409px 359px,
+    radial-gradient(circle at 60px 74px, var(--aru-color-header-text) 0 0.6px, transparent 1px) 0 0 / 131px 113px,
+    radial-gradient(circle at 50px 14px, var(--aru-color-header-text) 0 0.6px, transparent 1px) 0 0 / 131px 113px,
+    radial-gradient(circle at 20px 83px, var(--aru-color-header-text) 0 0.6px, transparent 1px) 0 0 / 131px 113px,
+    radial-gradient(circle at 4px 93px, var(--aru-color-header-text) 0 0.6px, transparent 1px) 0 0 / 131px 113px,
+    var(--aru-color-header-bg);
+}
+
+@media (forced-colors: active) {
+  :root[data-theme="geocities"]::before {
+    content: none;
+  }
+}
+
+/* The page's column (the search tools, main, and the page and image results, which
+   reach 55px below main with their pagination) in the page's colour over the stars, so
+   that no text, control or focus outline is ever drawn on them. In the other themes
+   these are transparent over the canvas, which is the page's colour. */
+:root[data-theme="geocities"] :is(section.header-content-container, main, section#pages-results, section#images-results) {
+  background-color: var(--aru-color-background);
+}
+
+/* Room on the column around what is at its edges, so that the frames of the search
+   field and of the pagination buttons, and the focus outlines drawn over them, are on
+   the page's colour and not on the stars: 8px above the search field (on wide screens,
+   where the column starts below the site header), 8px below the pagination and below
+   main's last link (whose outline is drawn 2px outside it). Above the search field and
+   below the results, a margin gives back what the padding takes, so nothing moves. */
+@media (min-width: 768px) {
+  :root[data-theme="geocities"] section.header-content-container {
+    margin-top: 57px;
+    padding-top: 8px;
+  }
+}
+
+/* !important, as the rule it changes (styles-search-results.css). */
+:root[data-theme="geocities"] :is(section#pages-results, section#images-results) {
+  padding-bottom: 8px !important;
+  margin-bottom: -63px !important;
+}
+
+:root[data-theme="geocities"] main {
+  padding-bottom: 8px;
 }
 
 body {
@@ -171,21 +259,22 @@ button {
   font-family: inherit;
   font-size: 0.7em;
   border-radius: var(--aru-radius);
-  border: 1px solid var(--aru-color-button-bg);
+  border: 1px solid var(--aru-color-button-border);
   box-shadow: var(--aru-shadow-raised);
+  background-image: var(--aru-gradient-button);
 }
 
 button:hover {
-  color: var(--aru-color-accent);
-  background-color: var(--aru-color-background);
-  border: 1px solid var(--aru-color-button-bg);
+  color: var(--aru-color-button-hover-text);
+  background-color: var(--aru-color-button-hover-bg);
+  border: 1px solid var(--aru-color-button-border);
   cursor: pointer;
 }
 
 button:active {
   color: var(--aru-color-button-pressed-text);
   background-color: var(--aru-color-button-pressed-bg);
-  border: 1px solid var(--aru-color-button-pressed-bg);
+  border: 1px solid var(--aru-color-button-pressed-border);
   box-shadow: var(--aru-shadow-sunken);
   cursor: pointer;
 }
@@ -629,6 +718,13 @@ section#search-tools #submit-search {
   display: block;
   position: absolute;
   right: 0;
+}
+
+/* Retro 2005's round corners would leave a notch where the search button meets the
+   field: its left side is square, and the field's round end is under it. */
+:root[data-theme="retro-2005"] section#search-tools #submit-search {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
 }
 
 .button-title {
@@ -1149,14 +1245,16 @@ div.jquery-modal div#modal {
   width: auto;
 }
 
-/* The bevel of the windows, in the themes that draw one, over the modals' own shadows
-   (docs/themes.md, "What is a token"). */
-:root[data-theme="retro-1995"] section.modal {
-  box-shadow: var(--aru-shadow-raised), 0 0 10px var(--aru-color-shadow-modal) !important;
+/* The edge of the windows (--aru-shadow-window), over the modals' own shadows, in the
+   themes that draw one on the modals: Retro 1995 and Retro 2000 their raised bevel,
+   GeoCities the edge of a Windows 98 window (docs/themes.md, "What is a token"). The
+   section.modal rule is !important because the base section.modal shadow is. */
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="geocities"]) section.modal {
+  box-shadow: var(--aru-shadow-window), 0 0 10px var(--aru-color-shadow-modal) !important;
 }
 
-:root[data-theme="retro-1995"] div.jquery-modal div#modal {
-  box-shadow: var(--aru-shadow-raised), 0 0 100px var(--aru-color-shadow-modal);
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="geocities"]) div.jquery-modal div#modal {
+  box-shadow: var(--aru-shadow-window), 0 0 100px var(--aru-color-shadow-modal);
 }
 
 #modal-datepicker-datepicker .ui-datepicker .ui-datepicker-prev span {
@@ -1203,6 +1301,17 @@ div.jquery-modal div#modal {
    marks it too. */
 :root[data-theme]:not([data-theme="default"]) #modal-datepicker-datepicker .ui-state-active {
   box-shadow: inset 0 0 0 2px var(--aru-color-on-accent-pressed);
+}
+
+/* A focused day's outline, inside it too, is dashed there, so that it doesn't look like
+   the selected day's ring. On the selected day it is drawn 6px in, so that a 1px gap of
+   the day's colour separates it from the 2px ring. */
+:root[data-theme]:not([data-theme="default"]) #modal-datepicker-datepicker .ui-state-default:focus-visible {
+  outline-style: dashed;
+}
+
+:root[data-theme]:not([data-theme="default"]) #modal-datepicker-datepicker .ui-state-active:focus-visible {
+  outline-offset: -6px;
 }
 
 .ui-datepicker .ui-datepicker-title {
@@ -1389,6 +1498,9 @@ body#homepage #slider-range-container {
   border-radius: var(--aru-radius-slider-handle-dragged) !important;
 }
 
+/* The buttons share a row, with the advanced search at its right end. A button that
+   doesn't fit, with a wider font or on a narrow screen, wraps onto a row of its own
+   below, 7px apart. */
 section#search-tools-buttons {
   position: relative;
   max-width: 100%;
@@ -1396,8 +1508,14 @@ section#search-tools-buttons {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
+  row-gap: 7px;
   margin: 23px auto 5px auto;
   padding: 0;
+}
+
+/* Out of the rows, so the gap is only between the buttons'. */
+section#search-tools-buttons h4 {
+  position: absolute;
 }
 
 section#search-tools-buttons form {
@@ -1410,14 +1528,19 @@ button.search-form-advanced-button {
   width: auto;
 }
 
+/* At the right end of the buttons' row, or of a row of its own when it doesn't fit. Its
+   stacking context (relative, z-index 0) draws it after the other buttons: drawn with
+   them, it changes how Chromium anti-aliases their rounded corners. */
 section#search-tools-buttons form#search-form-advanced {
+  position: relative;
+  z-index: 0;
   height: auto;
   width: auto;
+  margin-left: auto;
+  margin-right: 0;
 }
 
 section#search-tools-buttons form#search-form-advanced button {
-  position: absolute;
-  right: 0;
   height: auto;
   width: auto;
   display: block;
@@ -1561,14 +1684,15 @@ form#search-form input#submit-search-input:hover {
   box-shadow: 0px 4px 5px -2px var(--aru-color-shadow-raised-hover) !important;
 }
 
-/* The bevel of the search field, in the themes that draw one, with its own shadows
-   (docs/themes.md, "What is a token"). The rest state is !important because
+/* The bevel of the search field, in the themes that draw one on it (Retro 1995, Retro
+   2000, Retro 2005 and GeoCities), with its own shadows (docs/themes.md, "What is a
+   token"). The rest state is !important because
    public/js/functions.js sets an inline shadow once the pointer leaves the field. */
-:root[data-theme="retro-1995"] form#search-form input#submit-search-input {
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="retro-2005"], [data-theme="geocities"]) form#search-form input#submit-search-input {
   box-shadow: var(--aru-shadow-sunken) !important;
 }
 
-:root[data-theme="retro-1995"] form#search-form input#submit-search-input:hover {
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="retro-2005"], [data-theme="geocities"]) form#search-form input#submit-search-input:hover {
   box-shadow: var(--aru-shadow-sunken), 0px 4px 5px -2px var(--aru-color-shadow-raised-hover) !important;
 }
 /* Slider */

@@ -30,6 +30,15 @@ appearance:
     retro-1995:
       pt: 'Retro 1995'
       en: 'Retro 1995'
+    geocities:
+      pt: 'GeoCities'
+      en: 'GeoCities'
+    retro-2000:
+      pt: 'Retro 2000'
+      en: 'Retro 2000'
+    retro-2005:
+      pt: 'Retro 2005'
+      en: 'Retro 2005'
     system:
       pt: 'Sistema'
       en: 'System'

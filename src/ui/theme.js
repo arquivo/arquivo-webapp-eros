@@ -24,8 +24,11 @@
 /* exported isThemeId, createThemeManager, takeResetRequest, startTheme, startReplayTheme */
 
 // A theme ID is added here together with the theme's values in src/ui/tokens.css and
-// its name in translations/menu.yml (menu.appearance.themes, the Aparência entry).
-const THEME_IDS = Object.freeze(['default', 'dark', 'retro-1995', 'system']);
+// its name in translations/menu.yml (menu.appearance.themes, the Aparência entry). An ID
+// that starts with "retro-" also draws the fields in the theme's field font
+// (docs/themes.md, Retro 1995). The Aparência entry lists the themes in this order:
+// Default and Escuro, the themes of past eras from the oldest, then Sistema.
+const THEME_IDS = Object.freeze(['default', 'dark', 'retro-1995', 'geocities', 'retro-2000', 'retro-2005', 'system']);
 const THEME_KEY = 'arquivo.theme';
 const DEFAULT_THEME = 'default';
 const SYSTEM_THEME = 'system';

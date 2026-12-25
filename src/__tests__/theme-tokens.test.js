@@ -14,14 +14,18 @@ const request = require('supertest');
 const app = require('../../app');
 const ui = require('../ui');
 const replayUi = require('../replay-ui');
+const { THEME_SELECTOR, blocks, tokenBlocks, rootBlock, themeBlocks, declarations: tokensOf } = require('./helpers/tokens-css.cjs');
 
 const ROOT = path.join(__dirname, '..', '..');
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const readView = (file) => read(path.join('views', file));
 
 // Each token and its Default value, in order: the declarations of the :root block of
-// tokens.css, and the rows of the tables of docs/themes.md.
-const definedTokens = (css) => [.../^:root \{\n([^}]*)^\}/m.exec(css)[1].matchAll(/^\s*(--aru-[a-z0-9-]+)\s*:\s*([^;]+?)\s*;/gm)]
+// tokens.css, each one as written, so that a token declared twice shows twice, and the
+// rows of the tables of docs/themes.md.
+const definedTokens = () => rootBlock(tokenBlocks()).declarations
+    .map((line) => /^(--aru-[a-z0-9-]+)\s*:\s*([^;]+?)\s*;$/.exec(line))
+    .filter(Boolean)
     .map((match) => [match[1], match[2]]);
 const documentedTokens = (markdown) => [...markdown.matchAll(/^\| `(--aru-[a-z0-9-]+)` \| `([^`]+)` \|/gm)]
     .map((match) => [match[1], match[2]]);
@@ -29,26 +33,6 @@ const documentedTokens = (markdown) => [...markdown.matchAll(/^\| `(--aru-[a-z0-
 const DOCS = read('docs/themes.md');
 // The tokens a personalised theme may edit: the docs' Core table.
 const CORE_TOKENS = documentedTokens(/^### Core\n([\s\S]*?)^### /m.exec(DOCS)[1]).map(([token]) => token);
-
-// The blocks of the built tokens, innermost first: each with its path, the at-rules
-// around it and its selector, and its declarations.
-function blocks(css) {
-    const open = [];
-    const found = [];
-    for (const line of css.split('\n')) {
-        if (line.endsWith(' {')) {
-            open.push({ path: [...(open.at(-1)?.path ?? []), line.slice(0, -2)], declarations: [] });
-        } else if (line === '}') {
-            found.push(open.pop());
-        } else if (line) {
-            open.at(-1).declarations.push(line);
-        }
-    }
-    return found;
-}
-const THEME_SELECTOR = /^:root\[data-theme="[a-z0-9-]+"\]$/;
-const rootBlock = (found) => found.find(({ path }) => path.length === 1 && path[0] === ':root');
-const themeBlocks = (found) => found.filter(({ path }) => THEME_SELECTOR.test(path.at(-1)));
 
 // The stylesheets a piece of markup links, in order.
 const stylesheets = (html) => [...html.matchAll(/<link rel="stylesheet"[^>]*href="([^"]+)"/g)].map((match) => match[1]);
@@ -122,14 +106,14 @@ describe('GET /ui/tokens.css', () => {
 
 describe('docs/themes.md', () => {
     it('documents every token of tokens.css with its Default value, in the same order', () => {
-        const defined = definedTokens(read('src/ui/tokens.css'));
+        const defined = definedTokens();
 
         expect(defined.length).toBeGreaterThan(CORE_TOKENS.length);
         expect(documentedTokens(DOCS)).toEqual(defined);
     });
 
     it('starts the tokens with the Core table', () => {
-        const defined = definedTokens(read('src/ui/tokens.css')).map(([token]) => token);
+        const defined = definedTokens().map(([token]) => token);
 
         expect(CORE_TOKENS).toContain('--aru-color-background');
         expect(defined.slice(0, CORE_TOKENS.length)).toEqual(CORE_TOKENS);
@@ -144,10 +128,9 @@ describe('replay-ui.css', () => {
     });
 
     it('gives the dialog backdrop the Default overlay as its fallback', () => {
-        const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
-        const overlay = /--aru-color-overlay: ([^;]+);/.exec(read('ui/tokens.css'))[1];
+        const overlay = tokensOf(tokenBlocks(), ':root')['--aru-color-overlay'];
 
-        expect(read('replay-ui/replay-ui.css')).toContain(`background: var(--aru-color-overlay, ${overlay});`);
+        expect(read('src/replay-ui/replay-ui.css')).toContain(`background: var(--aru-color-overlay, ${overlay});`);
     });
 });
 
