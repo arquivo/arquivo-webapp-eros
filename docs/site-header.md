@@ -41,7 +41,8 @@ expands a list below it (`aria-expanded`). The list is a radio group
 `THEME_IDS`, in its order, so a theme added to that list appears in the menu without a
 change to the header. Each theme's name is in `translations/menu.yml`, under
 `menu.appearance.themes.<id>`, in PT and EN: Predefinido/Default, Escuro/Dark,
-Retro 1995/Retro 1995, Retro 2000/Retro 2000, Retro 2005/Retro 2005, Sistema/System.
+Retro 1995/Retro 1995, Retro 2000/Retro 2000, Retro 2005/Retro 2005, GeoCities/GeoCities,
+Sistema/System.
 
 **Why native radios.** The main menu is a navigation list of links and disclosure
 buttons, which Tab moves through, not an ARIA `menu`: `menuitemradio` is only valid

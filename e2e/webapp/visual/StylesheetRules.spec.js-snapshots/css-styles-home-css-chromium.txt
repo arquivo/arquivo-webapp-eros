@@ -150,3 +150,21 @@ figure {
         margin-top: 20px;
     }
 }
+:root[data-theme="geocities"] section#home-content article > h4 {
+    position: relative;
+}
+:root[data-theme="geocities"] section#home-content article > h4::before, :root[data-theme="geocities"] section#home-content article > h4::after {
+    content: "*" / "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgb(28, 117, 192);
+}
+:root[data-theme="geocities"] section#home-content article > h4::before {
+    left: 0px;
+    width: 8px;
+    text-align: center;
+}
+:root[data-theme="geocities"] section#home-content article > h4::after {
+    left: 100%;
+}

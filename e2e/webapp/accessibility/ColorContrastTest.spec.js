@@ -4,7 +4,7 @@ const { test, expect } = require('../../fixtures');
 const { default: AxeBuilder } = require('@axe-core/playwright');
 const { AUDITED_PAGES, NOT_FOUND_PAGE, audited, openAuditedPage } = require('../../audited-pages');
 const { OPENED } = require('../../opened');
-const { parseColour, contrastRatio, hex, layersAt, lowestContrast } = require('../../contrast');
+const { parseColour, contrastRatio, hex, layersAt, lowestContrast, onThePattern } = require('../../contrast');
 const { THEMES } = require('../../theme');
 
 // WCAG 2.1 AA colour contrast (axe rule `color-contrast`, SC 1.4.3), checked in
@@ -29,6 +29,10 @@ const { THEMES } = require('../../theme');
 // What opens over the pages (e2e/opened.js: the date pickers, the menu, the image
 // details, the Narrativa and ArchivePageNow confirmations, the replay UI's main menu and
 // dialogs) is audited too, open, within itself.
+//
+// A theme that draws a pattern behind the page (GeoCities' stars) paints the page's
+// column over it, and no text may be drawn on the pattern itself, where no contrast can
+// be promised: the spec checks every visible text of the page as it loads.
 //
 // Every page is audited in every theme a page can show, chosen as a visitor would before
 // it loads.
@@ -96,6 +100,10 @@ async function describeIncomplete(page, incomplete) {
         const [layers] = await page.evaluate(layersAt, [text.point]);
         const colour = parseColour(text.colour);
         const lowest = lowestContrast(colour, layers);
+        if (onThePattern(layers)) {
+            lines.push(`${name} — on the theme's pattern behind the page`);
+            continue;
+        }
         if (!lowest) {
             lines.push(`${name} — off screen, or over a background image or a gradient it can't read, can't be decided`);
             continue;
@@ -156,6 +164,49 @@ async function describePlaceholders(page) {
     return { lines, count };
 }
 
+/**
+ * Runs in the page, with e2e/contrast.js's layersAt and onThePattern given to it as
+ * window.contrast (patternCheck). The texts drawn on the pattern a theme draws behind the
+ * page (GeoCities' stars, on the root's ::before; docs/themes.md, "GeoCities"), where no
+ * contrast can be promised: the theme paints the page's column over it, and no text may
+ * fall through. Each visible element with text of its own is scrolled into view and read
+ * at the middle of its box. Empty for a theme with no pattern. Focus outlines and the
+ * edges of controls are checked by FocusVisibleTest.spec.js.
+ */
+function textsOnThePattern() {
+    const found = [];
+    const { scrollX, scrollY } = window;
+    for (const element of document.body.querySelectorAll('*')) {
+        if (![...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())
+            || !element.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
+            continue;
+        }
+        let box = element.getBoundingClientRect();
+        if (box.width < 2 || box.height < 2) {
+            continue;
+        }
+        if (box.top < 0 || box.bottom > innerHeight) {
+            element.scrollIntoView({ block: 'center' });
+            box = element.getBoundingClientRect();
+        }
+        const [layers] = window.contrast.layersAt([{ x: (box.left + box.right) / 2, y: (box.top + box.bottom) / 2 }]);
+        if (window.contrast.onThePattern(layers)) {
+            const name = [element.tagName.toLowerCase(), element.id && `#${element.id}`,
+                ...[...element.classList].map((className) => `.${className}`)].join('');
+            found.push(`${name} "${element.textContent.trim().slice(0, 30)}"`);
+        }
+    }
+    window.scrollTo(scrollX, scrollY);
+    return found;
+}
+
+// The texts of the page on a theme's pattern (textsOnThePattern), read with the same
+// functions as every other point the specs measure.
+async function patternCheck(page) {
+    await page.evaluate(`window.contrast = { layersAt: ${layersAt}, onThePattern: ${onThePattern} };`);
+    return page.evaluate(textsOnThePattern);
+}
+
 for (const theme of THEMES) {
     test.describe(`the ${theme} theme`, () => {
         test.use({ theme });
@@ -175,6 +226,7 @@ for (const theme of THEMES) {
                     description: `${measured} measured, ${undecidable} undecidable (listed)`,
                 });
                 expect(lines).toEqual([]);
+                expect(await patternCheck(page)).toEqual([]);
 
                 // WebKit's own placeholder grey (#a9a9a9) is 2.35:1 on Default's white
                 // fields; Default keeps each browser's placeholder.

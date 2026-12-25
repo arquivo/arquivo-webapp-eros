@@ -9,6 +9,10 @@ footer .background-bottom-curve {
     border-bottom-left-radius: 1px;
     border-bottom-right-radius: 1px;
 }
+:root[data-theme="geocities"] .background-bottom-curve {
+    height: 6px;
+    background-image: linear-gradient(to right, rgb(255, 0, 0), rgb(255, 153, 0), rgb(255, 255, 0), rgb(0, 204, 0), rgb(0, 102, 255), rgb(153, 0, 204));
+}
 footer {
     background-color: rgb(3, 63, 114);
     color: rgb(68, 68, 68);
@@ -63,6 +67,12 @@ footer section section h4 {
     font-size: 0.95em;
     font-weight: bold;
     color: rgba(255, 255, 255, 0.92);
+}
+:root[data-theme="geocities"] footer section section h4::before {
+    content: "~*~ " / "";
+}
+:root[data-theme="geocities"] footer section section h4::after {
+    content: " ~*~" / "";
 }
 footer .visually-hidden {
     position: absolute;

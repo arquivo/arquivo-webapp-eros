@@ -101,7 +101,7 @@ beforeEach(() => {
 
 describe('isThemeId', () => {
     it('accepts the theme IDs, which are a fixed list', () => {
-        expect(THEME_IDS).toEqual(['default', 'dark', 'retro-1995', 'retro-2000', 'retro-2005', 'system']);
+        expect(THEME_IDS).toEqual(['default', 'dark', 'retro-1995', 'retro-2000', 'retro-2005', 'geocities', 'system']);
         expect(Object.isFrozen(THEME_IDS)).toBe(true);
         THEME_IDS.forEach((id) => expect(isThemeId(id)).toBe(true));
     });

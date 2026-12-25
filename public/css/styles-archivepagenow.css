@@ -81,6 +81,12 @@ section#archivepagenow-description p {
     font-family: var(--aru-font-family-card);
 }
 
+/* GeoCities: the notice is read as body text, so it takes the page's font rather than
+   the cards' Impact, a headline font. */
+:root[data-theme="geocities"] .archivepagenow-notice {
+    font-family: var(--aru-font-family-base);
+}
+
 /* The notice's text fits the search tools: only the focus outline of a link that wraps
    to the start of a line goes past them. */
 body#archivepagenow section#search-tools {

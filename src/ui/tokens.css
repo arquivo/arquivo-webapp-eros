@@ -653,4 +653,140 @@
     --aru-radius-large: 10px;
     --aru-radius-dialog: 12px;
   }
+
+  /* GeoCities: the personal homepages of the late 1990s, on GeoCities, Angelfire and
+     Tripod. A pale lilac page in Comic Sans on a starry night sky, the browsers' own
+     blue and purple links, yellow buttons in a black frame with the bevel of Windows 98,
+     grey Windows 98 windows for the modals and date pickers, magenta controls with
+     Windows 98's navy for what is selected, a yellow warning strip for the no-results
+     message, square corners, and a header from the night's navy to purple. The stars
+     are drawn around the page's column, never under its text (public/css/styles.css). A
+     colour of the era that doesn't meet AA takes the nearest one that does. The
+     overlays and the homepage cards' pictures keep their Default values; a token not
+     set here keeps its Default value. docs/themes.md lists what the theme changes
+     besides the tokens. */
+  :root[data-theme="geocities"] {
+    color-scheme: light;
+
+    /* Core */
+    --aru-color-background: #f6f0ff;
+    --aru-color-surface: #d4d0c8;
+    --aru-color-text: #000;
+    --aru-color-text-muted: #404040;
+    --aru-color-link: #0000ee;
+    --aru-color-link-visited: #551a8b;
+    --aru-color-accent: #8b008b;
+    --aru-color-on-accent: #fff;
+    --aru-color-border: #000080;
+    --aru-color-focus: #000;
+    --aru-color-header-bg: #000040;
+    --aru-font-family-base: "Comic Sans MS", "Comic Sans", "Chalkboard SE", Chalkboard, "Comic Neue", casual, "DejaVu Sans", sans-serif;
+    --aru-radius: 0;
+
+    /* Surfaces: grey windows, in the lighter grey of Windows Me and 2000 that the
+       magenta and the links read on, and the pastels of a homepage's tables */
+    --aru-color-surface-muted: #e0f7ff;
+    --aru-color-surface-hover: #e8dcffd1;
+    --aru-color-surface-translucent: #ffffff7a;
+    --aru-color-surface-message: #e0f7ff;
+    --aru-color-input-hover-bg: #ffffcc;
+    --aru-color-track: #9999cc;
+
+    /* Text: a link on hover in the era's red, darkened to read on the grey */
+    --aru-color-text-emphasis: #000;
+    --aru-color-text-hint: #404040;
+    --aru-color-link-hover: #a00000;
+    --aru-color-link-pressed: #a00000;
+
+    /* Accent states: Windows 98's navy selection, for what is selected and pressed */
+    --aru-color-accent-strong: #000080;
+    --aru-color-accent-pressed: #000080;
+    --aru-color-on-accent-pressed: #fff;
+
+    /* Buttons and fields: yellow buttons in the black frame of a Windows 98 default
+       button, with its raised bevel, a paler yellow on hover and a deeper one, sunken
+       and inside the same frame, while pressed; white fields with a sunken bevel */
+    --aru-color-field-bg: #fff;
+    --aru-color-button-bg: #ffff00;
+    --aru-color-button-text: #000;
+    --aru-color-button-border: #000;
+    --aru-color-button-hover-bg: #ffff99;
+    --aru-color-button-hover-text: #000;
+    --aru-color-button-pressed-bg: #ffcc00;
+    --aru-color-button-pressed-text: #000;
+    --aru-color-button-pressed-border: var(--aru-color-button-border);
+    --aru-shadow-raised: inset -1px -1px #808080, inset 1px 1px #fff;
+    --aru-shadow-sunken: inset 1px 1px #808080, inset -1px -1px #fff;
+
+    /* Borders */
+    --aru-color-border-input: #000080;
+    --aru-color-border-card: #9999cc;
+    --aru-color-line: #9999cc;
+
+    /* Tables */
+    --aru-color-table-border: #808080;
+    --aru-color-table-text: #000;
+    --aru-color-table-link-bg: #ffffcc;
+    --aru-color-table-link-outline: #808080;
+
+    /* Messages and states: the yellow warning strip, with red text */
+    --aru-color-danger: #a00000;
+    --aru-color-notice-text: #c00000;
+    --aru-color-notice-bg: #ffff00;
+    --aru-color-success-bg: #ccffcc;
+    --aru-color-message-text: #404040;
+
+    /* Site header, menus and replay UI: from the night's navy through indigo to purple,
+       also the colours of the replay UI dialogs' title bars; their other buttons framed
+       in black, as the page's buttons are */
+    --aru-gradient-header: linear-gradient(to right, #000040, #4b0082 60%, #800080);
+    --aru-color-dialog-text: #000;
+    --aru-color-dialog-input-border: #000080;
+    --aru-font-family-ui: "Comic Sans MS", "Comic Sans", "Chalkboard SE", Chalkboard, "Comic Neue", casual, "DejaVu Sans", sans-serif;
+
+    /* Search fields and the date slider */
+    --aru-color-date-box: var(--aru-color-accent);
+    --aru-color-date-box-pressed: var(--aru-color-accent-strong);
+    --aru-color-form-hint: #404040;
+
+    /* Date pickers (jQuery UI and AnyPicker) */
+    --aru-color-datepicker-today-bg: #ffff00;
+    --aru-color-datepicker-today-text: #000;
+    --aru-color-datepicker-prompt: #404040;
+    --aru-color-datepicker-border: #808080;
+
+    /* Search results: the browsers' own blue titles, and green URLs darkened to read on
+       the grey */
+    --aru-color-result-title: #0000ee;
+    --aru-color-result-url: #006000;
+    --aru-color-result-text: #000;
+    --aru-color-result-count: #404040;
+    --aru-color-image-link: #0000ee;
+    --aru-color-image-details-label: #404040;
+    --aru-color-image-details-value: #000;
+    --aru-color-image-details-caption: #404040;
+    --aru-color-image-details-line: #808080;
+    --aru-color-image-details-scrollbar: #808080;
+    --aru-color-modal-scrollbar: #808080;
+
+    /* URL search: the header's indigo for a year or month on hover and a pressed month
+       or version */
+    --aru-color-versions-hover-text: #4b0082;
+    --aru-color-versions-pressed-bg: #4b0082;
+
+    /* Homepage cards, ArchivePageNow and the tool pages: Impact, the era's headline
+       font, for the cards */
+    --aru-font-family-card: Impact, Haettenschweiler, "Arial Narrow Bold", "Liberation Sans Narrow", "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+    --aru-color-tool-title: #800080;
+    --aru-color-example-text: #404040;
+
+    /* Corner radii: square */
+    --aru-radius-small: 0;
+    --aru-radius-large: 0;
+    --aru-radius-dialog: 0;
+    --aru-radius-slider-handle: 0;
+    --aru-radius-preloader-dot: 0;
+    --aru-radius-slider-handle-dragged: 0;
+    --aru-radius-pill: 0;
+  }
 }

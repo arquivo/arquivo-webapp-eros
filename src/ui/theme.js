@@ -27,7 +27,7 @@
 // its name in translations/menu.yml (menu.appearance.themes, the Aparência entry). An ID
 // that starts with "retro-" also draws the fields in the theme's field font
 // (docs/themes.md, Retro 1995).
-const THEME_IDS = Object.freeze(['default', 'dark', 'retro-1995', 'retro-2000', 'retro-2005', 'system']);
+const THEME_IDS = Object.freeze(['default', 'dark', 'retro-1995', 'retro-2000', 'retro-2005', 'geocities', 'system']);
 const THEME_KEY = 'arquivo.theme';
 const DEFAULT_THEME = 'default';
 const SYSTEM_THEME = 'system';

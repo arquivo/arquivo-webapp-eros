@@ -25,6 +25,38 @@ html {
 :root[data-theme]:not([data-theme="default"]) iframe {
     color-scheme: normal;
 }
+:root[data-theme="geocities"] {
+    position: relative;
+}
+:root[data-theme="geocities"]::before {
+    content: "";
+    position: absolute;
+    inset: 0px;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(3.5px 0.6px at 157px 89px, rgb(255, 255, 0), rgba(0, 0, 0, 0)) 0px 0px / 313px 271px, radial-gradient(0.6px 3.5px at 157px 89px, rgb(255, 255, 0), rgba(0, 0, 0, 0)) 0px 0px / 313px 271px, radial-gradient(circle at 155px 55px, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1px, rgba(0, 0, 0, 0) 1.6px) 0px 0px / 197px 173px, radial-gradient(circle at 36px 99px, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1px, rgba(0, 0, 0, 0) 1.6px) 0px 0px / 197px 173px, radial-gradient(circle at 47px 29px, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1px, rgba(0, 0, 0, 0) 1.6px) 0px 0px / 197px 173px, radial-gradient(circle at 79px 80px, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1px, rgba(0, 0, 0, 0) 1.6px) 0px 0px / 197px 173px, radial-gradient(circle at 61px 115px, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1px, rgba(0, 0, 0, 0) 1.6px) 0px 0px / 197px 173px, radial-gradient(circle at 102px 107px, rgb(255, 255, 0) 0px, rgb(255, 255, 0) 1px, rgba(0, 0, 0, 0) 1.6px) 0px 0px / 197px 173px, radial-gradient(circle at 121px 51px, rgb(255, 255, 0) 0px, rgb(255, 255, 0) 1px, rgba(0, 0, 0, 0) 1.6px) 0px 0px / 197px 173px, radial-gradient(circle at 115px 142px, rgb(255, 255, 0) 0px, rgb(255, 255, 0) 1px, rgba(0, 0, 0, 0) 1.6px) 0px 0px / 197px 173px, radial-gradient(circle at 60px 55px, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1.5px, rgba(0, 0, 0, 0) 2.2px) 0px 0px / 239px 211px, radial-gradient(circle at 51px 71px, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1.5px, rgba(0, 0, 0, 0) 2.2px) 0px 0px / 239px 211px, radial-gradient(circle at 72px 10px, rgb(255, 255, 0) 0px, rgb(255, 255, 0) 1.5px, rgba(0, 0, 0, 0) 4px) 0px 0px / 239px 211px, radial-gradient(circle at 60px 74px, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 0.6px, rgba(0, 0, 0, 0) 1px) 0px 0px / 131px 113px, radial-gradient(circle at 50px 14px, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 0.6px, rgba(0, 0, 0, 0) 1px) 0px 0px / 131px 113px, radial-gradient(circle at 20px 83px, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 0.6px, rgba(0, 0, 0, 0) 1px) 0px 0px / 131px 113px, radial-gradient(circle at 4px 93px, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 0.6px, rgba(0, 0, 0, 0) 1px) 0px 0px / 131px 113px, rgb(3, 63, 114);
+}
+@media (forced-colors: active) {
+    :root[data-theme="geocities"]::before {
+        content: none;
+    }
+}
+:root[data-theme="geocities"] :is(section.header-content-container, main, section#pages-results, section#images-results) {
+    background-color: rgb(255, 255, 255);
+}
+@media (min-width: 768px) {
+    :root[data-theme="geocities"] section.header-content-container {
+        margin-top: 57px;
+        padding-top: 8px;
+    }
+}
+:root[data-theme="geocities"] :is(section#pages-results, section#images-results) {
+    padding-bottom: 8px !important;
+    margin-bottom: -63px !important;
+}
+:root[data-theme="geocities"] main {
+    padding-bottom: 8px;
+}
 body {
     font-family: Arial, sans-serif, Helvetica;
     color: rgb(0, 0, 0);
@@ -819,6 +851,12 @@ div.jquery-modal div#modal {
     max-height: 90vh;
     width: auto;
 }
+:root[data-theme="geocities"] section.modal {
+    box-shadow: rgb(0, 0, 0) -1px -1px inset, rgb(223, 223, 223) 1px 1px inset, rgb(128, 128, 128) -2px -2px inset, rgb(255, 255, 255) 2px 2px inset, rgb(0, 0, 0) 0px 0px 10px !important;
+}
+:root[data-theme="geocities"] div.jquery-modal div#modal {
+    box-shadow: rgb(0, 0, 0) -1px -1px inset, rgb(223, 223, 223) 1px 1px inset, rgb(128, 128, 128) -2px -2px inset, rgb(255, 255, 255) 2px 2px inset, rgb(0, 0, 0) 0px 0px 100px;
+}
 #modal-datepicker-datepicker .ui-datepicker .ui-datepicker-prev span {
     display: none;
     position: absolute;
@@ -1151,7 +1189,7 @@ form#search-form input#submit-search-input {
 form#search-form input#submit-search-input:hover {
     box-shadow: rgba(0, 0, 0, 0.25) 0px 4px 5px -2px !important;
 }
-:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="retro-2005"]) form#search-form input#submit-search-input {
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="retro-2005"], [data-theme="geocities"]) form#search-form input#submit-search-input {
     box-shadow: none !important;
 }
 section#home-content, section#body-content {
