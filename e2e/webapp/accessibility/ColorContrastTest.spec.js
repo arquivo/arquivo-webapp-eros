@@ -165,31 +165,15 @@ async function describePlaceholders(page) {
 }
 
 /**
- * Runs in the page. The texts drawn on the pattern a theme draws behind the page
- * (GeoCities' stars, on the root's ::before; docs/themes.md, "GeoCities"), where no
+ * Runs in the page, with e2e/contrast.js's layersAt and onThePattern given to it as
+ * window.contrast (patternCheck). The texts drawn on the pattern a theme draws behind the
+ * page (GeoCities' stars, on the root's ::before; docs/themes.md, "GeoCities"), where no
  * contrast can be promised: the theme paints the page's column over it, and no text may
- * fall through. Each visible element with text of its own is checked at the middle of
- * its box, scrolled into view, as e2e/contrast.js's layersAt reads a point: the text is
- * on the pattern when the first opaque background under it is the root's. Empty for a
- * theme with no pattern. Focus outlines are checked by FocusVisibleTest.spec.js.
+ * fall through. Each visible element with text of its own is scrolled into view and read
+ * at the middle of its box. Empty for a theme with no pattern. Focus outlines and the
+ * edges of controls are checked by FocusVisibleTest.spec.js.
  */
 function textsOnThePattern() {
-    const root = document.documentElement;
-    const before = getComputedStyle(root, '::before');
-    if (before.content === 'none' || before.backgroundImage === 'none') {
-        return [];
-    }
-    const fallsThrough = (x, y) => {
-        for (const element of document.elementsFromPoint(x, y)) {
-            if (element === root) {
-                return true;
-            }
-            if (/^rgb\(/.test(getComputedStyle(element).backgroundColor)) {
-                return false;
-            }
-        }
-        return false;
-    };
     const found = [];
     const { scrollX, scrollY } = window;
     for (const element of document.body.querySelectorAll('*')) {
@@ -205,7 +189,8 @@ function textsOnThePattern() {
             element.scrollIntoView({ block: 'center' });
             box = element.getBoundingClientRect();
         }
-        if (fallsThrough((box.left + box.right) / 2, (box.top + box.bottom) / 2)) {
+        const [layers] = window.contrast.layersAt([{ x: (box.left + box.right) / 2, y: (box.top + box.bottom) / 2 }]);
+        if (window.contrast.onThePattern(layers)) {
             const name = [element.tagName.toLowerCase(), element.id && `#${element.id}`,
                 ...[...element.classList].map((className) => `.${className}`)].join('');
             found.push(`${name} "${element.textContent.trim().slice(0, 30)}"`);
@@ -213,6 +198,13 @@ function textsOnThePattern() {
     }
     window.scrollTo(scrollX, scrollY);
     return found;
+}
+
+// The texts of the page on a theme's pattern (textsOnThePattern), read with the same
+// functions as every other point the specs measure.
+async function patternCheck(page) {
+    await page.evaluate(`window.contrast = { layersAt: ${layersAt}, onThePattern: ${onThePattern} };`);
+    return page.evaluate(textsOnThePattern);
 }
 
 for (const theme of THEMES) {
@@ -234,7 +226,7 @@ for (const theme of THEMES) {
                     description: `${measured} measured, ${undecidable} undecidable (listed)`,
                 });
                 expect(lines).toEqual([]);
-                expect(await page.evaluate(textsOnThePattern)).toEqual([]);
+                expect(await patternCheck(page)).toEqual([]);
 
                 // WebKit's own placeholder grey (#a9a9a9) is 2.35:1 on Default's white
                 // fields; Default keeps each browser's placeholder.

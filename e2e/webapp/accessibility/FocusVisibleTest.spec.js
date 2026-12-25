@@ -131,7 +131,9 @@ function outlinePoints({ box, outlineOffset, outlineWidth, viewport, shown }) {
 
 // What is wrong with a Tab stop's indicator, or null. No point of the outline may be cut
 // off by an ancestor that clips its overflow, or be drawn on the pattern a theme draws
-// behind the page (GeoCities' stars), where no contrast can be promised. Three quarters
+// behind the page (GeoCities' stars), where no contrast can be promised; nor may the
+// control's own edge, 1.5px around its box, where an outline drawn inside it meets what
+// is outside, and where a field's or button's frame has to stand out. Three quarters
 // of its points at least need 3:1: SC 1.4.11 asks for 3:1 against the adjacent colours
 // where the indicator is needed to see the focus, and an outline that crosses a thin
 // line (the date slider's range runs through the handles) still shows all around the
@@ -153,10 +155,15 @@ async function indicatorProblem(page, stop) {
         return `has ${cut} of ${points.length} points of its outline cut off by an ancestor that clips its overflow`;
     }
     const low = [];
-    const layers = await page.evaluate(layersAt, points);
-    const patterned = layers.filter(onThePattern).length;
+    const edge = outlinePoints({ ...stop, outlineOffset: 1, outlineWidth: 1 }).map(({ x, y }) => ({ x, y }));
+    const layers = await page.evaluate(layersAt, [...points, ...edge]);
+    const patterned = layers.slice(0, points.length).filter(onThePattern).length;
     if (patterned > 0) {
         return `has ${patterned} of ${points.length} points of its outline on the theme's pattern behind the page`;
+    }
+    const edged = layers.slice(points.length).filter(onThePattern).length;
+    if (edged > 0) {
+        return `has ${edged} of ${edge.length} points of its edge on the theme's pattern behind the page`;
     }
     for (const [index, point] of points.entries()) {
         const lowest = lowestContrast(outline, layers[index]);

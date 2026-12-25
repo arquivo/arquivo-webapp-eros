@@ -794,40 +794,44 @@ rainbow over the footer and sparkles around its headings. Its values are the
 What it changes besides the tokens, all in `public/css` unless noted. It shares those of
 Escuro that apply to every theme other than Default (selects, placeholders, checkboxes,
 the ring on the selected day and the dashed outline of a focused one, the buttons on
-hover and pressed and a pressed button's focus, iframes), and Retro 1995's bevel rules
-for the search field and the modals; these are its own:
+hover and pressed and a pressed button's focus, iframes), and Retro 1995's bevel rule
+for the search field; these are its own:
 
 | | |
 |---|---|
-| The starry sky | Five layers of dots (`radial-gradient`), white (`--aru-color-header-text`) and yellow (`--aru-color-button-bg`) on the night (`--aru-color-header-bg`), each tiled at a prime size (53×59 to 211×193px) so that they don't line up, on a `::before` of the root (`styles.css`). The root is its containing block (`position: relative`), so it covers the whole document and scrolls with the page, as a tiled `<body background>` did; the root's own background stays `--aru-color-background`. A pattern is several images with their own sizes and positions, which no token holds. Drawn on the root's background, it would be under every point the specs measure behind a control over an inert page (the image details' arrows); drawn on a fixed layer, it would make WebKit repaint it under every scroll. Forced colours drop it (`@media (forced-colors: active)`), and print never draws it |
+| The starry sky | Dots (`radial-gradient`) of white (`--aru-color-header-text`) and yellow, a faint white dust and a few yellow twinkles of two crossed streaks, on the night (`--aru-color-header-bg`), on a `::before` of the root (`styles.css`). Each kind of star is a tile of a prime size (131×113 to 313×271px) with its stars scattered in it, so that they line up neither in a tile nor across the kinds. The yellow is the stars' own, `#ffff00`, written in the rule, not the buttons' token. The root is its containing block (`position: relative`), so it covers the whole document and scrolls with the page, as a tiled `<body background>` did; the root's own background stays `--aru-color-background`. A pattern is several images with their own sizes and positions, which no token holds. Drawn on the root's background, it would be under every point the specs measure behind a control over an inert page (the image details' arrows); drawn on a fixed layer, it would make WebKit repaint it under every scroll. Forced colours drop it (`@media (forced-colors: active)`), and print never draws it |
 | The page's column | `section.header-content-container`, `main`, and `section#pages-results` and `section#images-results`, which reach 55px below `main` with their pagination, take `--aru-color-background` over the stars (`styles.css`). In the other themes they are transparent over the canvas, which is the page's colour. Every text of the webapp is in the column, the header, the footer, a modal or the replay UI, which are all opaque: none is drawn on the stars (see "Nothing on the pattern" below) |
-| `main`'s bottom padding | 8px, so that the outline of `main`'s last link (the homepage's last card), drawn 2px outside it, stays on the column and not on the stars, where black on the night would be 1.07:1 (`styles.css`) |
+| Room at the column's edges | 8px of the column around what sits at its edges, so that their frames and the outlines drawn over them are on the page's colour and not on the stars, where black on the night would be 1.07:1 (`styles.css`): above the search field and «Pesquisar» on wide screens, where the column starts below the site header, and below the page and image results, whose pagination buttons end them, each with a margin that gives back what the padding takes, so nothing moves; and below `main`, for the outline of its last link (the homepage's last card), drawn 2px outside it |
 | Buttons | Yellow (`--aru-color-button-bg`) with black text, framed in black (`--aru-color-button-border`, the frame Windows 98 drew around a default button), with Windows 98's raised bevel inside it (`--aru-shadow-raised`): the page's buttons, the Visitar link, the header's Menu and Opções and the replay UI's buttons. On hover a paler yellow (`#ffff99`), and while pressed a deeper one (`#ffcc00`), sunken (`--aru-shadow-sunken`) and inside the same frame (`--aru-color-button-pressed-border`). The replay UI dialogs' other buttons are the page's colour with magenta text, framed in black too (`--aru-color-dialog-button-border` follows the button border) |
-| Fields and windows | White fields with a sunken bevel, framed in navy; the modals take the raised bevel, in the rules that name the themes that draw one, with the search field's ([What is a token](#what-is-a-token)) |
-| The replay UI dialogs' title bars | Each dialog's title (`h2`) is a title bar across its top, inside the window's 3px frame, in the header's night and gradient with white text (at least 9.42:1), as a Windows 98 window's (`src/replay-ui/replay-ui.css`): a shape and a gradient behind a heading, which no token gives. The webapp's own modals keep their titles: the Narrativa confirmation and the image details have no visible title, the image technical details' title holds a link, which would be blue on the bar, and its close button sits where the bar would be, so only ArchivePageNow's confirmation could take one |
+| Fields and windows | White fields with a sunken bevel, framed in navy, in the search field's bevel rule that names the themes that draw one ([What is a token](#what-is-a-token)). The windows (the modals and the replay UI dialogs) take the edge of a Windows 98 window, two lines deep and dark on the bottom right (`#000` and `#808080` there, `#dfdfdf` and white on the top left), around the buttons' one-line bevel: a rule of the theme's own for the modals, with their own shadow (`styles.css`), and for the dialogs (`src/replay-ui/replay-ui.css`). Its colours are the window edge's, written in the rules. On the overlay over the page, a window stands out by its face, the grey at 4.86:1 and the lilac at 6.70:1; the black edge is 2.81:1 |
+| The replay UI dialogs' title bars | Each dialog's title (`h2`) is a title bar across its top, inside the window's edge, 3px in, in the header's night and gradient with white text (at least 9.42:1), as a Windows 98 window's (`src/replay-ui/replay-ui.css`): a shape and a gradient behind a heading, which no token gives. The webapp's own modals keep their titles: the Narrativa confirmation and the image details have no visible title, the image technical details' title holds a link, which would be blue on the bar, and its close button sits where the bar would be, so only ArchivePageNow's confirmation could take one |
 | A rainbow over the footer | The empty strip before every footer (`.background-bottom-curve`) is 6px high, with a gradient from red through orange, yellow, green and blue to purple (`styles-footer.css`). It is a graphic with no text on it, the same in any palette, so its colours are written in the rule, as colours drawn in an image are |
-| Sparkles | Generated content with an empty alternative text (`content: "~*~ " / ""`), so that assistive technology reads the text alone: `~*~` around the footer's headings (`styles-footer.css`), in their colour on the night (16.46:1); a `*` before and after the headings of the homepage's banner and videos (`styles-home.css`), in their colour on the cards' panel (18.92:1), in the heading's left padding and the free space after it. A browser that doesn't know the alternative drops the declaration and draws none |
+| Sparkles | Generated content with an empty alternative text (`content: "~*~ " / ""`), so that assistive technology reads the text alone: `~*~` around the footer's headings (`styles-footer.css`), in their colour on the night (16.46:1); a `*` before and after the headings of the homepage's banner and videos (`styles-home.css`), in the theme's magenta (`--aru-color-accent`, 7.66:1 on the cards' panel), in the heading's left padding and the free space after it, a few pixels from the text. A browser that doesn't know the alternative drops the declaration and draws none |
 | Webring brackets | `[` and `]` beside the results' «Anterior» and «Seguinte», as a webring linked its neighbours (`styles-search-results.css`), black on the page (18.83:1), with an empty alternative text. Their section lets them show in the results' margin (`overflow: visible`; its buttons fit it) |
-| An "under construction" stripe | A 12px stripe of yellow and black diagonal bands along the bottom of the not-found page only (`styles-arquivo-404.css`), a graphic with no text on it, its colours written in the rule as the rainbow's are. It is drawn in a window at least 320px tall: in a shorter one, such as a zoomed one, the page's text reaches the bottom |
+| An "under construction" stripe | A 12px stripe of yellow and black diagonal bands along the bottom of the not-found page only (`styles-arquivo-404.css`), a graphic with no text on it, its colours written in the rule as the rainbow's are. The page keeps 12px at its bottom for it, so its text, centred in what is left, sits 6px higher than in the other themes and doesn't reach the stripe, even enlarged. It is drawn in a window at least 320px tall: in a shorter one, such as a zoomed one, the page's text reaches the bottom anyway, and nothing changes |
+| The ArchivePageNow notice | The data-protection notice above the address field takes the page's font (`--aru-font-family-base`), not the cards' Impact, a headline font that body text doesn't read well in (`styles-archivepagenow.css`) |
 | The date boxes | No rule: they keep Default's field font and size |
 | The AnyPicker date picker | `--aru-color-datepicker-bg` is white, as in Default, so its disabled rows keep the vendor's grey at Default's 2.68:1 (inactive, so exempt from SC 1.4.3) |
 
 The sparkles, brackets and stripe are positioned or drawn where nothing else is: with or
 without them, every element of the homepage, the results, the image results and the
-not-found page has the same box at 280 to 1280px, and Tab goes through the same stops.
+not-found page has the same box at 280 to 1280px, and Tab goes through the same stops
+(the stripe's room aside).
 None of the theme's rules animates anything, so it has nothing that moves, blinks or
 flashes (SC 2.2.2, 2.3.1).
 
-**Nothing on the pattern.** No contrast can be promised on the stars, so no text and
-no focus outline may be drawn on them. `e2e/contrast.js` reads a point that reaches the
-root's pattern, with nothing drawn above it, as on the pattern, never as the root's
-colour: `ColorContrastTest.spec.js` fails on any visible text of a page drawn there,
-and `FocusVisibleTest.spec.js` on any Tab stop whose outline is, in every theme that
-draws a pattern on the root's `::before`. Under a translucent layer, such as the overlay
-of a modal, which makes the page under it inert, the root's colour stands for the page,
-as in every theme: the image details' arrows, which a window wider than the column can
-put over the stars, are `#ccc` at 4.34:1 and their outline white at 6.98:1 on the
-overlay over the brightest star.
+**Nothing on the pattern.** No contrast can be promised on the stars, so no text, no
+focus outline and no control's edge may be drawn on them. `e2e/contrast.js` reads a
+point that reaches the root's pattern, through translucent layers or none, as on the
+pattern, never as the root's colour, in every theme that draws a pattern on the root's
+`::before`. `ColorContrastTest.spec.js` fails on any visible text of a page drawn
+there, and `FocusVisibleTest.spec.js` on any Tab stop whose outline is, or whose edge
+is, 1.5px around its box, where an outline drawn inside a field or button meets what is
+outside it. The one exception is a modal's overlay: a modal makes the page under it
+inert, out of the reach of `elementsFromPoint`, so there the root's colour stands for
+the page under the overlay, as in every theme. The image details' arrows, which a
+window wider than the column can put over the stars, are `#ccc` at 4.34:1 and their
+outline white at 6.98:1 on the overlay over the brightest star.
 
 ## Archived pages
 
@@ -914,8 +918,8 @@ and its pixels are those of Default.
   positions, which no token holds. The theme paints the page's column over it, and
   nothing with a contrast to keep is drawn on it ([GeoCities](#geocities)).
 - These are not tokens, and every theme keeps them as they are, except a size a theme
-  changes in a rule of its own (Retro 1995's date boxes, GeoCities' room below `main`
-  and its rainbow's height):
+  changes in a rule of its own (Retro 1995's date boxes, GeoCities' room at the
+  column's edges and below the not-found page, and its rainbow's height):
   - spacing, sizes, font sizes and layout;
   - values that draw no colour or only give a shape: `transparent`, fully transparent
     colours (`rgba(…, 0)`: the resting shadows and the end of the recording pulse), a
@@ -930,9 +934,10 @@ and its pixels are those of Default.
     computed-style snapshot records it. Writing the rule another way
     (`border-top-width: 0`) would change that snapshot;
   - colours drawn in images (`public/img/`, the logos); see
-    [The logos](#the-logos) for the images a theme swaps. GeoCities' rainbow and
-    "under construction" stripe are graphics drawn by a rule, with no text on them,
-    the same in any palette: their colours are written in the rule, as an image's are;
+    [The logos](#the-logos) for the images a theme swaps. GeoCities' rainbow,
+    "under construction" stripe, yellow stars and window edge are graphics drawn by a
+    rule, with no text on them, the same in every place of the theme: their colours
+    are written in the rule, as an image's are;
   - the stylesheets in `public/vendor/`. `styles.css` and `jquery.modal.override.css`
     give the colours of theirs that show (the date pickers' backgrounds, rows and
     lines, a plain jquery.modal) the token whose Default is the vendor's value;
@@ -1068,7 +1073,8 @@ every Tab stop, as it is and with the pointer over it, the outline must have 3:1
 what is drawn along at least three quarters of it (it may cross a thin line, such as
 the date slider's range; over a gradient, against the gradient's colour it reads least
 on), and no part of it may be cut off by an ancestor that clips its overflow or be drawn
-on the pattern a theme draws behind the page ([GeoCities](#geocities)). Each
+on the pattern a theme draws behind the page, nor may the control's edge
+([GeoCities](#geocities)). Each
 page's walk must reach its last control, so nothing traps the focus; the walk of a modal
 dialog or an open menu goes round it without leaving it
 ([accessibility.md](accessibility.md)).

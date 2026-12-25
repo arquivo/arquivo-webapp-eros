@@ -47,10 +47,12 @@ form.advanced-search-form section.navigation-tools {
     border-color: currentcolor;
     border-image: none;
 }
-@media (max-width: 415px) {
+@media (max-width: 767px) {
     form#advanced-search-form-pages, form#advanced-search-form-images {
         padding-top: 50px;
     }
+}
+@media (max-width: 415px) {
     @media (width: 280px) and (height: 653px) {
         form#advanced-search-form-pages {
             padding-top: 90px;

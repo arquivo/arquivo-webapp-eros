@@ -60,11 +60,12 @@ const hex = ({ r, g, b }) => `#${[r, g, b].map((c) => Math.round(c).toString(16)
  * slider's boxes), comes before the element's own background, with its colour and the
  * file name and position of the mask. A pattern a theme draws behind the page, on the
  * root's ::before (GeoCities' stars, docs/themes.md), is drawn above the root's
- * background and below everything else: a point that reaches it with nothing drawn
- * above it ends with { pattern: true } instead of the root's background. Under a
- * translucent layer, such as the overlay of a modal, which makes the page under it
- * inert and so out of elementsFromPoint's reach, the root's background stands for the
- * page, as in every theme.
+ * background and below everything else: a point that reaches it, through translucent
+ * layers or none, ends with { pattern: true } instead of the root's background. The
+ * one exception is a modal's overlay: a modal makes the page under it inert (the
+ * children of <body> but the modal's own), which puts that page out of
+ * elementsFromPoint's reach, so there the root's background stands for the page under
+ * the overlay, as in every theme.
  */
 function layersAt(points) {
     const FILE = /url\(["']?[^"')]*?([^/"')]+)["']?\)/;
@@ -123,11 +124,12 @@ function layersAt(points) {
     const root = document.documentElement;
     const rootBefore = root && getComputedStyle(root, '::before');
     const pattern = Boolean(rootBefore) && rootBefore.content !== 'none' && rootBefore.backgroundImage !== 'none';
+    const underModal = Boolean(document.body?.querySelector(':scope > [inert]'));
+    const drawsNothing = ({ colour, image, mask, gradient }) => !image && !mask && !gradient && /^rgba\(.*, 0\)$/.test(colour);
     return points.map(({ x, y }) => {
         const layers = [];
         for (const element of document.elementsFromPoint(x, y)) {
-            if (element === root && pattern && layers.every(({ colour, image, mask, gradient }) => !image && !mask && !gradient
-                && /^rgba\(.*, 0\)$/.test(colour))) {
+            if (element === root && pattern && !(underModal && !layers.every(drawsNothing))) {
                 layers.push({ pattern: true });
                 break;
             }

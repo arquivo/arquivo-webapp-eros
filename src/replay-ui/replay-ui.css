@@ -202,8 +202,14 @@ html.aru body {
   color: var(--aru-color-accent-strong);
 }
 
-/* GeoCities: the dialogs as Windows 98 windows, their title in a title bar across the
-   top, inside the window's frame, in the header's colours. */
+/* GeoCities: the dialogs as Windows 98 windows, with the edge of a Windows 98 window, two
+   lines deep and dark on the bottom right (as the webapp's modals, public/css/styles.css),
+   and their title in a title bar across the top, inside that edge, in the header's
+   colours. */
+:root[data-theme="geocities"] .aru-dialog {
+  box-shadow: inset -1px -1px #000, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #fff;
+}
+
 :root[data-theme="geocities"] .aru-dialog h2 {
   margin: -17px -21px 16px;
   padding: 4px 8px;

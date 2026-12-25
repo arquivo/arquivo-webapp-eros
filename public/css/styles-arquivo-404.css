@@ -80,14 +80,17 @@ body#arquivo-404 main {
   }
 
 /* GeoCities: an "under construction" stripe in yellow and black along the bottom of the
-   not-found page, a decorative graphic with no text on it. It is positioned, so it takes
-   no room and moves nothing, and drawn only in a window tall enough to leave room under
-   the page's text: in a shorter one (a zoomed one), the text reaches the bottom. */
-:root[data-theme="geocities"] body#arquivo-404 main {
-    position: relative;
-}
-
+   not-found page, a decorative graphic with no text on it. The page keeps its room at the
+   bottom, so that its text, centred in what is left, doesn't reach it. In a window too
+   short for the text (a zoomed one), which then reaches the bottom anyway, there is no
+   stripe. */
 @media (min-height: 320px) {
+    :root[data-theme="geocities"] body#arquivo-404 main {
+        position: relative;
+        box-sizing: border-box;
+        padding-bottom: 12px;
+    }
+
     :root[data-theme="geocities"] body#arquivo-404 main::after {
         content: "";
         position: absolute;

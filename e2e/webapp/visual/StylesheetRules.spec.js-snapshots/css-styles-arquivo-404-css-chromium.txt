@@ -58,10 +58,12 @@ body#arquivo-404 main a#logo-arquivo-link {
 body#arquivo-404 main a:hover {
     text-decoration: underline;
 }
-:root[data-theme="geocities"] body#arquivo-404 main {
-    position: relative;
-}
 @media (min-height: 320px) {
+    :root[data-theme="geocities"] body#arquivo-404 main {
+        position: relative;
+        box-sizing: border-box;
+        padding-bottom: 12px;
+    }
     :root[data-theme="geocities"] body#arquivo-404 main::after {
         content: "";
         position: absolute;

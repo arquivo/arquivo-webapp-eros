@@ -58,6 +58,9 @@ section#archivepagenow-description p {
     max-width: 900px;
     font-family: Roboto, sans-serif;
 }
+:root[data-theme="geocities"] .archivepagenow-notice {
+    font-family: Arial, sans-serif, Helvetica;
+}
 body#archivepagenow section#search-tools {
     overflow: visible;
 }

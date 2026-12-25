@@ -151,9 +151,12 @@ describe('lowestContrast', () => {
 });
 
 describe('a pattern drawn behind the page', () => {
+    const STARS = { content: '""', backgroundImage: 'radial-gradient(circle, rgb(255, 255, 255) 0px 1px, rgba(0, 0, 0, 0) 1.6px)' };
+
     // A page whose root draws stars on its ::before, as GeoCities does, with `above`
-    // over the root at the point, from the top down.
-    function layersOverPattern(above, rootBefore = { content: '""', backgroundImage: 'radial-gradient(circle, rgb(255, 255, 255) 0px 1px, rgba(0, 0, 0, 0) 1.6px)' }) {
+    // over the root at the point, from the top down; `inert` when a modal has made the
+    // page under it inert.
+    function layersOverPattern(above, { rootBefore = STARS, inert = false } = {}) {
         const root = { root: true };
         const styles = new Map([...above, root].map((element) => [element, {
             opacity: '1',
@@ -162,7 +165,11 @@ describe('a pattern drawn behind the page', () => {
             backgroundPosition: '0% 0%',
             ...element.style,
         }]));
-        global.document = { documentElement: root, elementsFromPoint: () => [...above, root] };
+        global.document = {
+            documentElement: root,
+            body: { querySelector: (selector) => (selector === ':scope > [inert]' && inert ? {} : null) },
+            elementsFromPoint: () => [...above, root],
+        };
         global.getComputedStyle = (element, pseudo) => {
             if (pseudo) {
                 return element === root ? rootBefore : { content: 'none' };
@@ -192,14 +199,25 @@ describe('a pattern drawn behind the page', () => {
         expect(lowestContrast(BLACK, layers).ratio).toBeCloseTo(18.83, 2);
     });
 
-    it('takes the root\'s background under a translucent layer, such as a modal\'s overlay', () => {
-        const layers = layersOverPattern([{ style: { backgroundColor: 'rgba(0, 0, 0, 0.65)' } }]);
+    it('is reached through translucent layers', () => {
+        const layers = layersOverPattern([{ style: { backgroundColor: 'rgba(246, 240, 255, 0.9)' } }, { style: {} }]);
+
+        expect(onThePattern(layers)).toBe(true);
+        expect(lowestContrast(BLACK, layers)).toBeUndefined();
+    });
+
+    it('takes the root\'s background under a modal\'s overlay, over the inert page', () => {
+        const layers = layersOverPattern([{ style: { backgroundColor: 'rgba(0, 0, 0, 0.65)' } }], { inert: true });
 
         expect(onThePattern(layers)).toBe(false);
         expect(layers.at(-1).colour).toBe('rgb(246, 240, 255)');
     });
 
+    it('is reached with nothing drawn above it, also while a modal is open', () => {
+        expect(onThePattern(layersOverPattern([{ style: {} }], { inert: true }))).toBe(true);
+    });
+
     it('is not there when the root draws nothing on its ::before', () => {
-        expect(onThePattern(layersOverPattern([{ style: {} }], { content: 'none', backgroundImage: 'none' }))).toBe(false);
+        expect(onThePattern(layersOverPattern([{ style: {} }], { rootBefore: { content: 'none', backgroundImage: 'none' } }))).toBe(false);
     });
 });
