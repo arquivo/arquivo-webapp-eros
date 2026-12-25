@@ -214,7 +214,7 @@ a#image-website-url-button:hover {
 a#image-website-url-button:active {
     color: var(--aru-color-button-pressed-text);
     background-color: var(--aru-color-button-pressed-bg);
-    border-color: var(--aru-color-button-pressed-bg);
+    border-color: var(--aru-color-button-pressed-border);
     box-shadow: var(--aru-shadow-sunken);
 }
 

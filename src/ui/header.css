@@ -121,7 +121,7 @@
    in Default the bar's buttons only lose their raised look, and under the pointer keep
    their look on hover. */
 :root[data-theme]:not([data-theme="default"]) .aru-root .aru-bar-button:active {
-  border-color: var(--aru-color-button-pressed-bg);
+  border-color: var(--aru-color-button-pressed-border);
   background-color: var(--aru-color-button-pressed-bg);
   color: var(--aru-color-button-pressed-text);
 }

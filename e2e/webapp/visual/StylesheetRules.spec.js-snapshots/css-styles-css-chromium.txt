@@ -420,6 +420,10 @@ section#search-tools #submit-search {
     position: absolute;
     right: 0px;
 }
+:root[data-theme="retro-2005"] section#search-tools #submit-search {
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+}
 .button-title {
     font-family: Arial, sans-serif, Helvetica;
     font-weight: normal;
@@ -853,6 +857,9 @@ div.jquery-modal div#modal {
 }
 :root[data-theme]:not([data-theme="default"]) #modal-datepicker-datepicker .ui-state-default:focus-visible {
     outline-style: dashed;
+}
+:root[data-theme]:not([data-theme="default"]) #modal-datepicker-datepicker .ui-state-active:focus-visible {
+    outline-offset: -5px;
 }
 .ui-datepicker .ui-datepicker-title {
     margin: 0px !important;

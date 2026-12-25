@@ -323,8 +323,9 @@ and pressed tokens too.
 | `--aru-color-button-border` | `var(--aru-color-button-bg)` | light | Their border, at rest and on hover; it frames a button whose face stands out little from the page |
 | `--aru-color-button-hover-bg` | `var(--aru-color-background)` | (light) | Those buttons on hover; in the themes other than Default, also the replay UI dialogs' buttons |
 | `--aru-color-button-hover-text` | `var(--aru-color-accent)` | `--aru-color-button-hover-bg` | Their text on hover |
-| `--aru-color-button-pressed-bg` | `var(--aru-color-accent-pressed)` | (accent) | A page button and the Visitar link while pressed (background and border); in the themes other than Default, also the bar buttons and the replay UI's buttons |
+| `--aru-color-button-pressed-bg` | `var(--aru-color-accent-pressed)` | (accent) | A page button and the Visitar link while pressed; in the themes other than Default, also the bar buttons and the replay UI's buttons |
 | `--aru-color-button-pressed-text` | `var(--aru-color-on-accent-pressed)` | `--aru-color-button-pressed-bg` | Their text; in the themes other than Default, their focus outline while pressed with the keyboard under the pointer |
+| `--aru-color-button-pressed-border` | `var(--aru-color-button-pressed-bg)` | light | Their border while pressed; a theme whose pressed colour stands out little from the page keeps the button's edge (`var(--aru-color-button-border)`) |
 | `--aru-shadow-raised` | `none` | any | Those buttons at rest and on hover, the replay UI dialogs' other buttons, and the replay UI dialogs; the modals in the themes that draw a bevel |
 | `--aru-shadow-sunken` | `none` | any | A pressed button, the text fields and selects of the forms, the month and year of the date picker, the date picker input and the search field of the replay UI dialogs; the search field in the themes that draw a bevel |
 | `--aru-gradient-button` | `none` | `--aru-color-button-bg` | A gradient drawn over the colour of every button that takes `--aru-shadow-raised`, at rest, on hover and pressed, and of the replay UI dialogs' other buttons; the menus' entries and the close buttons have none |
@@ -564,9 +565,11 @@ tooltip yellow (`#ffffe1`). Its values are the `:root[data-theme="retro-1995"]` 
   for the header and the replay UI, and Courier New, Netscape's fixed-width form text,
   for the text fields, the selects, the date boxes and the preloader.
 - **What keeps its Default value:** the dark backgrounds' colours drawn on the navy
-  (the menus' hover, the footer's links, the versions lists), the status of the tool
-  pages, the copy-link message, the overlays and shadows, and the homepage cards' text
-  and pictures.
+  (the menus' hover, the footer's links, the lines of the versions lists), the status
+  of the tool pages, the copy-link message, the overlays and shadows, and the homepage
+  cards' text and pictures. In the versions lists, a year or month on hover is the navy
+  (`#000080`, 16.01:1 on white) and a pressed month or version Windows 95's purple
+  (`#800080`, white on it 9.42:1).
 - **The logos:** the header is navy and the footer's strip (`#dfdfdf`) and the 404 page
   light, so they show the same logos as Default ([The logos](#the-logos)).
 - **Contrast:** every text pair is at least 4.90:1 on the page and more on the
@@ -584,7 +587,7 @@ buttons on hover and pressed and a pressed button's focus, iframes); these are i
 |---|---|
 | Buttons | Grey (`--aru-color-button-bg`), with black text and a raised bevel (`--aru-shadow-raised`), and still grey with black text but sunken while pressed (`--aru-color-button-pressed-bg`, `--aru-shadow-sunken`): the page's buttons, the Visitar link of the image details, the header's Menu and Opções (`src/ui/header.css`), and the replay UI's buttons (`src/replay-ui/replay-ui.css`). On hover they keep Default's tokens: the page's background with accent text, the replay UI dialogs' buttons too. The close buttons of the modals keep the bevel, as Windows 95's close box; the menus' entries and the arrows of the image details have none |
 | Fields | White (`--aru-color-field-bg`) with a sunken bevel, also the replay UI dialogs' search field. The search field's bevel, `!important` at rest because `public/js/functions.js` sets an inline shadow when the pointer leaves it, is a rule that names the themes that draw a bevel ([What is a token](#what-is-a-token)) |
-| The fields' font | Every text field and select is drawn in `--aru-font-family-field`, in a rule for the themes whose ID starts with `retro-`, with no specificity, so a field's own font wins: Default and Escuro keep the browser's. The search field keeps its height, and the date boxes and search tools buttons their fit (`DateBoxTest.spec.js`, `SearchToolsButtonsTest.spec.js`) |
+| The fields' font | Every text field and select is drawn in `--aru-font-family-field`, in a rule for the themes whose ID starts with `retro-`, with no specificity, so a field's own font wins: themes whose ID doesn't start with `retro-` keep the browser's own. The search field keeps its height, and the date boxes and search tools buttons their fit (`DateBoxTest.spec.js`, `SearchToolsButtonsTest.spec.js`) |
 | Windows | The replay UI dialogs and the modals take the raised bevel; the modals keep their own shadow too, in a rule that names the themes that draw a bevel |
 | The date boxes | Courier New is wider than Default's field font: the day and month take 10px instead of 11px, so a two-digit day and its month fit on one line (`e2e/webapp/theme/DateBoxTest.spec.js` checks every theme) |
 | The AnyPicker date picker | `--aru-color-datepicker-bg` is white, as in Default, so its disabled rows keep the vendor's grey at Default's 2.68:1 (inactive, so exempt from SC 1.4.3) |
@@ -629,9 +632,10 @@ cream (`#ffffcc`). Its values are the `:root[data-theme="retro-2000"]` block of
   370px the advanced search moves to a row of its own, as it does in every theme once
   the row is full (`e2e/webapp/theme/SearchToolsButtonsTest.spec.js`).
 - **What keeps its Default value:** the colours drawn on the navy (the menus' hover, the
-  footer's links and headings, the versions lists), the status of the tool pages, the
-  copy-link message, the overlays and shadows, the homepage cards' text and pictures,
-  and AnyPicker's white background.
+  footer's links and headings, the lines of the versions lists), the status of the tool
+  pages, the copy-link message, the overlays and shadows, the homepage cards' text and
+  pictures, and AnyPicker's white background. In the versions lists, a year or month on
+  hover and a pressed month or version are web-safe navy (`#003366`, 12.61:1).
 - **The logos:** the header is navy, and the footer's strip (`#e6eef7`) and the 404 page
   light, so they show the same logos as Default ([The logos](#the-logos)).
 - **Contrast:** every text pair is at least 5.89:1 on the page and 5.03:1 on the boxes,
@@ -653,7 +657,7 @@ field font rules; these are its own:
 | | |
 |---|---|
 | The header bar | The title bar's gradient, `--aru-gradient-header`, over `--aru-color-header-bg` (`src/ui/header.css`). Forced colours drop it |
-| Buttons | Orange (`--aru-color-button-bg`) with black text and a one-line raised edge (`--aru-shadow-raised`, translucent shades of the face): the page's buttons, the Visitar link, the header's Menu and Opções and the replay UI's buttons. On hover they turn a lighter orange, `#ffcc66` with black text (`--aru-color-button-hover-bg`, `--aru-color-button-hover-text`, 14.08:1), and while pressed a deeper orange (`--aru-color-button-pressed-bg`), sunken (`--aru-shadow-sunken`) |
+| Buttons | Orange (`--aru-color-button-bg`) with black text and a one-line raised edge (`--aru-shadow-raised`, translucent shades of the face): the page's buttons, the Visitar link, the header's Menu and Opções and the replay UI's buttons. On hover they turn a lighter orange, `#ffcc66` with black text (`--aru-color-button-hover-bg`, `--aru-color-button-hover-text`, 14.08:1), and while pressed a deeper orange (`--aru-color-button-pressed-bg`), sunken (`--aru-shadow-sunken`), inside the orange edge (`--aru-color-button-pressed-border`), which stands out from the header's lighter end by 3.27:1 |
 | The replay UI dialogs' other buttons | White with steel-blue text, framed in the steel blue (`--aru-color-dialog-button-border`, 6.00:1 on the page), not in the orange, which is 2.14:1 there (`src/replay-ui/replay-ui.css`) |
 | Fields and windows | White fields with a one-line sunken edge, and modals and the replay UI dialogs with the raised edge: the search field's and the modals' bevel rules name this theme too ([What is a token](#what-is-a-token)) |
 | The date boxes | No rule: the day and month keep 11px. DejaVu Sans Condensed and Arial fit a two-digit day and its month on one line (`e2e/webapp/theme/DateBoxTest.spec.js`), and Tahoma's digits and letters are about as wide as Arial's |
@@ -685,14 +689,16 @@ what is selected, and pastel messages. Its values are the
   dividers, table lines, the slider's track, scrollbars).
 - **Fonts** are the system's, with no web font: Lucida Grande (Mac OS X) and Lucida Sans
   Unicode (Windows) for the page, then Verdana; Trebuchet MS, the headline font of the
-  Web 2.0 logos, for the header, the replay UI and the homepage cards. The fields keep
-  Default's Arial (`--aru-font-family-field`): Lucida Grande and Verdana are too wide for
+  Web 2.0 logos, for the header, the replay UI and the homepage cards. The fields take
+  Arial, Default's `--aru-font-family-field`: Lucida Grande and Verdana are too wide for
   the date boxes, and the browsers of 2005 drew form text in a font of their own.
 - **What keeps its Default value:** the colours drawn on the header's blue (the menus'
-  hover, the versions lists), the status of the tool pages, the copy-link message, the
+  hover, the lines of the versions lists), the status of the tool pages, the copy-link message, the
   overlays, the homepage cards' text and pictures, and AnyPicker's white background. The
   footer is a deeper blue than the bar (`#173f6b`), so its translucent whites keep
-  Default's contrast (links 7.05:1).
+  Default's contrast (links 7.05:1); the versions lists take that blue for a pressed
+  month or version (white on it 10.72:1), and the bar's `#1f5a96` for a year or month on
+  hover (7.09:1).
 - **The logos:** the header is blue, and the footer's strip (`#e3effa`) and the 404 page
   light, so they show the same logos as Default ([The logos](#the-logos)).
 - **Contrast:** every text pair is at least 4.76:1 on the page and 5.18:1 on the white
@@ -700,7 +706,8 @@ what is selected, and pastel messages. Its values are the
   Default's 4.51:1. White text on the header is 5.99:1 on its colour and more along its
   gloss (the replay date, at opacity 0.85, 4.84:1), and the lime bar buttons stand out
   from it by 3.53:1 or more. Button text is 7.17:1 on the lime and more on the gloss,
-  8.71:1 on hover and 5.96:1 pressed. Placeholders are `--aru-color-text-muted`, 5.85:1
+  8.71:1 on hover and 6.38:1 pressed; a pressed button keeps its green edge, and its
+  face stands out from the bar by 3.13:1. Placeholders are `--aru-color-text-muted`, 5.85:1
   on the white fields. Borders of fields are 3.84:1 on the page, and the buttons' green
   edge 3.87:1; the focus outline is blue, 5.05:1 on the page, 3.93:1 inside a hovered
   button, and white inside a blue or orange control (5.23:1 or more).
@@ -714,7 +721,8 @@ rule and the search field's bevel rule; these are its own:
 | | |
 |---|---|
 | The header bar | A gloss, `--aru-gradient-header`, over `--aru-color-header-bg` (`src/ui/header.css`): translucent black, a little on the top half and more from the hard line in the middle, so white text only gains contrast on it. Forced colours drop it |
-| Buttons | Lime (`--aru-color-button-bg`) with dark green text, a darker green edge (`--aru-color-button-border`), a soft drop shadow (`--aru-shadow-raised`) and a gloss (`--aru-gradient-button`): translucent white, strong on the top half and faint on the bottom one, so the dark text only gains contrast on it. The page's buttons, the Visitar link, the header's Menu and Opções and the replay UI's buttons; the replay UI dialogs' other buttons have the gloss and edge on the page's colour, with blue text. On hover they turn a lighter lime (`#c2e68f`), and while pressed a deeper one (`#8cc63f`) with a soft inner shadow (`--aru-shadow-sunken`), keeping the gloss |
+| Buttons | Lime (`--aru-color-button-bg`) with dark green text, a darker green edge (`--aru-color-button-border`), a soft drop shadow (`--aru-shadow-raised`) and a gloss (`--aru-gradient-button`): translucent white, strong on the top half and faint on the bottom one, so the dark text only gains contrast on it. The page's buttons, the Visitar link, the header's Menu and Opções and the replay UI's buttons; the replay UI dialogs' other buttons have the gloss and edge on the page's colour, with blue text. On hover they turn a lighter lime (`#c2e68f`), and while pressed a deeper one (`#94cc47`) with a soft inner shadow (`--aru-shadow-sunken`), keeping the gloss and the green edge (`--aru-color-button-pressed-border`) |
+| The search button | Its left corners are square, so it meets the round end of the field under it without a notch |
 | Fields | White with a soft inner shadow (`--aru-shadow-sunken`), also the search field, whose bevel rule names this theme too ([What is a token](#what-is-a-token)) |
 | Round corners | 8px for buttons and fields, 5px and 10px for the smaller and larger boxes, 12px for the replay UI dialogs: the radius tokens. The shadows follow them |
 | The date boxes | No rule: they keep Default's field font and size |
@@ -925,7 +933,9 @@ menu and dialogs) is audited open, within itself; the date picker's disabled day
 (`.ui-datepicker-unselectable`) are exempt. The status of the tool pages pulses its text
 between two colours, of which axe sees one: the spec measures both on the status. The
 spec doesn't see hover, pressed, visited or focus states, or the no-results message, so
-the ratios of those pairs are computed for each theme.
+the ratios of those pairs are computed for each theme. The buttons' text at rest, on
+hover and pressed, on the button gradient too, is checked from the tokens of every theme
+of `THEME_IDS` by `src/__tests__/theme-button-contrast.test.js`.
 
 Several Default values meet AA with almost no margin (`--aru-color-border` at 3.01:1 on
 the surface; `--aru-color-danger`, `--aru-color-notice-text`, `--aru-color-result-url`,

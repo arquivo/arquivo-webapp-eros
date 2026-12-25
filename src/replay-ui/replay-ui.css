@@ -250,7 +250,7 @@ html.aru body {
 }
 
 :root[data-theme]:not([data-theme="default"]) :is(.aru-notice button, .aru-versions-table a, .aru-dialog-buttons button:enabled):active {
-  border-color: var(--aru-color-button-pressed-bg);
+  border-color: var(--aru-color-button-pressed-border);
   background-color: var(--aru-color-button-pressed-bg);
   color: var(--aru-color-button-pressed-text);
   box-shadow: var(--aru-shadow-sunken);

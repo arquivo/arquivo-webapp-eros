@@ -51,6 +51,7 @@
   --aru-color-button-hover-text: var(--aru-color-accent);
   --aru-color-button-pressed-bg: var(--aru-color-accent-pressed);
   --aru-color-button-pressed-text: var(--aru-color-on-accent-pressed);
+  --aru-color-button-pressed-border: var(--aru-color-button-pressed-bg);
   --aru-shadow-raised: none;
   --aru-shadow-sunken: none;
   --aru-gradient-button: none;
@@ -366,6 +367,11 @@
     --aru-color-image-details-scrollbar: #808080;
     --aru-color-modal-scrollbar: #808080;
 
+    /* URL search: Windows 95's purple for a pressed month or version, the navy for a
+       year or month on hover */
+    --aru-color-versions-hover-text: #000080;
+    --aru-color-versions-pressed-bg: #800080;
+
     /* Homepage cards, ArchivePageNow and the tool pages */
     --aru-font-family-card: "Times New Roman", Times, serif;
     --aru-font-family-status: "Courier New", Courier, monospace;
@@ -429,8 +435,8 @@
     --aru-color-on-accent-pressed: #fff;
 
     /* Buttons and fields: the portals' orange buttons, with the one-line outset edge of a
-       styled button, a lighter orange on hover and a deeper one while pressed, and white
-       fields with a one-line sunken edge */
+       styled button, a lighter orange on hover and a deeper one, inside the orange edge,
+       while pressed, and white fields with a one-line sunken edge */
     --aru-color-field-bg: #fff;
     --aru-color-button-bg: #ff9900;
     --aru-color-button-text: #000;
@@ -438,6 +444,7 @@
     --aru-color-button-hover-text: #000;
     --aru-color-button-pressed-bg: #ff6600;
     --aru-color-button-pressed-text: #000;
+    --aru-color-button-pressed-border: var(--aru-color-button-border);
     --aru-shadow-raised: inset -1px -1px rgb(0 0 0 / 30%), inset 1px 1px rgb(255 255 255 / 60%);
     --aru-shadow-sunken: inset 1px 1px rgb(0 0 0 / 40%), inset -1px -1px rgb(255 255 255 / 60%);
 
@@ -493,6 +500,11 @@
     --aru-color-image-details-line: #99b3cc;
     --aru-color-image-details-scrollbar: #99b3cc;
     --aru-color-modal-scrollbar: #99b3cc;
+
+    /* URL search: web-safe navy for a year or month on hover and a pressed month or
+       version */
+    --aru-color-versions-hover-text: #003366;
+    --aru-color-versions-pressed-bg: #003366;
 
     /* Homepage cards, ArchivePageNow and the tool pages */
     --aru-font-family-card: Verdana, "DejaVu Sans", Geneva, sans-serif;
@@ -558,16 +570,17 @@
     --aru-color-on-accent-pressed: #fff;
 
     /* Buttons and fields: big lime buttons with a gloss on their top half, a darker green
-       edge and a soft shadow, a lighter lime on hover and a deeper one, sunken, while
-       pressed; white fields with a soft inner shadow */
+       edge and a soft shadow, a lighter lime on hover and a deeper one, sunken and inside
+       the same edge, while pressed; white fields with a soft inner shadow */
     --aru-color-field-bg: #fff;
     --aru-color-button-bg: #a4d65e;
     --aru-color-button-text: #1e3d00;
     --aru-color-button-border: #4f8a1f;
     --aru-color-button-hover-bg: #c2e68f;
     --aru-color-button-hover-text: #1e3d00;
-    --aru-color-button-pressed-bg: #8cc63f;
+    --aru-color-button-pressed-bg: #94cc47;
     --aru-color-button-pressed-text: #1e3d00;
+    --aru-color-button-pressed-border: var(--aru-color-button-border);
     --aru-shadow-raised: 0 1px 3px rgb(0 0 0 / 25%);
     --aru-shadow-sunken: inset 0 1px 3px rgb(0 0 0 / 20%);
     --aru-gradient-button: linear-gradient(rgb(255 255 255 / 70%), rgb(255 255 255 / 30%) 50%, rgb(255 255 255 / 0%) 50%, rgb(255 255 255 / 20%));
@@ -624,6 +637,11 @@
     --aru-color-image-details-line: #cfe0f0;
     --aru-color-image-details-scrollbar: #a9c4de;
     --aru-color-modal-scrollbar: #a9c4de;
+
+    /* URL search: the footer's deeper blue for a pressed month or version, the bar's
+       blue for a year or month on hover */
+    --aru-color-versions-hover-text: #1f5a96;
+    --aru-color-versions-pressed-bg: #173f6b;
 
     /* Homepage cards, ArchivePageNow and the tool pages */
     --aru-font-family-card: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", sans-serif;
