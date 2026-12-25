@@ -11,6 +11,7 @@ const errorLogger = require('./src/logger')('UnhandledException');
 const { validateSessionSecret } = require('./src/utils/session-secret-validator');
 const { parseTrustProxy } = require('./src/utils/trust-proxy');
 const { localeMiddleware } = require('./src/locale');
+const { siteOrigin } = require('./src/utils/site-origin');
 
 validateSessionSecret(config.get('session.secret'), process.env.NODE_ENV);
 
@@ -41,8 +42,17 @@ if (app.get('env') !== 'production') {
 app.use(localeMiddleware({ debug: app.get('env') !== 'production' }));
 
 app.locals.config = config;
+// The site's origin, without backend.url's credentials or path, for the URLs a page
+// gives in full (src/utils/site-origin.js)
+app.locals.siteOrigin = siteOrigin(config.get('backend.url'), require('./src/logger')('SiteOrigin'));
 // Icons as inline SVG in the views: <%- icon('menu') %> (src/ui/icons.js)
 app.locals.icon = require('./src/ui/icons').svg;
+// The early theme script that views/templates/theme-script.ejs inlines (src/ui/index.js)
+app.locals.themeScript = require('./src/ui').themeScript();
+// The early theme script of the reference replay page (views/pages/replay.ejs)
+app.locals.replayThemeScript = require('./src/ui').replayThemeScript();
+// The themes of the site header's Aparência entry (views/partials/site-header.ejs)
+app.locals.themeIds = require('./src/ui/theme').THEME_IDS;
 
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');

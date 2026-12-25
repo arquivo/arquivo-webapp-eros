@@ -73,8 +73,21 @@ function rangeRect() {
 }
 
 // --- Events.
+// A click of the mouse counts its presses in detail, so it is at least 1.
 function mouse(type, target, init = {}) {
-    const event = new MouseEvent(type, { bubbles: true, cancelable: true, button: 0, ...init });
+    const event = new MouseEvent(type, { bubbles: true, cancelable: true, button: 0, detail: type === 'click' ? 1 : 0, ...init });
+    target.dispatchEvent(event);
+    return event;
+}
+
+// A click with the detail and pointerType a browser gives it (Enter on a focused link
+// makes one with an empty pointerType). jsdom has no PointerEvent, so pointerType is
+// added to a MouseEvent when given.
+function clickWith(target, { detail = 0, pointerType } = {}) {
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, detail });
+    if (pointerType !== undefined) {
+        Object.defineProperty(event, 'pointerType', { value: pointerType });
+    }
     target.dispatchEvent(event);
     return event;
 }
@@ -475,6 +488,32 @@ describeScript('js/page-search-results.js', { html: RESULTS }, ({ setup, whilePa
             setup();
 
             const event = mouse('click', $id('overlay-1'));
+
+            expect(event.defaultPrevented).toBe(true);
+            expect(documentClicks).not.toHaveBeenCalled();
+        });
+
+        it('follows the link on a click from the keyboard, long after the last press', () => {
+            setup();
+            mouse('mousedown', $id('overlay-1'));
+            jest.setSystemTime(T0 + 1000);
+
+            // Chromium and WebKit: an empty pointerType and a detail of 0.
+            clickWith($id('overlay-1'), { pointerType: '' });
+            // Firefox: an empty pointerType and a detail of 1.
+            clickWith($id('overlay-1'), { pointerType: '', detail: 1 });
+            // A click that is a MouseEvent: a detail of 0.
+            clickWith($id('overlay-1'));
+
+            expect(reachedDocument()).toEqual([false, false, false]);
+        });
+
+        it('still cancels a long press of a mouse that gives its pointerType', () => {
+            setup();
+            mouse('mousedown', $id('overlay-1'));
+            jest.setSystemTime(T0 + 301);
+
+            const event = clickWith($id('overlay-1'), { pointerType: 'mouse', detail: 1 });
 
             expect(event.defaultPrevented).toBe(true);
             expect(documentClicks).not.toHaveBeenCalled();

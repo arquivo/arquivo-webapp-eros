@@ -1,13 +1,11 @@
 /* The site header (views/partials/site-header.ejs) and its menus, on the webapp pages
    and in the replay UI. Every rule is scoped to the aru- classes; the .aru-root prefix
-   keeps the webapp's element rules (header, button, a) from changing it. */
+   keeps the webapp's element rules (header, button, a) from changing it. Colours, fonts
+   and radii come from the theme tokens (src/ui/tokens.css, docs/themes.md). */
 
 .aru-root {
-  --aru-blue: #033f72;
-  --aru-light-blue: #1c75c0;
-  --aru-line: rgba(227, 227, 227, 0.18);
-  font: 16px/1.4 Roboto, Arial, Helvetica, sans-serif;
-  color: #fff;
+  font: 16px/1.4 var(--aru-font-family-ui);
+  color: var(--aru-color-header-text);
   text-align: left;
 }
 
@@ -40,23 +38,41 @@
   outline: none;
   font: inherit;
   color: inherit;
+  box-shadow: none;
+  background-image: none;
   cursor: pointer;
 }
 
 .aru-root :focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--aru-color-header-focus);
   outline-offset: 2px;
 }
 
+/* Over the webapp's rule for a hovered button (styles.css), which is drawn on a light
+   background. */
+.aru-header button:hover:focus-visible,
+.aru-menu button:hover:focus-visible {
+  outline-color: var(--aru-color-header-focus);
+}
+
 /* Top bar ------------------------------------------------------------------------------ */
+
+/* The bar is fixed at the top of the window, 48px high: an element scrolled into view,
+   by the focus or by a link to it, stops below it instead of under it. */
+:root:has(.aru-site .aru-top) {
+  scroll-padding-top: 56px;
+}
+
 .aru-root .aru-top {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 3;
-  background: var(--aru-blue);
-  box-shadow: 0 5px 8px -2px rgba(0, 0, 0, 0.3);
+  background: var(--aru-color-header-bg);
+  /* A theme may draw a gradient over the colour (docs/themes.md, "What is a token"). */
+  background-image: var(--aru-gradient-header);
+  box-shadow: 0 5px 8px -2px var(--aru-color-shadow-header);
 }
 
 .aru-root .aru-header {
@@ -80,16 +96,34 @@
   gap: 6px;
   height: 32px;
   padding: 0 10px;
-  border: 1px solid var(--aru-light-blue);
-  border-radius: 4px;
-  background: var(--aru-light-blue);
-  color: #fff;
+  border: 1px solid var(--aru-color-button-border);
+  border-radius: var(--aru-radius);
+  background: var(--aru-color-button-bg);
+  background-image: var(--aru-gradient-button);
+  color: var(--aru-color-button-text);
   font-size: 0.8em;
 }
 
+.aru-root .aru-bar-button:not(:active) {
+  box-shadow: var(--aru-shadow-raised);
+}
+
+.aru-root .aru-bar-button:active {
+  box-shadow: var(--aru-shadow-sunken);
+}
+
 .aru-root .aru-bar-button:hover {
-  background: #fff;
-  color: var(--aru-light-blue);
+  background-color: var(--aru-color-button-hover-bg);
+  color: var(--aru-color-button-hover-text);
+}
+
+/* Pressed, in the themes other than Default, as the webapp's buttons are (styles.css):
+   in Default the bar's buttons only lose their raised look, and under the pointer keep
+   their look on hover. */
+:root[data-theme]:not([data-theme="default"]) .aru-root .aru-bar-button:active {
+  border-color: var(--aru-color-button-pressed-border);
+  background-color: var(--aru-color-button-pressed-bg);
+  color: var(--aru-color-button-pressed-text);
 }
 
 /* The logo gets narrower when the bar has no room for it. */
@@ -107,6 +141,12 @@
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
+}
+
+/* The logo is nearly as tall as the bar: its outline is drawn inside it, around the
+   logo's own margin, so that it stays on the bar. */
+.aru-root .aru-logo:focus-visible {
+  outline-offset: -2px;
 }
 
 .aru-logo img {
@@ -169,7 +209,7 @@
   position: fixed;
   inset: 0;
   z-index: 4;
-  background: rgba(0, 0, 0, 0.65);
+  background: var(--aru-color-overlay);
 }
 
 .aru-root .aru-menu {
@@ -183,7 +223,7 @@
   overflow-y: auto;
   margin: 0;
   padding: 48px 0 0;
-  background: var(--aru-blue);
+  background: var(--aru-color-header-bg);
 }
 
 .aru-menu-left {
@@ -203,7 +243,7 @@
   padding: 4px 8px;
   border: 0;
   background: none;
-  color: #fff;
+  color: var(--aru-color-header-text);
   font-size: 1.4em;
   line-height: 1;
 }
@@ -215,7 +255,7 @@
 }
 
 .aru-menu li {
-  border-top: 1px solid var(--aru-line);
+  border-top: 1px solid var(--aru-color-header-line);
 }
 
 .aru-root .aru-menu li a,
@@ -228,7 +268,7 @@
   border: 0;
   border-radius: 0;
   background: none;
-  color: #fff;
+  color: var(--aru-color-header-text);
   font-size: 0.9em;
   line-height: 1.4;
   text-align: left;
@@ -260,8 +300,64 @@
 .aru-root .aru-menu li a:active,
 .aru-root .aru-menu li button:active {
   border: 0;
-  background: #fff;
-  color: var(--aru-blue);
+  background: var(--aru-color-menu-hover-bg);
+  color: var(--aru-color-menu-hover-text);
+}
+
+/* The entries fill the menu's width, which would cut an outline drawn around them: it
+   is drawn inside, in the colour of their text. */
+.aru-root .aru-menu li a:focus-visible,
+.aru-root .aru-menu li button:focus-visible {
+  outline-offset: -4px;
+}
+
+.aru-root .aru-menu li a:hover:focus-visible,
+.aru-root .aru-menu li button:hover:focus-visible {
+  outline-color: var(--aru-color-menu-hover-text);
+}
+
+/* The themes of the Aparência entry: a radio and the theme's name on each line, placed
+   like the entries of the Pages and Images submenus. Labels are shown and sized here
+   since the webapp's styles.css hides every label. */
+.aru-root .aru-theme {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  visibility: visible;
+  width: auto;
+  height: auto;
+  padding: 10px 16px 10px 40px;
+  border-top: 1px solid var(--aru-color-header-line);
+  font-size: 0.9em;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.aru-root .aru-theme:hover {
+  background: var(--aru-color-menu-hover-bg);
+  color: var(--aru-color-menu-hover-text);
+}
+
+.aru-root .aru-theme input {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin: 0;
+  cursor: inherit;
+  /* The menu is dark in every theme, so its radios stay white, which reads on it, also
+     under a dark theme's color-scheme. */
+  color-scheme: light;
+}
+
+/* :focus, not :focus-visible: WebKit doesn't match :focus-visible on a radio reached with
+   the arrow keys. */
+.aru-root .aru-theme input:focus {
+  outline: 2px solid var(--aru-color-header-focus);
+  outline-offset: 2px;
+}
+
+.aru-root .aru-theme:hover input:focus {
+  outline-color: var(--aru-color-menu-hover-text);
 }
 
 .aru-toast {
@@ -271,8 +367,8 @@
   z-index: 6;
   margin: 0;
   transform: translateX(-50%);
-  border-radius: 0 0 4px 4px;
-  background: #011b31;
+  border-radius: 0 0 var(--aru-radius) var(--aru-radius);
+  background: var(--aru-color-toast-bg);
   font-size: 0.85em;
 }
 

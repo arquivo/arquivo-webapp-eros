@@ -7,7 +7,7 @@
 // Every function declared at the top level of this file is a global, called from the
 // templates (onclick attributes) and from the other scripts in public/js.
 /* exported setInlineStyle, openAdvancedSearchForm, closeAdvancedSearch,
-   showTable, showList, removeSearchBoxShadow, showsSearchBoxShadow,
+   showTable, showList, removeSearchBoxShadow,
    openImageDetailsModalWindow, closeImageDetailsModalWindow, dateFromTimestamp, isMobile,
    onSectionLoad, isValidUrl */
 // `lang` is defined by views/templates/translatelibs.ejs. No page defines `urlParam`,
@@ -61,21 +61,26 @@ function removeSearchBoxShadow() {
   setInlineStyle('submit-search-input', "-webkit-box-shadow: 0px 0px 0px 0px rgba(255 255 0 / 0%);box-shadow: 0px 0px 0px 0px rgba(255 255 0 / 0%);");
 }
 
-// shows shadow from search input: homepage, page and image pages
-function showsSearchBoxShadow() {
-  setInlineStyle('submit-search-input', "-webkit-box-shadow: 0px 4px 5px -2px rgba(0 0 0 / 25%);box-shadow: 0px 4px 5px -2px rgba(0 0 0 / 25%);");
-}
-
-// shows image technical details window that stays on top of modal image
+// shows image technical details window that stays on top of modal image, and moves the
+// focus to it. What it covers is inert while it is open, so that Tab and screen readers
+// stay out of it; the arrows beside the modal stay usable.
 function openImageDetailsModalWindow() {
   setInlineStyle('modal-window-image-technical-details', "display: block;transition:0.5s");
   setInlineStyle('close-modal-tecnhical', "display:block; transition:0.5s");  
+  document.querySelectorAll('.modal-image-details-container > button.close:not(#close-modal-tecnhical), '
+    + '.modal-image-details-container > section:not(#modal-window-image-technical-details)')
+    .forEach((element) => element.setAttribute('inert', ''));
+  document.getElementById('modal-window-image-technical-details')?.focus();
 }
 
-// closes image technical details window that stays on top of modal image
+// closes image technical details window that stays on top of modal image, and gives the
+// focus back to its Details button
 function closeImageDetailsModalWindow() {
   setInlineStyle('modal-window-image-technical-details', "display:none; transition:0.5s");   
   setInlineStyle('close-modal-tecnhical', "display:none; transition:0.5s");   
+  document.querySelectorAll('.modal-image-details-container > [inert]')
+    .forEach((element) => element.removeAttribute('inert'));
+  document.getElementById('image-details-button')?.focus();
 }
 
 

@@ -1,10 +1,10 @@
 <section class="modal-image-details-container">
-  
-  <a href="javascript:void(0)" rel="modal:close"><button class="close cancel"><i class="fas fa-xmark"></i></button></a>
-  <a href="javascript:void(0)" id="close-modal-tecnhical" onclick="closeImageDetailsModalWindow()"><button class="close cancel"><i class="fas fa-xmark"></i></button></a>
-  <button id="previous-image-button" class="image-navigation-button"><span class="fas fa-chevron-left"
+  <h3 id="modal-image-details-title" hidden data-dialog-title><%= t('modal-image-details.titles.image-details') %></h3>
+  <button type="button" class="close cancel" onclick="$.modal.close()" aria-label="<%= t('modal-image-details.buttons.close') %>"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+  <button type="button" id="close-modal-tecnhical" class="close cancel" onclick="closeImageDetailsModalWindow()" aria-label="<%= t('modal-image-details.buttons.close-technical-details') %>"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+  <button type="button" id="previous-image-button" class="image-navigation-button" aria-label="<%= t('modal-image-details.buttons.previous') %>"><span class="fas fa-chevron-left"
       aria-hidden="true"></span></button>
-  <button id="next-image-button" class="image-navigation-button"><span class="fas fa-chevron-right"
+  <button type="button" id="next-image-button" class="image-navigation-button" aria-label="<%= t('modal-image-details.buttons.next') %>"><span class="fas fa-chevron-right"
       aria-hidden="true"></span></button>
 
   <!-- starts image container -->
@@ -17,8 +17,8 @@
   <section class="image-details-navigation">
     <h4><%= t('modal-image-details.accessibility.image-details-navigation') %></h4>
     <form id="view-image-website" action="https://hotel-mix.de/hotels/portugal/lisbon">
-      <a id="view-image-website-a" href=""><button type="button" id="image-website-url-button" class="button" value="visit image website"><span
-          class="fas fa-eye" aria-hidden="true"></span><%= t('modal-image-details.buttons.visit') %></button></a>
+      <a id="image-website-url-button" class="button" href=""><span
+          class="fas fa-eye" aria-hidden="true"></span><%= t('modal-image-details.buttons.visit') %></a>
     </form>
     <form id="jump-to-image-details" action="javascript:void(0)">
       <button type="submit" id="image-details-button" class="button" value="image technical details"
@@ -70,8 +70,8 @@
 
   <!-- starts Image technical details window -->
 
-  <section id="modal-window-image-technical-details">
-    <h4><%= t('modal-image-details.titles.image-technical-details') %></h4>
+  <section id="modal-window-image-technical-details" tabindex="-1" aria-labelledby="modal-image-technical-details-title">
+    <h4 id="modal-image-technical-details-title"><%= t('modal-image-details.titles.image-technical-details') %></h4>
 
     <div class="raw-api-data-title">
       <h5 class="image-details-raw">
@@ -85,7 +85,7 @@
       <p class="raw-api-data"></p>
       <div class="modal-technical-buttons-container">
         <button id="copy-raw-api-data"><span class="fas fa-copy" aria-hidden="true"></span><%= t('modal-image-details.buttons.copy') %></button>
-        <button id="" onclick="closeImageDetailsModalWindow()"><i class="fas fa-close"></i><%= t('modal-image-details.buttons.close') %></button>
+        <button type="button" onclick="closeImageDetailsModalWindow()"><i class="fas fa-close" aria-hidden="true"></i><%= t('modal-image-details.buttons.close') %></button>
       </div>
     </div>
     

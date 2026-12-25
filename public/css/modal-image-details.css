@@ -2,7 +2,7 @@
 section.image-details-description,
 div.modal-image-details-container section.modal-window-image-technical-details {
     margin-top: 14px;
-    scrollbar-color: #bdbdbd #f5f5f5;
+    scrollbar-color: var(--aru-color-image-details-scrollbar) var(--aru-color-surface);
     scrollbar-width: thin;
     border-radius: 0;
 }
@@ -10,6 +10,10 @@ div.modal-image-details-container section.modal-window-image-technical-details {
 .modal-image-details-container {
     top: 0px;
     max-width: calc(100vw - 150px);
+    /* Its content fits it: only the focus outline of the image link at its top goes past
+       it. flow-root contains its children's margins without clipping. */
+    display: flow-root;
+    overflow: visible;
 }
 
 section#modal-window-image-technical-details {
@@ -21,10 +25,10 @@ section#modal-window-image-technical-details {
     right: 0;
     height: 100%;
     padding: 0px 23px;
-    background: #f5f5f5;
+    background: var(--aru-color-surface);
     overflow-y: auto;
     text-align: left;
-    border-radius: 5px;
+    border-radius: var(--aru-radius-large);
 }
 
 section#modal-window-image-technical-details h3 {
@@ -34,12 +38,13 @@ section#modal-window-image-technical-details h3 {
     font-size: 16px;
 }
 
-a#close-modal-tecnhical {
+/* The close button of the technical details, over them, beside where the close button
+   of the modal is. */
+button#close-modal-tecnhical {
     display: none;
-    position: absolute;
     z-index: 4;
-    top: 0;
-    right: 5px;
+    top: 5px;
+    right: 10px;
 }
 
 section#modal-window-image-technical-details h4 {
@@ -73,7 +78,7 @@ section#modal-window-image-technical-details p {
     padding-bottom: 10px;
     padding-left: 0px;
     line-height: 1.4em;
-    color: gray;
+    color: var(--aru-color-image-details-label);
     word-break: break-all;
 }
 
@@ -81,12 +86,12 @@ section#modal-window-image-technical-details p span {
     position: relative;
     top: -0.80px;
     font-size: 0.85em;
-    color: #646464;
+    color: var(--aru-color-image-details-value);
     padding-right: 5px;
 }
 
 section#modal-window-image-technical-details p a {
-    color: #1c75c0;
+    color: var(--aru-color-link);
     overflow: hidden;
     text-decoration: none;
     padding-left: 0px;
@@ -107,7 +112,7 @@ section#modal-window-image-technical-details div.modal-image-field:last-child {
 }
 
 section#modal-window-image-technical-details>h5 {
-    border-bottom: 1px solid #cccccc69;
+    border-bottom: 1px solid var(--aru-color-image-details-line);
     padding-bottom: 15px;
 }
 
@@ -121,7 +126,7 @@ section#modal-window-image-technical-details>div.raw-api-data-title {
     justify-content: space-between;
     padding: 0;
     align-items: center;
-    background-color: whitesmoke;
+    background-color: var(--aru-color-surface);
 }
 
 section#modal-window-image-technical-details>div.raw-api-data-title>button {
@@ -175,8 +180,75 @@ section.image-details-navigation {
     justify-content: space-between;
 }
 
-section.image-details-navigation button span {
+section.image-details-navigation button span,
+section.image-details-navigation a#image-website-url-button span {
     margin-right: 4px;
+}
+
+/* Visit is a link to the archived page the image is in, drawn as the button beside it
+   (styles.css: button). */
+a#image-website-url-button {
+    display: inline-block;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 0;
+    padding: 6px 8.65px 6.5px 8.65px;
+    color: var(--aru-color-button-text);
+    background-color: var(--aru-color-button-bg);
+    font-size: 0.7em;
+    font-weight: normal;
+    line-height: normal;
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--aru-radius);
+    border: 1px solid var(--aru-color-button-border);
+    box-shadow: var(--aru-shadow-raised);
+    background-image: var(--aru-gradient-button);
+}
+
+a#image-website-url-button:hover {
+    color: var(--aru-color-button-hover-text);
+    background-color: var(--aru-color-button-hover-bg);
+}
+
+a#image-website-url-button:active {
+    color: var(--aru-color-button-pressed-text);
+    background-color: var(--aru-color-button-pressed-bg);
+    border-color: var(--aru-color-button-pressed-border);
+    box-shadow: var(--aru-shadow-sunken);
+}
+
+a#image-website-url-button:focus-visible {
+    outline-color: var(--aru-color-button-text);
+    outline-offset: -4px;
+}
+
+a#image-website-url-button:hover:focus-visible {
+    outline-color: var(--aru-color-focus);
+}
+
+/* Pressed with the keyboard under the pointer, as a button (styles.css). */
+:root[data-theme]:not([data-theme="default"]) a#image-website-url-button:hover:active:focus-visible {
+    outline-color: var(--aru-color-button-pressed-text);
+}
+
+/* The font sizes styles.css gives buttons on narrow screens. */
+@media (max-width: 415px) {
+    a#image-website-url-button {
+        font-size: 0.625em;
+    }
+}
+
+@media (min-width: 321px) and (max-width: 415px) {
+    a#image-website-url-button {
+        font-size: 0.628em;
+    }
+}
+
+@media (min-width: 344px) and (max-width: 415px) {
+    a#image-website-url-button {
+        font-size: 0.718em;
+    }
 }
 
 section.image-details-navigation h4,
@@ -216,7 +288,7 @@ button#copy-raw-api-data .fa-copy::before {
     font-weight: bold;
     padding: 13px 0 2px;
     font-size: 0.78em;
-    border-top: 1px solid #cccccc69;
+    border-top: 1px solid var(--aru-color-image-details-line);
     margin-top: 10px;
     min-width: 450px;
     width: 100%;
@@ -232,21 +304,20 @@ section.image-details-description p.image-original-address {
     line-height: 1.68em;
 }
 
-section.image-details-description p.image-description-name {
-    border-top: 1px solid #cccccc69;
-    margin-top: 10px;
-    padding-top: 12px;
-}
-
 section.image-details-description p.image-details-padding-right {
     padding-right: 5px;
     display: block;
 }
 
+/* The 2px around the text keep it clear of the focus outline, drawn inside the link
+   (below), on each line of a title that wraps; the padding above and below changes no
+   layout. */
 section.image-details-description p a {
-    color: #1c75c0;
+    color: var(--aru-color-link);
     text-decoration: none;
-    padding-left: 5px;
+    padding: 2px 2px 2px 5px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
     line-height: 1.4em;
     word-break: break-word;
 }
@@ -259,7 +330,7 @@ section.image-details-description p.page-description-date span {
 }
 
 section.image-details-description p a:hover {
-    color: #1c75c0;
+    color: var(--aru-color-link);
     text-decoration: underline;
 }
 
@@ -285,17 +356,40 @@ button.image-navigation-button {
     height: calc(100%);
     background: transparent;
     border: none;
+    box-shadow: none;
+}
+
+/* The description scrolls, and some browsers stop on it with Tab, and the technical
+   details take the focus when they open: their outline is drawn inside them, where the
+   modal doesn't cut it. */
+section.image-details-description:focus-visible,
+section#modal-window-image-technical-details:focus-visible {
+    outline-offset: -2px;
+}
+
+/* So are the outlines of its links, the titles, over their padding: a line of a title
+   that reaches the description's edge would lose that side of an outline drawn outside
+   it. */
+section.image-details-description a:focus-visible {
+    outline-offset: -2px;
+}
+
+/* The arrows are drawn on the overlay, beside the modal: their outline is drawn inside
+   them, on the overlay too. */
+button.image-navigation-button:focus-visible {
+    outline-color: var(--aru-color-header-focus);
+    outline-offset: -4px;
 }
 
 button.image-navigation-button span {
     font-size: 2em;
-    color: #ccc;
+    color: var(--aru-color-overlay-icon);
     transition: 0.2s;
 }
 
 button.image-navigation-button span:hover {
     font-size: 2.4em;
-    color: rgb(255, 255, 255);
+    color: var(--aru-color-overlay-icon-hover);
     transition: 0.2s;
 }
 
@@ -303,10 +397,16 @@ section.image-details-description p span {
     position: relative;
     top: 0.175px;
     font-size: 0.8em;
-    color: #777;
+    color: var(--aru-color-image-details-caption);
 }
 
 #modal-window-image-technical-details .raw-api-data-title a,
 #modal-window-image-technical-details .raw-api-data-title a:hover {
-    color: #1c75c0
+    color: var(--aru-color-link)
+}
+@media (width: 280px) and (height: 653px) {
+    a#image-website-url-button {
+        padding: 6px 5.1px 6.5px 5.1px;
+        font-size: 0.5855em;
+    }
 }

@@ -13,9 +13,8 @@ body#arquivo-404 main {
   }
   
   body#arquivo-404 main img {
-    width: 100%;
-    max-width: 400px;
-    object-fit: cover;
+    max-width: 100%;
+    height: auto;
   }
   
   body#arquivo-404 main h3 {
@@ -36,11 +35,69 @@ body#arquivo-404 main {
     font-size: 0.9em;
     padding: 5px;
     margin: 0 5px;
-    width: 100%;
-    color: #1c75c0;
+    width: fit-content; /* centred as before, with a focus outline around the link only */
+    color: var(--aru-color-link);
     text-decoration: none;
   }
   
+  /* The focus outline is drawn 4px outside the link: margins as wide keep its sides on
+     screen when the logo fills a narrow screen. */
+  body#arquivo-404 main a#logo-arquivo-link {
+    margin: 0 4px;
+  }
+
+  /* The logo is drawn for a light page: the dark theme shows the version for a dark
+     one instead, which the page marks hidden for every other theme and for print. */
+  :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo {
+    display: none;
+  }
+
+  :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo-white {
+    display: inline;
+  }
+
+  /* Forced colours paint the page in the system's background colour, where one of the
+     two logos can't be seen: every theme shows the logo for a light page, on a white
+     plate narrower than the gap to the focus outline. */
+  @media (forced-colors: active) {
+    body#arquivo-404 main img#logo-arquivo {
+      forced-color-adjust: none;
+      background-color: #fff;
+      box-shadow: 0 0 0 4px #fff;
+    }
+
+    :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo {
+      display: inline;
+    }
+
+    :root[data-theme="dark"] body#arquivo-404 main img#logo-arquivo-white {
+      display: none;
+    }
+  }
+
   body#arquivo-404 main a:hover {
     text-decoration: underline;
   }
+
+/* GeoCities: an "under construction" stripe in yellow and black along the bottom of the
+   not-found page, a decorative graphic with no text on it. The page keeps its room at the
+   bottom, so that its text, centred in what is left, doesn't reach it. In a window too
+   short for the text (a zoomed one), which then reaches the bottom anyway, there is no
+   stripe. */
+@media (min-height: 320px) {
+    :root[data-theme="geocities"] body#arquivo-404 main {
+        position: relative;
+        box-sizing: border-box;
+        padding-bottom: 12px;
+    }
+
+    :root[data-theme="geocities"] body#arquivo-404 main::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 12px;
+        background-image: repeating-linear-gradient(-45deg, #ffff00 0 10px, #000 10px 20px);
+    }
+}

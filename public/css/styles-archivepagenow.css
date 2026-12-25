@@ -43,7 +43,7 @@ body#archivepagenow small#archivepagenow-example {
     font-size: 12px;
     font-style: normal;
     line-height: 1.4em;
-    color: #767676; /* WCAG AA 4.5:1 on white */
+    color: var(--aru-color-example-text);
 }
 
 body#archivepagenow p#save-page-url-message-error {
@@ -52,7 +52,7 @@ body#archivepagenow p#save-page-url-message-error {
     font-size: 12px;
     font-style: normal;
     line-height: 1.4em;
-    color: red;
+    color: var(--aru-color-danger);
 }
 
 /* Hides "Copy link" when in ArchivePageNow mode */
@@ -60,10 +60,14 @@ body#archivepagenow p#save-page-url-message-error {
 section#archivepagenow-description {
     margin: 0 0 16px 0;
     line-height: 27px;
+    /* Its text fits it: only the focus outline of a link at its edge goes past it.
+       flow-root contains its paragraphs' margins without clipping. */
+    display: flow-root;
+    overflow: visible;
 }
 
 section#archivepagenow-description a {
-    color: #1c75c0;
+    color: var(--aru-color-link);
 }
 
 section#archivepagenow-description p {
@@ -74,7 +78,19 @@ section#archivepagenow-description p {
 
 .archivepagenow-notice {
     max-width: 900px;
-    font-family: 'Roboto', sans-serif;
+    font-family: var(--aru-font-family-card);
+}
+
+/* GeoCities: the notice is read as body text, so it takes the page's font rather than
+   the cards' Impact, a headline font. */
+:root[data-theme="geocities"] .archivepagenow-notice {
+    font-family: var(--aru-font-family-base);
+}
+
+/* The notice's text fits the search tools: only the focus outline of a link that wraps
+   to the start of a line goes past them. */
+body#archivepagenow section#search-tools {
+    overflow: visible;
 }
 
 .archivepagenow-notice p {
@@ -88,7 +104,7 @@ section#archivepagenow-description p {
 }
 
 .archivepagenow-notice a.learn-more {
-    color: #1c75c0;
+    color: var(--aru-color-link);
 }
 
 body#archivepagenow li#menu-copy-link {
@@ -143,6 +159,13 @@ body#archivepagenow form#search-form {
 
 /* Modal: ArchivePageNow Notification pop-up*/
 
+/* Its content fits it: only the focus outline of the recording link at its edge goes
+   past it. flow-root contains its children's margins without clipping. */
+section#archivepagenow-modal {
+    display: flow-root;
+    overflow: visible;
+}
+
 section#archivepagenow-modal img {
     position: relative;
     top: 0px;
@@ -157,21 +180,21 @@ section#archivepagenow-modal h3 {
 section#archivepagenow-modal h4 {
     font-size: 13.5px;
     padding-bottom: 18px;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--aru-color-line);
     margin-bottom: 18px;
 }
 
 section#archivepagenow-modal #recording-url {
-    color: #1c75c0;
+    color: var(--aru-color-link);
     cursor: pointer;
 }
 
 section#archivepagenow-modal #recording-url:hover {
-    color: black;
+    color: var(--aru-color-text);
 }
 
 section#archivepagenow-modal #recording-url:active {
-    color: hsl(207deg 75% 72%);
+    color: var(--aru-color-link-pressed);
 }
 
 /* English version advanced search button width */
@@ -247,7 +270,7 @@ section#archivepagenow-modal form button#copyUrl span {
 
 #archivepagenow-content .title-wrapper,
 #archivepagenow-landing #modal .title-wrapper {
-    color: #002849;
+    color: var(--aru-color-tool-title);
     margin-top: 0px;
 }
 #archivepagenow-landing #modal .title-wrapper {

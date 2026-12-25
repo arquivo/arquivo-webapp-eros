@@ -6,7 +6,7 @@ table#table-format {
 table#table-format,
 table#table-format tr,
 table#table-format tr td {
-    background-color: white;
+    background-color: var(--aru-color-background);
     border: 0;
     vertical-align: middle;
 }
@@ -42,13 +42,13 @@ body#images-advanced-search label {
 
 /* links in the field examples, links are white by default (styles.css) for the dark backgrounds */
 section.form-container small a {
-    color: #1c75c0; /* WCAG AA 4.8:1 on white */
+    color: var(--aru-color-link);
     text-decoration: underline;
 }
 
 section.form-container small a:hover,
 section.form-container small a:focus {
-    color: #00294c;
+    color: var(--aru-color-link-hover);
 }
 
 body#pages-advanced-search main#main-content,
@@ -65,11 +65,18 @@ form.advanced-search-form section.navigation-tools {
 }
 
 
-@media (max-width: 415px) {
+/* Room for the fixed site header above each form's first label, below 768px, where the
+   page starts under the header (styles-header.css). */
+@media (max-width: 767px) {
 
-    form#advanced-search-form-pages {
+    form#advanced-search-form-pages,
+    form#advanced-search-form-images {
         padding-top: 50px;
     }
+
+}
+
+@media (max-width: 415px) {
 
     @media (width: 280px) and (height: 653px) {
 

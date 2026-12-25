@@ -16,6 +16,17 @@ body {
   position: static;
 }
 
+/* The page in the iframe is the main content: the main element fills the rest of the
+   window, as the iframe's container does in it. */
+main.tool-page-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+}
+
 div#iframe_div {
   flex: 1;
   min-height: 0;
@@ -28,6 +39,13 @@ iframe#replay_iframe {
   border: 0;
 }
 
+/* The page in the iframe is never themed (docs/themes.md, "Archived pages"): under a
+   theme other than Default, the iframe keeps Default's light canvas (and, from
+   styles.css, its color-scheme). */
+:root[data-theme]:not([data-theme="default"]) iframe#replay_iframe {
+  background-color: Canvas;
+}
+
 .aru-status {
   display: flex;
   flex: none;
@@ -35,9 +53,9 @@ iframe#replay_iframe {
   gap: 6px;
   margin: 0;
   padding: 4px 10px 4px 4px;
-  border-radius: 50px;
-  background: #04252f;
-  color: bisque;
+  border-radius: var(--aru-radius-pill);
+  background: var(--aru-color-status-bg);
+  color: var(--aru-color-status-text);
   font-size: 0.75em;
   font-style: italic;
 }
@@ -45,9 +63,9 @@ iframe#replay_iframe {
 .aru-pulse {
   width: 21px;
   height: 21px;
-  border: 2px solid #fff;
+  border: 2px solid var(--aru-color-header-text);
   border-radius: 50%;
-  background: #f00;
+  background: var(--aru-color-status-alert);
   animation: aru-pulse 1s infinite;
 }
 
@@ -58,7 +76,7 @@ iframe#replay_iframe {
 @keyframes aru-pulse {
   0% {
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 0 0 var(--aru-color-pulse);
   }
 
   70% {
@@ -75,11 +93,11 @@ iframe#replay_iframe {
 @keyframes aru-status-text {
   0%,
   100% {
-    color: #f00;
+    color: var(--aru-color-status-alert);
   }
 
   70% {
-    color: bisque;
+    color: var(--aru-color-status-text);
   }
 }
 

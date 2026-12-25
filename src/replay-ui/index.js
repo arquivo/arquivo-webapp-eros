@@ -17,16 +17,18 @@
  * Framed pywb and /wayback (views/pages/replay.ejs, the reference page) both do so;
  * the init options are listed in client.js, and docs/replay-ui.md describes it all.
  *
- * replay-ui.js is src/ui/header.js and client.js, with the site header
+ * replay-ui.js is src/ui/theme.js, src/ui/header.js and client.js, with the site header
  * (views/partials/site-header.ejs) rendered in PT and EN, and the strings (from
- * translations/) and icons the client uses. replay-ui.css is src/ui/header.css and
- * replay-ui.css. See src/ui/index.js for how they are built and served.
+ * translations/) and icons the client uses. replay-ui.css is src/ui/tokens.css (the
+ * theme tokens), src/ui/header.css and replay-ui.css. See src/ui/index.js for how they
+ * are built and served.
  */
 const path = require('node:path');
 const ejs = require('ejs');
 const createI18n = require('i18n-node-yaml');
 const ui = require('../ui');
 const icons = require('../ui/icons');
+const { THEME_IDS } = require('../ui/theme');
 
 const CLIENT_FILE = path.join(__dirname, 'client.js');
 const CSS_FILE = path.join(__dirname, 'replay-ui.css');
@@ -86,7 +88,7 @@ async function loadData() {
         strings[language].months = MONTHS.map((month) => t('common.months.' + month));
         strings[language].date = t('common.date.long', Object.fromEntries(DATE_FIELDS.map((field) => [field, `{${field}}`])));
         headers[language] = await ejs.renderFile(HEADER_VIEW,
-            { t, getLanguage: () => language, icon: icons.svg, optionsMenu: true, capture: true },
+            { t, getLanguage: () => language, icon: icons.svg, themeIds: THEME_IDS, optionsMenu: true, capture: true },
             { views: [VIEWS_DIR] });
     }
     return { strings, icons: icons.data(), headers };
@@ -95,9 +97,9 @@ async function loadData() {
 async function build() {
     const data = await loadData();
     const js = ui.banner('replay UI')
-        + `(function () {\n${ui.compact(ui.read(ui.HEADER_JS))}\n${ui.compact(ui.read(CLIENT_FILE))}\n`
-        + `window.ArquivoReplayUI = createReplayUI(${ui.scriptLiteral(data)}, initHeader);\n})();\n`;
-    const css = ui.compact(ui.read(ui.HEADER_CSS) + '\n' + ui.read(CSS_FILE));
+        + `(function () {\n${[ui.THEME_JS, ui.HEADER_JS, CLIENT_FILE].map((file) => ui.compact(ui.read(file))).join('\n')}\n`
+        + `window.ArquivoReplayUI = createReplayUI(${ui.scriptLiteral(data)}, initHeader, createThemeManager);\n})();\n`;
+    const css = ui.compact([ui.TOKENS_CSS, ui.HEADER_CSS, CSS_FILE].map(ui.read).join('\n'));
     return { js, css };
 }
 

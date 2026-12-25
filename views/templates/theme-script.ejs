@@ -1,0 +1,8 @@
+<%#
+  The early theme script (src/ui/theme.js): it applies the chosen theme before the
+  stylesheets load, so pages are painted in it from the start. Its text is the
+  themeScript app local; the reference replay page (views/pages/replay.ejs) gives
+  replayThemeScript instead. How a Content-Security-Policy allows it: docs/themes.md,
+  "Before the first paint".
+-%>
+<script><%- themeScript %></script>
