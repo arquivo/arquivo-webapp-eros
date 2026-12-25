@@ -42,7 +42,7 @@
   --aru-color-on-accent-pressed: #f9fcff;
 
   /* Buttons and fields: their colours, and the bevels and gloss a theme may draw on
-     them */
+     them and on its windows */
   --aru-color-field-bg: var(--aru-color-background);
   --aru-color-button-bg: var(--aru-color-accent);
   --aru-color-button-text: var(--aru-color-on-accent);
@@ -54,6 +54,7 @@
   --aru-color-button-pressed-border: var(--aru-color-button-pressed-bg);
   --aru-shadow-raised: none;
   --aru-shadow-sunken: none;
+  --aru-shadow-window: var(--aru-shadow-raised);
   --aru-gradient-button: none;
 
   /* Borders */
@@ -336,7 +337,10 @@
     --aru-color-success-bg: #ffffe1;
     --aru-color-message-text: #404040;
 
-    /* Site header, menus and replay UI */
+    /* Site header, menus and replay UI: the copy-link message in the title bar's navy,
+       and the line above the replay cookie notice in the border grey */
+    --aru-color-header-notice-line: #808080;
+    --aru-color-toast-bg: #000080;
     --aru-color-dialog-text: #000;
     --aru-color-dialog-input-border: #404040;
     --aru-font-family-ui: "Microsoft Sans Serif", Arial, Helvetica, sans-serif;
@@ -467,10 +471,13 @@
     --aru-color-message-text: #555;
 
     /* Site header, menus and replay UI: the title-bar gradient of Windows 98 and 2000 on
-       the header bar, ending in a blue the white text reads on; the replay dialogs'
-       white buttons are framed in the accent, as the orange doesn't stand out from the
-       white page */
+       the header bar, ending in a blue the white text reads on, the copy-link message
+       in its navy, and the line above the replay cookie notice in a lighter blue that
+       shows along the gradient; the replay dialogs' white buttons are framed in the accent,
+       as the orange doesn't stand out from the white page */
     --aru-gradient-header: linear-gradient(to right, #0a246a, #2a5a96);
+    --aru-color-header-notice-line: #5b8fd0;
+    --aru-color-toast-bg: #0a246a;
     --aru-color-dialog-text: #000;
     --aru-color-dialog-input-border: #336699;
     --aru-color-dialog-button-border: var(--aru-color-accent);
@@ -604,8 +611,11 @@
     --aru-color-message-text: #5c6670;
 
     /* Site header, menus and replay UI: the header bar's gloss, darker on its bottom
-       half, under the white text */
+       half, under the white text; the copy-link message in the footer's deeper blue,
+       and the line above the replay cookie notice in a lighter blue */
     --aru-gradient-header: linear-gradient(rgb(0 0 0 / 0%), rgb(0 0 0 / 6%) 50%, rgb(0 0 0 / 25%) 50%, rgb(0 0 0 / 12%));
+    --aru-color-header-notice-line: #5b8fd0;
+    --aru-color-toast-bg: #173f6b;
     --aru-color-dialog-text: #333;
     --aru-color-dialog-input-border: #5f7fa0;
     --aru-font-family-ui: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", sans-serif;
@@ -705,7 +715,9 @@
 
     /* Buttons and fields: yellow buttons in the black frame of a Windows 98 default
        button, with its raised bevel, a paler yellow on hover and a deeper one, sunken
-       and inside the same frame, while pressed; white fields with a sunken bevel */
+       and inside the same frame, while pressed; white fields with a sunken bevel; and
+       the windows (the modals and the replay UI dialogs) with the edge of a Windows 98
+       window, two lines deep and dark on the bottom right, around the buttons' bevel */
     --aru-color-field-bg: #fff;
     --aru-color-button-bg: #ffff00;
     --aru-color-button-text: #000;
@@ -717,6 +729,7 @@
     --aru-color-button-pressed-border: var(--aru-color-button-border);
     --aru-shadow-raised: inset -1px -1px #808080, inset 1px 1px #fff;
     --aru-shadow-sunken: inset 1px 1px #808080, inset -1px -1px #fff;
+    --aru-shadow-window: inset -1px -1px #000, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #fff;
 
     /* Borders */
     --aru-color-border-input: #000080;
@@ -738,8 +751,11 @@
 
     /* Site header, menus and replay UI: from the night's navy through indigo to purple,
        also the colours of the replay UI dialogs' title bars; their other buttons framed
-       in black, as the page's buttons are */
+       in black, as the page's buttons are; the copy-link message in the indigo, and the
+       line above the replay cookie notice in a lilac that shows along the gradient */
     --aru-gradient-header: linear-gradient(to right, #000040, #4b0082 60%, #800080);
+    --aru-color-header-notice-line: #9966cc;
+    --aru-color-toast-bg: #4b0082;
     --aru-color-dialog-text: #000;
     --aru-color-dialog-input-border: #000080;
     --aru-font-family-ui: "Comic Sans MS", "Comic Sans", "Chalkboard SE", Chalkboard, "Comic Neue", casual, "DejaVu Sans", sans-serif;

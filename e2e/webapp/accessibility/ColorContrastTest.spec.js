@@ -98,12 +98,12 @@ async function describeIncomplete(page, incomplete) {
             continue;
         }
         const [layers] = await page.evaluate(layersAt, [text.point]);
-        const colour = parseColour(text.colour);
-        const lowest = lowestContrast(colour, layers);
         if (onThePattern(layers)) {
             lines.push(`${name} — on the theme's pattern behind the page`);
             continue;
         }
+        const colour = parseColour(text.colour);
+        const lowest = lowestContrast(colour, layers);
         if (!lowest) {
             lines.push(`${name} — off screen, or over a background image or a gradient it can't read, can't be decided`);
             continue;

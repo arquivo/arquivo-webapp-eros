@@ -21,10 +21,10 @@ html {
   color: var(--aru-color-text);
 }
 
-/* In the retro themes, text fields and selects are drawn in the theme's field font, as
-   the date slider's boxes are: themes whose ID doesn't start with "retro-" keep the
-   browser's own. Any rule of the stylesheets that gives a field a font wins over this
-   one. */
+/* In the retro themes, those whose ID starts with "retro-" (not GeoCities), text fields
+   and selects are drawn in the theme's field font, as the date slider's boxes are: the
+   other themes keep the browser's own. Any rule of the stylesheets that gives a field a
+   font wins over this one. */
 :where(:root[data-theme^="retro-"]) :where(input:not([type]), input[type="text"], input[type="search"], input[type="url"], textarea, select) {
   font-family: var(--aru-font-family-field);
 }
@@ -80,8 +80,8 @@ html {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(3.5px 0.6px at 157px 89px, #ffff00, transparent) 0 0 / 313px 271px,
-    radial-gradient(0.6px 3.5px at 157px 89px, #ffff00, transparent) 0 0 / 313px 271px,
+    radial-gradient(4px 1px at 12.5px 89.5px, #ffff00, transparent) 0 0 / 313px 271px,
+    radial-gradient(1px 4px at 12.5px 89.5px, #ffff00, transparent) 0 0 / 313px 271px,
     radial-gradient(circle at 155px 55px, var(--aru-color-header-text) 0 1px, transparent 1.6px) 0 0 / 197px 173px,
     radial-gradient(circle at 36px 99px, var(--aru-color-header-text) 0 1px, transparent 1.6px) 0 0 / 197px 173px,
     radial-gradient(circle at 47px 29px, var(--aru-color-header-text) 0 1px, transparent 1.6px) 0 0 / 197px 173px,
@@ -91,8 +91,10 @@ html {
     radial-gradient(circle at 121px 51px, #ffff00 0 1px, transparent 1.6px) 0 0 / 197px 173px,
     radial-gradient(circle at 115px 142px, #ffff00 0 1px, transparent 1.6px) 0 0 / 197px 173px,
     radial-gradient(circle at 60px 55px, var(--aru-color-header-text) 0 1.5px, transparent 2.2px) 0 0 / 239px 211px,
-    radial-gradient(circle at 51px 71px, var(--aru-color-header-text) 0 1.5px, transparent 2.2px) 0 0 / 239px 211px,
-    radial-gradient(circle at 72px 10px, #ffff00 0 1.5px, transparent 4px) 0 0 / 239px 211px,
+    radial-gradient(circle at 171px 160px, var(--aru-color-header-text) 0 1.5px, transparent 2.2px) 0 0 / 239px 211px,
+    radial-gradient(circle at 97px 151px, #ffff00 0 1.5px, transparent 4px) 0 0 / 409px 359px,
+    radial-gradient(circle at 301px 57px, #ffff00 0 1.5px, transparent 4px) 0 0 / 409px 359px,
+    radial-gradient(circle at 233px 287px, #ffff00 0 1.5px, transparent 4px) 0 0 / 409px 359px,
     radial-gradient(circle at 60px 74px, var(--aru-color-header-text) 0 0.6px, transparent 1px) 0 0 / 131px 113px,
     radial-gradient(circle at 50px 14px, var(--aru-color-header-text) 0 0.6px, transparent 1px) 0 0 / 131px 113px,
     radial-gradient(circle at 20px 83px, var(--aru-color-header-text) 0 0.6px, transparent 1px) 0 0 / 131px 113px,
@@ -1243,26 +1245,16 @@ div.jquery-modal div#modal {
   width: auto;
 }
 
-/* The bevel of the windows, in the themes that draw one, over the modals' own shadows
-   (docs/themes.md, "What is a token"). */
-:root:is([data-theme="retro-1995"], [data-theme="retro-2000"]) section.modal {
-  box-shadow: var(--aru-shadow-raised), 0 0 10px var(--aru-color-shadow-modal) !important;
+/* The edge of the windows (--aru-shadow-window), over the modals' own shadows, in the
+   themes that draw one on the modals: Retro 1995 and Retro 2000 their raised bevel,
+   GeoCities the edge of a Windows 98 window (docs/themes.md, "What is a token"). The
+   section.modal rule is !important because the base section.modal shadow is. */
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="geocities"]) section.modal {
+  box-shadow: var(--aru-shadow-window), 0 0 10px var(--aru-color-shadow-modal) !important;
 }
 
-:root:is([data-theme="retro-1995"], [data-theme="retro-2000"]) div.jquery-modal div#modal {
-  box-shadow: var(--aru-shadow-raised), 0 0 100px var(--aru-color-shadow-modal);
-}
-
-/* GeoCities draws its windows with the edge of a Windows 98 window, two lines deep and
-   dark on the bottom right, around the buttons' one-line bevel: its colours are the
-   window edge's, the same in this theme's every window (the replay UI dialogs' too,
-   src/replay-ui/replay-ui.css). */
-:root[data-theme="geocities"] section.modal {
-  box-shadow: inset -1px -1px #000, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #fff, 0 0 10px var(--aru-color-shadow-modal) !important;
-}
-
-:root[data-theme="geocities"] div.jquery-modal div#modal {
-  box-shadow: inset -1px -1px #000, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #fff, 0 0 100px var(--aru-color-shadow-modal);
+:root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="geocities"]) div.jquery-modal div#modal {
+  box-shadow: var(--aru-shadow-window), 0 0 100px var(--aru-color-shadow-modal);
 }
 
 #modal-datepicker-datepicker .ui-datepicker .ui-datepicker-prev span {
@@ -1692,8 +1684,9 @@ form#search-form input#submit-search-input:hover {
   box-shadow: 0px 4px 5px -2px var(--aru-color-shadow-raised-hover) !important;
 }
 
-/* The bevel of the search field, in the themes that draw one, with its own shadows
-   (docs/themes.md, "What is a token"). The rest state is !important because
+/* The bevel of the search field, in the themes that draw one on it (Retro 1995, Retro
+   2000, Retro 2005 and GeoCities), with its own shadows (docs/themes.md, "What is a
+   token"). The rest state is !important because
    public/js/functions.js sets an inline shadow once the pointer leaves the field. */
 :root:is([data-theme="retro-1995"], [data-theme="retro-2000"], [data-theme="retro-2005"], [data-theme="geocities"]) form#search-form input#submit-search-input {
   box-shadow: var(--aru-shadow-sunken) !important;

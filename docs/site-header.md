@@ -38,11 +38,12 @@ Aparência, next to the language entry, lets the user choose the appearance them
 ([themes.md](themes.md#choosing-a-theme)). Like Pages and Images, it is a button that
 expands a list below it (`aria-expanded`). The list is a radio group
 (`role="radiogroup"`, named by the button) with a native radio for each theme ID of
-`THEME_IDS`, in its order, so a theme added to that list appears in the menu without a
-change to the header. Each theme's name is in `translations/menu.yml`, under
+`THEME_IDS`, in its order (Default and Escuro, the themes of past eras from the oldest,
+then Sistema), so a theme added to that list appears in the menu without a change to
+the header. Each theme's name is in `translations/menu.yml`, under
 `menu.appearance.themes.<id>`, in PT and EN: Predefinido/Default, Escuro/Dark,
-Retro 1995/Retro 1995, Retro 2000/Retro 2000, Retro 2005/Retro 2005, GeoCities/GeoCities,
-Sistema/System.
+Retro 1995/Retro 1995, GeoCities/GeoCities, Retro 2000/Retro 2000,
+Retro 2005/Retro 2005, Sistema/System.
 
 **Why native radios.** The main menu is a navigation list of links and disclosure
 buttons, which Tab moves through, not an ARIA `menu`: `menuitemradio` is only valid
