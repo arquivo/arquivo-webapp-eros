@@ -17,7 +17,7 @@ describe('GET /replay-ui/replay-ui.js', () => {
         const response = await request(app).get('/replay-ui/replay-ui.js');
 
         expect(response.status).toBe(200);
-        expect(response.headers['content-type']).toMatch(/^application\/javascript/);
+        expect(response.headers['content-type']).toMatch(/^text\/javascript/);
         expect(response.headers['cache-control']).toBe('no-cache');
         expect(response.headers.etag).toBeDefined();
         expect(response.text).toMatch(/^\/\*! Arquivo\.pt replay UI\. Icons: Font Awesome Free .* CC BY 4\.0\) \*\//);
@@ -42,7 +42,7 @@ describe('GET /replay-ui/replay-ui.js', () => {
 
 describe('GET /ui/header.js and header.css', () => {
     it.each([
-        ['/ui/header.js', /^application\/javascript/, 'initHeader'],
+        ['/ui/header.js', /^text\/javascript/, 'initHeader'],
         ['/ui/header.css', /^text\/css/, '.aru-menu'],
     ])('sends %s, revalidated on each load', async (url, type, content) => {
         const response = await request(app).get(url);
