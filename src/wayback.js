@@ -1,7 +1,6 @@
 'use strict';
 
 const config = require('config');
-const fetch = require('node-fetch');
 const logger = require('./logger')('Wayback');
 const textAfterFirst = require('./utils/text-after-first');
 const escapeForLog = require('./utils/escape-for-log');
@@ -44,6 +43,9 @@ module.exports = function (req, res) {
     function testUrl(url) {
         fetch(url)
             .then(res => {
+                // Only the status and the final URL matter: cancel the page body, so the
+                // connection is freed now instead of when the response is garbage collected.
+                res.body?.cancel().catch(() => {});
                 const newUrl = textAfterFirst(res.url, splitToken);
                 if (sanitizeUrl(res.url) != sanitizeUrl(url)) {
                     const fullUrl = config.get('pywb.url') + '/' + newUrl;

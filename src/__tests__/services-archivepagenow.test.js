@@ -2,7 +2,6 @@
 
 // Mock dependencies before requiring the module
 jest.mock('config');
-jest.mock('node-fetch');
 jest.mock('../logger', () => {
     const logger = { info: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() };
     return jest.fn(() => logger);
@@ -12,7 +11,7 @@ const express = require('express');
 const request = require('supertest');
 const archivePageNow = require('../services-archivepagenow');
 const { parseTrustProxy } = require('../utils/trust-proxy');
-const fetch = require('node-fetch');
+const fetch = global.fetch = jest.fn();
 const config = require('config');
 const logger = require('../logger')();
 
@@ -275,12 +274,18 @@ describe('Archive Page Now Service', () => {
         describe('when the logging request is rejected', () => {
             withBackendUrl('http://user:s3cr3t@127.0.0.1:1');
 
-            it('should not log the request URL, credentials, user-agent or IP', async () => {
-                // node-fetch 2.x puts the full request URL in FetchError.message.
-                const { FetchError } = jest.requireActual('node-fetch');
-                mockFetch.mockImplementation(url => Promise.reject(new FetchError(
-                    `request to ${url} failed, reason: connect ECONNREFUSED 127.0.0.1:1`,
-                    'system', { code: 'ECONNREFUSED', errno: 'ECONNREFUSED' })));
+            // Shaped like what fetch rejects with: the message may quote the full request URL.
+            it.each([
+                ['the URL holds credentials',
+                    url => new TypeError(`Request cannot be constructed from a URL that includes credentials: ${url}`),
+                    'name: "TypeError"'],
+                ['the connection is refused',
+                    url => new TypeError(`fetch failed: ${url}`, { cause: Object.assign(
+                        new Error(`connect ECONNREFUSED 127.0.0.1:1 (${url})`),
+                        { code: 'ECONNREFUSED', errno: -111, syscall: 'connect' }) }),
+                    'name: "TypeError", cause: (name: "Error", code: "ECONNREFUSED", errno: "-111", syscall: "connect")'],
+            ])('should not log the request URL, credentials, user-agent or IP when %s', async (_, rejection, described) => {
+                mockFetch.mockImplementation(url => Promise.reject(rejection(url)));
                 req.query = { url: 'http://example.com/submitted-page' };
                 req.get = jest.fn(() => 'agent-under-test');
                 req.ip = '203.0.113.9';
@@ -290,8 +295,7 @@ describe('Archive Page Now Service', () => {
 
                 expect(mockFetch).toHaveBeenCalledWith(expect.stringContaining('s3cr3t'), expect.any(Object));
                 expect(logger.error).toHaveBeenCalledTimes(1);
-                expect(logger.error).toHaveBeenCalledWith('Backend logging failed - '
-                    + 'name: "FetchError", type: "system", code: "ECONNREFUSED", errno: "ECONNREFUSED"');
+                expect(logger.error).toHaveBeenCalledWith('Backend logging failed - ' + described);
                 const logged = [...logger.info.mock.calls, ...logger.error.mock.calls].flat().join('\n');
                 ['s3cr3t', 'agent-under-test', '203.0.113.9']
                     .forEach(value => expect(logged).not.toContain(value));
@@ -412,7 +416,7 @@ describe('Archive Page Now Service', () => {
 
             archivePageNow(req, res);
 
-            // node-fetch 2.x still sends ' as %27 on the wire (WHATWG URL normalisation)
+            // fetch still sends ' as %27 on the wire (WHATWG URL normalisation)
             expect(loggedUrl()).toBe(endpoint
                 + "?url=http%3A%2F%2Fexample.com%2Fit's(1)!~*"
                 + '&success=false&logging=true&user-agent=test-user-agent&ip=192.168.1.1');

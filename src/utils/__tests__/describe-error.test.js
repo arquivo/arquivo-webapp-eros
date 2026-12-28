@@ -35,6 +35,30 @@ describe('describeError', () => {
         expect(describeError({ message: 'jane.doe@example.pt' })).toBe('type: object');
     });
 
+    it('describes the cause, where fetch keeps the reason it failed', () => {
+        // Shaped like what fetch rejects with when the connection is refused
+        const err = new TypeError('fetch failed', {
+            cause: Object.assign(new Error('connect ECONNREFUSED 127.0.0.1:1'),
+                { code: 'ECONNREFUSED', errno: -111, syscall: 'connect', address: '127.0.0.1', port: 1 })
+        });
+
+        expect(describeError(err)).toBe('name: "TypeError", '
+            + 'cause: (name: "Error", code: "ECONNREFUSED", errno: "-111", syscall: "connect")');
+    });
+
+    it('describes a cause that is not an error by its type', () => {
+        expect(describeError(new Error('x', { cause: 'jane.doe@example.pt' })))
+            .toBe('name: "Error", cause: (type: string)');
+    });
+
+    it('stops following a cause chain that loops', () => {
+        const err = new Error('x');
+        err.cause = err;
+
+        expect(describeError(err)).toBe('name: "Error", cause: (name: "Error", cause: (name: "Error", '
+            + 'cause: (name: "Error")))');
+    });
+
     it('escapes control characters in the fields', () => {
         const err = Object.assign(new Error('x'), { code: 'A\r\nB' });
 

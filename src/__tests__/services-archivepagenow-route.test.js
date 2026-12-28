@@ -3,14 +3,13 @@
 // The ArchivePageNow routes: the form submits with GET to /services/archivepagenow/save,
 // while a plain GET of /services/archivepagenow only pre-fills the form.
 
-jest.mock('node-fetch');
 jest.mock('../../src/apis/page-search-api');
 jest.mock('../../src/apis/image-search-api');
 jest.mock('../../src/apis/cdx-api');
 jest.mock('../../src/apis/suggestion-api');
 
 const request = require('supertest');
-const fetch = require('node-fetch');
+const fetch = global.fetch = jest.fn();
 const app = require('../../app');
 
 // Each page is told apart by its <body> id
