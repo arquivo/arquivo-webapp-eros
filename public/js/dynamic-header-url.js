@@ -30,6 +30,17 @@
             return false;
         }
     };
+    const displayUrl = (url, text = url) => {
+        if (typeof url !== 'string') return text;
+        const authority = /^\s*https?:[/\\]*([^/\\?#]*)/i.exec(url);
+        if (!authority || !/[^\x00-\x7F]/.test(authority[1])) return text;
+        try {
+            return '\u2068' + String(text).replace(/[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
+                + '\u2069 (' + new URL(url).hostname + ')';
+        } catch {
+            return text;
+        }
+    };
 
     window[eventMethod](messageEvent, (e) => {
         const iframe = document.getElementById('replay_iframe');
@@ -43,7 +54,7 @@
                 const presentationUrl = e[key].url.replace(/^(http(s)?\:\/\/)?(www\.)?/,'').replace(/\/$/,'');
                 const headerUrl = document.querySelector('.aru-url');
                 if (headerUrl) {
-                    headerUrl.textContent = presentationUrl;
+                    headerUrl.textContent = displayUrl(e[key].url, presentationUrl);
                     headerUrl.setAttribute('href', e[key].url);
                     headerUrl.setAttribute('title', e[key].url);
                 }

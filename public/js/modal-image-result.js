@@ -4,6 +4,18 @@
 /* global lang, isMobile, dateFromTimestamp */
 
 $(function () {
+  function displayUrl(url, text = url) {
+    if (typeof url !== 'string') return text;
+    const authority = /^\s*https?:[/\\]*([^/\\?#]*)/i.exec(url);
+    if (!authority || !/[^\x00-\x7F]/.test(authority[1])) return text;
+    try {
+      return '\u2068' + String(text).replace(/[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
+        + '\u2069 (' + new URL(url).hostname + ')';
+    } catch {
+      return text;
+    }
+  }
+
   if ($('#images-results').length) {
     let modalImageDetails = '';
     fetch('/partials/modal-image-details?l=' + lang)
@@ -136,13 +148,13 @@ $(function () {
       setModalText('.image-alt', 'imgAlt');
       setModalText('.image-title', 'imgTitle');
       setModalAttr('a.image-title', 'imgLinkToArchive', 'href');
-      setModalText('.image-original-address', 'imgSrc');
+      setModalText('.image-original-address', 'imgSrc', (text) => displayUrl(imageData.imgSrc, text));
       setModalText('.image-description-date .date', 'imgTstamp', (ts) => dateFromTimestamp(ts));
       setModalText('.image-description-date .timestamp', 'imgTstamp');
 
       setModalText('.page-title', 'pageTitle');
       setModalAttr('a.page-title', 'pageLinkToArchive', 'href');
-      setModalText('.page-original-address', 'pageURL');
+      setModalText('.page-original-address', 'pageURL', (text) => displayUrl(imageData.pageURL, text));
       setModalText('.page-description-date .date', 'pageTstamp', (ts) => dateFromTimestamp(ts));
       setModalText('.page-description-date .timestamp', 'pageTstamp');
 

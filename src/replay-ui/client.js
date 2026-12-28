@@ -84,6 +84,21 @@ function createReplayUI({ strings, icons, headers }, initHeader, createThemeMana
             return '';
         }
     };
+    const asciiHost = (url) => {
+        if (typeof url !== 'string') return '';
+        const authority = /^\s*https?:[/\\]*([^/\\?#]*)/i.exec(url);
+        if (!authority || !/[^\x00-\x7F]/.test(authority[1])) return '';
+        try {
+            return new URL(url).hostname;
+        } catch {
+            return '';
+        }
+    };
+    const displayUrl = (url, text = url) => {
+        const host = asciiHost(url);
+        if (!host) return text;
+        return '\u2068' + String(text).replace(/[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '') + '\u2069 (' + host + ')';
+    };
     const cookieLanguage = () => (/(?:^|; )i18n=en/.test(document.cookie) ? 'en' : 'pt');
 
     function init(options) {
@@ -403,10 +418,10 @@ function createReplayUI({ strings, icons, headers }, initHeader, createThemeMana
             const urlChanged = url !== capture.url;
             capture = { url, timestamp };
             const date = formatDate(timestamp);
-            headerUrl.textContent = url.replace(/^https?:\/\/(www\.)?/, '');
+            headerUrl.textContent = displayUrl(url, url.replace(/^https?:\/\/(www\.)?/, ''));
             headerUrl.href = noFrameCapture();
             headerDate.textContent = date;
-            menuUrl.textContent = url;
+            menuUrl.textContent = displayUrl(url);
             menuDate.textContent = date;
             listVersions.href = webapp('/page/search', { q: url });
             fullscreen.href = noFrameCapture();

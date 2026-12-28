@@ -313,6 +313,15 @@ describe('following the replay', () => {
         }]);
     });
 
+    it('shows the ASCII host for an internationalised URL', () => {
+        init({ language: 'en' });
+
+        post({ wb_type: 'load', url: 'https://exämple.pt/index.html', ts: TIMESTAMP });
+
+        expect($('.aru-url').textContent).toBe('\u2068exämple.pt/index.html\u2069 (xn--exmple-cua.pt)');
+        expect($('.aru-menu-url').textContent).toBe('\u2068https://exämple.pt/index.html\u2069 (xn--exmple-cua.pt)');
+    });
+
     it('selects another version of the same page without loading the list again', async () => {
         init({ language: 'en' });
         await flush();
