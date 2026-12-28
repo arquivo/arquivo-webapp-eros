@@ -1,9 +1,11 @@
 <section id="modal-datepicker-container">
-    <h4 id="modal-datepicker-title"></h4>
-    <input size="10" type="text" id="modal-datepicker-input">
+    <h4 id="modal-datepicker-title" data-dialog-title></h4>
+    <input size="10" type="text" id="modal-datepicker-input" aria-labelledby="modal-datepicker-title" aria-describedby="modal-datepicker-input-p">
     <p id="modal-datepicker-input-p">
         <%= t('modal-datepicker.datehint') %>
     </p>
+    <span id="modal-datepicker-month-label" hidden><%= t('modal-datepicker.month') %></span>
+    <span id="modal-datepicker-year-label" hidden><%= t('modal-datepicker.year') %></span>
     <div id="modal-datepicker-datepicker"></div>
     <button id="modal-datepicker-confirm-button">
         <span id="modal-datepicker-confirm-button-span">OK</span>

@@ -1,0 +1,37 @@
+header {
+    position: fixed;
+    left: 0px;
+    right: 0px;
+    top: 0px;
+    z-index: 2;
+    height: auto;
+    padding: 8px 0px 0px;
+    background-color: rgb(3, 63, 114);
+    text-align: center;
+}
+section.header-content-container {
+    margin: 65px auto 0px;
+    max-width: 960px;
+    padding: 0px 10px;
+}
+section.header-content-container h3 {
+    visibility: collapse;
+    height: 0px;
+}
+@media (min-width: 0px) and (max-width: 767px) {
+    section.header-content-container {
+        margin: -5px auto 0px;
+    }
+}
+@media (min-width: 0px) and (max-width: 480px) {
+    section.header-content-container {
+        margin: -5px auto 0px;
+    }
+}
+@media (max-width: 415px) {
+    @media (width: 280px) and (height: 653px) {
+        section.header-content-container {
+            margin: -5px auto 0px;
+        }
+    }
+}

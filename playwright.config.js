@@ -28,6 +28,16 @@ const mockedBackendEnv = {
     SERVICES_ARCHIVEPAGENOW_URL: `${MOCK_SERVER_URL}/save/now/record/`,
 };
 
+// The style snapshots (e2e/webapp/visual) run in the chromium project only: one set of
+// snapshots.
+const STYLE_SNAPSHOTS = /e2e[\\/]webapp[\\/]visual[\\/]/;
+
+// The accessibility specs (e2e/webapp/accessibility) are the a11y-contrast CI job's (npm
+// run test:a11y:contrast). E2E_SKIP_ACCESSIBILITY=1, and only that value, leaves them
+// out: the playwright CI job (.github/workflows/e2e.yml) sets it, so CI runs them once.
+const ACCESSIBILITY_SPECS = /e2e[\\/]webapp[\\/]accessibility[\\/]/;
+const ignored = (...specs) => (process.env.E2E_SKIP_ACCESSIBILITY === '1' ? [...specs, ACCESSIBILITY_SPECS] : specs);
+
 const webServer = mode === 'mocked'
     ? [
         {
@@ -53,6 +63,9 @@ const webServer = mode === 'mocked'
 
 module.exports = defineConfig({
     testDir: './e2e/webapp',
+    // Without the platform: the style snapshots (e2e/webapp/visual) are text, the same
+    // on every operating system.
+    snapshotPathTemplate: '{testDir}/{testFileDir}/{testFileName}-snapshots/{arg}{-projectName}{ext}',
     fullyParallel: true,
     forbidOnly: !!process.env.CI,
     retries: process.env.CI ? 2 : 0,
@@ -64,11 +77,11 @@ module.exports = defineConfig({
     grepInvert: mode === 'live' ? undefined : /@live/,
     grep: mode === 'live' ? /@live/ : undefined,
     projects: [
-        { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-        { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-        { name: 'webkit', use: { ...devices['Desktop Safari'] } },
-        { name: 'Mobile Chrome', use: { ...devices['Pixel 7'] } },
-        { name: 'Mobile Safari', use: { ...devices['iPhone 14'] } },
+        { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: ignored() },
+        { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testIgnore: ignored(STYLE_SNAPSHOTS) },
+        { name: 'webkit', use: { ...devices['Desktop Safari'] }, testIgnore: ignored(STYLE_SNAPSHOTS) },
+        { name: 'Mobile Chrome', use: { ...devices['Pixel 7'] }, testIgnore: ignored(STYLE_SNAPSHOTS) },
+        { name: 'Mobile Safari', use: { ...devices['iPhone 14'] }, testIgnore: ignored(STYLE_SNAPSHOTS) },
     ],
     webServer,
 });

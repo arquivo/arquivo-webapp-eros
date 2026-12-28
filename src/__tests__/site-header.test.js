@@ -1,5 +1,5 @@
 /** @jest-environment jsdom */
-/* global window, document, navigator, Element, KeyboardEvent */
+/* global window, document, navigator, localStorage, Storage, Element, KeyboardEvent, CustomEvent, DOMException */
 
 'use strict';
 
@@ -12,6 +12,7 @@ const createI18n = require('i18n-node-yaml');
 const icons = require('../ui/icons');
 const initHeader = require('../ui/header');
 const { buildHeader } = require('../ui');
+const { THEME_IDS, THEME_KEY, THEME_EVENT, createThemeManager } = require('../ui/theme');
 
 const ROOT = path.join(__dirname, '..', '..');
 const VIEWS = path.join(ROOT, 'views');
@@ -23,7 +24,7 @@ beforeAll(async () => {
 });
 
 const render = (locals = {}, locale = 'en_GB') => ejs.renderFile(path.join(VIEWS, 'partials', 'site-header.ejs'),
-    { ...i18n.api(locale), icon: icons.svg, ...locals }, { views: [VIEWS] });
+    { ...i18n.api(locale), icon: icons.svg, themeIds: THEME_IDS, ...locals }, { views: [VIEWS] });
 
 async function page(locals, locale) {
     document.body.innerHTML = await render(locals, locale);
@@ -35,7 +36,15 @@ const texts = (selector) => [...document.querySelectorAll(selector)].map((el) =>
 
 afterEach(() => {
     document.body.innerHTML = '';
+    delete document.documentElement.dataset.theme;
+    delete document.documentElement.dataset.themePref;
+    localStorage.clear();
 });
+
+// The radios of the Aparência entry, and the value of the checked ones.
+const radios = () => [...document.querySelectorAll('#aru-appearance-menu input')];
+const checked = () => radios().filter((radio) => radio.checked).map((radio) => radio.value);
+const radio = (value) => $(`#aru-appearance-menu input[value="${value}"]`);
 
 describe('site-header.ejs', () => {
     it('renders the bar and the main menu in the page language', async () => {
@@ -44,7 +53,7 @@ describe('site-header.ejs', () => {
         expect($('.aru-menu-button').textContent).toBe('Menu');
         expect($('.aru-logo').getAttribute('href')).toBe('/?l=pt');
         expect(texts('#aru-main-menu > ul > li')).toEqual([
-            'English', 'Copiar link', expect.stringMatching(/^Páginas/), expect.stringMatching(/^Imagens/),
+            'English', expect.stringMatching(/^Aparência/), 'Copiar link', expect.stringMatching(/^Páginas/), expect.stringMatching(/^Imagens/),
             'Arquive páginas', 'Sobre',
         ]);
         expect($('#menu-language a').getAttribute('href')).toBe('/switchlang?l=pt');
@@ -123,6 +132,36 @@ describe('site-header.ejs', () => {
         expect($('#aru-options-menu .aru-close')).not.toBeNull();
     });
 
+    it.each([
+        ['pt_PT', 'Aparência', ['Predefinido', 'Escuro', 'Sistema']],
+        ['en_GB', 'Appearance', ['Default', 'Dark', 'System']],
+    ])('renders the Aparência entry in %s as a collapsed radio group of the themes', async (locale, name, themes) => {
+        await page({ themeIds: ['default', 'dark', 'system'] }, locale);
+        const button = $('#menu-appearance > button');
+        const group = $('#aru-appearance-menu');
+
+        expect(button.textContent).toBe(name);
+        expect(button.className).toBe('aru-submenu');
+        expect(button.getAttribute('aria-expanded')).toBe('false');
+        expect(button.getAttribute('aria-controls')).toBe('aru-appearance-menu');
+        expect(group.getAttribute('role')).toBe('radiogroup');
+        expect(group.getAttribute('aria-labelledby')).toBe(button.id);
+        expect(group.hidden).toBe(true);
+        expect(texts('#aru-appearance-menu label')).toEqual(themes);
+        expect(radios().map((input) => [input.type, input.name, input.value])).toEqual([
+            ['radio', 'aru-theme', 'default'], ['radio', 'aru-theme', 'dark'], ['radio', 'aru-theme', 'system'],
+        ]);
+        expect(checked()).toEqual([]);
+    });
+
+    it('lists the themes of THEME_IDS, each with a name in PT and EN', async () => {
+        for (const locale of ['pt_PT', 'en_GB']) {
+            await page({}, locale);
+            expect(radios().map((input) => input.value)).toEqual([...THEME_IDS]);
+            texts('#aru-appearance-menu label').forEach((text) => expect(text).not.toMatch(/^$|menu\./));
+        }
+    });
+
     it('hides the icons from assistive technology', async () => {
         await page();
 
@@ -169,6 +208,48 @@ describe('header.js', () => {
         expect(document.activeElement).toBe(menuButton);
     });
 
+    it('keeps the focus in the open menu, going round from its last entry to its first', async () => {
+        const root = await page({ optionsMenu: 'site-header-export' });
+        root.insertAdjacentHTML('beforebegin', '<a id="before" href="#">before</a>');
+        root.insertAdjacentHTML('afterend', '<a id="after" href="#">after</a>');
+        initHeader(root);
+        $('.aru-menu-button').click();
+
+        // Tab from the last entry (About) reaches the page after the menu.
+        $('#after').focus();
+        expect(document.activeElement).toBe($('#aru-main-menu .aru-close'));
+        // Shift+Tab from the first entry reaches the bar or the page before the menu.
+        $('.aru-menu-button').focus();
+        expect(document.activeElement).toBe($('#menu-about a'));
+        $('#before').focus();
+        expect(document.activeElement).toBe($('#menu-about a'));
+
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+        expect(document.activeElement).toBe($('.aru-menu-button'));
+        $('#after').focus();
+        expect(document.activeElement).toBe($('#after'));
+    });
+
+    it('keeps the focus in the open menu when nothing focusable follows it on the page', async () => {
+        const root = await page({ optionsMenu: 'site-header-export' });
+        initHeader(root);
+        const guard = $('.aru-focus-guard');
+        expect(guard.hidden).toBe(true);
+        expect(guard.tabIndex).toBe(0);
+        expect(root.lastElementChild.previousElementSibling).toBe(guard);
+
+        for (const button of ['.aru-menu-button', '.aru-options-button']) {
+            $(button).click();
+            expect(guard.hidden).toBe(false);
+            // Tab from the menu's last entry.
+            guard.focus();
+            expect(document.activeElement).toBe($('.aru-menu:not([hidden]) .aru-close'));
+
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+            expect(guard.hidden).toBe(true);
+        }
+    });
+
     it('works without an options menu', async () => {
         const root = await page();
         const header = initHeader(root);
@@ -190,6 +271,112 @@ describe('header.js', () => {
         expect($('#aru-images-menu').hidden).toBe(true);
         pages.click();
         expect($('#aru-pages-menu').hidden).toBe(true);
+    });
+
+    describe('the Aparência entry', () => {
+        const themes = () => createThemeManager(window);
+
+        it('expands like the Pages and Images entries', async () => {
+            initHeader(await page(), { themes: themes() });
+            const button = $('#menu-appearance > button');
+
+            button.click();
+            expect($('#aru-appearance-menu').hidden).toBe(false);
+            expect(button.getAttribute('aria-expanded')).toBe('true');
+            button.click();
+            expect($('#aru-appearance-menu').hidden).toBe(true);
+        });
+
+        it('checks the choice the page shows', async () => {
+            localStorage.setItem(THEME_KEY, 'system');
+            document.documentElement.dataset.themePref = 'dark';
+            initHeader(await page(), { themes: themes() });
+
+            expect(checked()).toEqual(['dark']);
+        });
+
+        it.each([
+            ['no choice on the page', undefined],
+            ['a choice that is not one of its themes', '"><img src=x onerror=alert(1)>'],
+        ])('checks the stored choice when there is %s', async (_case, shown) => {
+            localStorage.setItem(THEME_KEY, 'system');
+            if (shown !== undefined) document.documentElement.dataset.themePref = shown;
+            initHeader(await page(), { themes: themes() });
+
+            expect(checked()).toEqual(['system']);
+            expect(document.querySelector('img[src="x"]')).toBeNull();
+        });
+
+        it('checks Default when nothing is stored', async () => {
+            initHeader(await page(), { themes: themes() });
+
+            expect(checked()).toEqual(['default']);
+        });
+
+        it('applies and stores a theme as soon as it is chosen, and goes back to Default', async () => {
+            initHeader(await page(), { themes: themes() });
+            const root = document.documentElement;
+
+            radio('dark').click();
+            expect(root.dataset).toMatchObject({ theme: 'dark', themePref: 'dark' });
+            expect(localStorage.getItem(THEME_KEY)).toBe('dark');
+            expect(checked()).toEqual(['dark']);
+
+            radio('default').click();
+            expect(root.dataset).toMatchObject({ theme: 'default', themePref: 'default' });
+            expect(localStorage.getItem(THEME_KEY)).toBe('default');
+            expect(checked()).toEqual(['default']);
+        });
+
+        it('follows a choice made by another copy of the theme manager', async () => {
+            initHeader(await page(), { themes: themes() });
+
+            themes().set('system');
+            expect(checked()).toEqual(['system']);
+            themes().reset();
+            expect(checked()).toEqual(['default']);
+        });
+
+        it('reads the choice from the page, not from the event', async () => {
+            initHeader(await page(), { themes: themes() });
+            radio('dark').click();
+
+            document.documentElement.dispatchEvent(new CustomEvent(THEME_EVENT, { detail: { preference: 'system', theme: 'system' } }));
+            expect(checked()).toEqual(['dark']);
+        });
+
+        it('changes nothing for a radio that is not one of the theme manager\'s themes', async () => {
+            initHeader(await page({ themeIds: [...THEME_IDS, 'not-a-theme'] }), { themes: themes() });
+            radio('dark').click();
+
+            radio('not-a-theme').click();
+            expect(document.documentElement.dataset).toMatchObject({ theme: 'dark', themePref: 'dark' });
+            expect(localStorage.getItem(THEME_KEY)).toBe('dark');
+            expect(checked()).toEqual(['dark']);
+        });
+
+        it('applies a theme to the page when storage is blocked, and keeps it checked', async () => {
+            const blocked = () => { throw new DOMException('The operation is insecure.', 'SecurityError'); };
+            jest.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked);
+            jest.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked);
+            try {
+                initHeader(await page(), { themes: themes() });
+                expect(checked()).toEqual(['default']);
+
+                radio('dark').click();
+                expect(document.documentElement.dataset.theme).toBe('dark');
+                expect(checked()).toEqual(['dark']);
+            } finally {
+                jest.restoreAllMocks();
+            }
+        });
+
+        it('is hidden without a theme manager', async () => {
+            initHeader(await page());
+
+            expect($('#menu-appearance').hidden).toBe(true);
+            expect(checked()).toEqual([]);
+        });
     });
 
     describe('copy link', () => {
@@ -278,6 +465,18 @@ describe('/ui/header.js', () => {
         document.dispatchEvent(new Event('DOMContentLoaded'));
         $('.aru-menu-button').click();
         expect($('#aru-main-menu').hidden).toBe(false);
+    });
+
+    it('gives the Aparência entry a theme manager with the theme IDs', async () => {
+        await page({ themeIds: [...THEME_IDS, 'no-such-theme'] });
+
+        (0, eval)(files.js);
+        expect($('#menu-appearance').hidden).toBe(false);
+        expect(checked()).toEqual(['default']);
+
+        radio('no-such-theme').click();
+        expect(checked()).toEqual(['default']);
+        expect(localStorage.getItem(THEME_KEY)).toBeNull();
     });
 
     it('states the icons license and leaves out comments and indentation', () => {

@@ -13,17 +13,20 @@
 
 <body id="archivepagenow-landing">
 <%- include("../templates/fragments/gtm-noscript") -%>
+<%- include("../templates/fragments/skip-to-main-content") -%>
 <%- include('../partials/site-header', { capture: { url: liveUrl }, barEnd: 'site-header-archivepagenow' }) -%>
+  <main id="main-content" class="tool-page-main">
   <div id="iframe_div">
-    <iframe name="replay_iframe" id="replay_iframe" src="<%= url %>" seamless="seamless" frameborder="0" scrolling="yes" class="wb_iframe noprint" target="_parent">
+    <iframe title="<%= t('services-archivepagenow.recorder.iframe-title') %>" name="replay_iframe" id="replay_iframe" src="<%= url %>" seamless="seamless" frameborder="0" scrolling="yes" class="wb_iframe noprint" target="_parent">
     </iframe>
 
   </div>
+  </main>
 
   <!-- stars save page now modal pop-up message -->
   <div id="modal" style="display:none">
     <section id="archivepagenow-modal">
-      <h3><%= t('services-archivepagenow.recorder.popup.accessibility') %></h3>
+      <h3 id="archivepagenow-modal-title" data-dialog-title><%= t('services-archivepagenow.recorder.popup.accessibility') %></h3>
       <span class="fas fa-video archivepagenow-icon" aria-hidden="true"></span><div class="title-wrapper">
         <span class="title">ArchivePage</span>
         <span class="subtitle">Now</span>

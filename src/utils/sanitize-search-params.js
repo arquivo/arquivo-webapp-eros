@@ -169,6 +169,11 @@ function advancedParamsToQuery(requestData) {
 module.exports = function sanitizeSearchParams(req) {
     const requestData = new URLSearchParams(req.query);
 
+    // theme=default resets the theme choice in the browser (docs/themes.md). It is not a
+    // search parameter: carried into the result pages' links and forms, it would reset a
+    // choice made after it.
+    requestData.delete('theme');
+
     renameLegacyParams(requestData);
 
     // a comma separated list of collections, with or without spaces after the commas

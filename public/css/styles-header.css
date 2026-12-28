@@ -6,7 +6,7 @@ header {
   z-index: 2;
   height: auto;
   padding: 8px 0 0 0;
-  background-color: #033f72;
+  background-color: var(--aru-color-header-bg);
   text-align: center;
 }
 

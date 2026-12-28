@@ -19,6 +19,7 @@ const FILES = {
     options: 'ellipsis',
     close: 'xmark',
     language: 'earth-americas',
+    appearance: 'circle-half-stroke',
     copy: 'copy',
     pages: 'pager',
     images: 'images',

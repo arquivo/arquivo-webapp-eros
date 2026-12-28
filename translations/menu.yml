@@ -15,6 +15,33 @@ switch-language:
   url:
     pt: '?l=en'
     en: '?l=pt'
+appearance:
+  text:
+    pt: 'Aparência'
+    en: 'Appearance'
+  # The names of the themes (src/ui/theme.js, THEME_IDS), one for each theme ID
+  themes:
+    default:
+      pt: 'Predefinido'
+      en: 'Default'
+    dark:
+      pt: 'Escuro'
+      en: 'Dark'
+    retro-1995:
+      pt: 'Retro 1995'
+      en: 'Retro 1995'
+    geocities:
+      pt: 'GeoCities'
+      en: 'GeoCities'
+    retro-2000:
+      pt: 'Retro 2000'
+      en: 'Retro 2000'
+    retro-2005:
+      pt: 'Retro 2005'
+      en: 'Retro 2005'
+    system:
+      pt: 'Sistema'
+      en: 'System'
 copy-link:
   text:
     pt: 'Copiar link'

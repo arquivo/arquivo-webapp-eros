@@ -2,9 +2,10 @@
 
 /**
  * Replay UI client. src/replay-ui/index.js publishes it as /replay-ui/replay-ui.js,
- * after src/ui/header.js and inside a function that adds the site header
- * (views/partials/site-header.ejs) of each language, the strings and the icons, and sets
- * window.ArquivoReplayUI = createReplayUI({ strings, icons, headers }, initHeader).
+ * after src/ui/theme.js and src/ui/header.js and inside a function that adds the site
+ * header (views/partials/site-header.ejs) of each language, the strings and the icons,
+ * and sets window.ArquivoReplayUI =
+ * createReplayUI({ strings, icons, headers }, initHeader, createThemeManager).
  *
  * ArquivoReplayUI.init(options) renders the UI into options.container and follows the
  * archived page shown in options.iframe. Options:
@@ -24,12 +25,16 @@
  *   when it is set.
  * init must run before the replayed page posts its first message: load this file in
  * <head> and call init in a script right after the iframe.
+ * init applies the theme the user chose (src/ui/theme.js) to the page, and the
+ * Aparência entry of the main menu changes it. The theme is read from storage only,
+ * never from the options, the address or the replayed page, and the replayed page's
+ * document is left as it is: archived pages are never themed.
  * Pages that load this file are deployed separately from it: new options need a
  * default, and existing ones keep their meaning.
  */
 // createReplayUI is called by the code index.js wraps around this file.
 /* exported createReplayUI */
-function createReplayUI({ strings, icons, headers }, initHeader) {
+function createReplayUI({ strings, icons, headers }, initHeader, createThemeManager) {
     const scriptOrigin = document.currentScript?.src ? new URL(document.currentScript.src).origin : window.location.origin;
     const SVG = 'http://www.w3.org/2000/svg';
     const COOKIE_NOTICE = 'cookieNoticeDismissed';
@@ -82,6 +87,15 @@ function createReplayUI({ strings, icons, headers }, initHeader) {
     const cookieLanguage = () => (/(?:^|; )i18n=en/.test(document.cookie) ? 'en' : 'pt');
 
     function init(options) {
+        // The stored choice, applied again on a page that applied it before its first
+        // paint (views/pages/replay.ejs); a page that didn't shows Default until init
+        // runs. On a failure the page shows Default, and the UI is rendered.
+        const themes = createThemeManager(window);
+        try {
+            themes.start();
+        } catch {
+            // The page shows Default.
+        }
         const container = element(options.container);
         const iframe = element(options.iframe);
         const language = options.language in strings ? options.language : cookieLanguage();
@@ -136,6 +150,7 @@ function createReplayUI({ strings, icons, headers }, initHeader) {
         top.append(notice);
         const header = initHeader(container, {
             copyLink: () => new URL(waybackPrefix + capture.timestamp + '/' + capture.url, document.baseURI).href,
+            themes,
         });
         container.querySelector('#aru-main-menu').addEventListener('click', (e) => {
             const entry = e.target.closest('[data-track]');

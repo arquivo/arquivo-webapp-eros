@@ -1,0 +1,598 @@
+section#pages-results, section#images-results {
+    padding-bottom: 0px !important;
+    margin-bottom: -55px !important;
+}
+body#table-list-results table td a {
+    font-size: 12px;
+}
+body#images-search-results main, body#pages-search-results main {
+    margin: 0px auto 80px;
+}
+body#images-search-results section#images-results h3, body#pages-search-results section#pages-results h3 {
+    visibility: hidden;
+    height: 0px;
+}
+body#pages-search-results form.pages-search-results-list button {
+    margin: 17px 0px 5px;
+}
+body#images-search-results main, body#images-search-results section#images-results {
+    max-width: 100%;
+}
+body#images-search-results main {
+    width: 100%;
+    max-width: 2560px;
+}
+#list-results-container a.accordion-replay-list:not(.active)::after {
+    content: url("../img/button-a-down.svg");
+    float: right;
+    font-size: 0.9em;
+    position: relative;
+    font-weight: normal;
+    clear: both;
+    height: 0px;
+    right: -28px;
+    top: -20px;
+}
+#list-results-container a.accordion-replay-list:not(.active):hover::after {
+    top: -18px;
+}
+#list-results-container .active::after {
+    clear: both;
+    height: 0px;
+    right: -28px;
+    top: -20px;
+}
+#list-results-container .active:hover::after {
+    top: -18px;
+}
+body#table-list-results main .painel {
+    padding: 0px;
+    background-color: rgba(0, 0, 0, 0);
+    max-height: 0px;
+    overflow: hidden;
+    transition: max-height 0.2s ease-out;
+}
+body#table-list-results main {
+    width: 100%;
+    max-width: 100%;
+    padding: 0px 1px 1px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    background-color: rgb(255, 255, 255);
+    border-radius: 3px;
+}
+body#table-list-results section#list-results-container {
+    width: 100%;
+    max-width: 958px;
+    padding: 20px 1px;
+    background-color: rgb(3, 63, 114);
+    border-radius: 5px;
+    margin-bottom: 100px;
+}
+body#table-list-results section#list-results-container :focus-visible, body#table-list-results section.table-results-buttons :focus-visible {
+    outline-color: rgb(255, 255, 255);
+}
+body#table-list-results section#list-results-container .list-results-buttons button:focus-visible, body#table-list-results section.table-results-buttons button:focus-visible {
+    outline-color: rgb(255, 255, 255);
+}
+body#table-list-results section#list-results-container button:hover:focus-visible, body#table-list-results section.table-results-buttons button:hover:focus-visible {
+    outline-color: rgb(28, 117, 192);
+}
+body#table-list-results section#list-results-container li a:focus-visible {
+    outline-offset: -4px;
+}
+body#table-list-results section#list-results-container li a:hover:focus-visible {
+    outline-color: rgb(3, 63, 114);
+}
+body#table-list-results #replay-list-results-nav {
+    width: 100%;
+}
+body#table-list-results section.table-results-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+    position: relative;
+    z-index: 0;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    background-color: rgb(3, 63, 114);
+}
+body#table-list-results section.list-results-buttons {
+    display: flex;
+    width: 100%;
+    margin-bottom: 20px;
+    flex-direction: row;
+    justify-content: center;
+    z-index: 1;
+    position: sticky;
+    top: 0px;
+    padding: 20px 0px 0px;
+}
+body#table-list-results section.list-results-buttons button {
+    margin: 0px 5px;
+}
+body#table-list-results section.table-results-buttons button#replay-table-button, body#table-list-results section.table-results-buttons button#replay-list-button {
+    height: 27px;
+    margin: 0px 5px;
+}
+body#table-list-results section.list-results-buttons button#replay-table, body#table-list-results section.list-results-buttons button#replay-list {
+    width: 64px;
+    margin: 0px 5px;
+}
+button#previous-navigation {
+    position: absolute;
+    left: 0px;
+    width: auto;
+    height: auto;
+    margin: 0px 10px;
+}
+button#next-navigation {
+    position: absolute;
+    right: 0px;
+    width: auto;
+    height: auto;
+    margin: 0px 10px;
+}
+.list-results-buttons button#next-navigation, .list-results-buttons button#previous-navigation {
+    display: none;
+}
+body#table-list-results nav#replay-table-results-nav h3, body#table-list-results nav#replay-table-results-nav h4, body#table-list-results nav#replay-list-results-nav h3, body#table-list-results nav#replay-list-results-nav h4 {
+    visibility: collapse;
+    height: 0px;
+    display: none;
+}
+body#table-list-results nav#replay-table-results-nav li.menu-pages-replay-date-hour a, body#table-list-results nav#replay-list-results-nav li.menu-pages-replay-date-hour a {
+    padding: 16px 0px 16px 42px;
+    width: auto;
+    display: block;
+    text-decoration: none;
+    font-weight: normal;
+    border-bottom: 1px solid rgba(204, 204, 204, 0.28);
+}
+body#table-list-results nav#replay-table-results-nav li.menu-pages-replay-date-hour:hover a::after, body#table-list-results nav#replay-list-results-nav li.menu-pages-replay-date-hour:hover a::after {
+    content: "See page →";
+    float: right;
+    margin-right: 18px;
+    padding-left: 20px;
+}
+section#not-found-container {
+    width: 100%;
+    padding: 0px 10px;
+}
+section#not-found-container h3, section#not-found-container h4 {
+    visibility: collapse;
+    height: 0px;
+}
+section#not-found-message {
+    margin: 10px auto;
+    width: 100%;
+    max-width: 960px;
+    font-size: 13px;
+    border-radius: 5px;
+}
+body#table-list-results section#url-results {
+    width: 100%;
+}
+body#table-list-results section.header-content-container {
+    position: relative;
+}
+body#table-list-results section#table-results-container {
+    width: 100%;
+}
+body#table-list-results #tablePresentation {
+    overflow: scroll auto;
+    height: 49vh;
+    margin-bottom: 100px;
+}
+body#table-list-results #tablePresentation {
+    scrollbar-width: none;
+}
+body#table-list-results #tablePresentation:focus-visible {
+    outline-offset: -2px;
+}
+body#table-list-results #tablePresentation::-webkit-scrollbar {
+    display: none;
+}
+body#table-list-results section#url-results h3, body#table-list-results section#replay-menu-list h4 {
+    visibility: collapse;
+    height: 0px;
+}
+body#pages-search-results #confirm-narrative-modal, body#images-search-results #confirm-narrative-modal {
+    width: 100%;
+    max-width: 320px;
+}
+body#images-search-results section.image-container {
+    display: flex;
+    justify-content: center;
+    padding: 0px;
+    overflow: visible;
+}
+body#images-search-results div#ui-datepicker-div div.jquery-modal div#modal {
+    width: 270px;
+}
+body#table-list-results p#estimated-results, body#pages-search-results p#estimated-results, body#images-search-results p#estimated-results {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-top: 25px;
+    padding-bottom: 10px;
+    padding-left: 9px;
+    font-size: 12px;
+    color: rgb(83, 83, 83);
+    max-width: 970px;
+    margin: 0px auto;
+}
+body#table-list-results p#estimated-results strong, body#pages-search-results p#estimated-results strong, body#images-search-results p#estimated-results strong {
+    font-weight: 700;
+    color: rgb(51, 51, 51);
+}
+body#pages-search-results section#pages-results, body#images-search-results section#images-results {
+    padding: 0px 10px 20px;
+    width: 100%;
+}
+section#not-found-container p#no-results-were-found {
+    background-color: rgb(251, 242, 242);
+    color: rgb(199, 54, 118);
+    margin: 0px auto;
+    width: auto;
+    max-width: 955px;
+    font-size: 13px;
+    padding: 15px;
+    border-radius: 3px;
+}
+section#not-found-container ul:hover {
+    box-shadow: none;
+}
+section#search-suggestion-container h3, section#search-suggestion-container h4 {
+    visibility: collapse;
+    height: 0px;
+}
+section#not-found-message ul li.list-title, section#search-suggestion-message ul li.list-title {
+    padding-left: 0px;
+    list-style-type: none;
+    font-weight: bold;
+}
+section#search-suggestion-message p {
+    background-color: rgb(242, 251, 246);
+    color: rgb(0, 0, 0);
+    margin: 10px auto 0px;
+    width: auto;
+    max-width: 930px;
+    font-size: 13px;
+    padding: 15px;
+    border-radius: 3px;
+}
+section#not-found-container, section#search-suggestion-container {
+    padding: 0px;
+    font-size: 13px;
+    color: rgb(112, 117, 122);
+    margin: 0px auto 10px;
+    width: 100%;
+    max-width: 100%;
+}
+section#not-found-container ul li, section#search-suggestion-message ul li {
+    margin: 5px auto auto;
+    width: 100%;
+    font-size: inherit;
+    border-radius: 5px;
+    list-style-type: disc;
+    list-style-position: inside;
+    padding-left: 20px;
+}
+section#not-found-message > ul, section#search-suggestion-message > ul {
+    background-color: rgb(246, 246, 246);
+    color: rgb(0, 0, 0);
+    margin: 10px auto 150px;
+    width: auto;
+    font-size: 13px;
+    padding: 15px 15px 20px;
+    border-radius: 3px;
+    display: list-item;
+}
+section#not-found-container section#search-suggestion-container {
+    margin-top: 10px;
+}
+section#not-found-message > ul li.fix-padding, section#search-suggestion-message > ul li.fix-padding {
+    padding-top: 10px;
+}
+section#not-found-message span.bold-text, section#search-suggestion-message span.bold-text {
+    font-weight: bold;
+}
+section#not-found-message > ul li a, section#search-suggestion-message > ul li a, section#search-suggestion-message p a {
+    color: rgb(28, 115, 189);
+    text-decoration: none;
+}
+section#not-found-message > ul li a:hover, section#search-suggestion-message > ul li a:hover, section#search-suggestion-message p a:hover {
+    color: rgb(28, 115, 189);
+    background-color: rgba(0, 0, 0, 0);
+    text-decoration: underline;
+}
+section#pages-results ul {
+    position: relative;
+    margin-left: 0px;
+    margin-right: 0px;
+    margin-bottom: 10px;
+    padding: 23px 20px 20px;
+    border: 1px solid rgb(231, 231, 231);
+    border-radius: 5px;
+    box-shadow: rgba(0, 0, 0, 0) 0px 3px 5px 0px;
+    cursor: pointer;
+    transition: box-shadow 0.3s;
+    min-width: 240px;
+}
+section#pages-results ul.sub-results {
+    margin-left: 20px;
+}
+section#pages-results ul:hover, section#pages-results ul:active {
+    transition: box-shadow 0.3s;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 3px 5px 0px;
+}
+section#pages-results ul > li > p {
+    color: rgb(77, 81, 86);
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.58;
+    text-align: left;
+}
+section#pages-results ul > li > p.results-url, section#pages-results ul > li > p.results-date {
+    padding-bottom: 10px;
+}
+section#pages-results ul > li > a {
+    text-decoration: none;
+}
+section#pages-results ul > li > a:hover {
+    text-decoration: underline;
+}
+section#pages-results ul > li > a.results-url {
+    display: block;
+    color: rgb(0, 133, 121);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    width: auto;
+    padding: 0px 0px 5px;
+    text-decoration: none;
+}
+section#pages-results ul > li > a.results-title {
+    display: block;
+    padding: 5px 0px;
+    font-size: 20px;
+    color: rgb(26, 13, 171);
+    line-height: normal;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+section#pages-results ul > li > a.results-title:visited {
+    color: rgb(131, 7, 125);
+}
+section#pages-results ul > li > a.results-title em {
+    font-weight: bold;
+}
+section#pages-results ul > li > .results-summary {
+    display: block;
+    text-decoration: none;
+    padding-bottom: 0px;
+    color: rgb(77, 81, 86);
+    font-size: 14px;
+    line-height: 1.58;
+    font-weight: normal;
+}
+section#pages-results ul > li > .results-summary em {
+    font-weight: bold;
+}
+section#pages-results + ul:nth-last-child(1) {
+    margin-bottom: 0px !important;
+}
+section#images-results ul {
+    display: flex;
+    flex-flow: wrap;
+    flex-grow: 1;
+    justify-content: center;
+    align-items: stretch;
+}
+section#images-results ul#image-cards-container > li {
+    position: relative;
+    width: 150px;
+    margin: 0px 1px 2px;
+    padding: 7px 10px 15px;
+    background-color: rgb(245, 245, 245);
+    flex-flow: wrap;
+    flex-grow: 1;
+    place-items: center;
+    place-content: space-evenly center;
+    display: grid;
+    transition: 0.3s;
+    grid-auto-columns: auto;
+}
+section#images-results ul#image-cards-container > li:hover {
+    position: relative;
+    z-index: 1;
+    background-color: rgba(233, 233, 233, 0.82);
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 20px 10px -7px;
+    transition: 0.3s;
+}
+section#images-results ul > li button.zoom-image, section#images-results ul > li a.zoom-image {
+    position: absolute;
+    z-index: 1;
+    right: 0px;
+    top: 10px;
+    padding: 5px;
+    font-size: small;
+    display: none;
+    border-width: medium;
+    border-style: none;
+    border-color: currentcolor;
+    border-image: none;
+}
+section#images-results ul > li:hover button.zoom-image, section#images-results ul > li:hover a.zoom-image {
+    display: none;
+    transition: 0.5s;
+}
+section#images-results ul > li button.zoom-image:hover, section#images-results ul > li a.zoom-image:hover {
+    cursor: pointer;
+    display: none;
+}
+section#images-results ul > li > ul {
+    display: flex;
+    flex-flow: wrap;
+    flex-grow: 1;
+    justify-content: center;
+    font-size: small;
+    background-color: rgba(0, 0, 0, 0);
+    max-width: 100%;
+}
+section#images-results ul > li > ul > li {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-flow: wrap;
+    flex-grow: 1;
+    justify-content: center;
+    font-size: 0.9em;
+    padding: 0px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: medium;
+    border-style: none;
+    border-color: currentcolor;
+    border-image: none;
+}
+section#images-results ul > li > ul > li.results-url {
+    display: flex;
+    padding: 10px 0px 5px;
+    width: 150px;
+}
+section#images-results a.results-url {
+    width: 150px;
+}
+section#images-results ul > li > ul > li a {
+    padding-top: 10px;
+    color: rgb(0, 120, 120);
+    text-decoration: none;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 0.95em;
+}
+section#images-results ul > li > ul > li a:hover {
+    background-color: rgba(0, 0, 0, 0);
+}
+section#images-results ul > li > ul > li p {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    padding-top: 4px;
+    font-size: 0.85em;
+}
+section#images-results ul li a img {
+    box-shadow: rgba(0, 0, 0, 0) 0px 3px 5px 0px;
+    cursor: pointer;
+    transition: box-shadow 0.3s;
+    width: auto;
+    max-height: 100px;
+    max-width: 100%;
+}
+section#not-found-message ul {
+    margin-bottom: 150px;
+}
+section#images-results ul li:hover a img {
+    box-shadow: rgba(0, 0, 0, 0.6) 0px 5px 12px 0px;
+    cursor: pointer;
+    transition: box-shadow 0.3s;
+}
+section.navigation-tools {
+    position: relative;
+    display: flex;
+    max-width: 100%;
+    flex-flow: wrap;
+    place-content: center space-between;
+    padding: 20px 0px 0px;
+    border-top: 1px solid rgb(204, 204, 204);
+    align-items: center;
+    font-size: small;
+}
+body#pages-search-results section.navigation-tools button, body#images-search-results section.navigation-tools button {
+    margin: 0px 12px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    z-index: 0;
+}
+body#pages-search-results section.navigation-tools, body#images-search-results section.navigation-tools {
+    border-top: 0px solid rgb(232, 232, 232);
+    margin-top: 0px;
+    padding-top: 20px;
+    height: auto;
+    max-width: 960px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+body#pages-search-results section.navigation-tools button, body#images-search-results section.navigation-tools button {
+    margin: 0px;
+}
+body#pages-search-results section.navigation-tools {
+    border-top-width: medium;
+    border-top-style: none;
+    border-top-color: currentcolor;
+    clear: both;
+}
+section#loading-section form#loading-form button#loading-results, section#loading-section h3 {
+    visibility: collapse;
+    height: 0px;
+}
+@media (min-width: 0px) and (max-width: 767px) {
+    section#images-results ul li a img {
+        box-shadow: rgba(0, 0, 0, 0) 0px 3px 5px 0px;
+        cursor: pointer;
+        transition: box-shadow 0.3s;
+        width: 100%;
+        max-width: 220px;
+    }
+}
+@media (max-width: 415px) {
+    @media (min-width: 0px) and (max-width: 415px) {
+        section#images-results ul li a img {
+            box-shadow: rgba(0, 0, 0, 0) 0px 3px 5px 0px;
+            cursor: pointer;
+            transition: box-shadow 0.3s;
+            width: auto;
+            max-height: 250px;
+            max-width: 100%;
+        }
+        body#images-search-results section.navigation-tools, body#pages-search-results section.navigation-tools {
+            justify-content: center;
+            margin-top: 0px;
+            padding-top: 20px;
+            height: auto;
+            max-width: 960px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        p#estimated-results {
+            padding-top: 20px !important;
+        }
+    }
+}
+:root[data-theme="geocities"] body:is(#pages-search-results, #images-search-results) section.navigation-tools {
+    overflow: visible;
+}
+:root[data-theme="geocities"] body:is(#pages-search-results, #images-search-results) section.navigation-tools form {
+    position: relative;
+}
+:root[data-theme="geocities"] body:is(#pages-search-results, #images-search-results) section.navigation-tools form::before, :root[data-theme="geocities"] body:is(#pages-search-results, #images-search-results) section.navigation-tools form::after {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgb(0, 0, 0);
+    font-size: small;
+}
+:root[data-theme="geocities"] body:is(#pages-search-results, #images-search-results) section.navigation-tools form::before {
+    content: "[" / "";
+    right: calc(100% + 2px);
+}
+:root[data-theme="geocities"] body:is(#pages-search-results, #images-search-results) section.navigation-tools form::after {
+    content: "]" / "";
+    left: calc(100% + 2px);
+}

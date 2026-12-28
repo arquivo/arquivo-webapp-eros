@@ -7,8 +7,8 @@ article {
     justify-content: space-between;
     margin: 10px 0px 0 0;
     padding: 0;
-    background-color: #f0f0f0;
-    border-radius: 5px;
+    background-color: var(--aru-color-surface-muted);
+    border-radius: var(--aru-radius-large);
     width: 49.30%
         /* Four column gridÇ 24.3%;*/
     ;
@@ -20,7 +20,7 @@ article.home-card>h4 {
 }
 
 article figure {
-    border-radius: 3px;
+    border-radius: var(--aru-radius-small);
     position: relative;
 }
 
@@ -47,8 +47,8 @@ article figure .card-text {
     z-index: 1;
     display: inline-block;
     text-align: right;
-    font-family: Roboto, sans-serif;
-    color: black;
+    font-family: var(--aru-font-family-card);
+    color: var(--aru-color-card-text);
     -webkit-touch-callout: none;
     /* iOS Safari */
     -webkit-user-select: none;
@@ -106,9 +106,9 @@ article.wide figure .card-text p.text {
 article figure p.know-more {
     display: inline-block;
     padding: 10px;
-    background-color: #1c75c0;
-    color: white;
-    border-radius: 3px;
+    background-color: var(--aru-color-accent);
+    color: var(--aru-color-on-accent);
+    border-radius: var(--aru-radius-small);
     line-height: 1;
 }
 
@@ -120,6 +120,13 @@ article figure div.know-more-wrapper {
 article.home-card figure a {
     height: 200px;
     display: block;
+}
+
+/* Behind the picture, with its corners, so that the card text, drawn for the
+   pictures, stays readable while one loads or if it fails to. */
+article.home-card figure {
+    border-radius: var(--aru-radius-large);
+    background-color: var(--aru-color-card-image-bg);
 }
 
 article figure img {
@@ -142,7 +149,7 @@ article:hover figure img {
 }
 
 article img {
-    border-radius: 5px;
+    border-radius: var(--aru-radius-large);
     width: 100%;
 }
 
@@ -150,7 +157,7 @@ article img {
 article iframe {
     width: 100%;
     height: 267px;
-    border-radius: 5px;
+    border-radius: var(--aru-radius-large);
 }
 
 .html5-video-player a {
@@ -164,14 +171,6 @@ article iframe {
 figure {
     margin: 0;
     padding: 0;
-}
-
-article h3 {
-    padding: 13px 14px;
-    font-size: 1.05em;
-    font-weight: normal;
-    color: black !important;
-    line-height: 0.9em !important;
 }
 
 /* Device = Tablets and Mobiles */
@@ -203,4 +202,31 @@ article h3 {
         margin-top: 20px;
     }
 
+}
+
+/* GeoCities: the cards' headings between sparkles, in the theme's magenta, with an empty
+   alternative text so that assistive technology reads the heading alone. They are
+   positioned, in the heading's left padding and in the free space after it, so they
+   take no room and move nothing. */
+:root[data-theme="geocities"] section#home-content article > h4 {
+    position: relative;
+}
+
+:root[data-theme="geocities"] section#home-content article > h4::before,
+:root[data-theme="geocities"] section#home-content article > h4::after {
+    content: "*" / "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--aru-color-accent);
+}
+
+:root[data-theme="geocities"] section#home-content article > h4::before {
+    left: 0;
+    width: 8px;
+    text-align: center;
+}
+
+:root[data-theme="geocities"] section#home-content article > h4::after {
+    left: 100%;
 }

@@ -255,7 +255,9 @@
             const annotationsButton = function(id, style, onclick, label){
                 var link = document.createElement('a')
                 link.setAttribute("id", id)
-                link.setAttribute("style", style)
+                if (style) {
+                    link.setAttribute("style", style)
+                }
                 link.setAttribute("href", "#")
                 link.setAttribute("onclick", onclick)
                 var button = document.createElement('button')
@@ -264,7 +266,7 @@
                 return link
             };
 
-            var clearAnnotationsButton = annotationsButton("clearAnnotationsButton", "margin-left:-7px", "clearAnnotations()", "Limpar anotações")
+            var clearAnnotationsButton = annotationsButton("clearAnnotationsButton", null, "clearAnnotations()", "Limpar anotações")
             var exportAnnotationsButton = annotationsButton("exportAnnotationsButton", "margin-left: 5px;", "exportAnnotations()", "Exportar anotações")
             var turnOffAnnotationsButton = annotationsButton("turnOffAnnotationsButton", "margin-left:5px", "turnOffAnnotations()", "Desligar modo anotação")
 
@@ -303,7 +305,9 @@
             start.appendChild(startEnd)
             start.setAttribute("style", "margin-left: 60px; margin-top: 5px;");
 
-            document.getElementById("search-tools-buttons")?.append(clearAnnotationsButton, exportAnnotationsButton, turnOffAnnotationsButton, start)
+            // Before the advanced search, which ends the row, so the page reads them in the
+            // order they are shown.
+            document.getElementById("search-form-advanced")?.before(clearAnnotationsButton, exportAnnotationsButton, turnOffAnnotationsButton, start)
 
             var interval = window.setInterval(function(){
                 if (div && document.querySelectorAll(div).length > 0){

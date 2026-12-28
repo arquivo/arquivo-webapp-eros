@@ -4,9 +4,9 @@ const { test, expect } = require('../../fixtures');
 
 // public/js/page-search-results.js lets the user select the text of a result card even
 // though a full-card overlay link (a.overlay-link) sits on top of it, and only follows
-// the link for a short click (300 ms or less from press to click). The results are
-// AJAX-loaded into #pages-results after the script runs, so this also checks that its
-// delegated handlers reach them.
+// the link for a short click (300 ms or less from press to click) or for Enter. The
+// results are AJAX-loaded into #pages-results after the script runs, so this also checks
+// that its delegated handlers reach them.
 
 test.describe('page search result text selection', () => {
     test('dragging over a result selects its text and does not follow the link', async ({ page, pageSearchPage, isMobile }) => {
@@ -72,6 +72,26 @@ test.describe('page search result text selection', () => {
                 { timeout: 5000 },
             ),
             overlay.click(),
+        ]);
+
+        expect(new URL(request.url()).pathname).toBe(href);
+    });
+
+    test('Enter on a focused result follows its link', async ({ page, pageSearchPage }) => {
+        await pageSearchPage.goto('fccn');
+        const overlay = pageSearchPage.result(0).locator('.overlay-link');
+        await expect(overlay).toBeAttached();
+        const href = await overlay.getAttribute('href');
+
+        // The click of the Enter key has no mouse press before it, so it is not the end
+        // of a drag.
+        await overlay.focus();
+        const [request] = await Promise.all([
+            page.waitForRequest(
+                (r) => r.isNavigationRequest() && new URL(r.url()).pathname.startsWith('/page/view/'),
+                { timeout: 5000 },
+            ),
+            page.keyboard.press('Enter'),
         ]);
 
         expect(new URL(request.url()).pathname).toBe(href);

@@ -12,15 +12,18 @@
 
 <body id="complete-page">
 <%- include("../templates/fragments/gtm-noscript") -%>
+<%- include("../templates/fragments/skip-to-main-content") -%>
 
 <%- include('../partials/site-header', {
   capture: { url: requestData.get('url'), date: utils.timestampToText(t).long(requestData.get('timestamp')) },
   barEnd: 'site-header-complete-page',
 }) -%>
+  <main id="main-content" class="tool-page-main">
   <div id="iframe_div">
-    <iframe name="replay_iframe" id="replay_iframe" src="<%= config.get('patching.url') %>/<%= requestData.get('timestamp') %>/<%= requestData.get('url') %>" seamless="seamless" frameborder="0" scrolling="yes" class="wb_iframe noprint" target="_parent">
+    <iframe title="<%= t('services-complete-page.iframe-title') %>" name="replay_iframe" id="replay_iframe" src="<%= config.get('patching.url') %>/<%= requestData.get('timestamp') %>/<%= requestData.get('url') %>" seamless="seamless" frameborder="0" scrolling="yes" class="wb_iframe noprint" target="_parent">
     </iframe>
 
   </div>
+  </main>
 </body>
 </html>

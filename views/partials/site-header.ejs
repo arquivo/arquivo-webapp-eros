@@ -10,6 +10,8 @@
   //   not set. The logo is then at the start of the bar; without it, the logo is in the
   //   middle.
   // - barEnd: a partial with the page's own items at the end of the bar.
+  // themeIds, an app local (THEME_IDS of src/ui/theme.js), lists the themes of the
+  // Aparência entry: one radio for each (docs/site-header.md).
   // data-track names the analytics event the replay UI sends for an entry.
   const language = getLanguage();
   const otherLanguage = language === 'pt' ? 'EN' : 'PT';
@@ -39,6 +41,13 @@
     <button type="button" class="aru-close" aria-label="<%= t('menu.close') %>"><%- icon('close') %></button>
     <ul>
       <li id="menu-language"><a href="/switchlang?l=<%= language %>" data-track="ChangeLanguageTo<%= otherLanguage %>Click"><%- icon('language') %><%= t('menu.switch-language.text') %></a></li>
+      <li id="menu-appearance"><button type="button" id="aru-appearance-button" class="aru-submenu" aria-expanded="false" aria-controls="aru-appearance-menu"><%- icon('appearance') %><%= t('menu.appearance.text') %></button>
+        <div id="aru-appearance-menu" role="radiogroup" aria-labelledby="aru-appearance-button" hidden>
+<% themeIds.forEach((id) => { -%>
+          <label class="aru-theme"><input type="radio" name="aru-theme" value="<%= id %>"><%= t('menu.appearance.themes.' + id) %></label>
+<% }); -%>
+        </div>
+      </li>
       <li id="menu-copy-link"><button type="button" class="aru-copy-link" data-copied="<%= t('header.alert-container.url-copied') %>"><%- icon('copy') %><%= t('menu.copy-link.text') %></button></li>
       <li id="menu-pages"><button type="button" class="aru-submenu" aria-expanded="false" aria-controls="aru-pages-menu"><%- icon('pages') %><%= t('menu.pages.text') %></button>
         <ul id="aru-pages-menu" hidden>
@@ -64,5 +73,9 @@
 <% } -%>
   </nav>
 <% } -%>
+<%# Shown while a menu is open: Tab from the menu's last entry stops here, and header.js
+    takes the focus back to the menu. Without it, the focus could go on into an iframe
+    or out of the page, where this page sees no focusin. -%>
+  <span class="aru-focus-guard" tabindex="0" hidden></span>
   <p class="aru-toast" role="status"></p>
 </div>

@@ -1,0 +1,94 @@
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+.aru-root .aru-top {
+    position: static;
+}
+main.tool-page-main {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-height: 0px;
+    max-width: none;
+    margin: 0px;
+}
+div#iframe_div {
+    flex: 1 1 0%;
+    min-height: 0px;
+}
+iframe#replay_iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0px;
+}
+:root[data-theme]:not([data-theme="default"]) iframe#replay_iframe {
+    background-color: rgb(255, 255, 255);
+}
+.aru-status {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    margin: 0px;
+    padding: 4px 10px 4px 4px;
+    border-radius: 50px;
+    background: rgb(4, 37, 47);
+    color: rgb(255, 228, 196);
+    font-size: 0.75em;
+    font-style: italic;
+}
+.aru-pulse {
+    width: 21px;
+    height: 21px;
+    border: 2px solid rgb(255, 255, 255);
+    border-radius: 50%;
+    background: rgb(255, 58, 58);
+    animation: 1s ease 0s infinite normal none running aru-pulse;
+}
+.aru-status-text {
+    animation: 1s ease 0s infinite alternate none running aru-status-text;
+}
+@keyframes aru-pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: rgba(255, 255, 255, 0.5) 0px 0px 0px 0px;
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: rgba(255, 0, 0, 0) 0px 0px 0px 20px;
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: rgba(253, 0, 0, 0) 0px 0px 0px 0px;
+    }
+}
+@keyframes aru-status-text {
+    0%, 100% {
+        color: rgb(255, 58, 58);
+    }
+    70% {
+        color: rgb(255, 228, 196);
+    }
+}
+@media (max-width: 600px) {
+    .aru-status {
+        padding: 4px;
+    }
+    .aru-status-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .aru-pulse, .aru-status-text {
+        animation: auto ease 0s 1 normal none running none;
+    }
+}

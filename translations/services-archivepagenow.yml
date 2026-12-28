@@ -22,6 +22,9 @@ form:
       en: The page is inaccessible. Make sure the address is correct.
       pt: A página está inacessível. Verifique se o endereço está correto.
 recorder:
+  iframe-title:
+    en: Page being recorded
+    pt: Página a gravar
   saving:
     en: Archiving...
     pt: Arquivando...

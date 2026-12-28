@@ -133,6 +133,16 @@ describe('sanitizeSearchParams', () => {
         });
     });
 
+    describe('The theme parameter', () => {
+        it.each(['default', 'dark', ['default', 'dark']])('drops theme=%p, which is not a search parameter', (theme) => {
+            mockReq.query = { q: 'fccn', theme, l: 'en' };
+            const result = sanitizeSearchParams(mockReq, mockRes);
+            expect(result.has('theme')).toBe(false);
+            expect(result.get('q')).toBe('fccn');
+            expect(result.get('l')).toBe('en');
+        });
+    });
+
     describe('Empty field cleaning', () => {
         it('should remove empty string parameters', () => {
             mockReq.query = { q: 'test', empty: '', another: '  ' };

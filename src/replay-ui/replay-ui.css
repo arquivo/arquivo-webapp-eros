@@ -1,7 +1,7 @@
-/* Replay UI (src/replay-ui/client.js), added to src/ui/header.css in replay-ui.css.
-   Every rule is scoped to the aru- classes the client adds, so the file can be loaded
-   on any replay page. --aru-top is the height of the header and cookie notice, set by
-   the client. */
+/* Replay UI (src/replay-ui/client.js), added after src/ui/tokens.css and
+   src/ui/header.css in replay-ui.css. Every rule is scoped to the aru- classes the
+   client adds, so the file can be loaded on any replay page. --aru-top is the height
+   of the header and cookie notice, set by the client. */
 
 html.aru,
 html.aru body {
@@ -21,6 +21,13 @@ html.aru body {
   border: 0;
 }
 
+/* The archived page is never themed (docs/themes.md, "Archived pages"): under a theme
+   other than Default, the iframe keeps Default's color-scheme and light canvas. */
+:root[data-theme]:not([data-theme="default"]) .aru-frame {
+  color-scheme: normal;
+  background-color: Canvas;
+}
+
 .aru-notice {
   display: flex;
   align-items: center;
@@ -28,7 +35,7 @@ html.aru body {
   flex-wrap: wrap;
   gap: 4px 16px;
   padding: 6px 16px;
-  border-top: 1px solid #3b668b;
+  border-top: 1px solid var(--aru-color-header-notice-line);
   font-size: 0.8em;
   text-align: center;
 }
@@ -39,15 +46,18 @@ html.aru body {
 
 .aru-notice button {
   padding: 5px 12px;
-  border: 1px solid var(--aru-light-blue);
-  border-radius: 4px;
-  background: var(--aru-light-blue);
+  border: 1px solid var(--aru-color-button-border);
+  border-radius: var(--aru-radius);
+  background: var(--aru-color-button-bg);
+  background-image: var(--aru-gradient-button);
+  color: var(--aru-color-button-text);
+  box-shadow: var(--aru-shadow-raised);
   white-space: nowrap;
 }
 
 .aru-notice button:hover {
-  background: #fff;
-  color: var(--aru-light-blue);
+  background-color: var(--aru-color-button-hover-bg);
+  color: var(--aru-color-button-hover-text);
 }
 
 /* Versions list: a column on the left of wide screens -------------------------------- */
@@ -69,8 +79,8 @@ html.aru body {
     left: 0;
     width: 200px;
     overflow-y: auto;
-    background: var(--aru-blue);
-    border-top: 1px solid var(--aru-line);
+    background: var(--aru-color-header-bg);
+    border-top: 1px solid var(--aru-color-header-line);
   }
 }
 
@@ -81,7 +91,7 @@ html.aru body {
 }
 
 .aru-versions li {
-  border-top: 1px solid var(--aru-line);
+  border-top: 1px solid var(--aru-color-header-line);
 }
 
 .aru-versions a {
@@ -102,16 +112,18 @@ html.aru body {
   align-items: center;
   gap: 6px;
   padding: 5px 12px;
-  border: 1px solid var(--aru-light-blue);
-  border-radius: 4px;
-  background: var(--aru-light-blue);
-  color: #fff;
+  border: 1px solid var(--aru-color-button-border);
+  border-radius: var(--aru-radius);
+  background: var(--aru-color-button-bg);
+  background-image: var(--aru-gradient-button);
+  color: var(--aru-color-button-text);
+  box-shadow: var(--aru-shadow-raised);
   font-size: 0.8em;
 }
 
 .aru-root .aru-versions .aru-versions-table a:hover {
-  background: #fff;
-  color: var(--aru-light-blue);
+  background-color: var(--aru-color-button-hover-bg);
+  color: var(--aru-color-button-hover-text);
 }
 
 .aru-versions ul ul a {
@@ -138,8 +150,21 @@ html.aru body {
 
 .aru-versions a:hover,
 .aru-versions .date-selected > a {
-  background: #fff;
-  color: var(--aru-blue);
+  background: var(--aru-color-menu-hover-bg);
+  color: var(--aru-color-menu-hover-text);
+}
+
+/* The years, months and versions fill the list's width, which would cut an outline
+   drawn around them: it is drawn inside, in the colour of their text. */
+.aru-versions .accordion-header:focus-visible,
+.aru-versions .menu-pages-replay-date-hour > a:focus-visible {
+  outline-offset: -4px;
+}
+
+.aru-versions .accordion-header:hover:focus-visible,
+.aru-versions .menu-pages-replay-date-hour > a:hover:focus-visible,
+.aru-versions .date-selected > a:focus-visible {
+  outline-color: var(--aru-color-menu-hover-text);
 }
 
 .aru-menu-capture {
@@ -161,19 +186,32 @@ html.aru body {
   max-height: calc(100% - 32px);
   padding: 20px 24px;
   border: 0;
-  border-radius: 6px;
-  background: #fff;
-  color: #222;
+  border-radius: var(--aru-radius-dialog);
+  background: var(--aru-color-background);
+  color: var(--aru-color-dialog-text);
+  box-shadow: var(--aru-shadow-window);
 }
 
 .aru-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.65);
+  background: var(--aru-color-overlay, rgba(0, 0, 0, 0.65));
 }
 
 .aru-dialog h2 {
   margin: 0 0 12px;
   font-size: 1.15em;
-  color: var(--aru-blue);
+  color: var(--aru-color-accent-strong);
+}
+
+/* GeoCities: the dialogs as Windows 98 windows, with the window's edge
+   (--aru-shadow-window) and their title in a title bar across the top, inside that
+   edge, in the header's colours. */
+:root[data-theme="geocities"] .aru-dialog h2 {
+  margin: -17px -21px 16px;
+  padding: 4px 8px;
+  background-color: var(--aru-color-header-bg);
+  background-image: var(--aru-gradient-header);
+  color: var(--aru-color-header-text);
+  font-size: 1em;
 }
 
 .aru-dialog p {
@@ -181,7 +219,7 @@ html.aru body {
 }
 
 .aru-dialog a {
-  color: var(--aru-light-blue);
+  color: var(--aru-color-link);
 }
 
 .aru-dialog-buttons {
@@ -195,15 +233,39 @@ html.aru body {
 .aru-dialog-buttons button {
   min-width: 80px;
   padding: 7px 14px;
-  border: 1px solid var(--aru-light-blue);
-  border-radius: 4px;
-  background: #fff;
-  color: var(--aru-light-blue);
+  border: 1px solid var(--aru-color-dialog-button-border);
+  border-radius: var(--aru-radius);
+  background: var(--aru-color-background);
+  background-image: var(--aru-gradient-button);
+  color: var(--aru-color-accent);
+  box-shadow: var(--aru-shadow-raised);
 }
 
 .aru-dialog-buttons button:first-child {
-  background: var(--aru-light-blue);
-  color: #fff;
+  border-color: var(--aru-color-button-border);
+  background: var(--aru-color-button-bg);
+  background-image: var(--aru-gradient-button);
+  color: var(--aru-color-button-text);
+}
+
+.aru-dialog-buttons button:active {
+  box-shadow: var(--aru-shadow-sunken);
+}
+
+/* On hover and pressed, in the themes other than Default, the replay UI's buttons are
+   drawn as the webapp's (public/css/styles.css). Default keeps its own: the dialogs'
+   buttons don't change on hover, and these buttons only lose their raised look while
+   pressed, keeping their look on hover under the pointer. */
+:root[data-theme]:not([data-theme="default"]) .aru-dialog-buttons button:enabled:hover {
+  background-color: var(--aru-color-button-hover-bg);
+  color: var(--aru-color-button-hover-text);
+}
+
+:root[data-theme]:not([data-theme="default"]) :is(.aru-notice button, .aru-versions-table a, .aru-dialog-buttons button:enabled):active {
+  border-color: var(--aru-color-button-pressed-border);
+  background-color: var(--aru-color-button-pressed-bg);
+  color: var(--aru-color-button-pressed-text);
+  box-shadow: var(--aru-shadow-sunken);
 }
 
 .aru-dialog-buttons button:disabled {
@@ -212,7 +274,7 @@ html.aru body {
 }
 
 .aru-dialog :focus-visible {
-  outline-color: var(--aru-light-blue);
+  outline-color: var(--aru-color-focus);
 }
 
 .aru-dialog label {
@@ -224,9 +286,18 @@ html.aru body {
 .aru-dialog input[type="search"] {
   width: 100%;
   padding: 7px 10px;
-  border: 1px solid #888;
-  border-radius: 4px;
+  border: 1px solid var(--aru-color-dialog-input-border);
+  border-radius: var(--aru-radius);
+  background: var(--aru-color-field-bg);
+  color: var(--aru-color-text);
+  box-shadow: var(--aru-shadow-sunken);
   font: inherit;
+}
+
+/* Checkboxes take the theme's accent, the browser's own blue in Default, as on the
+   webapp pages (public/css/styles.css). */
+:root[data-theme]:not([data-theme="default"]) .aru-dialog input[type="checkbox"] {
+  accent-color: var(--aru-color-accent);
 }
 
 .aru-site-subdomains {
@@ -242,7 +313,7 @@ html.aru body {
 .aru-site-subdomains p {
   margin: 4px 0 0;
   font-size: 0.85em;
-  color: #555;
+  color: var(--aru-color-text-hint);
 }
 
 .aru-details {
@@ -265,7 +336,7 @@ html.aru body {
   display: block;
   overflow-wrap: anywhere;
   font-size: 0.85em;
-  color: #595959;
+  color: var(--aru-color-text-muted);
 }
 
 .aru-print {

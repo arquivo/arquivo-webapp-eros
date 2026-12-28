@@ -42,7 +42,8 @@ test('cancelling and confirming the Narrative search-tools modal', async ({ page
     await expect.soft(modal.locator('ul > li').first().locator('p'))
         .toHaveText('Vai sair do Arquivo.pt para o ContaMeHistorias.pt');
 
-    await modal.locator('a[rel="modal:close"] button.cancel').click();
+    await expect.soft(page.getByRole('dialog', { name: 'Vai sair do Arquivo.pt para o ContaMeHistorias.pt' })).toBeVisible();
+    await modal.getByRole('button', { name: 'Cancelar' }).click();
     await expect.soft(modal).toBeHidden({ timeout: 20000 });
 
     // Re-open and confirm: navigates to ContaMeHistorias.pt with the query.

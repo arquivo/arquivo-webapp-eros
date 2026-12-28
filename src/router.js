@@ -110,7 +110,8 @@ router.get('/wayback/:url*', function (req, res) {
 router.get('/replay-ui/replay-ui.js', replayUi.js);
 router.get('/replay-ui/replay-ui.css', replayUi.css);
 
-// The site header's script and stylesheet (see src/ui/index.js)
+// The theme tokens and the site header's script and stylesheet (see src/ui/index.js)
+router.get('/ui/tokens.css', ui.tokens.css);
 router.get('/ui/header.js', ui.header.js);
 router.get('/ui/header.css', ui.header.css);
 

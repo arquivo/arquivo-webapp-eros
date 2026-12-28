@@ -10,6 +10,15 @@ $(function () {
       .then((response) => response.ok ? response.text() : Promise.reject(response))
       .then((data) => { modalImageDetails = data; }, () => {});
     const modal = $('#modal');
+    // Escape closes the technical details first, when they are open, and then the modal
+    // (jquery.modal.override.js, on the document).
+    modal.on('keydown', (e) => {
+      const close = modal.find('#close-modal-tecnhical:visible');
+      if (e.key === 'Escape' && close.length) {
+        e.stopPropagation();
+        close.first().trigger('click');
+      }
+    });
     document.onkeydown = (e) => {
       if ($.modal.isActive() && modal.find('.image-navigation-button').length) {
         if (e.keyCode == '37') {
@@ -112,7 +121,7 @@ $(function () {
         }
       }
 
-      setModalAttr('a#view-image-website-a', 'pageLinkToArchive', 'href')
+      setModalAttr('a#image-website-url-button', 'pageLinkToArchive', 'href')
 
       setModalAttr('a#image-container-a', 'imgLinkToArchive', 'href')
       setModalAttr('img.image-display', 'imgLinkToArchive', 'src')
@@ -176,6 +185,7 @@ $(function () {
         modal.find(buttonId).show().click(function () {
 
           let oldContainer = modal.find('section.modal-image-details-container');
+          const hadFocus = oldContainer.toArray().some((container) => container.contains(document.activeElement));
           let newContainer = $(modalImageDetails).hide();
           let newImageData = JSON.parse($(newSlide[0]).find('.image-data').first().text())
           setupModalImageDetails(newImageData, newContainer);
@@ -186,6 +196,16 @@ $(function () {
             newContainer.show();
             setupSlideOnClick(newSlide.prev(), 'previous');
             setupSlideOnClick(newSlide.next(), 'next');
+            // Closing the modal gives the focus to the result shown last.
+            const current = $.modal.getCurrent();
+            if (current) {
+              current.opener = newSlide.find('a.results-image')[0] || current.opener;
+            }
+            // The focus stays on the arrow, or goes to the close button when there is no
+            // other image that way.
+            if (hadFocus) {
+              (newContainer.find(buttonId + ':visible')[0] || newContainer.find('button.close')[0])?.focus();
+            }
             if (isMobile()) {
               modal.find('#image-details-button').click(function () {
                 modal.draggable("disable");

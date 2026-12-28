@@ -80,6 +80,10 @@ window.page_search_result_data = {};
         // jQuery runs delegated click handlers for the main button only.
         if (e.button > 0) { return; }
         if (!fromOverlayLink(e)) { return; }
+        // A click from the keyboard (Enter on the focused link) never ends a text selection.
+        // It comes from no pointer: its pointerType is empty, and older browsers, whose
+        // click is a MouseEvent, give it a detail of 0.
+        if (e.pointerType === '' || e.detail === 0) { return; }
         let lastMouseUp = new Date();
         if(lastMouseUp - page_search_result_data.lastMouseDown > page_search_result_data.threshold){
             //prevents following link if user was selecting text

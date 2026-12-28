@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+/* global DOMParser */
 
 'use strict';
 
@@ -143,6 +144,33 @@ describe('Accessibility – WCAG 2.1 AA', () => {
         it('/image/advanced/search – advanced image search', () => testA11y('/image/advanced/search'));
         it('/services/archivepagenow – archive page now form', () => testA11y('/services/archivepagenow'));
         it('/services/archivepagenow/save – form with an invalid URL error', () => testA11y('/services/archivepagenow/save?url=not%20a%20url'));
+    });
+
+    describe('Site header', () => {
+        // The main menu and its submenus are hidden when a page loads, and axe leaves out
+        // what is hidden: they are shown for the audit.
+        it('/ – the main menu, with the Aparência, Pages and Images entries expanded', async () => {
+            const doc = new DOMParser().parseFromString(await getHtml('/'), 'text/html');
+            const menu = doc.querySelector('#aru-main-menu');
+            [menu, ...menu.querySelectorAll('[hidden]')].forEach((element) => { element.hidden = false; });
+            menu.querySelectorAll('[aria-expanded]').forEach((button) => button.setAttribute('aria-expanded', 'true'));
+            expect(menu.querySelectorAll('#aru-appearance-menu input[type="radio"]').length).toBeGreaterThan(0);
+
+            const results = await axe(doc.documentElement.outerHTML, WCAG_OPTIONS);
+            expect(results).toHaveNoViolations();
+        });
+    });
+
+    describe('Dialogs (the partials public/js loads into the modal)', () => {
+        it('/partials/modal-image-details – the image details, with its technical details', () => testA11y('/partials/modal-image-details?l=pt'));
+        // public/js/datepicker.js writes the title, which names the date field, when it opens the picker.
+        it('/partials/modal-datepicker – the date picker', async () => {
+            const doc = new DOMParser().parseFromString(await getHtml('/partials/modal-datepicker?l=pt'), 'text/html');
+            doc.querySelector('#modal-datepicker-title').textContent = 'Desde:';
+
+            const results = await axe(doc.documentElement.outerHTML, WCAG_OPTIONS);
+            expect(results).toHaveNoViolations();
+        });
     });
 
     describe('Partials (mocked API responses)', () => {
