@@ -42,7 +42,7 @@ let loaded;
 function data() {
     loaded ??= Object.fromEntries(Object.entries(FILES).map(([name, file]) => {
         const svg = fs.readFileSync(path.join(ICONS_DIR, file + '.svg'), 'utf8');
-        return [name, { viewBox: /viewBox="([^"]+)"/.exec(svg)[1], d: /<path d="([^"]+)"/.exec(svg)[1] }];
+        return [name, { viewBox: /viewBox="([^"]+)"/.exec(svg)[1], d: /<path\b[^>]*\sd="([^"]+)"/.exec(svg)[1] }];
     }));
     return loaded;
 }
