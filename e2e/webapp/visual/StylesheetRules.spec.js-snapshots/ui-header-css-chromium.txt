@@ -30,7 +30,7 @@
     cursor: pointer;
 }
 .aru-root :focus-visible {
-    outline: rgb(255, 255, 255) solid 2px;
+    outline: 2px solid rgb(255, 255, 255);
     outline-offset: 2px;
 }
 .aru-header button:hover:focus-visible, .aru-menu button:hover:focus-visible {
@@ -45,7 +45,7 @@
     left: 0px;
     right: 0px;
     z-index: 3;
-    background: none rgb(3, 63, 114);
+    background: rgb(3, 63, 114);
     box-shadow: rgba(0, 0, 0, 0.3) 0px 5px 8px -2px;
 }
 .aru-root .aru-header {
@@ -69,7 +69,7 @@
     padding: 0px 10px;
     border: 1px solid rgb(28, 117, 192);
     border-radius: 4px;
-    background: none rgb(28, 117, 192);
+    background: rgb(28, 117, 192);
     color: rgb(255, 255, 255);
     font-size: 0.8em;
 }
@@ -260,7 +260,7 @@
     color-scheme: light;
 }
 .aru-root .aru-theme input:focus {
-    outline: rgb(255, 255, 255) solid 2px;
+    outline: 2px solid rgb(255, 255, 255);
     outline-offset: 2px;
 }
 .aru-root .aru-theme:hover input:focus {
