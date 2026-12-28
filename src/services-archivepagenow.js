@@ -19,7 +19,6 @@
  * the submitted URL only goes to it at debug level, escaped.
  */
 
-const fetch = require('node-fetch');
 const config = require('config');
 const isValidUrl = require('./utils/is-valid-url');
 const escapeForLog = require('./utils/escape-for-log');
@@ -45,7 +44,7 @@ module.exports = function (req, res) {
     // Never the raw X-Forwarded-For header, which any client can set.
     const userIp = req.ip;
 
-    // Never log error.message: node-fetch puts the full request URL in it, i.e.
+    // Never log error.message: fetch may put the full request URL in it, i.e.
     // backend.url (which may hold credentials) plus the user's URL, UA and IP.
     const logError = function (error) {
         logger.error('Backend logging failed - ' + describeError(error));

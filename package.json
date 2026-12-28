@@ -15,7 +15,6 @@
     "jquery-modal": "0.9.1",
     "jquery-ui-dist": "1.12.1",
     "jquery-ui-touch-punch": "0.2.3",
-    "node-fetch": "^2.7.0",
     "properties": "^1.2.1",
     "winston": "^3.19.0",
     "winston-daily-rotate-file": "^4.7.1",

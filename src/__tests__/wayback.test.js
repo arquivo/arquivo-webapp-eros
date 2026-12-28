@@ -2,13 +2,12 @@
 
 // Mock dependencies — config uses __mocks__/config.js automatically
 jest.mock('config');
-jest.mock('node-fetch');
 const mockLogger = { info: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() };
 jest.mock('../logger', () => () => mockLogger);
 
 const wayback = require('../wayback');
 
-const fetch = require('node-fetch');
+const fetch = global.fetch = jest.fn();
 
 // Helper to flush microtasks
 const flushPromises = () => new Promise(resolve => setImmediate(resolve));
@@ -65,6 +64,35 @@ describe('wayback handler', () => {
         }));
     });
 
+    it('cancels the body of the fetched page, which it never reads', async () => {
+        const body = { cancel: jest.fn().mockResolvedValue() };
+        mockFetch.mockResolvedValueOnce({
+            ok: true,
+            url: 'https://preprod.arquivo.pt/noFrame/replay/20230101120000/example.com',
+            body
+        });
+
+        wayback(req, res);
+        await flushPromises();
+
+        expect(body.cancel).toHaveBeenCalledTimes(1);
+        expect(res.render).toHaveBeenCalledWith('pages/replay', expect.any(Object));
+    });
+
+    it('still renders when cancelling the body fails', async () => {
+        mockFetch.mockResolvedValueOnce({
+            ok: true,
+            url: 'https://preprod.arquivo.pt/noFrame/replay/20230101120000/example.com',
+            body: { cancel: jest.fn().mockRejectedValue(new Error('already closed')) }
+        });
+
+        wayback(req, res);
+        await flushPromises();
+
+        expect(res.render).toHaveBeenCalledWith('pages/replay', expect.any(Object));
+        expect(mockLogger.error).not.toHaveBeenCalled();
+    });
+
     it('renders 404 page when fetch fails', async () => {
         mockFetch.mockRejectedValueOnce(new Error('Network error'));
 
@@ -99,16 +127,17 @@ describe('wayback handler', () => {
         });
 
         it('keeps the URL of a failed fetch to the debug log', async () => {
-            const error = Object.assign(new Error(`request to ${PYWB_URL}/20230101120000/${page} failed, reason: \r\nforged`),
-                { name: 'FetchError', type: 'system', code: 'ECONNREFUSED' });
+            // Shaped like what fetch rejects with, the message quoting the URL
+            const error = new TypeError(`Failed to parse URL from ${PYWB_URL}/20230101120000/${page} \r\nforged`,
+                { cause: Object.assign(new TypeError('Invalid URL'), { code: 'ERR_INVALID_URL' }) });
             mockFetch.mockRejectedValueOnce(error);
 
             wayback(req, res);
             await flushPromises();
 
             expect(mockLogger.error).toHaveBeenCalledTimes(1);
-            expect(mockLogger.error).toHaveBeenCalledWith(
-                'Failed to fetch the replay URL. Reason: name: "FetchError", type: "system", code: "ECONNREFUSED"');
+            expect(mockLogger.error).toHaveBeenCalledWith('Failed to fetch the replay URL. Reason: '
+                + 'name: "TypeError", cause: (name: "TypeError", code: "ERR_INVALID_URL")');
             expect(logged('info', 'warn', 'error')).not.toContain('jane-doe');
             expect(logged('debug')).toContain(page);
             expect(logged('debug')).toContain('\\u000d\\u000aforged');

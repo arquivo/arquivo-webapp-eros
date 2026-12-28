@@ -16,7 +16,6 @@ const request = require('supertest');
 const { axe, toHaveNoViolations } = require('jest-axe');
 
 // Mock API modules before app is loaded (jest.mock is hoisted automatically)
-jest.mock('node-fetch'); // the ArchivePageNow backend logging request
 jest.mock('../../src/apis/page-search-api');
 jest.mock('../../src/apis/image-search-api');
 jest.mock('../../src/apis/cdx-api');
@@ -107,7 +106,8 @@ SuggestionApi.mockImplementation(() => ({
     getSuggestion: (query, lang, callback) => callback(`${query} sugestão`),
 }));
 
-require('node-fetch').mockResolvedValue({});
+// The ArchivePageNow backend logging request never leaves the test
+global.fetch = jest.fn().mockResolvedValue({});
 
 expect.extend(toHaveNoViolations);
 
