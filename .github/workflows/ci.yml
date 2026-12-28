@@ -43,8 +43,10 @@ jobs:
       - name: Smoke test (boot the app and verify it serves)
         run: npm run test:smoke
 
+      # Dependabot runs get no Actions secrets (SONAR_TOKEN would be empty) and only change the
+      # lockfile, so they are skipped; a person pushing code to a Dependabot branch still triggers it
       - name: SonarCloud analysis
-        if: github.event.pull_request.head.repo.full_name == github.repository || github.event_name == 'push'
+        if: (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]') || github.event_name == 'push'
         uses: SonarSource/sonarqube-scan-action@v8.2.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
