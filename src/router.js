@@ -90,7 +90,7 @@ router.get('/image/advanced/search', function (req, res) {
 });
 
 // /wayback/*/<url>: a valid URL goes to the URL search, anything else to the page search
-router.get('/wayback/\\*/*url', function (req, res) {
+router.get(String.raw`/wayback/\*/*url`, function (req, res) {
     const requestUrl = req.params.url.join('/');
     const requestData = new URLSearchParams({q:requestUrl});
     if (req.utils.isValidUrl(requestUrl)) {

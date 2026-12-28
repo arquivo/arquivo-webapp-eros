@@ -39,7 +39,7 @@ describe('traffic logger', () => {
     const router = express.Router();
     router.get('/search', (req, res) => res.send('ok'));
     router.post('/services/archivepagenow', (req, res) => res.status(400).send('no'));
-    router.get('/wayback/\\*/*url', (req, res) => res.send('search'));
+    router.get(String.raw`/wayback/\*/*url`, (req, res) => res.send('search'));
     router.get('/wayback/*url', (req, res) => setTimeout(() => res.send('replay'), 5));
     router.get('/page/view/*url', (req, res) => res.redirect('/'));
     router.use((req, res) => res.status(404).send('not found'));
