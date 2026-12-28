@@ -75,7 +75,7 @@ body {
     height: 0px;
 }
 :focus-visible {
-    outline: rgb(28, 117, 192) solid 2px;
+    outline: 2px solid rgb(28, 117, 192);
     outline-offset: 2px;
 }
 input:not([type="checkbox"], [type="radio"]):focus-visible, select:focus-visible {
@@ -216,7 +216,7 @@ table td a {
     text-align: center;
     font-size: inherit;
     text-decoration: none;
-    outline: rgba(204, 204, 204, 0.54) solid 1px;
+    outline: 1px solid rgba(204, 204, 204, 0.54);
 }
 table td a:active {
     color: rgb(255, 255, 255);
@@ -544,7 +544,7 @@ section#search-tools-date-slider #date-container-start::before, section#search-t
     inset: 0px;
     z-index: -1;
     background-color: rgb(28, 115, 186);
-    mask: url("../img/calendar.svg") center center / 100% no-repeat;
+    mask: url("../img/calendar.svg") center center / 100% auto no-repeat;
 }
 section#search-tools-date-slider #date-container-start, #date-container-start {
     top: 0px;
@@ -1177,7 +1177,7 @@ form#search-form input#submit-search-input {
 @media (min-width: 768px) {
     :root[data-theme="dark"] form#search-form input#submit-search-input {
         background-image: url("../img/magnifier-mobile.svg");
-        background-size: 14.5px;
+        background-size: 14.5px auto;
     }
 }
 form#search-form input#submit-search-input:hover {
