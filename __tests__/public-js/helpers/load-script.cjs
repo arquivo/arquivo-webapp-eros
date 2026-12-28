@@ -14,7 +14,7 @@ const path = require('node:path');
 const PUBLIC_DIR = path.resolve(__dirname, '..', '..', '..', 'public');
 
 // The copy the pages load (written to public/vendor by the postinstall script).
-const JQUERY = 'vendor/js/jquery-1.12.4.js';
+const JQUERY = 'vendor/js/jquery.js';
 
 // Run a file from public/ in the page's global scope, close to what a <script src> tag does.
 // Errors are thrown to the caller.

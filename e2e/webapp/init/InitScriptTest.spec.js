@@ -43,7 +43,7 @@ const LOADING_FORM_FIELDS = `
 const FIXTURE = `<!DOCTYPE html>
 <html><head>
 <meta charset="utf-8">
-<script src="/vendor/js/jquery-1.12.4.js"></script>
+<script src="/vendor/js/jquery.js"></script>
 <script src="/js/init.js"></script>
 <script>
   // Like datepicker.js and modal-image-result.js, which keep $('#modal') from their $(fn).
@@ -103,8 +103,10 @@ test.describe('fixture page', () => {
         const jQuerySerialized = await page.evaluate(() => window.jQuerySerialized);
         const url = new URL(request.url());
         expect(url.pathname).toBe(PARTIAL_PATH);
-        expect(url.search).toBe(`?${jQuerySerialized}`);
-        expect(jQuerySerialized).toBe([
+        // The fields jQuery serializes, encoded as a form submission encodes them: jQuery's
+        // serialize() writes a space as %20, a form submission as +.
+        expect(Array.from(url.searchParams)).toEqual(Array.from(new URLSearchParams(jQuerySerialized)));
+        expect(url.search).toBe('?' + [
             'q=a+b%26c%3Dd%2Be%25f%2Fg%3Fh%23i*j.k-l_m',
             'accents=a%C3%A7%C3%A3o+%E2%82%AC',
             'text=typed',
@@ -140,7 +142,8 @@ test.describe('fixture page', () => {
         const errors = collectPageErrors(page);
         await page.goto(FIXTURE_PATH);
 
-        expect(await page.evaluate(() => window.seenModal)).toEqual([['$(fn)', true], ['DOMContentLoaded', true]]);
+        // jQuery runs its ready callbacks after the DOMContentLoaded listeners.
+        expect(await page.evaluate(() => window.seenModal)).toEqual([['DOMContentLoaded', true], ['$(fn)', true]]);
         await expect(page.locator('body > #modal:last-child')).toBeAttached();
         await expect(page.locator('body > #modal:last-child')).not.toHaveAttribute('onclick');
 

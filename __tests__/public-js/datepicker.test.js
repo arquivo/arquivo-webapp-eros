@@ -34,7 +34,7 @@ describe('datepicker.js', () => {
     let $;
 
     beforeAll(async () => {
-        loadScript('vendor/js/jquery-1.12.4.js');
+        loadScript('vendor/js/jquery.js');
         $ = window.jQuery;
         await new Promise((resolve) => $(resolve));
     });
@@ -78,6 +78,7 @@ describe('datepicker.js', () => {
         await flush();
 
         click('.call-datepicker-start-year');
+        await flush();
 
         expect(document.querySelector('#modal #modal-datepicker-container')).not.toBeNull();
         expect(document.getElementById('modal-datepicker-title').textContent).toBe('Start date');
@@ -91,6 +92,7 @@ describe('datepicker.js', () => {
         await flush();
 
         click('#end-day-month');
+        await flush();
 
         expect(document.getElementById('modal-datepicker-title').textContent).toBe('End date');
         expect(document.getElementById('modal-datepicker-input').value).toBe('31/12/2020');
@@ -110,27 +112,44 @@ describe('datepicker.js', () => {
         await flush();
 
         click('.call-datepicker-start-year');
+        await flush();
 
         expect($.fn.AnyPicker).toHaveBeenCalledTimes(coarse ? 1 : 0);
         expect($.fn.modal).toHaveBeenCalledTimes(coarse ? 0 : 1);
     });
 
+    it('opens the modal once it has loaded, when a date is clicked before', async () => {
+        let respond;
+        window.fetch = jest.fn(() => new Promise((resolve) => { respond = resolve; }));
+        loadScript('js/datepicker.js');
+        await flush();
+
+        click('.call-datepicker-start-year');
+        await flush();
+        expect($.fn.modal).not.toHaveBeenCalled();
+
+        respond({ ok: true, status: 200, text: async () => MODAL_DATEPICKER });
+        await flush();
+
+        expect(document.getElementById('modal-datepicker-title').textContent).toBe('Start date');
+        expect(document.getElementById('modal-datepicker-input').value).toBe('01/01/1996');
+        expect($.fn.modal).toHaveBeenCalledTimes(1);
+    });
+
     it.each([
         ['an HTTP error', { status: 500, body: '<h1>Server error</h1>' }],
         ['a network error', { networkError: true }],
-    ])('leaves the modal empty on %s', async (_case, response) => {
+    ])('opens no modal on %s', async (_case, response) => {
         server.respond('/partials/modal-datepicker', response);
         loadScript('js/datepicker.js');
         await flush();
 
-        // As before the move to fetch, a click with no modal loaded throws (no input to select).
-        const swallow = (e) => e.preventDefault();
-        window.addEventListener('error', swallow);
         document.getElementById('modal').innerHTML = 'previous';
         click('.call-datepicker-end-year');
-        window.removeEventListener('error', swallow);
+        await flush();
 
-        expect(document.getElementById('modal').innerHTML).toBe('');
+        expect(document.getElementById('modal').innerHTML).toBe('previous');
+        expect($.fn.modal).not.toHaveBeenCalled();
     });
 
     it('requests nothing on pages without the date slider', async () => {

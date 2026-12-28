@@ -14,8 +14,9 @@
     }
 })(() => {
     /*
-     * jQuery's form.serialize(): the fields a submission of the form sends, URL-encoded with
-     * spaces as '+'. FormData also has the files of file inputs, which serialize() leaves out.
+     * The fields of jQuery's form.serialize(), which a submission of the form sends, URL-encoded
+     * as the submission encodes them, with spaces as '+' (serialize() writes '%20'). FormData
+     * also has the files of file inputs, which serialize() leaves out.
      */
     function serializeForm(form) {
         const fields = Array.from(new FormData(form)).filter(([, value]) => typeof value === 'string');

@@ -38,7 +38,7 @@ if ($ && $.modal) {
         var m = this;
         this.opener = document.activeElement;
         this.block();
-        this.anchor.blur();
+        this.anchor.trigger('blur');
         if (this.options.doFade) {
             setTimeout(function () {
                 m.show();

@@ -40,7 +40,7 @@
         </form>
 
         <script>
-            $('#search-form').submit(function (event) {
+            $('#search-form').on('submit', function (event) {
                 if (!isValidUrl($("#submit-search-input").val())) {
                     event.preventDefault();
                     $('#archivepagenow-example').replaceWith('<p id="save-page-url-message-error"></p>');

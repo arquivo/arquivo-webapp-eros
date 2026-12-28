@@ -5,10 +5,13 @@
 
 $(function () {
   if ($('#images-results').length) {
+    // An image clicked before the modal has loaded opens it once it has, and none when it
+    // fails to load.
     let modalImageDetails = '';
-    fetch('/partials/modal-image-details?l=' + lang)
+    const modalLoaded = fetch('/partials/modal-image-details?l=' + lang)
       .then((response) => response.ok ? response.text() : Promise.reject(response))
-      .then((data) => { modalImageDetails = data; }, () => {});
+      .then((data) => { modalImageDetails = data; });
+    modalLoaded.catch(() => {});
     const modal = $('#modal');
     // Escape closes the technical details first, when they are open, and then the modal
     // (jquery.modal.override.js, on the document).
@@ -22,10 +25,10 @@ $(function () {
     document.onkeydown = (e) => {
       if ($.modal.isActive() && modal.find('.image-navigation-button').length) {
         if (e.keyCode == '37') {
-          modal.find('#previous-image-button').click();
+          modal.find('#previous-image-button').trigger('click');
         }
         if (e.keyCode == '39') {
-          modal.find('#next-image-button').click();
+          modal.find('#next-image-button').trigger('click');
         }
       }
     };
@@ -45,31 +48,34 @@ $(function () {
         if($.modal.isActive()){
           const activeIndex = $('img.image-display').first().attr('data-index');
           if(e.state.index < activeIndex){
-            modal.find('#previous-image-button').click();
+            modal.find('#previous-image-button').trigger('click');
           } else {
-            modal.find('#next-image-button').click();
+            modal.find('#next-image-button').trigger('click');
           }
         } else {
-          $('#image-card-'+e.state.index).click();
+          $('#image-card-'+e.state.index).trigger('click');
         }
       }
     }, false);
 
     $("#images-results").on("click", "li.image-card", function (e) {
+      const card = $(this);
       const target = $(e.target).closest('li.image-card');
       const index = target.attr('data-index');
 
-      let imageData = JSON.parse($(this).find('.image-data').first().text());
+      let imageData = JSON.parse(card.find('.image-data').first().text());
       imageData['index'] = index;
 
-      modal.html(modalImageDetails);
-      setupModalImageDetails(imageData);
-      setupSlideOnClick($(this).prev(), 'previous');
-      setupSlideOnClick($(this).next(), 'next');
-      if (isMobile()) {
-        setupDraggableInterface();
-      }
-      modal.modal();
+      modalLoaded.then(() => {
+        modal.html(modalImageDetails);
+        setupModalImageDetails(imageData);
+        setupSlideOnClick(card.prev(), 'previous');
+        setupSlideOnClick(card.next(), 'next');
+        if (isMobile()) {
+          setupDraggableInterface();
+        }
+        modal.modal();
+      }, () => {});
     });
 
     let setupModalImageDetails = function (imageData, target = modal) {
@@ -154,7 +160,7 @@ $(function () {
 
       setModalText('.collection-description-name .name', 'collection');
       target.find('p.raw-api-data').text(JSON.stringify(imageData, null, '\t'));
-      target.find('#copy-raw-api-data').click(function () {
+      target.find('#copy-raw-api-data').on('click', function () {
         let text = target.find('p.raw-api-data').text();
         let elem = document.createElement("textarea");
         document.body.appendChild(elem);
@@ -182,7 +188,7 @@ $(function () {
         return;
       }
       if (newSlide.length) {
-        modal.find(buttonId).show().click(function () {
+        modal.find(buttonId).show().on('click', function () {
 
           let oldContainer = modal.find('section.modal-image-details-container');
           const hadFocus = oldContainer.toArray().some((container) => container.contains(document.activeElement));
@@ -207,10 +213,10 @@ $(function () {
               (newContainer.find(buttonId + ':visible')[0] || newContainer.find('button.close')[0])?.focus();
             }
             if (isMobile()) {
-              modal.find('#image-details-button').click(function () {
+              modal.find('#image-details-button').on('click', function () {
                 modal.draggable("disable");
               })
-              modal.find('#close-modal-tecnhical').click(function () {
+              modal.find('#close-modal-tecnhical').on('click', function () {
                 modal.draggable("enable");
               })
             }
@@ -220,7 +226,7 @@ $(function () {
       } else {
         modal.find(buttonId).hide();
         if (isMobile()) {
-          modal.find(buttonId).click(function () {
+          modal.find(buttonId).on('click', function () {
             modal.animate({ left: 0 }, 250);
           });
         }
@@ -260,20 +266,20 @@ $(function () {
         },
         stop: function (event, ui) {
           if (ui.position.left > threshold) {
-            target.find('#previous-image-button').click();
+            target.find('#previous-image-button').trigger('click');
           }
           if (ui.position.left < -threshold) {
-            target.find('#next-image-button').click();
+            target.find('#next-image-button').trigger('click');
           }
           if(target.scrolling){
             target.scrolling = false;
           }
         }
       });
-      modal.find('#image-details-button').click(function () {
+      modal.find('#image-details-button').on('click', function () {
         modal.draggable("disable");
       })
-      modal.find('#close-modal-tecnhical').click(function () {
+      modal.find('#close-modal-tecnhical').on('click', function () {
         modal.draggable("enable");
       })
       onModalClose = () => {

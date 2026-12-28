@@ -40,7 +40,7 @@ describe('modal-image-result.js', () => {
     let $;
 
     beforeAll(async () => {
-        loadScript('vendor/js/jquery-1.12.4.js');
+        loadScript('vendor/js/jquery.js');
         loadScript('vendor/js/jquery.modal.min.js');
         $ = window.jQuery;
         await new Promise((resolve) => $(resolve));
@@ -112,6 +112,7 @@ describe('modal-image-result.js', () => {
         loadScript('js/modal-image-result.js');
         await flush();
         click('#image-card-1 img');
+        await flush();
         $.fx.off = true;
 
         click('#modal #next-image-button');
@@ -123,10 +124,29 @@ describe('modal-image-result.js', () => {
         expect(containers[0].querySelector('a.image-title').textContent).toBe('Image 2');
     });
 
+    it('opens the modal once it has loaded, when an image is clicked before', async () => {
+        let respond;
+        window.fetch = jest.fn((url) => (url.startsWith('/partials/')
+            ? new Promise((resolve) => { respond = resolve; })
+            : Promise.resolve({ ok: true, status: 200, text: async () => '' })));
+        loadScript('js/modal-image-result.js');
+        await flush();
+
+        click('#image-card-2 img');
+        await flush();
+        expect($.modal.isActive()).toBe(false);
+
+        respond({ ok: true, status: 200, text: async () => MODAL_IMAGE_DETAILS });
+        await flush();
+
+        expect($.modal.isActive()).toBe(true);
+        expect(document.querySelector('#modal a.image-title').textContent).toBe('Image 2');
+    });
+
     it.each([
         ['an HTTP error', { status: 404, body: 'Not Found' }],
         ['a network error', { networkError: true }],
-    ])('leaves the modal empty on %s', async (_case, response) => {
+    ])('opens no modal on %s', async (_case, response) => {
         server.respond('/partials/modal-image-details', response);
         loadScript('js/modal-image-result.js');
         await flush();
@@ -135,8 +155,8 @@ describe('modal-image-result.js', () => {
         click('#image-card-1 img');
         await flush();
 
-        expect(document.querySelector('#modal .modal-image-details-container')).toBeNull();
-        expect(document.getElementById('modal').textContent).not.toContain('Not Found');
+        expect(document.getElementById('modal').innerHTML).toBe('previous');
+        expect($.modal.isActive()).toBe(false);
     });
 
     it('requests nothing on pages without image results', async () => {
