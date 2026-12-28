@@ -1,0 +1,17 @@
+# Version updates for npm dependencies. Security updates are enabled in the
+# repository settings and keep opening their own PRs alongside these.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    # No target-branch: PRs go to the default branch, so they follow the trunk.
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+    groups:
+      # One PR for all minor and patch bumps; majors stay separate for review.
+      minor-and-patch:
+        update-types: ["minor", "patch"]
