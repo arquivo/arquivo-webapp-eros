@@ -17,7 +17,7 @@ const { switchLanguage } = require('./locale');
 const express = require('express');
 const router = express.Router();
 
-// PyWb redirects; registered first so they take precedence over /wayback/:url*
+// PyWb redirects; registered first so they take precedence over /wayback/*url
 backendRoutes(router);
 
 healthcheckRoutes(router);
@@ -90,8 +90,8 @@ router.get('/image/advanced/search', function (req, res) {
 });
 
 // /wayback/*/<url>: a valid URL goes to the URL search, anything else to the page search
-router.get('/wayback/[*]/:url*', function (req, res) {
-    const requestUrl = req.params.url + (req.params['0'] ?? '');
+router.get('/wayback/\\*/*url', function (req, res) {
+    const requestUrl = req.params.url.join('/');
     const requestData = new URLSearchParams({q:requestUrl});
     if (req.utils.isValidUrl(requestUrl)) {
         res.redirect('/url/search?' + requestData.toString())
@@ -102,7 +102,7 @@ router.get('/wayback/[*]/:url*', function (req, res) {
     }
 });
 
-router.get('/wayback/:url*', function (req, res) {
+router.get('/wayback/*url', function (req, res) {
     wayback(req, res);
 });
 
@@ -115,11 +115,11 @@ router.get('/ui/tokens.css', ui.tokens.css);
 router.get('/ui/header.js', ui.header.js);
 router.get('/ui/header.css', ui.header.css);
 
-router.get('/page/view/:url*', function (req, res) {
+router.get('/page/view/*url', function (req, res) {
     tracking(req, res,'PageView');
 });
 
-router.get('/image/view/:url*', function (req, res) {
+router.get('/image/view/*url', function (req, res) {
     tracking(req, res,'ImageView');
 });
 

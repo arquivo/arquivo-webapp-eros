@@ -84,7 +84,7 @@ describe('isValidUrl', () => {
   });
 
   // isValidUrl decides whether a search query is routed to URL search
-  // (router.js /page/search, /image/search, /wayback/[*]/...), so these pin
+  // (router.js /page/search, /image/search, /wayback/*/...), so these pin
   // the classification of realistic search input.
   describe('search query classification', () => {
     it.each([

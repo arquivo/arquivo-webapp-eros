@@ -39,9 +39,9 @@ describe('traffic logger', () => {
     const router = express.Router();
     router.get('/search', (req, res) => res.send('ok'));
     router.post('/services/archivepagenow', (req, res) => res.status(400).send('no'));
-    router.get('/wayback/[*]/:url*', (req, res) => res.send('search'));
-    router.get('/wayback/:url*', (req, res) => setTimeout(() => res.send('replay'), 5));
-    router.get('/page/view/:url*', (req, res) => res.redirect('/'));
+    router.get('/wayback/\\*/*url', (req, res) => res.send('search'));
+    router.get('/wayback/*url', (req, res) => setTimeout(() => res.send('replay'), 5));
+    router.get('/page/view/*url', (req, res) => res.redirect('/'));
     router.use((req, res) => res.status(404).send('not found'));
     app.use(router);
     return app;
@@ -91,16 +91,16 @@ describe('traffic logger', () => {
   });
 
   it.each([
-    ['search terms in the path', '/wayback/*/jane.doe@example.pt', 'GET /wayback/[*]/:url* 200'],
-    ['an archived URL', '/wayback/20230101120000/https://example.pt/jane.doe@example.pt?x=1', 'GET /wayback/:url* 200'],
-    ['a viewed page', '/page/view/20230101120000/example.pt/jane.doe@example.pt', 'GET /page/view/:url* 302'],
+    ['search terms in the path', '/wayback/*/jane.doe@example.pt', 'GET /wayback/\\u005c*/*url 200'],
+    ['an archived URL', '/wayback/20230101120000/https://example.pt/jane.doe@example.pt?x=1', 'GET /wayback/*url 200'],
+    ['a viewed page', '/page/view/20230101120000/example.pt/jane.doe@example.pt', 'GET /page/view/*url 302'],
     ['an unknown path', '/jane.doe@example.pt/x', 'GET - 404'],
   ])('should log the route pattern, not %s', async (_case, path, expected) => {
     await request(app()).get(path);
     await logged();
 
     expect(lines).toHaveLength(1);
-    expect(lines[0].line).toMatch(new RegExp('\\t' + expected.replace(/[[\]*]/g, '\\$&') + ' \\d+ms$'));
+    expect(lines[0].line).toMatch(new RegExp('\\t' + expected.replace(/[[\]*\\]/g, '\\$&') + ' \\d+ms$'));
     expect(lines[0].line).not.toMatch(/jane|example\.pt|20230101120000/);
   });
 });

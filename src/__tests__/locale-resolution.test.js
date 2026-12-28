@@ -220,10 +220,11 @@ describe('locale resolution (characterization, #85)', () => {
             expect(mockLogger.error).not.toHaveBeenCalled();
         }
 
+        // Express's simple query parser reads 'l[]' and 'l[a]' as names of their own, not as l
         it.each([
             ['/?l=en&l=pt', ['en', 'pt']],
-            ['/?l[]=en', ['en']],
-            ['/?l[a]=en', { a: 'en' }],
+            ['/?l[]=en', undefined],
+            ['/?l[a]=en', undefined],
         ])('%s is ignored (default locale) and seen unchanged by later middleware', async (url, l) => {
             const res = await get(url);
             expectLocale(res, 'pt_PT', 'pt_PT');

@@ -173,7 +173,7 @@ describe('tracking route behind Express "trust proxy"', () => {
             req.session = { id: 'session-1' };
             next();
         });
-        app.get('/page/view/*', (req, res) => tracking(req, res, 'PageView'));
+        app.get('/page/view/*url', (req, res) => tracking(req, res, 'PageView'));
         return app;
     }
     const loggedIp = () => logger.info.mock.calls[0][0].split('\t')[0];
