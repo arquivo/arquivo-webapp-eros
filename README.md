@@ -5,7 +5,7 @@
 ## Prerequisites
 
 - Docker and Docker Compose (recommended), OR
-- Node.js 20+ (for local development)
+- Node.js 26+ (for local development)
 
 ## Configuration
 
@@ -78,7 +78,7 @@ In production mode (`NODE_ENV=production`), `/switchlang` only switches the lang
 ### Docker Architecture
 
 The Dockerfile uses a multi-stage build:
-- **base**: Node.js 20 Alpine with dumb-init and curl
+- **base**: Node.js 26 Alpine with dumb-init and curl
 - **dependencies**: Shared layer with application files
 - **development**: Extends dependencies with devDependencies
 - **production-deps**: Production dependencies only
@@ -108,7 +108,7 @@ docker compose ps
 
 ## Node (Local Development)
 
-Run directly with Node.js (requires Node.js 20+):
+Run directly with Node.js (requires Node.js 26+):
 
 ```bash
 # Install dependencies
