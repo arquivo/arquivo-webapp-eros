@@ -392,10 +392,12 @@ describeScript('js/init.js', { html: PAGE }, ({ setup, whileParsing }) => {
             'q=repeated',
         ].join('&');
 
-        it('sends the fields a form submission sends, encoded as jQuery did', async () => {
+        it('sends the fields jQuery serializes, encoded as a form submission encodes them', async () => {
             setup(TRICKY_FORM);
             if (window.jQuery) {
-                expect(window.jQuery('#loading-form').serialize()).toBe(EXPECTED);
+                // jQuery's serialize() writes a space as %20, a form submission as +.
+                const jQueryEntries = Array.from(new URLSearchParams(window.jQuery('#loading-form').serialize()));
+                expect(jQueryEntries).toEqual(Array.from(new URLSearchParams(EXPECTED)));
             }
             await settleAll();
 
@@ -558,10 +560,12 @@ describeScript('js/init.js', { html: PAGE }, ({ setup, whileParsing }) => {
             document.addEventListener('DOMContentLoaded', () => seen.push(['DOMContentLoaded', !!$id('modal')]));
 
             fireDOMContentLoaded();
+            await settle();
 
+            // jQuery runs its ready callbacks after the DOMContentLoaded listeners.
             expect(seen).toEqual([
-                ...(window.jQuery ? [['$(fn)', true]] : []),
                 ['DOMContentLoaded', true],
+                ...(window.jQuery ? [['$(fn)', true]] : []),
             ]);
         });
     });

@@ -19,7 +19,7 @@ describe('jquery.modal.override.js', () => {
     let $;
 
     beforeAll(async () => {
-        loadScript('vendor/js/jquery-1.12.4.js');
+        loadScript('vendor/js/jquery.js');
         $ = window.jQuery;
         loadScript('vendor/js/jquery.modal.min.js');
         loadScript('js/jquery.modal.override.js');

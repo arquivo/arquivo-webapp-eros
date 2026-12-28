@@ -95,7 +95,7 @@ describe('dateFromTimestamp month names', () => {
     beforeEach(() => {
         delete window.jQuery;
         delete window.$;
-        loadScript('vendor/js/jquery-1.12.4.js');
+        loadScript('vendor/js/jquery.js');
         loadJQueryUI();
     });
 

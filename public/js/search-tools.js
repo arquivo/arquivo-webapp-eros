@@ -7,7 +7,7 @@
 
 $(function(){
     // ContaMeHistorias monitoring
-    $('#search-tools-narrative-button').click(() => {
+    $('#search-tools-narrative-button').on('click', () => {
         $('#search-form-narrative input[name=query]').val($('#submit-search-input').val());
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
@@ -18,7 +18,7 @@ $(function(){
         // Without jquery-modal's own close link: the template has its own.
         $('#confirm-narrative-modal').modal({ showClose: false });
     });
-    $('#search-form-narrative').submit(function () {
+    $('#search-form-narrative').on('submit', function () {
         if($('#search-form-narrative input[name=query]').val() == ''){
             $('#search-form-narrative input[name=query]').remove();
             $('#search-form-narrative').attr('action', contaMeHistoriasURL); // URL filled in javascript_and_css_links.ejs, it's contame.historias.url property
@@ -35,7 +35,7 @@ $(function(){
     // Logic to ensure that we make the correct request when user changes the query 
     //   before clicking on some search service 
     //   (i.e. pages, images and advanced search butons)
-    $('form.search-type').submit(function (e) {
+    $('form.search-type').on('submit', function (e) {
         $(e.target).find('input').remove();
         $('<input>').attr({
             type: 'hidden',
@@ -57,7 +57,7 @@ $(function(){
     });
 
     // Ensures the advanced search form knows about changes to the maxItems parameter
-    $('form#search-form-advanced').submit(function (e) {
+    $('form#search-form-advanced').on('submit', function (e) {
         const urlParams = new URLSearchParams(window.location.search);
         if(!!urlParams.get('maxItems')){
             $('<input>').attr({

@@ -14,12 +14,12 @@ $(function () {
         const maxYear = maxDate.getFullYear();
         const modal = $('#modal');
         const inputMask = { regex: "[0-3][0-9]\/[0-1][0-9]\/[1-2][0-9][0-9][0-9]", insertMode: false };
-        var modalDatepickerContent = null;
-        
-        //load modal datepicker template into local variable
-        fetch('/partials/modal-datepicker?l='+lang)
-            .then((response) => response.ok ? response.text() : Promise.reject(response))
-            .then((data) => { modalDatepickerContent = data; }, () => {});
+
+        //load modal datepicker template: a date box clicked before it has loaded opens the
+        //modal once it has, and none when it fails to load
+        const modalDatepickerContent = fetch('/partials/modal-datepicker?l='+lang)
+            .then((response) => response.ok ? response.text() : Promise.reject(response));
+        modalDatepickerContent.catch(() => {});
 
         //converts yyyymmdd into Date object
         let stringToDate = function (dateString) {
@@ -59,19 +59,27 @@ $(function () {
             modalInput.on('keydown', function (e) {
                 if ((e.key !== undefined && e.key === 'Enter') || (e.keyCode !== undefined && e.keyCode === 13)) {
                     e.preventDefault();
-                    $('#modal-datepicker-confirm-button').click()
+                    $('#modal-datepicker-confirm-button').trigger('click')
                 }
             });
 
             //Mask input
             modalInput.inputmask(inputMask);
+            //Typing over a date, Inputmask 5 leaves the caret in front of a "/", where it
+            //refuses the next digit (RobinHerbots/Inputmask#2840): step over the "/" first.
+            modalInput.on('keydown', function (e) {
+                const pos = this.selectionStart;
+                if (/^\d$/.test(e.key) && this.value.charAt(pos) === '/') {
+                    this.setSelectionRange(pos + 1, pos + 2);
+                }
+            });
             // default input value
             modalInput.val((() => {
                 const outDateString = $('#' + outInputId).val()
                 return (outDateString.slice(6,8)+'/'+outDateString.slice(4,6)+'/'+outDateString.slice(0,4))
             })());
             // on change input
-            modalInput.change(function () {
+            modalInput.on('change', function () {
                 const dateInputValue = $(this).val();
                 // prevent change the date when the user didn't finish inserting a full date on keyboard
                 if (dateInputValue.replace('_', '').length == 10) {
@@ -146,7 +154,7 @@ $(function () {
             });
 
             //OK button functionality
-            $('#modal-datepicker-confirm-button').click(function () {
+            $('#modal-datepicker-confirm-button').on('click', function () {
                 const dateInputValue = $('#modal-datepicker-input').val();
                 if (dateInputValue.replace('_', '').length == 10) {
                     const newDateText = dateInputValue.split('/').reverse().join('');
@@ -210,7 +218,7 @@ $(function () {
         //Create datepickers: the year and the day of each date box open them, by
         //mouse, touch or keyboard (both are buttons).
         ['start', 'end'].forEach(type => {
-            $(".call-datepicker-" + type + "-year, #" + type + "-day-month").click(function () {
+            $(".call-datepicker-" + type + "-year, #" + type + "-day-month").on('click', function () {
                 if (touchPicker()){
                     const selectedDate = stringToDate($('#'+type+'-date').val());
                     $('#'+type+'-date').AnyPicker(
@@ -237,16 +245,19 @@ $(function () {
                             }
                         });
                 } else {
-                    modal.html(modalDatepickerContent);
-                    setupModalDatepicker(type);
-                    modal.modal();
-                    $('#modal-datepicker-input').select();
-                    $('#modal-datepicker-input')[0].setSelectionRange(0, 0);
+                    modalDatepickerContent.then((content) => {
+                        modal.html(content);
+                        setupModalDatepicker(type);
+                        modal.modal();
+                        $('#modal-datepicker-input').trigger('select');
+                        //The first digit selected: the caret of the mask, which types over
+                        $('#modal-datepicker-input')[0].setSelectionRange(0, 1);
+                    }, () => {});
                 }
             });
         });
 
-        $('#submit-search').submit(function () {
+        $('#submit-search').on('submit', function () {
             const startDate = stringToDate($('#start-date'));
             const endDate = stringToDate($('#end-date'));
             if (startDate > endDate) {
