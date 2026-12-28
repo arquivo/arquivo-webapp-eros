@@ -1,13 +1,13 @@
 {
   "dependencies": {
-    "@fontsource/roboto": "^5.0.0",
-    "@fortawesome/fontawesome-free": "^6.0.0",
+    "@fontsource/roboto": "^5.3.1",
+    "@fortawesome/fontawesome-free": "^6.7.2",
     "anypicker": "2.0.9",
     "config": "^3.3.12",
-    "cookie-parser": "^1.4.5",
-    "cookie-session": "^2.0.0",
+    "cookie-parser": "^1.4.7",
+    "cookie-session": "^2.1.1",
     "ejs": "^3.1.10",
-    "express": "^4.19.2",
+    "express": "^4.22.3",
     "express-winston": "^4.2.0",
     "i18n-node-yaml": "^1.0.4",
     "inputmask": "~3.3",
@@ -15,14 +15,11 @@
     "jquery-modal": "0.9.1",
     "jquery-ui-dist": "1.12.1",
     "jquery-ui-touch-punch": "0.2.3",
-    "js-datepicker": "^5.18.0",
-    "lightpick": "^1.6.2",
     "node-fetch": "^2.7.0",
     "properties": "^1.2.1",
-    "simplepicker": "^2.0.0",
-    "winston": "^3.3.3",
-    "winston-daily-rotate-file": "^4.5.5",
-    "xlsx": "^0.18.0"
+    "winston": "^3.19.0",
+    "winston-daily-rotate-file": "^4.7.1",
+    "xlsx": "^0.18.5"
   },
   "scripts": {
     "postinstall": "node bin/copy-vendor.js",
@@ -51,16 +48,16 @@
     "sonar": "sonar-scanner"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.13.0",
-    "@playwright/test": "^1.62.1",
-    "eslint": "^10.13.0",
-    "globals": "^17.13.0",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "jest": "^29.7.0",
     "jest-axe": "^10.0.0",
     "jest-environment-jsdom": "^29.7.0",
-    "nodemon": "^3.0.1",
-    "sonarqube-scanner": "^4.3.6",
-    "supertest": "^6.3.3"
+    "nodemon": "3.1.11",
+    "sonarqube-scanner": "^5.1.0",
+    "supertest": "^6.3.4"
   },
   "nodemonConfig": {
     "ext": "js,mjs,cjs,json,css"
