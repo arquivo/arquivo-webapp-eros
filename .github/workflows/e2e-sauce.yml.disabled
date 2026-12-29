@@ -28,7 +28,7 @@
 #           cache: 'npm'
 #
 #       - name: Install dependencies
-#         run: npm install
+#         run: npm ci
 #
 #       - name: Run Playwright tests on Sauce Labs
 #         uses: saucelabs/saucectl-run-action@v4
