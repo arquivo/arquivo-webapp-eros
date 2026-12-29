@@ -98,6 +98,15 @@ nav-menu:
   versions:
     en: Versions of this page
     pt: Versões desta página
+  resize:
+    en: Resize the versions list
+    pt: Redimensionar a lista de versões
+  resize-hint:
+    en: Drag to resize, click to hide
+    pt: Arraste para redimensionar, clique para esconder
+  show:
+    en: Show the versions list
+    pt: Mostrar a lista de versões
 cookie-notice:
   text:
     en: 'You are viewing an archived page. Replaying it may create cookies in your browser. For more information, see our'

@@ -325,24 +325,93 @@ html.aru, html.aru body {
     background-color: rgb(255, 255, 255);
     color: rgb(28, 117, 192);
 }
-.aru-versions {
+.aru-versions, .aru-splitter, .aru-versions-show {
     display: none;
 }
 @media (min-width: 960px) {
-    .aru-frame {
-        left: 200px;
-        width: calc(100% - 200px);
+    html.aru:not(.aru-versions-hidden) .aru-frame {
+        left: calc(clamp(160px, var(--aru-versions-width, 200px), 50vw) + 8px);
+        width: calc(100% - calc(clamp(160px, var(--aru-versions-width, 200px), 50vw) + 8px));
     }
-    .aru-versions {
+    html.aru:not(.aru-versions-hidden) .aru-versions {
         display: block;
         position: fixed;
         top: var(--aru-top, 48px);
         bottom: 0px;
         left: 0px;
-        width: 200px;
+        width: clamp(160px, var(--aru-versions-width, 200px), 50vw);
         overflow-y: auto;
         background: rgb(3, 63, 114);
         border-top: 1px solid rgba(227, 227, 227, 0.18);
+    }
+    html.aru:not(.aru-versions-hidden) .aru-splitter {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        position: fixed;
+        top: var(--aru-top, 48px);
+        bottom: 0px;
+        left: clamp(160px, var(--aru-versions-width, 200px), 50vw);
+        z-index: 1;
+        width: 8px;
+        background: rgb(3, 63, 114);
+        border-top: 1px solid rgba(227, 227, 227, 0.18);
+        cursor: col-resize;
+        touch-action: none;
+    }
+    .aru-root .aru-splitter:focus-visible {
+        outline-offset: -2px;
+    }
+    .aru-splitter-grip {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 40px;
+        border: 1px solid rgb(28, 117, 192);
+        border-radius: 4px;
+        background: rgb(28, 117, 192);
+        color: rgb(255, 255, 255);
+        box-shadow: none;
+    }
+    .aru-splitter:hover .aru-splitter-grip {
+        background-color: rgb(255, 255, 255);
+        color: rgb(28, 117, 192);
+    }
+    html.aru-versions-hidden .aru-versions-show {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        top: calc(50% + var(--aru-top, 48px) / 2);
+        left: 0px;
+        z-index: 1;
+        width: 24px;
+        height: 48px;
+        padding: 0px;
+        border-width: 1px 1px 1px 0px;
+        border-style: solid solid solid none;
+        border-color: rgb(28, 117, 192) rgb(28, 117, 192) rgb(28, 117, 192) currentcolor;
+        border-image: none;
+        border-radius: 0px 4px 4px 0px;
+        background: rgb(28, 117, 192);
+        color: rgb(255, 255, 255);
+        box-shadow: none;
+        transform: translateY(-50%);
+        cursor: col-resize;
+        touch-action: none;
+    }
+    .aru-versions-show:hover {
+        background-color: rgb(255, 255, 255);
+        color: rgb(28, 117, 192);
+    }
+    html.aru-resizing, html.aru-resizing * {
+        cursor: col-resize;
+        user-select: none;
+    }
+    html.aru-resizing .aru-frame {
+        pointer-events: none;
     }
 }
 .aru-versions ul {
@@ -480,7 +549,7 @@ html.aru, html.aru body {
     background-color: rgb(255, 255, 255);
     color: rgb(28, 117, 192);
 }
-:root[data-theme]:not([data-theme="default"]) :is(.aru-notice button, .aru-versions-table a, .aru-dialog-buttons button:enabled):active {
+:root[data-theme]:not([data-theme="default"]) :is(.aru-notice button, .aru-versions-table a, .aru-versions-show, .aru-dialog-buttons button:enabled):active {
     border-color: rgb(0, 16, 30);
     background-color: rgb(0, 16, 30);
     color: rgb(249, 252, 255);

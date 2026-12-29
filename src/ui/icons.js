@@ -35,6 +35,8 @@ const FILES = {
     fullscreen: 'maximize',
     download: 'file-arrow-down',
     stop: 'stop',
+    grip: 'ellipsis-vertical',
+    expand: 'chevron-right',
 };
 
 let loaded;

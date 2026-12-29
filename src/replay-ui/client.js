@@ -38,6 +38,14 @@ function createReplayUI({ strings, icons, headers }, initHeader, createThemeMana
     const scriptOrigin = document.currentScript?.src ? new URL(document.currentScript.src).origin : window.location.origin;
     const SVG = 'http://www.w3.org/2000/svg';
     const COOKIE_NOTICE = 'cookieNoticeDismissed';
+    // localStorage keys, and the widths of the versions list, in CSS pixels.
+    const VERSIONS_WIDTH = 'aruVersionsWidth';
+    const VERSIONS_HIDDEN = 'aruVersionsHidden';
+    const VERSIONS_DEFAULT_WIDTH = 200;
+    const VERSIONS_MIN_WIDTH = 160;
+    const VERSIONS_HIDE_WIDTH = 120;
+    const VERSIONS_STEP = 20;
+    const VERSIONS_TAP = 4;
 
     // Element with attributes (on* ones are listeners) and children (text, nodes, arrays).
     function h(tag, attributes, ...children) {
@@ -82,6 +90,22 @@ function createReplayUI({ strings, icons, headers }, initHeader, createThemeMana
             return new URL(url).hostname.replace(/^www\.(?=[^.]+\.)/, '');
         } catch {
             return '';
+        }
+    };
+    // localStorage may be unavailable (blocked storage): nothing is then kept.
+    const readStorage = (key) => {
+        try {
+            return window.localStorage.getItem(key);
+        } catch {
+            return null;
+        }
+    };
+    const writeStorage = (key, value) => {
+        try {
+            if (value == null) window.localStorage.removeItem(key);
+            else window.localStorage.setItem(key, value);
+        } catch {
+            // Kept for this page only.
         }
     };
     const cookieLanguage = () => (/(?:^|; )i18n=en/.test(document.cookie) ? 'en' : 'pt');
@@ -163,7 +187,7 @@ function createReplayUI({ strings, icons, headers }, initHeader, createThemeMana
         }
 
         // Versions list (wide screens) ---------------------------------------------------
-        const versions = h('nav', { class: 'aru-versions', 'aria-label': s.versions });
+        const versions = h('nav', { id: 'aru-versions', class: 'aru-versions', 'aria-label': s.versions });
         versions.addEventListener('keydown', (e) => {
             if (e.key === ' ' && e.target.closest('.accordion-header')) {
                 e.preventDefault();
@@ -227,6 +251,127 @@ function createReplayUI({ strings, icons, headers }, initHeader, createThemeMana
             }
             item.scrollIntoView?.({ block: 'center' });
         }
+
+        // Width of the versions list: the splitter right of it (the WAI-ARIA window
+        // splitter) is dragged to resize it, and tapped or Enter to hide it. The tab on the
+        // left edge, shown while it is hidden, is tapped to show it or dragged to show and
+        // size it at once. The width and whether it is hidden are kept in localStorage.
+        const root = document.documentElement;
+        const maxWidth = () => Math.max(VERSIONS_MIN_WIDTH, Math.floor(window.innerWidth / 2));
+        const clampWidth = (width) => Math.min(Math.max(Math.round(width), VERSIONS_MIN_WIDTH), maxWidth());
+        const shownWidth = () => clampWidth(versionsWidth);
+        const storedWidth = readStorage(VERSIONS_WIDTH);
+        let versionsWidth = /^\d{1,4}$/.test(storedWidth || '') ? Number(storedWidth) : VERSIONS_DEFAULT_WIDTH;
+        let versionsHidden = readStorage(VERSIONS_HIDDEN) === '1';
+        const splitter = h('div', {
+            class: 'aru-splitter', role: 'separator', tabindex: '0', 'aria-orientation': 'vertical',
+            'aria-controls': 'aru-versions', 'aria-label': s.versionsResize, title: s.versionsResizeHint,
+            'aria-valuemin': String(VERSIONS_MIN_WIDTH),
+        }, h('span', { class: 'aru-splitter-grip' }, icon('grip')));
+        const showVersions = h('button', {
+            type: 'button', class: 'aru-versions-show', 'aria-controls': 'aru-versions', 'aria-expanded': 'false',
+            'aria-label': s.versionsShow, title: s.versionsShow,
+        }, icon('expand'));
+
+        function layoutVersions() {
+            root.style.setProperty('--aru-versions-width', versionsWidth + 'px');
+            root.classList.toggle('aru-versions-hidden', versionsHidden);
+            splitter.setAttribute('aria-valuenow', String(shownWidth()));
+            splitter.setAttribute('aria-valuemax', String(maxWidth()));
+        }
+
+        function resizeVersions(width) {
+            versionsWidth = clampWidth(width);
+            writeStorage(VERSIONS_WIDTH, String(versionsWidth));
+            layoutVersions();
+        }
+
+        // The focus follows from the splitter to the tab, and back, when it is on them.
+        function hideVersions(hidden) {
+            if (hidden === versionsHidden) return;
+            const focused = document.activeElement === (hidden ? splitter : showVersions);
+            versionsHidden = hidden;
+            writeStorage(VERSIONS_HIDDEN, hidden ? '1' : null);
+            layoutVersions();
+            track('ReplayBarFunctions', hidden ? 'VersionsListHide' : 'VersionsListShow');
+            if (focused) (hidden ? showVersions : splitter).focus();
+        }
+
+        // A press that moves less than VERSIONS_TAP pixels is a tap. While dragging, the
+        // list follows the pointer and is hidden left of VERSIONS_HIDE_WIDTH. From the
+        // press on, the pointer is captured and the iframe takes no pointer events
+        // (replay-ui.css): the window gets them over the archived page too, and after the
+        // control is hidden.
+        let ignoreClick = false;
+        function drag(e) {
+            if (e.button !== 0) return;
+            e.preventDefault();
+            const control = e.currentTarget;
+            const startX = e.clientX;
+            // The list's edge: under the tab, at the left of the window, while it is hidden.
+            const startWidth = versionsHidden ? startX : shownWidth();
+            const wasHidden = versionsHidden;
+            const wasWidth = versionsWidth;
+            let dragged = false;
+            control.setPointerCapture?.(e.pointerId);
+            root.classList.add('aru-resizing');
+            const move = (moveEvent) => {
+                if (!dragged && Math.abs(moveEvent.clientX - startX) < VERSIONS_TAP) return;
+                dragged = true;
+                const width = startWidth + moveEvent.clientX - startX;
+                versionsHidden = width < VERSIONS_HIDE_WIDTH;
+                if (!versionsHidden) versionsWidth = clampWidth(width);
+                layoutVersions();
+            };
+            const end = (endEvent) => {
+                window.removeEventListener('pointermove', move);
+                window.removeEventListener('pointerup', end);
+                window.removeEventListener('pointercancel', end);
+                root.classList.remove('aru-resizing');
+                if (!dragged) {
+                    if (endEvent.type === 'pointerup' && control === splitter) hideVersions(true);
+                    return;
+                }
+                // The click that follows the end of a drag.
+                ignoreClick = true;
+                setTimeout(() => { ignoreClick = false; });
+                const hidden = versionsHidden;
+                versionsHidden = wasHidden;
+                if (hidden) {
+                    versionsWidth = wasWidth;
+                    layoutVersions();
+                } else {
+                    resizeVersions(versionsWidth);
+                    track('ReplayBarFunctions', 'VersionsListResize');
+                }
+                hideVersions(hidden);
+            };
+            window.addEventListener('pointermove', move);
+            window.addEventListener('pointerup', end);
+            window.addEventListener('pointercancel', end);
+        }
+        splitter.addEventListener('pointerdown', drag);
+        showVersions.addEventListener('pointerdown', drag);
+        // Taps and the keyboard click the tab; a click that ends a drag is left out.
+        showVersions.addEventListener('click', () => {
+            if (!ignoreClick) hideVersions(false);
+        });
+        splitter.addEventListener('keydown', (e) => {
+            const widths = {
+                ArrowLeft: shownWidth() - VERSIONS_STEP,
+                ArrowRight: shownWidth() + VERSIONS_STEP,
+                Home: VERSIONS_MIN_WIDTH,
+                End: maxWidth(),
+            };
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                hideVersions(true);
+            } else if (e.key in widths) {
+                e.preventDefault();
+                resizeVersions(widths[e.key]);
+            }
+        });
+        window.addEventListener('resize', layoutVersions);
 
         // Options menu ------------------------------------------------------------------
         const item = (iconName, label, attributes) => h('li', null,
@@ -440,7 +585,8 @@ function createReplayUI({ strings, icons, headers }, initHeader, createThemeMana
 
         document.documentElement.classList.add('aru');
         iframe.classList.add('aru-frame');
-        container.append(versions, printImage, ...dialogs);
+        container.append(versions, splitter, showVersions, printImage, ...dialogs);
+        layoutVersions();
         show(capture.url, capture.timestamp);
 
         // The iframe and the versions list start below the header, whose height changes

@@ -1,5 +1,5 @@
 /** @jest-environment jsdom */
-/* global window, document, navigator, Element, HTMLDialogElement, KeyboardEvent, MessageEvent, FormData */
+/* global window, document, navigator, Element, HTMLDialogElement, KeyboardEvent, MessageEvent, MouseEvent, FormData, Storage */
 
 'use strict';
 
@@ -55,6 +55,7 @@ beforeAll(async () => {
 
 beforeEach(() => {
     document.documentElement.className = '';
+    document.documentElement.removeAttribute('style');
     document.documentElement.removeAttribute('data-theme');
     document.documentElement.removeAttribute('data-theme-pref');
     window.localStorage.clear();
@@ -292,6 +293,175 @@ describe('versions list', () => {
         await flush();
 
         expect($('.aru-versions').children).toHaveLength(0);
+    });
+});
+
+describe('versions list width', () => {
+    // jsdom has no PointerEvent; the client reads only the button and clientX.
+    const pointer = (target, type, clientX) => target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, button: 0, clientX }));
+    const dragFrom = (target, ...xs) => {
+        pointer(target, 'pointerdown', xs[0]);
+        xs.slice(1).forEach((x) => pointer(window, 'pointermove', x));
+        pointer(window, 'pointerup', xs.at(-1));
+    };
+    const root = document.documentElement;
+    const width = () => root.style.getPropertyValue('--aru-versions-width');
+    const hidden = () => root.classList.contains('aru-versions-hidden');
+    const actions = () => events('replay_interaction').map((event) => event.event_action);
+
+    it('is 200px wide by default, with a splitter that resizes it', () => {
+        init({ language: 'en' });
+        const splitter = $('.aru-splitter');
+
+        expect(width()).toBe('200px');
+        expect(hidden()).toBe(false);
+        expect($('.aru-versions').id).toBe('aru-versions');
+        expect(splitter.getAttribute('role')).toBe('separator');
+        expect(splitter.getAttribute('aria-controls')).toBe('aru-versions');
+        expect(splitter.getAttribute('aria-label')).toBe('Resize the versions list');
+        expect(splitter.title).toBe('Drag to resize, click to hide');
+        expect(splitter.tabIndex).toBe(0);
+        expect(splitter.querySelector('svg')).not.toBeNull();
+        expect([splitter.getAttribute('aria-valuemin'), splitter.getAttribute('aria-valuenow'), splitter.getAttribute('aria-valuemax')])
+            .toEqual(['160', '200', String(Math.floor(window.innerWidth / 2))]);
+    });
+
+    it('follows the splitter when it is dragged, within 160px and half of the window', () => {
+        init({ language: 'en' });
+        const splitter = $('.aru-splitter');
+
+        dragFrom(splitter, 200, 230, 260);
+        expect(width()).toBe('260px');
+        expect(splitter.getAttribute('aria-valuenow')).toBe('260');
+        expect(window.localStorage.getItem('aruVersionsWidth')).toBe('260');
+        expect(root.classList.contains('aru-resizing')).toBe(false);
+        expect(actions()).toEqual(['VersionsListResize']);
+
+        const max = Math.floor(window.innerWidth / 2);
+        dragFrom(splitter, 260, 5000);
+        expect(width()).toBe(max + 'px');
+        dragFrom(splitter, max, 130);
+        expect(width()).toBe('160px');
+        expect(hidden()).toBe(false);
+    });
+
+    it('marks the page while the splitter is pressed', () => {
+        init({ language: 'en' });
+
+        pointer($('.aru-splitter'), 'pointerdown', 200);
+        expect(root.classList.contains('aru-resizing')).toBe(true);
+        pointer(window, 'pointermove', 220);
+        pointer(window, 'pointercancel', 220);
+        expect(root.classList.contains('aru-resizing')).toBe(false);
+        expect(width()).toBe('220px');
+    });
+
+    it('hides the list when the splitter is tapped, or dragged far to the left', () => {
+        init({ language: 'en' });
+
+        dragFrom($('.aru-splitter'), 200, 202);
+        expect(hidden()).toBe(true);
+        expect(window.localStorage.getItem('aruVersionsHidden')).toBe('1');
+        expect(actions()).toEqual(['VersionsListHide']);
+
+        $('.aru-versions-show').click();
+        dragFrom($('.aru-splitter'), 200, 150, 100);
+        expect(hidden()).toBe(true);
+        expect(width()).toBe('200px');
+        expect(actions()).toEqual(['VersionsListHide', 'VersionsListShow', 'VersionsListHide']);
+    });
+
+    it('shows the list again with the tab, at the width it had', async () => {
+        init({ language: 'en' });
+        dragFrom($('.aru-splitter'), 200, 300);
+        await flush();
+        dragFrom($('.aru-splitter'), 300, 300);
+        const tab = $('.aru-versions-show');
+
+        expect(tab.getAttribute('aria-label')).toBe('Show the versions list');
+        expect(tab.getAttribute('aria-controls')).toBe('aru-versions');
+        expect(tab.getAttribute('aria-expanded')).toBe('false');
+        tab.click();
+
+        expect(hidden()).toBe(false);
+        expect(width()).toBe('300px');
+        expect(window.localStorage.getItem('aruVersionsHidden')).toBeNull();
+    });
+
+    it('shows and sizes the list at once when the tab is dragged', async () => {
+        window.localStorage.setItem('aruVersionsHidden', '1');
+        init({ language: 'en' });
+        const tab = $('.aru-versions-show');
+
+        dragFrom(tab, 10, 100);
+        tab.click();
+        expect(hidden()).toBe(true);
+
+        await flush();
+        dragFrom(tab, 10, 100, 250);
+        tab.click();
+        expect(hidden()).toBe(false);
+        expect(width()).toBe('250px');
+        expect(actions()).toEqual(['VersionsListResize', 'VersionsListShow']);
+
+        await flush();
+        dragFrom($('.aru-splitter'), 250, 252);
+        tab.click();
+        expect(hidden()).toBe(false);
+    });
+
+    it('is resized and hidden with the keyboard, and the focus follows', () => {
+        init({ language: 'en' });
+        const splitter = $('.aru-splitter');
+        const key = (name) => splitter.dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true }));
+        splitter.focus();
+
+        key('ArrowRight');
+        expect(width()).toBe('220px');
+        key('ArrowLeft');
+        key('ArrowLeft');
+        expect(width()).toBe('180px');
+        key('Home');
+        expect(width()).toBe('160px');
+        key('End');
+        expect(width()).toBe(Math.floor(window.innerWidth / 2) + 'px');
+
+        key('Enter');
+        expect(hidden()).toBe(true);
+        expect(document.activeElement).toBe($('.aru-versions-show'));
+        $('.aru-versions-show').click();
+        expect(hidden()).toBe(false);
+        expect(document.activeElement).toBe(splitter);
+    });
+
+    it('keeps the width and the hidden list for the next pages', () => {
+        window.localStorage.setItem('aruVersionsWidth', '320');
+        window.localStorage.setItem('aruVersionsHidden', '1');
+        init({ language: 'en' });
+
+        expect(width()).toBe('320px');
+        expect(hidden()).toBe(true);
+    });
+
+    it.each(['', 'wide', '-50', '1e3', '320px', '99999'])('takes the default width for a stored %p', (value) => {
+        window.localStorage.setItem('aruVersionsWidth', value);
+        init({ language: 'en' });
+
+        expect(width()).toBe('200px');
+    });
+
+    it('works without localStorage', () => {
+        const getItem = jest.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('blocked'); });
+        const setItem = jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked'); });
+        try {
+            init({ language: 'en' });
+            dragFrom($('.aru-splitter'), 200, 240);
+
+            expect(width()).toBe('240px');
+        } finally {
+            getItem.mockRestore();
+            setItem.mockRestore();
+        }
     });
 });
 
