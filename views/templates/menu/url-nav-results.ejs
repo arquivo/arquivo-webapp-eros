@@ -1,15 +1,19 @@
 <% 
-let tableRequestData,listRequestData; 
+let tableRequestData,listRequestData,calendarRequestData; 
 if (typeof requestData=='undefined' ){ 
   tableRequestData = new URLSearchParams();
   tableRequestData.set('viewMode','table'); 
   listRequestData = new URLSearchParams();
   listRequestData.set('viewMode','list'); 
+  calendarRequestData = new URLSearchParams();
+  calendarRequestData.set('viewMode','calendar'); 
 } else {
   tableRequestData = new URLSearchParams(requestData);
   tableRequestData.set('viewMode','table'); 
   listRequestData = new URLSearchParams(requestData);
   listRequestData.set('viewMode','list'); 
+  calendarRequestData = new URLSearchParams(requestData);
+  calendarRequestData.set('viewMode','calendar'); 
 } 
 let selection='none'; 
 if(typeof currentSelection !='undefined' ){
@@ -28,4 +32,10 @@ if(typeof currentSelection !='undefined' ){
   <%- include('../fragments/hidden-search-inputs',{requestData: listRequestData}) %>
     <button id="replay-list-button" type="submit" <% if (selection=='list' ) { %> disabled<% } %>><span
           class="fas fa-list" aria-hidden="true"></span> <%= t('url-search.nav.button.list') %></button>
+</form>
+
+<form id="replay-calendar" action="/url/search" method="GET">
+  <%- include('../fragments/hidden-search-inputs',{requestData: calendarRequestData}) %>
+    <button id="replay-calendar-button" type="submit" <% if (selection=='calendar' ) { %> disabled<% } %>><span
+          class="fas fa-calendar-days" aria-hidden="true"></span> <%= t('url-search.nav.button.calendar') %></button>
 </form>

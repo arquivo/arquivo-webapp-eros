@@ -11,7 +11,9 @@ const utils = {
     snippetHtml,
     sanitizeInputs: require('./sanitize-search-params'),
     dateToTimestamp: require('./date-to-timestamp'),
-    timestampToText: require('./timestamp-to-text')
+    timestampToText: require('./timestamp-to-text'),
+    scriptJson: require('./script-json'),
+    urlCalendarData: require('./url-calendar-data'),
 }
 module.exports = function (req, res, next) {
     req.utils = utils;

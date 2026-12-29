@@ -1,0 +1,52 @@
+<% if (apiData.length == 0) { %>
+  <%- include("../templates/body/body-not-found", {
+    query: requestData.get('q'),
+    suggestion: suggestion,
+    searchType: 'url-search',
+  }) -%>
+<% } else { %>
+  <% if (suggestion != requestData.get('q')) { %>
+    <%- include("../templates/fragments/search-suggestion", {
+      suggestionType: 'url'
+    }) -%>
+  <% } %>
+<section id="url-results" class="url-results-cl">
+  <h3><%= t('url-search.accessibility.title') %></h3>
+  <%- include("../templates/fragments/search-estimated-results", {
+        numResults:(''+apiData.length).replace(/\B(?=(\d{3})+(?!\d))/g,"."),
+        from: requestData.get('from').slice(0,4),
+        to: requestData.get('to').slice(0,4)
+  }) %>
+<!-- starts calendar results container -->
+<section id="calendar-results-container">
+  <nav id="replay-calendar-results-nav">
+    <h3><%= t('url-search.accessibility.nav.list') %></h3>
+    <section class="table-results-buttons">
+      <h4><%= t('url-search.accessibility.nav.buttons') %></h4>
+      <%- include('../templates/menu/url-nav-results', currentSelection = 'calendar') %>
+    </section>
+  </nav>
+  <!-- starts calendar: public/js/url-calendar.js draws it from the versions below -->
+  <section id="url-calendar" aria-label="<%= t('url-search.accessibility.replay.calendar') %>">
+    <script type="application/json" id="url-calendar-data"><%- utils.scriptJson({
+      ...utils.urlCalendarData(apiData),
+      labels: {
+        title: t('url-search.calendar.title'),
+        keyboard: t('url-search.calendar.keyboard'),
+        close: t('url-search.calendar.close'),
+        version: t('url-search.list.version'),
+        versions: t('url-search.list.versions'),
+        months: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'].map((month) => t('common.months.' + month)),
+        weekdays: t('url-search.calendar.weekdays'),
+        weekdaysLong: t('url-search.calendar.weekdaysLong'),
+      },
+    }) %></script>
+    <noscript>
+      <p><%= t('url-search.calendar.noscript') %></p>
+    </noscript>
+  </section>
+  <!-- ends calendar -->
+</section>
+<!-- ends calendar results container -->
+</section>
+<% } %>

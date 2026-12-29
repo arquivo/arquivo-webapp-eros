@@ -3,7 +3,7 @@
     <section style="height: calc(100vh - 146px); overflow-y: auto;">
       <h4><%= t('wayback.nav-menu.accessibility'); %></h4>
       <ul class="replay-accordion show">
-        <!-- starts table and list: show results as a table or as a list -->
+        <!-- starts table, calendar and list: show results as a table, as a calendar or as a list -->
         <li id="replay-table">
           <form action="/url/search" method="GET"><button type="submit"><span class="fas fa-table"
                 aria-hidden="true"></span><%= t('wayback.nav-menu.table'); %></button>
@@ -11,11 +11,18 @@
                 <input type="hidden" name="viewMode" value="table">
           </form>
         </li>
+        <li id="replay-calendar">
+          <form action="/url/search" method="GET"><button type="submit"><span class="fas fa-calendar-days"
+                aria-hidden="true"></span><%= t('wayback.nav-menu.calendar'); %></button>
+                <input type="hidden" name="q" value="<%= requestData.get('url') %>">
+                <input type="hidden" name="viewMode" value="calendar">
+          </form>
+        </li>
         <li id="replay-list">
           <form action="/replay-list-results" method="GET"><button type="submit"><span class="fas fa-list"
                 aria-hidden="true"></span><%= t('wayback.nav-menu.list'); %></button></form>
         </li>
-        <!-- ends table and list: show results as a table or as a list -->
+        <!-- ends table, calendar and list: show results as a table, as a calendar or as a list -->
         <%
         const requestedYear = requestData.get('timestamp').slice(0, 4);
         const requestedMonth = requestData.get('timestamp').slice(4, 6);

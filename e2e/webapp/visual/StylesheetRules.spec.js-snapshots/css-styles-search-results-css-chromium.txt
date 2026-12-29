@@ -113,7 +113,7 @@ body#table-list-results section.list-results-buttons {
 body#table-list-results section.list-results-buttons button {
     margin: 0px 5px;
 }
-body#table-list-results section.table-results-buttons button#replay-table-button, body#table-list-results section.table-results-buttons button#replay-list-button {
+body#table-list-results section.table-results-buttons button#replay-table-button, body#table-list-results section.table-results-buttons button#replay-list-button, body#table-list-results section.table-results-buttons button#replay-calendar-button {
     height: 27px;
     margin: 0px 5px;
 }
@@ -138,7 +138,7 @@ button#next-navigation {
 .list-results-buttons button#next-navigation, .list-results-buttons button#previous-navigation {
     display: none;
 }
-body#table-list-results nav#replay-table-results-nav h3, body#table-list-results nav#replay-table-results-nav h4, body#table-list-results nav#replay-list-results-nav h3, body#table-list-results nav#replay-list-results-nav h4 {
+body#table-list-results nav#replay-table-results-nav h3, body#table-list-results nav#replay-table-results-nav h4, body#table-list-results nav#replay-list-results-nav h3, body#table-list-results nav#replay-list-results-nav h4, body#table-list-results nav#replay-calendar-results-nav h3, body#table-list-results nav#replay-calendar-results-nav h4 {
     visibility: collapse;
     height: 0px;
     display: none;
@@ -156,6 +156,241 @@ body#table-list-results nav#replay-table-results-nav li.menu-pages-replay-date-h
     float: right;
     margin-right: 18px;
     padding-left: 20px;
+}
+body#table-list-results section#calendar-results-container {
+    width: 100%;
+}
+#url-calendar {
+    position: relative;
+    box-sizing: border-box;
+    max-width: 958px;
+    margin: 0px auto 100px;
+    padding: 20px 10px;
+    color: rgb(0, 0, 0);
+}
+#url-calendar .url-calendar-title {
+    margin: 0px 0px 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+#url-calendar .url-calendar-year-title {
+    margin: 24px 0px 4px;
+    font-size: 18px;
+    font-weight: 700;
+}
+#url-calendar .url-calendar-hint {
+    margin: 0px 0px 16px;
+    font-size: 12px;
+    color: rgb(89, 89, 89);
+}
+#url-calendar .url-calendar-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+#url-calendar .url-calendar-years {
+    display: flex;
+    gap: 2px;
+    height: 96px;
+    overflow-x: auto;
+    padding: 2px;
+}
+#url-calendar .url-calendar-year {
+    display: flex;
+    flex: 1 0 32px;
+    flex-direction: column;
+    height: 100%;
+    margin: 0px;
+    padding: 2px 0px;
+    color: rgb(0, 0, 0);
+    font-size: 10px;
+    text-align: center;
+}
+#url-calendar .url-calendar-year.is-empty .url-calendar-bar {
+    visibility: hidden;
+}
+#url-calendar .url-calendar-year {
+    box-sizing: border-box;
+    border: 1px solid rgba(0, 0, 0, 0);
+    line-height: normal;
+}
+#url-calendar button.url-calendar-year {
+    background: none;
+    border-radius: 3px;
+    box-shadow: none;
+}
+#url-calendar button.url-calendar-year:hover, #url-calendar button.url-calendar-year[aria-pressed="true"] {
+    background-color: rgb(240, 240, 240);
+    color: rgb(0, 0, 0);
+    border-color: rgb(231, 231, 231);
+}
+#url-calendar button.url-calendar-year:focus-visible {
+    outline: 2px solid rgb(28, 117, 192);
+    outline-offset: 0px;
+}
+#url-calendar .url-calendar-bar-area {
+    display: flex;
+    flex: 1 1 0%;
+    align-items: flex-end;
+    justify-content: center;
+}
+#url-calendar .url-calendar-bar {
+    width: 60%;
+    min-height: 2px;
+    background-color: rgb(89, 89, 89);
+}
+#url-calendar button.url-calendar-year:hover .url-calendar-bar, #url-calendar button.url-calendar-year[aria-pressed="true"] .url-calendar-bar {
+    background-color: rgb(28, 117, 192);
+}
+#url-calendar .url-calendar-year-label {
+    padding-top: 2px;
+    color: rgb(89, 89, 89);
+}
+#url-calendar button.url-calendar-year[aria-pressed="true"] .url-calendar-year-label {
+    color: rgb(0, 0, 0);
+    font-weight: 700;
+}
+#url-calendar .url-calendar-months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px 24px;
+    align-items: start;
+}
+#url-calendar table.url-calendar-month {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+#url-calendar table.url-calendar-month caption {
+    visibility: visible;
+    height: auto;
+    padding: 4px 0px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+}
+#url-calendar table.url-calendar-month thead, #url-calendar table.url-calendar-month tbody {
+    color: rgb(0, 0, 0);
+    cursor: auto;
+}
+#url-calendar table.url-calendar-month th, #url-calendar table.url-calendar-month tr, #url-calendar table.url-calendar-month td {
+    background-color: rgba(0, 0, 0, 0);
+    border: 0px;
+}
+#url-calendar table.url-calendar-month th {
+    padding: 2px 0px;
+    font-size: 11px;
+    font-weight: normal;
+    color: rgb(89, 89, 89);
+    text-align: center;
+}
+#url-calendar table.url-calendar-month td {
+    height: 32px;
+    padding: 0px;
+    text-align: center;
+}
+#url-calendar .url-calendar-day {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    color: rgb(89, 89, 89);
+}
+#url-calendar button.url-calendar-day-button {
+    margin: 0px;
+    padding: 0px;
+    color: rgb(255, 255, 255);
+    background: rgb(28, 117, 192);
+    border: 0px;
+    border-radius: 50%;
+    font-weight: 700;
+}
+#url-calendar button.url-calendar-day-button.level-2 {
+    box-shadow: color-mix(in srgb, rgb(28, 117, 192) 40%, rgba(0, 0, 0, 0) 60%) 0px 0px 0px 2px;
+}
+#url-calendar button.url-calendar-day-button.level-3 {
+    box-shadow: color-mix(in srgb, rgb(28, 117, 192) 40%, rgba(0, 0, 0, 0) 60%) 0px 0px 0px 3px;
+}
+#url-calendar button.url-calendar-day-button.level-4 {
+    box-shadow: color-mix(in srgb, rgb(28, 117, 192) 40%, rgba(0, 0, 0, 0) 60%) 0px 0px 0px 4px;
+}
+#url-calendar button.url-calendar-day-button:hover, #url-calendar button.url-calendar-day-button[aria-expanded="true"] {
+    color: rgb(255, 255, 255);
+    background: rgb(3, 63, 114);
+}
+#url-calendar button.url-calendar-day-button:focus-visible {
+    outline: 2px solid rgb(28, 117, 192);
+    outline-offset: 5px;
+}
+#url-calendar .url-calendar-popover {
+    position: absolute;
+    z-index: 10;
+    width: 240px;
+    max-width: 100%;
+    padding: 8px;
+    color: rgb(0, 0, 0);
+    background-color: rgb(255, 255, 255);
+    border: 1px solid rgb(142, 142, 142);
+    border-radius: 5px;
+    box-shadow: rgba(0, 0, 0, 0.65) 0px 4px 12px;
+}
+#url-calendar .url-calendar-popover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+#url-calendar .url-calendar-popover-title {
+    margin: 0px;
+    font-size: 13px;
+    font-weight: 700;
+}
+#url-calendar button.url-calendar-popover-close {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    padding: 0px;
+    color: rgb(0, 0, 0);
+    background: none;
+    border: 0px;
+    box-shadow: none;
+    font-size: 14px;
+}
+#url-calendar button.url-calendar-popover-close:focus-visible {
+    outline: 2px solid rgb(28, 117, 192);
+    outline-offset: 0px;
+}
+#url-calendar .url-calendar-versions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 2px;
+    max-height: 40vh;
+    margin: 6px 0px 0px;
+    padding: 0px;
+    overflow-y: auto;
+    list-style: none;
+}
+#url-calendar .url-calendar-versions a {
+    display: block;
+    padding: 4px 6px;
+    font-size: 13px;
+    color: rgb(28, 115, 189);
+    border-radius: 3px;
+}
+#url-calendar .url-calendar-versions a:visited {
+    color: rgb(131, 7, 125);
+}
+#url-calendar .url-calendar-versions a:hover {
+    background-color: rgba(233, 233, 233, 0.82);
+}
+#url-calendar .url-calendar-versions a:focus-visible {
+    outline: 2px solid rgb(28, 117, 192);
+    outline-offset: -2px;
 }
 section#not-found-container {
     width: 100%;

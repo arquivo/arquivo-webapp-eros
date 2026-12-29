@@ -151,7 +151,8 @@ body#table-list-results section.list-results-buttons button {
 }
 
 body#table-list-results section.table-results-buttons button#replay-table-button,
-body#table-list-results section.table-results-buttons button#replay-list-button {
+body#table-list-results section.table-results-buttons button#replay-list-button,
+body#table-list-results section.table-results-buttons button#replay-calendar-button {
     height: 27px;
     margin: 0 5px;
 }
@@ -189,7 +190,9 @@ button#next-navigation {
 body#table-list-results nav#replay-table-results-nav h3,
 body#table-list-results nav#replay-table-results-nav h4,
 body#table-list-results nav#replay-list-results-nav h3,
-body#table-list-results nav#replay-list-results-nav h4 {
+body#table-list-results nav#replay-list-results-nav h4,
+body#table-list-results nav#replay-calendar-results-nav h3,
+body#table-list-results nav#replay-calendar-results-nav h4 {
     visibility: collapse;
     height: 0;
     display: none;
@@ -214,6 +217,297 @@ body#table-list-results nav#replay-list-results-nav li.menu-pages-replay-date-ho
 }
 
 /* Table */
+
+/* Calendar: the bars of the years with versions, and the months of the chosen year,
+   drawn by public/js/url-calendar.js */
+
+body#table-list-results section#calendar-results-container {
+    width: 100%;
+}
+
+#url-calendar {
+    position: relative;
+    box-sizing: border-box;
+    max-width: 958px;
+    margin: 0 auto 100px auto;
+    padding: 20px 10px;
+    color: var(--aru-color-text);
+}
+
+#url-calendar .url-calendar-title {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#url-calendar .url-calendar-year-title {
+    margin: 24px 0 4px 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+#url-calendar .url-calendar-hint {
+    margin: 0 0 16px 0;
+    font-size: 12px;
+    color: var(--aru-color-text-muted);
+}
+
+#url-calendar .url-calendar-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* The years scroll sideways when they don't fit */
+#url-calendar .url-calendar-years {
+    display: flex;
+    gap: 2px;
+    height: 96px;
+    overflow-x: auto;
+    padding: 2px;
+}
+
+#url-calendar .url-calendar-year {
+    display: flex;
+    flex: 1 0 32px;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
+    padding: 2px 0;
+    color: var(--aru-color-text);
+    font-size: 10px;
+    text-align: center;
+}
+
+#url-calendar .url-calendar-year.is-empty .url-calendar-bar {
+    visibility: hidden;
+}
+
+#url-calendar .url-calendar-year {
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    line-height: normal;
+}
+
+#url-calendar button.url-calendar-year {
+    background: none;
+    border-radius: var(--aru-radius-small);
+    box-shadow: none;
+}
+
+#url-calendar button.url-calendar-year:hover,
+#url-calendar button.url-calendar-year[aria-pressed="true"] {
+    background-color: var(--aru-color-surface-muted);
+    color: var(--aru-color-text);
+    border-color: var(--aru-color-border-card);
+}
+
+#url-calendar button.url-calendar-year:focus-visible {
+    outline: 2px solid var(--aru-color-focus);
+    outline-offset: 0;
+}
+
+#url-calendar .url-calendar-bar-area {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+#url-calendar .url-calendar-bar {
+    width: 60%;
+    min-height: 2px;
+    background-color: var(--aru-color-text-muted);
+}
+
+#url-calendar button.url-calendar-year:hover .url-calendar-bar,
+#url-calendar button.url-calendar-year[aria-pressed="true"] .url-calendar-bar {
+    background-color: var(--aru-color-accent);
+}
+
+#url-calendar .url-calendar-year-label {
+    padding-top: 2px;
+    color: var(--aru-color-text-muted);
+}
+
+#url-calendar button.url-calendar-year[aria-pressed="true"] .url-calendar-year-label {
+    color: var(--aru-color-text);
+    font-weight: 700;
+}
+
+#url-calendar .url-calendar-months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px 24px;
+    align-items: start;
+}
+
+#url-calendar table.url-calendar-month {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+/* The site's tables hide their caption: here it is the month's name */
+#url-calendar table.url-calendar-month caption {
+    visibility: visible;
+    height: auto;
+    padding: 4px 0;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+}
+
+#url-calendar table.url-calendar-month thead,
+#url-calendar table.url-calendar-month tbody {
+    color: var(--aru-color-text);
+    cursor: auto;
+}
+
+#url-calendar table.url-calendar-month th,
+#url-calendar table.url-calendar-month tr,
+#url-calendar table.url-calendar-month td {
+    background-color: transparent;
+    border: 0;
+}
+
+#url-calendar table.url-calendar-month th {
+    padding: 2px 0;
+    font-size: 11px;
+    font-weight: normal;
+    color: var(--aru-color-text-muted);
+    text-align: center;
+}
+
+#url-calendar table.url-calendar-month td {
+    height: 32px;
+    padding: 0;
+    text-align: center;
+}
+
+#url-calendar .url-calendar-day {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    color: var(--aru-color-text-muted);
+}
+
+/* A day with versions: a disc, and a ring that grows with the number of versions */
+#url-calendar button.url-calendar-day-button {
+    margin: 0;
+    padding: 0;
+    color: var(--aru-color-on-accent);
+    background: var(--aru-color-accent);
+    border: 0;
+    border-radius: 50%;
+    font-weight: 700;
+    --url-calendar-ring: color-mix(in srgb, var(--aru-color-accent) 40%, transparent);
+}
+
+#url-calendar button.url-calendar-day-button.level-2 {
+    box-shadow: 0 0 0 2px var(--url-calendar-ring);
+}
+
+#url-calendar button.url-calendar-day-button.level-3 {
+    box-shadow: 0 0 0 3px var(--url-calendar-ring);
+}
+
+#url-calendar button.url-calendar-day-button.level-4 {
+    box-shadow: 0 0 0 4px var(--url-calendar-ring);
+}
+
+#url-calendar button.url-calendar-day-button:hover,
+#url-calendar button.url-calendar-day-button[aria-expanded="true"] {
+    color: var(--aru-color-on-accent);
+    background: var(--aru-color-accent-strong);
+}
+
+#url-calendar button.url-calendar-day-button:focus-visible {
+    outline: 2px solid var(--aru-color-focus);
+    outline-offset: 5px;
+}
+
+#url-calendar .url-calendar-popover {
+    position: absolute;
+    z-index: 10;
+    width: 240px;
+    max-width: 100%;
+    padding: 8px;
+    color: var(--aru-color-text);
+    background-color: var(--aru-color-background);
+    border: 1px solid var(--aru-color-border);
+    border-radius: var(--aru-radius-large);
+    box-shadow: 0 4px 12px var(--aru-color-overlay);
+}
+
+#url-calendar .url-calendar-popover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+#url-calendar .url-calendar-popover-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#url-calendar button.url-calendar-popover-close {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    color: var(--aru-color-text);
+    background: none;
+    border: 0;
+    box-shadow: none;
+    font-size: 14px;
+}
+
+#url-calendar button.url-calendar-popover-close:focus-visible {
+    outline: 2px solid var(--aru-color-focus);
+    outline-offset: 0;
+}
+
+/* Up to a few hundred versions a day: the list scrolls */
+#url-calendar .url-calendar-versions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 2px;
+    max-height: 40vh;
+    margin: 6px 0 0 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+#url-calendar .url-calendar-versions a {
+    display: block;
+    padding: 4px 6px;
+    font-size: 13px;
+    color: var(--aru-color-link);
+    border-radius: var(--aru-radius-small);
+}
+
+#url-calendar .url-calendar-versions a:visited {
+    color: var(--aru-color-link-visited);
+}
+
+#url-calendar .url-calendar-versions a:hover {
+    background-color: var(--aru-color-surface-hover);
+}
+
+#url-calendar .url-calendar-versions a:focus-visible {
+    outline: 2px solid var(--aru-color-focus);
+    outline-offset: -2px;
+}
 
 /* Not found terms */
 

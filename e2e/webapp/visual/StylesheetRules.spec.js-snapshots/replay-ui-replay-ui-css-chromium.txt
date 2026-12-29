@@ -428,15 +428,18 @@ html.aru, html.aru body {
     font-size: 0.85em;
     text-decoration: none;
 }
-.aru-root .aru-versions .aru-versions-table {
+.aru-root .aru-versions .aru-versions-views {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
     padding: 10px 12px;
     border-top: 0px;
 }
-.aru-root .aru-versions .aru-versions-table a {
+.aru-root .aru-versions .aru-versions-views a {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 5px 12px;
+    gap: 5px;
+    padding: 5px 6px;
     border: 1px solid rgb(28, 117, 192);
     border-radius: 4px;
     background: rgb(28, 117, 192);
@@ -444,7 +447,7 @@ html.aru, html.aru body {
     box-shadow: none;
     font-size: 0.8em;
 }
-.aru-root .aru-versions .aru-versions-table a:hover {
+.aru-root .aru-versions .aru-versions-views a:hover {
     background-color: rgb(255, 255, 255);
     color: rgb(28, 117, 192);
 }
@@ -549,7 +552,7 @@ html.aru, html.aru body {
     background-color: rgb(255, 255, 255);
     color: rgb(28, 117, 192);
 }
-:root[data-theme]:not([data-theme="default"]) :is(.aru-notice button, .aru-versions-table a, .aru-versions-show, .aru-dialog-buttons button:enabled):active {
+:root[data-theme]:not([data-theme="default"]) :is(.aru-notice button, .aru-versions-views a, .aru-versions-show, .aru-dialog-buttons button:enabled):active {
     border-color: rgb(0, 16, 30);
     background-color: rgb(0, 16, 30);
     color: rgb(249, 252, 255);

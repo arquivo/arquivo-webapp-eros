@@ -12,6 +12,7 @@ const AUDITED_PAGES = [
     { name: 'page search results', path: '/page/search?q=fccn', ready: '.page-search-result' },
     { name: 'image search results', path: '/image/search?q=fccn', ready: '.image-card' },
     { name: 'URL search results', path: '/url/search?q=fccn.pt', ready: '.menu-pages-replay-year' },
+    { name: 'URL search calendar', path: '/url/search?q=fccn.pt&viewMode=calendar', ready: '.url-calendar-day-button' },
     { name: 'advanced page search', path: '/page/advanced/search' },
     { name: 'advanced image search', path: '/image/advanced/search' },
     { name: 'archive page now', path: '/services/archivepagenow' },

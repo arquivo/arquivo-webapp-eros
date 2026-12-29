@@ -113,6 +113,21 @@ describe('search-url handler', () => {
         );
     });
 
+    it('renders url-calendar-results when viewMode is "calendar"', () => {
+        mockRequestData.get = jest.fn((key) => {
+            const map = { q: 'example.com', l: 'pt', viewMode: 'calendar' };
+            return map[key];
+        });
+        sanitizeInputs.mockReturnValue(mockRequestData);
+
+        searchUrl(req, res);
+
+        expect(res.render).toHaveBeenCalledWith(
+            'partials/url-calendar-results',
+            expect.any(Object)
+        );
+    });
+
     it('defaults to list view when invalid viewMode is provided', () => {
         mockRequestData.get = jest.fn((key) => {
             const map = { q: 'example.com', l: 'pt', viewMode: 'invalid' };

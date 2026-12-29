@@ -177,5 +177,7 @@ describe('Accessibility – WCAG 2.1 AA', () => {
         it('/partials/pages-search-results – page search results',  () => testA11y('/partials/pages-search-results?q=portugal'));
         it('/partials/images-search-results – image search results', () => testA11y('/partials/images-search-results?q=portugal'));
         it('/partials/url-search-results – URL search results',      () => testA11y('/partials/url-search-results?q=arquivo.pt'));
+        it('/partials/url-search-results – URL search results, as a table', () => testA11y('/partials/url-search-results?q=arquivo.pt&viewMode=table'));
+        it('/partials/url-search-results – URL search results, as a calendar', () => testA11y('/partials/url-search-results?q=arquivo.pt&viewMode=calendar'));
     });
 });

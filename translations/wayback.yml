@@ -92,6 +92,9 @@ nav-menu:
   table:
     en: Table
     pt: Tabela
+  calendar:
+    en: Calendar
+    pt: Calendário
   list:
     en: List
     pt: Lista

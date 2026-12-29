@@ -1,9 +1,9 @@
 'use strict';
 
 /**
- * URL search results page: /url/search (list and table view modes).
- * Selectors from views/partials/url-list-results.ejs and
- * views/partials/url-table-results.ejs.
+ * URL search results page: /url/search (list, table and calendar view modes).
+ * Selectors from views/partials/url-list-results.ejs,
+ * views/partials/url-table-results.ejs and public/js/url-calendar.js.
  *
  * Under mock mode, any url returns a fixed set of 5 old (pre-2020)
  * snapshots (e2e/mock-server/fixtures.js buildCdxResults).
@@ -21,6 +21,14 @@ class UrlSearchPage {
         this.dateLinks = page.locator('.menu-pages-replay-date-hour a');
 
         this.tableCells = page.locator('#replay-menu-table td.year-month-data');
+
+        this.calendarContainer = page.locator('#calendar-results-container');
+        this.calendarYears = page.locator('button.url-calendar-year');
+        this.calendarYearTitle = page.locator('.url-calendar-year-title');
+        this.calendarMonths = page.locator('table.url-calendar-month');
+        this.calendarDays = page.locator('.url-calendar-day-button');
+        this.calendarPopover = page.locator('#url-calendar-popover');
+        this.calendarVersionLinks = page.locator('#url-calendar-popover a');
     }
 
     async goto(query, { viewMode = 'list', locale = 'pt', extraParams = {} } = {}) {

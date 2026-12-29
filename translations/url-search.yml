@@ -19,6 +19,9 @@ accessibility:
     list:
       en: Replay list
       pt: Lista de replay
+    calendar:
+      en: Replay calendar
+      pt: Calendário de replay
 
 nav:
   button:
@@ -28,6 +31,9 @@ nav:
     list:
       en: List
       pt: Lista
+    calendar:
+      en: Calendar
+      pt: Calendário
 list:
   versions:
     en: versions
@@ -35,3 +41,22 @@ list:
   version:
     en: version
     pt: versão
+calendar:
+  title:
+    en: Versions by year
+    pt: Versões por ano
+  noscript:
+    en: The calendar needs JavaScript. All the versions are in the list.
+    pt: O calendário precisa de JavaScript. Todas as versões estão na lista.
+  keyboard:
+    en: Arrow keys move between the days with versions.
+    pt: As setas movem entre os dias com versões.
+  close:
+    en: Close
+    pt: Fechar
+  weekdays:
+    en: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+    pt: [Seg, Ter, Qua, Qui, Sex, Sáb, Dom]
+  weekdaysLong:
+    en: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+    pt: [Segunda-feira, Terça-feira, Quarta-feira, Quinta-feira, Sexta-feira, Sábado, Domingo]
