@@ -15,5 +15,5 @@ const UNSAFE_IN_SCRIPT = /[<>&\u2028\u2029]/g;
  */
 module.exports = function scriptJson(value) {
     return JSON.stringify(value).replace(UNSAFE_IN_SCRIPT,
-        (character) => String.raw`\u` + character.charCodeAt(0).toString(16).padStart(4, '0'));
+        (character) => String.raw`\u` + character.codePointAt(0).toString(16).padStart(4, '0'));
 };
