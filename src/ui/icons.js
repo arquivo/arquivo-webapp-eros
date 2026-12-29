@@ -29,6 +29,7 @@ const FILES = {
     about: 'circle-info',
     list: 'list',
     table: 'table',
+    calendar: 'calendar-days',
     camera: 'camera',
     print: 'print',
     completePage: 'laptop-medical',

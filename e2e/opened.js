@@ -2,7 +2,7 @@
 
 // What opens over the audited pages (e2e/audited-pages.js): the date pickers, the main
 // menu, the image details, the confirmations of the Narrativa button and of
-// ArchivePageNow's recording, and the replay UI's main menu and dialogs, which the
+// ArchivePageNow's recording, the versions of a day in the URL search calendar, and the replay UI's main menu and dialogs, which the
 // accessibility specs (e2e/webapp/accessibility) check in every theme. Only what is
 // `within` is checked: its colours, and its own Tab stops. `open({ page, replayUi })`
 // opens it, and `desktopOnly` marks what mobile projects open as a touch widget
@@ -105,6 +105,15 @@ const OPENED = [
         open: async ({ page }) => {
             await openAuditedPage(page, audited('page search results'));
             await page.locator('#search-tools-narrative-button').focus();
+            await page.keyboard.press('Enter');
+        },
+    },
+    {
+        name: 'the versions of a day in the URL search calendar',
+        within: '#url-calendar-popover',
+        open: async ({ page }) => {
+            await openAuditedPage(page, audited('URL search calendar'));
+            await page.locator('.url-calendar-day-button[tabindex="0"]').focus();
             await page.keyboard.press('Enter');
         },
     },

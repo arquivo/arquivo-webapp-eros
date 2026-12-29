@@ -76,6 +76,26 @@ test('opens the table of versions from the versions list', async ({ page, replay
     await expect(page.locator('td.year-month-data').first()).toBeVisible();
 });
 
+test('opens the calendar of versions from the versions list, beside the table', async ({ page, replayUi }) => {
+    test.skip(page.viewportSize().width < 960, 'The versions list is only shown on wide screens');
+    await replayUi.goto(WAYBACK_EXAMPLE);
+    const table = replayUi.versions.getByRole('link', { name: 'Table', exact: true });
+    const calendar = replayUi.versions.getByRole('link', { name: 'Calendar', exact: true });
+
+    // Side by side, on one row, at the list's default width
+    const [tableBox, calendarBox] = [await table.boundingBox(), await calendar.boundingBox()];
+    expect(calendarBox.y).toBe(tableBox.y);
+    expect(calendarBox.x).toBeGreaterThan(tableBox.x + tableBox.width);
+
+    await calendar.click();
+
+    await expect(page).toHaveURL(/\/url\/search\?/);
+    const params = new URL(page.url()).searchParams;
+    expect(params.get('q')).toBe(SITE);
+    expect(params.get('viewMode')).toBe('calendar');
+    await expect(page.locator('.url-calendar-day-button').first()).toBeVisible();
+});
+
 test('lists the versions of the page and opens another one', async ({ page, replayUi }) => {
     test.skip(page.viewportSize().width < 960, 'The versions list is only shown on wide screens');
     await replayUi.goto(`/wayback/${CDX_SNAPSHOT_TIMESTAMPS[0]}/${SITE}`);
@@ -83,6 +103,8 @@ test('lists the versions of the page and opens another one', async ({ page, repl
     await expect(replayUi.versions.locator('.date-selected a')).toHaveText('15 June 12h00, 2015');
     await expect(replayUi.versions.getByRole('link', { name: 'Table', exact: true }))
         .toHaveAttribute('href', new RegExp(`/url/search\\?l=en&q=${encodeURIComponent(SITE)}&viewMode=table$`));
+    await expect(replayUi.versions.getByRole('link', { name: 'Calendar', exact: true }))
+        .toHaveAttribute('href', new RegExp(`/url/search\\?l=en&q=${encodeURIComponent(SITE)}&viewMode=calendar$`));
     const year = replayUi.versions.getByRole('button', { name: '2016' });
     await expect(year).toHaveAttribute('aria-expanded', 'false');
     await year.click();

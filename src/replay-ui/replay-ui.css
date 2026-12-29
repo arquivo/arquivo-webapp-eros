@@ -195,17 +195,21 @@ html.aru body {
   text-decoration: none;
 }
 
-/* The link to the table of versions, a button above the years. */
-.aru-root .aru-versions .aru-versions-table {
+/* The links to the table and the calendar of versions, buttons side by side above the years. */
+.aru-root .aru-versions .aru-versions-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   padding: 10px 12px;
   border-top: 0;
 }
 
-.aru-root .aru-versions .aru-versions-table a {
+/* Side by side at the list's default width; they wrap when it is made narrower. */
+.aru-root .aru-versions .aru-versions-views a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
+  gap: 5px;
+  padding: 5px 6px;
   border: 1px solid var(--aru-color-button-border);
   border-radius: var(--aru-radius);
   background: var(--aru-color-button-bg);
@@ -215,7 +219,7 @@ html.aru body {
   font-size: 0.8em;
 }
 
-.aru-root .aru-versions .aru-versions-table a:hover {
+.aru-root .aru-versions .aru-versions-views a:hover {
   background-color: var(--aru-color-button-hover-bg);
   color: var(--aru-color-button-hover-text);
 }
@@ -355,7 +359,7 @@ html.aru body {
   color: var(--aru-color-button-hover-text);
 }
 
-:root[data-theme]:not([data-theme="default"]) :is(.aru-notice button, .aru-versions-table a, .aru-versions-show, .aru-dialog-buttons button:enabled):active {
+:root[data-theme]:not([data-theme="default"]) :is(.aru-notice button, .aru-versions-views a, .aru-versions-show, .aru-dialog-buttons button:enabled):active {
   border-color: var(--aru-color-button-pressed-border);
   background-color: var(--aru-color-button-pressed-bg);
   color: var(--aru-color-button-pressed-text);

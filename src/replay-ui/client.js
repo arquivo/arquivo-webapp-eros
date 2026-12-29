@@ -215,13 +215,16 @@ function createReplayUI({ strings, icons, headers }, initHeader, createThemeMana
                     const section = new DOMParser().parseFromString(html, 'text/html').querySelector('section');
                     if (!section) return;
                     section.removeAttribute('style');
-                    // The partial's Table button, as a link to the webapp's table of versions.
-                    const tableLabel = section.querySelector('#replay-table button')?.textContent.trim();
-                    if (tableLabel) {
-                        section.querySelector('#replay-table').replaceWith(h('li', { class: 'aru-versions-table' },
-                            h('a', { href: webapp('/url/search', { q: url, viewMode: 'table' }) }, icon('table'), tableLabel)));
+                    // The partial's Table and Calendar buttons, side by side, as links to the
+                    // webapp's table and calendar of versions.
+                    const views = ['table', 'calendar'].flatMap((view) => {
+                        const label = section.querySelector('#replay-' + view + ' button')?.textContent.trim();
+                        return label ? [h('a', { href: webapp('/url/search', { q: url, viewMode: view }) }, icon(view), label)] : [];
+                    });
+                    if (views.length) {
+                        section.querySelector('#replay-table, #replay-calendar').before(h('li', { class: 'aru-versions-views' }, ...views));
                     }
-                    section.querySelectorAll('h4, #replay-table, #replay-list').forEach((node) => node.remove());
+                    section.querySelectorAll('h4, #replay-table, #replay-calendar, #replay-list').forEach((node) => node.remove());
                     section.querySelectorAll('a[replay-timestamp]').forEach((link) => {
                         link.href = waybackPrefix + link.getAttribute('replay-timestamp') + '/' + link.getAttribute('replay-url');
                     });

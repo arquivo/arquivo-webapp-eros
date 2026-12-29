@@ -12,7 +12,7 @@ module.exports = function (req, res) {
 
     let viewMode = requestData.get('viewMode') ?? viewModeDefault;
 
-    if (!(['table', 'list'].includes(viewMode))) {
+    if (!(['table', 'list', 'calendar'].includes(viewMode))) {
         viewMode = viewModeDefault;
     }
     if (viewMode != viewModeDefault) {
