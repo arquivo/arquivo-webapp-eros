@@ -41,7 +41,7 @@ page, used for development and the tests in `e2e/webapp/replay/`.
 - `init` replaces the content of the container, so the plain header inside it stays
   only when the script can't be loaded.
 - `init` positions the iframe (it adds the `aru-frame` class) below the header, and
-  right of the versions list on wide screens.
+  right of the versions list on wide screens ([The versions list](#the-versions-list)).
 
 ## `init` options
 
@@ -59,6 +59,29 @@ page, used for development and the tests in `e2e/webapp/replay/`.
 
 The webapp and the replay pages are deployed separately: new options get a default,
 and existing options keep their meaning.
+
+## The versions list
+
+On screens 960px wide and wider, the versions list is a column left of the archived
+page, 200px wide by default. The user sizes it and hides it:
+
+- **The splitter**, the column between the list and the archived page with a grip of
+  three dots in its middle (a WAI-ARIA window splitter, `role="separator"`), resizes the
+  list when dragged, from 160px up to half of the window. A tap or click on it hides the
+  list, and so does dragging it to the left edge of the window. From the keyboard, ←/→
+  resize the list by 20px, Home and End take it to its narrowest and widest, and Enter
+  hides it.
+- **The tab** on the left edge of the window, with a `›`, is shown while the list is
+  hidden. A tap, click or Enter shows the list at the width it had; dragging the tab
+  shows the list and sizes it in the same gesture.
+- The width and whether the list is hidden are kept in the `localStorage` of the replay
+  page's origin (`aruVersionsWidth`, `aruVersionsHidden`), and the next replay pages
+  show the list as the user left it. A stored width that is not a whole number of
+  pixels is ignored.
+- Resizing, hiding and showing the list push `replay_interaction` events
+  (`VersionsListResize`, `VersionsListHide`, `VersionsListShow`).
+
+On narrower screens the list, the splitter and the tab are not shown.
 
 ## The theme
 

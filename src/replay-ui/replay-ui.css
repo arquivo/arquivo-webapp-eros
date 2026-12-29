@@ -61,26 +61,120 @@ html.aru body {
 }
 
 /* Versions list: a column on the left of wide screens -------------------------------- */
-.aru-versions {
+.aru-versions,
+.aru-splitter,
+.aru-versions-show {
   display: none;
 }
 
+/* --aru-versions-width is the width the user chose (set by the client); the list
+   takes no more than half of the window, and the splitter, 8px wide, is between it and
+   the iframe. html.aru-versions-hidden hides them, and html.aru-resizing is set while
+   the splitter or the tab is pressed. */
 @media (min-width: 960px) {
-  .aru-frame {
-    left: 200px;
-    width: calc(100% - 200px);
+  html.aru {
+    --aru-versions-shown: clamp(160px, var(--aru-versions-width, 200px), 50vw);
+    --aru-versions-edge: calc(var(--aru-versions-shown) + 8px);
   }
 
-  .aru-versions {
+  html.aru:not(.aru-versions-hidden) .aru-frame {
+    left: var(--aru-versions-edge);
+    width: calc(100% - var(--aru-versions-edge));
+  }
+
+  html.aru:not(.aru-versions-hidden) .aru-versions {
     display: block;
     position: fixed;
     top: var(--aru-top, 48px);
     bottom: 0;
     left: 0;
-    width: 200px;
+    width: var(--aru-versions-shown);
     overflow-y: auto;
     background: var(--aru-color-header-bg);
     border-top: 1px solid var(--aru-color-header-line);
+  }
+
+  /* The splitter: a column right of the list, with a grip of three dots in its middle.
+     The grip, wider than the column, reaches over the list only: the archived page is
+     never covered, nor themed (docs/themes.md, "Archived pages"). The splitter's
+     outline is drawn inside it, on the list's background. */
+  html.aru:not(.aru-versions-hidden) .aru-splitter {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: fixed;
+    top: var(--aru-top, 48px);
+    bottom: 0;
+    left: var(--aru-versions-shown);
+    z-index: 1;
+    width: 8px;
+    background: var(--aru-color-header-bg);
+    border-top: 1px solid var(--aru-color-header-line);
+    cursor: col-resize;
+    touch-action: none;
+  }
+
+  .aru-root .aru-splitter:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .aru-splitter-grip {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 40px;
+    border: 1px solid var(--aru-color-button-border);
+    border-radius: var(--aru-radius);
+    background: var(--aru-color-button-bg);
+    background-image: var(--aru-gradient-button);
+    color: var(--aru-color-button-text);
+    box-shadow: var(--aru-shadow-raised);
+  }
+
+  .aru-splitter:hover .aru-splitter-grip {
+    background-color: var(--aru-color-button-hover-bg);
+    color: var(--aru-color-button-hover-text);
+  }
+
+  /* The tab that shows the list again, on the left edge of the page while it is hidden. */
+  html.aru-versions-hidden .aru-versions-show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: calc(50% + var(--aru-top, 48px) / 2);
+    left: 0;
+    z-index: 1;
+    width: 24px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--aru-color-button-border);
+    border-left: 0;
+    border-radius: 0 var(--aru-radius) var(--aru-radius) 0;
+    background: var(--aru-color-button-bg);
+    background-image: var(--aru-gradient-button);
+    color: var(--aru-color-button-text);
+    box-shadow: var(--aru-shadow-raised);
+    transform: translateY(-50%);
+    cursor: col-resize;
+    touch-action: none;
+  }
+
+  .aru-versions-show:hover {
+    background-color: var(--aru-color-button-hover-bg);
+    color: var(--aru-color-button-hover-text);
+  }
+
+  html.aru-resizing,
+  html.aru-resizing * {
+    cursor: col-resize;
+    user-select: none;
+  }
+
+  html.aru-resizing .aru-frame {
+    pointer-events: none;
   }
 }
 
@@ -261,7 +355,7 @@ html.aru body {
   color: var(--aru-color-button-hover-text);
 }
 
-:root[data-theme]:not([data-theme="default"]) :is(.aru-notice button, .aru-versions-table a, .aru-dialog-buttons button:enabled):active {
+:root[data-theme]:not([data-theme="default"]) :is(.aru-notice button, .aru-versions-table a, .aru-versions-show, .aru-dialog-buttons button:enabled):active {
   border-color: var(--aru-color-button-pressed-border);
   background-color: var(--aru-color-button-pressed-bg);
   color: var(--aru-color-button-pressed-text);

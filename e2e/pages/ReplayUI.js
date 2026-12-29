@@ -17,6 +17,8 @@ class ReplayUI {
         this.optionsButton = page.locator('.aru-options-button');
         this.optionsMenu = page.locator('#aru-options-menu');
         this.versions = page.locator('.aru-versions');
+        this.splitter = page.getByRole('separator', { name: 'Resize the versions list' });
+        this.showVersions = page.getByRole('button', { name: 'Show the versions list' });
         this.cookieNotice = page.locator('.aru-notice');
         this.iframe = page.locator('#replay_iframe');
         this.frame = page.frameLocator('#replay_iframe');

@@ -41,6 +41,9 @@ const LANGUAGES = { pt: 'pt_PT', en: 'en_GB' };
 // The client's string names and their translation keys.
 const STRINGS = {
     versions: 'wayback.nav-menu.versions',
+    versionsResize: 'wayback.nav-menu.resize',
+    versionsResizeHint: 'wayback.nav-menu.resize-hint',
+    versionsShow: 'wayback.nav-menu.show',
     listVersions: 'wayback.options-menu.list-versions',
     searchOnSite: 'wayback.options-menu.search-on-site',
     technicalDetails: 'wayback.options-menu.technical-details',

@@ -12,6 +12,13 @@ const STATES = [
     { name: 'with the main menu open', open: (replayUi) => replayUi.openMenu() },
     { name: 'with the options menu open', open: (replayUi) => replayUi.openOptions() },
     {
+        // The splitter is shown on wide screens only.
+        name: 'with the versions list hidden',
+        open: async (replayUi) => {
+            if (await replayUi.splitter.isVisible()) await replayUi.splitter.press('Enter');
+        },
+    },
+    {
         name: 'with the search on site dialog open',
         open: async (replayUi) => {
             await replayUi.openOptions();
