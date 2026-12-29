@@ -73,7 +73,7 @@ COPY --chown=node:node --chmod=444 bin ./bin
 RUN chmod 555 /home/node/app/bin
 
 # Install only production dependencies
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
 # Stage 5: Production image (extends dependencies, uses prod node_modules)
 FROM dependencies AS production
